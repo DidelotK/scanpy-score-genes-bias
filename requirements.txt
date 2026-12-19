@@ -1,12 +1,19 @@
-# Versions figées — environnement de l'analyse 01 (réplication SenMayo)
-# Python 3.12.x
+# Environnement de l'analyse 01 (réplication SenMayo) — Python 3.12.x
+# Strictement les paquets importés par scripts/analyze.py et ses dépendances.
+#
+# scanpy / anndata / scikit-learn ne figurent PAS ici volontairement :
+#   - l'analyse ne les importe pas (le score primaire est réimplémenté en
+#     numpy, voir l'amendement A2 de QUESTION.md) ;
+#   - les installer dans cet environnement le rend incompatible avec torch
+#     (conflit de DLL pyarrow/torch, voir README.md).
+# Ils sont dans requirements-scanpy-test.txt, pour un venv séparé.
 numpy==2.1.3
 pandas==2.2.3
 scipy==1.14.1
-scikit-learn==1.5.2
-scanpy==1.10.4
-anndata==0.11.1
 matplotlib==3.9.2
-statsmodels==0.14.4
-requests==2.32.3
 pyarrow==18.1.0
+
+# Facultatif, pour --device cuda uniquement. La RTX 5090 est une Blackwell
+# sm_120 : build CUDA 12.8+ obligatoire, à installer séparément avec
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# torch==2.11.0+cu128

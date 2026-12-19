@@ -90,8 +90,17 @@ Vérifie que le score primaire est numériquement identique à
 jeux. Ce test a besoin d'un environnement **sans torch** (voir ci-dessous) :
 
 ```powershell
-python -m venv .venv-scanpy-test; .\.venv-scanpy-test\Scripts\python.exe -m pip install numpy==2.1.3 pandas==2.2.3 scipy==1.14.1 scikit-learn==1.5.2 scanpy==1.10.4 anndata==0.11.1 pyarrow==18.1.0
+python -m venv .venv-scanpy-test
 ```
+
+```powershell
+.\.venv-scanpy-test\Scripts\python.exe -m pip install -r requirements-scanpy-test.txt
+```
+
+**Ne jamais installer torch dans ce venv**, ni scanpy dans le venv principal :
+les deux s'excluent (section suivante). C'est la raison pour laquelle
+`requirements.txt` ne contient **que** ce qu'importe l'analyse — numpy, pandas,
+scipy, matplotlib, pyarrow — et rien d'autre.
 
 ## Piège d'environnement : `pyarrow` et `torch` s'excluent à l'import
 
