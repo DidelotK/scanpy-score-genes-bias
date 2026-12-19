@@ -22,6 +22,15 @@ significative une corrélation de **ρ = +0,024**. Les deux modèles nuls ne
 répondent pas à la même question, et aucun des deux ne répond à celle qu'on
 croit poser.
 
+> **Avertissement ajouté le 2026-12-19.** Le scoring utilisé ici réplique
+> `scanpy.tl.score_genes`, dont la sélection des gènes de contrôle fait l'objet
+> d'un défaut signalé et non corrigé
+> ([scanpy#3845](https://github.com/scverse/scanpy/issues/3845),
+> [PR#4373](https://github.com/scverse/scanpy/pull/4373) non fusionnée).
+> Les chiffres de ce rapport décrivent donc le comportement du code tel qu'il
+> est réellement utilisé, et non une propriété générale de l'appariement sur
+> l'abondance. Voir la correction d'interprétation en section 4.
+
 ---
 
 ## 1. Pour un non-biologiste : de quoi parle-t-on
@@ -163,12 +172,55 @@ profil d'abondance de SenMayo alors que ses contrôles restent plats sur les
 mêmes classes : les compositions diffèrent, la soustraction n'annule plus qu'une
 partie de la dérive, et le nul en hérite le reste.
 
-**Si cette lecture est juste, elle vise `scanpy.tl.score_genes` et
-`Seurat::AddModuleScore` eux-mêmes** — pas SenMayo. Leur jeu de contrôles est
-apparié en *appartenance* aux classes d'abondance mais plat en *pondération*,
-ce qui ne neutralise pas une dérive globale pour une signature au profil
-d'abondance déséquilibré. Ces deux fonctions sont utilisées dans des milliers
-de publications.
+### Correction d'interprétation — ajoutée le 2026-12-19
+
+**La version initiale de ce rapport attribuait le phénomène à l'appariement sur
+l'abondance en général, et visait `scanpy.tl.score_genes` *et*
+`Seurat::AddModuleScore`. Les deux affirmations étaient trop larges.** Après
+lecture des deux codes sources et vérification de l'antériorité :
+
+**1. Les deux implémentations diffèrent.** Dans `scanpy/tools/_score_genes.py`
+(1.10.4), la ligne 241 itère sur les classes d'abondance *occupées* par la
+signature, la ligne 249 y prend exactement `ctrl_size` gènes **par classe**, la
+ligne 155 en fait une union et les lignes 163-167 une **moyenne unique et
+plate** : la pondération est perdue. Dans `Seurat`, `R/utilities.R`, les lignes
+287-298 d'`AddModuleScore` tirent `ctrl` gènes **pour chaque gène** de la
+signature, donc avec la bonne pondération ; la ligne 299 (`unique()`) ne
+l'écrase que partiellement. **Seurat n'est pas atteint de la même façon que
+scanpy**, et l'écrire était une erreur de ma part.
+
+**2. Le défaut de scanpy est déjà signalé, et la correction déjà écrite.**
+[scverse/scanpy#3845](https://github.com/scverse/scanpy/issues/3845) (ouverte
+le 23/10/2025, toujours ouverte, jalon 1.14.0) décrit exactement ce
+comportement et sa déviation par rapport à Tirosh et al. 2016.
+[scverse/scanpy#4373](https://github.com/scverse/scanpy/pull/4373) (21/09/2026,
+**ouverte et non fusionnée**) implémente des contrôles appariés par gène sous
+une option `ctrl_per_gene`. Je ne revendique donc ni la découverte du défaut,
+ni la correction.
+
+**3. Ce que cela change pour les chiffres de ce rapport.** Mon score primaire
+réplique `scanpy.tl.score_genes` à 1,2 · 10⁻¹⁴ près, et mon nul apparié tire
+lui aussi ses contrôles à plat par classe. **Il reproduit donc fidèlement le
+défaut.** Le décalage mesuré en H2 peut être en grande partie cet artefact
+logiciel connu, et non une propriété de l'appariement sur l'abondance. Les
+chiffres restent exacts — ils décrivent le comportement du code **tel qu'il est
+réellement utilisé**, la correction n'étant pas fusionnée — mais leur portée
+est plus étroite que ce que j'avais écrit.
+
+**4. Ce qui reste ouvert.** Ni l'issue ni la PR ne mesurent la conséquence sur
+des données réelles : le reproducteur de l'issue est une matrice aléatoire, la
+PR ne montre qu'une reproduction synthétique « with no intended biological
+signal », et aucune des deux ne cite d'analyse publiée affectée. La question
+« combien de la discordance 23/49 survit à la correction ? » reste donc sans
+réponse. C'est l'objet de l'analyse 03.
+
+Un débat méthodologique est par ailleurs ouvert chez les mainteneurs : le
+28/09/2026, MLubetzki demande sur la PR « This was not implemented in the
+Tirosh reference, no? », et l'auteur répond le même jour que « Tirosh et al.
+don't actually describe any weighting ». La forme correcte du jeu de contrôles
+n'est donc pas tranchée en amont.
+
+### Ce qui subsiste du mécanisme
 
 Je n'ai pas démontré ce mécanisme : ρ = 0,756 est une corrélation entre deux
 quantités tirées des mêmes données, pas une preuve causale. Ce qu'il faudrait
@@ -191,10 +243,12 @@ pré-enregistrement.
 
 **Ce que je soutiens** : aucune des deux analyses — la leur ni la mienne — ne
 mesure ce que le lecteur croit lire. La leur compare SenMayo à des gènes
-d'abondance quelconque ; la mienne le compare à des gènes de même abondance
-mais sur un nul qui dérive avec le tissu. La bonne conclusion n'est pas
-« SenMayo marche mieux qu'on croyait », c'est **« le cadre d'évaluation des
-signatures ne permet pas de conclure en l'état »**.
+d'abondance quelconque ; la mienne le compare à des gènes de même abondance,
+mais avec un jeu de contrôles dont on sait depuis octobre 2025 qu'il est mal
+pondéré. La bonne conclusion n'est pas « SenMayo marche mieux qu'on croyait »,
+c'est **« le cadre d'évaluation des signatures ne permet pas de conclure en
+l'état »** — et savoir laquelle des deux faiblesses pèse le plus demande
+l'analyse 03.
 
 ---
 
@@ -221,13 +275,13 @@ signatures ne permet pas de conclure en l'état »**.
 
 ## 7. Ce qu'il faudrait pour trancher
 
-1. **Tester le mécanisme directement** : construire des signatures synthétiques
-   de profil d'abondance contrôlé, et vérifier que le décalage du nul suit le
-   déséquilibre du profil comme le prédit la section 4. C'est une expérience
-   *in silico* pré-enregistrable, qui donnerait une réponse causale.
-2. **Un contrôle qui pondère ses classes** comme la signature, au lieu de 50
-   gènes par classe. Si le décalage disparaît, le défaut est bien dans
-   `score_genes` et la correction est à une dizaine de lignes.
+1. **Refaire les 49 tissus avec des contrôles appariés par gène**, selon la
+   logique de [PR#4373](https://github.com/scverse/scanpy/pull/4373), et
+   mesurer combien de la discordance 23/49 survit. C'est l'analyse 03, et c'est
+   la seule façon de savoir si ce rapport décrit un artefact logiciel ou un
+   problème propre à l'appariement. (Les points 1 et 2 de la version initiale
+   de cette liste — démontrer le mécanisme, implémenter la correction — ont été
+   retirés : l'un est dans l'issue #3845, l'autre dans la PR #4373.)
 3. **Refaire la mesure sur une cohorte longitudinale vivante**, où ni la mort
    ni le délai post-mortem ne corrèlent avec l'âge.
 4. **Lire la figure supplémentaire S7 de markeR** pour lever l'ambiguïté sur

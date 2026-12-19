@@ -172,6 +172,22 @@ l'est d'un panel comparable. Ils ne répondent pas à la même question.
 
 ### 4.3 Le nul apparié n'est pas centré sur zéro
 
+> **Avertissement ajouté le 2026-12-19.** Le score primaire de ce rapport
+> réplique `scanpy.tl.score_genes` à 1,2 · 10⁻¹⁴ près, et le nul apparié tire
+> ses gènes de contrôle de la même façon : `ctrl_size` gènes par classe
+> d'abondance occupée, moyennés à plat. Cette sélection fait l'objet d'un
+> défaut signalé et non corrigé
+> ([scanpy#3845](https://github.com/scverse/scanpy/issues/3845), ouverte le
+> 23/10/2025 ; [PR#4373](https://github.com/scverse/scanpy/pull/4373),
+> non fusionnée), qui lui reproche de ne pas pondérer les classes par le
+> nombre de gènes de la signature qu'elles contiennent.
+>
+> Le décalage décrit ci-dessous peut donc provenir en partie de ce défaut
+> plutôt que de l'appariement sur l'abondance lui-même. Les chiffres restent
+> exacts et décrivent le comportement du code tel qu'il est réellement
+> utilisé, la correction n'étant pas fusionnée. L'analyse 03 mesure la part
+> qui survit à la correction.
+
 C'est l'observation la plus instructive du lot.
 
 | Jeu | moyenne du nul apparié | écart-type | q95 | écart-type supposé par le p nominal |
