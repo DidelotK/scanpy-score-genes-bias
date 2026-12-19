@@ -13,3 +13,4 @@ __pycache__/
 # Snapshots de comparaison entre backends (reproductibles par bench_backends.py)
 results/_resultats_*
 results/gtex/_avant_correction_nul_uniforme.json
+results/gtex/variantes_par_tissu/

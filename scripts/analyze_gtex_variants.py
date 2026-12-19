@@ -46,6 +46,11 @@ VARIANTS = {
     "C_seurat": dict(variant="seurat", ctrl_size=100, n_bins=24, exclude_set=False),
 }
 PRIMARY = "B_pr4373_gene"
+# Un fichier par tissu termine : un run de pres de trois heures sans reprise
+# possible est un pari inutile. Le calcul d'un tissu ne depend d'aucun autre
+# (les generateurs aleatoires sont crees a l'interieur de run_tissue, a partir
+# de SEED seul), donc l'ordre et la reprise ne changent aucun chiffre.
+CKPT = OUT / "variantes_par_tissu"
 
 
 def run_tissue(slug, tissue, samples, senmayo, n_random, device):
@@ -194,6 +199,8 @@ def main() -> None:
     ap.add_argument("--device", default="cuda", choices=["numpy", "cpu", "cuda"])
     ap.add_argument("--n-random", type=int, default=20_000)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--no-resume", action="store_true",
+                    help="recalculer meme les tissus deja sauvegardes")
     args = ap.parse_args()
 
     senmayo = json.loads((DATA / "senmayo" / "senmayo_genes.json").read_text())["genes"]
@@ -203,12 +210,24 @@ def main() -> None:
     if args.limit:
         tissues = tissues[: args.limit]
 
+    CKPT.mkdir(parents=True, exist_ok=True)
     print(f"GTEx v8 | {len(tissues)} tissus | {len(VARIANTS)} variantes | "
-          f"{args.n_random:,} listes par nul | {args.device} | graine {SEED}\n")
+          f"{args.n_random:,} listes par nul | {args.device} | graine {SEED}")
+    print(f"reprise : {CKPT}\n")
     res, t0 = [], time.perf_counter()
     for i, (tissue, slug) in enumerate(tissues, 1):
         t = time.perf_counter()
+        ck = CKPT / f"{slug}.json"
+        if ck.exists() and not args.no_resume:
+            saved = json.loads(ck.read_text())
+            if saved.get("_n_random") == args.n_random:
+                res.append({k: v for k, v in saved.items()
+                            if not k.startswith("_")})
+                print(f"[{i:2d}/{len(tissues)}] {tissue:<44} repris du disque",
+                      flush=True)
+                continue
         r = run_tissue(slug, tissue, samples, senmayo, args.n_random, args.device)
+        ck.write_text(json.dumps({**r, "_n_random": args.n_random}, indent=2))
         res.append(r)
         print(f"[{i:2d}/{len(tissues)}] {tissue:<44} n={r['n_samples']:>3}  "
               f"A p={r['A_scanpy_bin__p_matched']:.4f} nul={r['A_scanpy_bin__null_matched_mean']:+.3f} | "
