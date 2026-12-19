@@ -1,8 +1,32 @@
 # Rapport 01 — La signature de sénescence SenMayo résiste-t-elle à un contrôle apparié sur l'abondance ?
 
 **Date** : 2026-12-19
-**Protocole pré-enregistré** : [`QUESTION.md`](QUESTION.md) (critères figés avant
-toute donnée ; amendements datés en fin de ce document-là)
+
+> ## Ce rapport n'est pas destiné à publication
+>
+> **Décision du 2026-12-19.** Son protocole n'a pas d'antériorité vérifiable :
+> `QUESTION.md`, `rapport-01-replication.md`, `results/resultats.json` et tous
+> les scripts ont été versionnés **dans le même commit**, `f0cdaef` à 17:44.
+> `git log --follow -- QUESTION.md` ne montre aucun commit antérieur à ses
+> propres résultats, et les amendements A1 à A5 figuraient déjà dans cette
+> première version.
+>
+> J'ai bien écrit le protocole avant de charger la moindre matrice
+> d'expression, mais **le dépôt ne permet pas de le corroborer**, et c'est le
+> dépôt qui fait foi. S'y ajoute ce que relate l'amendement A3 : un premier
+> résultat INDÉCIDABLE a été lu, deux défauts du code ont été corrigés, et le
+> verdict est devenu RÉPLIQUE. C'est exactement la séquence qu'un
+> pré-enregistrement sert à rendre impossible.
+>
+> Ce document reste au dépôt comme travail interne et comme source des
+> méthodes réutilisées ensuite. **Ne pas le citer comme une étude
+> pré-enregistrée.** La contribution défendable de ce dépôt est
+> l'[analyse 02](rapport-02-gtex.md), dont le pré-enregistrement est versionné
+> seul (`b0dcf65`, 18:23) deux heures avant ses résultats (`a635124`, 20:30).
+
+**Protocole** : [`QUESTION.md`](QUESTION.md), versionné en même temps que les
+résultats — voir l'encadré ci-dessus ; amendements datés à la fin de ce
+document-là.
 **Chiffres** : `results/resultats.json`, `results/resultats.csv` — tous issus de
 `scripts/analyze.py`, aucun saisi à la main.
 
@@ -267,14 +291,20 @@ mécaniquement par préfixe de symbole de gène, pas par une annotation experte.
 Indépendamment du sort de SenMayo, ce travail mesure une chose nette et
 réutilisable :
 
-> **Les p-values nominales des associations signature–âge sont
-> anticonservatives de plusieurs ordres de grandeur.** Sur les trois jeux,
-> l'écart-type réel de ρ sous un nul apparié en abondance vaut 2 à 3 fois celui
-> que suppose un test de Spearman, et un p nominal de 2,7·10⁻⁵ devient 0,043.
+> **Un p nominal d'association signature–âge peut être anticonservatif de
+> plusieurs ordres de grandeur.** Dans la peau, un p nominal de 2,7·10⁻⁵
+> devient 0,043 une fois mesuré contre un nul apparié en abondance.
 
-Cela s'applique à n'importe quelle signature transcriptomique corrélée à
-n'importe quel phénotype continu, pas seulement à SenMayo et pas seulement au
-vieillissement. C'est, à mon avis, la partie publiable de ce travail.
+**Correction du 2026-12-19.** Cette formulation disait auparavant que
+« l'écart-type réel de ρ vaut 2 à 3 fois celui que suppose un test de
+Spearman », puis étendait la conclusion à « n'importe quelle signature et
+n'importe quel phénotype continu ». Les deux affirmations étaient fausses.
+Elles contredisaient la note de la section 4.3 de ce même rapport, et le muscle
+les contredisait dans les chiffres publiés : son écart-type de nul vaut 0,119
+contre 0,141 supposé, soit **plus étroit**, et non deux à trois fois plus large.
+Un seul des trois jeux ne permet d'ailleurs aucune extension à « n'importe
+quelle signature ». Le rapport 02 mesure la chose sur 49 tissus et montre que
+l'écart va dans les deux sens.
 
 ---
 

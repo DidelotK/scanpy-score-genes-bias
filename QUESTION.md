@@ -1,6 +1,24 @@
 # QUESTION — Analyse 01 : réplication de la signature de sénescence SenMayo
 
-**Statut : pré-enregistrement.** Écrit le 2026-12-19, **avant** d'avoir chargé la
+> ## Avertissement ajouté le 2026-12-19 : antériorité non vérifiable
+>
+> Ce document a été versionné **dans le même commit que ses propres résultats**
+> (`f0cdaef`, 17:44 : `QUESTION.md`, `rapport-01-replication.md`,
+> `results/resultats.json` et tous les scripts). `git log --follow` ne montre
+> aucun commit antérieur, et les amendements A1 à A5 y figuraient déjà.
+>
+> Le texte ci-dessous a bien été écrit avant le chargement de toute matrice
+> d'expression, mais **le dépôt ne peut pas le corroborer**. Ce document ne
+> vaut donc pas pré-enregistrement au sens où on l'entend d'ordinaire, et
+> l'analyse 01 ne doit pas être présentée comme une étude pré-enregistrée.
+> L'historique git n'a volontairement pas été réécrit pour y remédier : cela
+> aurait été pire que le défaut.
+>
+> Pour un pré-enregistrement réellement horodaté, voir
+> [`QUESTION-02.md`](QUESTION-02.md), versionné seul (`b0dcf65`, 18:23) deux
+> heures avant ses résultats (`a635124`, 20:30).
+
+**Statut : document de protocole.** Écrit le 2026-12-19, **avant** d'avoir chargé la
 moindre matrice d'expression. Seules les métadonnées (présence d'une colonne
 « age ») ont été inspectées à ce stade. Les critères de réplication et d'échec
 ci-dessous sont donc décidés à l'aveugle et ne doivent plus être modifiés.
