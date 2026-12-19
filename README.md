@@ -210,10 +210,46 @@ significativement associé à l'âge de 2 à 25 sur 49 (après FDR). Le nul appa
 n'est pas centré sur zéro dans 53 % des tissus, alors que le nul uniforme l'est
 dans 49 tissus sur 49.
 
+> **Ce résultat est annulé par l'analyse 03.** Il mesurait un défaut
+> d'implémentation de `scanpy.tl.score_genes`, pas une propriété des modèles
+> nuls. Lire le rapport 03 avant celui-ci.
+
+## Analyse 03 — à quoi tient le résultat de l'analyse 02 ?
+
+Pré-enregistrement : [`QUESTION-03.md`](QUESTION-03.md), versionné seul avant
+la première ligne du scoring corrigé.
+Rapport : [`rapport-03-variantes.md`](rapport-03-variantes.md).
+
+```powershell
+python scripts/test_ctrlvariants.py                                  # verification des trois variantes
+python scripts/analyze_gtex_variants.py --device cuda --n-random 20000   # ~180 min, reprise par tissu
+python scripts/accord_variantes.py
+python scripts/check_report_figures.py rapport-03-variantes.md results/gtex/resultats_variantes.json results/gtex/accord_variantes.json results/tests_variantes_controle.json --self-test
+```
+
+Les mêmes 49 tissus, notés sous trois façons de constituer les gènes de
+contrôle : scanpy tel quel, la correction proposée par la PR #4373, et Seurat.
+Le score observé ne change presque pas (corrélation des ρ = 0,9824), mais le
+nul, lui, change tout : la discordance entre les deux modèles nuls passe de
+17 tissus sur 49 à **0 sur 49**, et les tissus significatifs après FDR de
+**25 à 2**. L'analyse 02 décrivait l'artefact logiciel.
+
 ## Vérification des rapports
 
 `scripts/check_report_figures.py` relit un rapport et signale tout nombre qui
 n'existe dans aucun JSON de résultats. Les nombres légitimement absents
-(seuils pré-enregistrés, références bibliographiques) sont déclarés un par un
-dans `ALLOWED`, avec leur origine. Code de sortie 1 s'il reste un chiffre
-inexpliqué.
+(seuils pré-enregistrés, références bibliographiques, numéros de ligne des
+sources lues) sont déclarés un par un dans `ALLOWED`, avec leur origine. Code
+de sortie 1 s'il reste un chiffre inexpliqué.
+
+**Ce contrôle n'est pas une validation, et son option `--self-test` le
+chiffre.** Il vérifie qu'un nombre existe *quelque part* dans les résultats,
+jamais qu'il désigne la bonne grandeur : un p apparié écrit à la place d'un p
+uniforme passe sans alerte. Le contrôle négatif tire des valeurs au hasard au
+format des nombres du rapport et compte celles qui passent. Résultat mesuré :
+les entiers inventés sont détectés à **100 %**, mais les nombres à une
+décimale à **0 %**, parce que le lot des valeurs acceptées est enflé par les
+variantes tolérées (×100, arrondis, mantisses) au point de saturer l'espace
+possible à basse précision. Le test nomme les chiffres du rapport qui tombent
+dans ces classes, pour qu'on sache exactement ce qui n'est pas vérifié.
+Écrire un chiffre de résultat avec plus de décimales le rend vérifiable.

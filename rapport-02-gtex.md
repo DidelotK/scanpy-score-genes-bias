@@ -1,5 +1,32 @@
 # Rapport 02 — Le choix du modèle nul change la réponse sur 49 tissus GTEx
 
+> ## Ce titre est faux, et l'analyse 03 l'a mesuré
+>
+> **Ajouté le 2026-12-20.** Tout ce que ce rapport attribue au *choix du
+> modèle nul* vient en réalité d'un défaut d'implémentation de
+> `scanpy.tl.score_genes`, que l'analyse 03 a isolé sur les mêmes 49 tissus.
+> Avec un échantillonnage des contrôles par gène plutôt que par classe
+> d'abondance, la discordance de **17 tissus sur 49** annoncée ci-dessous
+> tombe à **0 sur 49**, le décalage du nul disparaît dans **49 tissus sur
+> 49**, et les **25** tissus significatifs après FDR se réduisent à **2**.
+>
+> Son pré-enregistrement [`QUESTION-03.md`](QUESTION-03.md) fixait le seuil
+> `D_B ≤ 5` avant tout calcul et m'engageait, s'il était franchi, à l'écrire
+> ici sans détour. `D_B = 0`.
+>
+> Ce qui survit : la méthode — apparier le nul sur l'abondance et non sur le
+> seul nombre de gènes — reste la bonne question, et c'est elle qui a rendu le
+> défaut visible ; un nul uniforme ne l'aurait jamais révélé. Le constat que
+> markeR n'apparie que sur le nombre de gènes reste exact. Et SenMayo reste
+> faiblement associé à l'âge dans la plupart des tissus GTEx (ρ médian
+> +0,1371), ce que les trois variantes s'accordent à dire.
+>
+> Ce qui ne survit pas : l'ampleur, la significativité et l'interprétation.
+> **Lire [`rapport-03-variantes.md`](rapport-03-variantes.md) avant ce
+> rapport.** Celui-ci est conservé tel quel, avertissements compris, parce
+> qu'effacer une conclusion fausse au lieu de la marquer rendrait le dépôt
+> moins vérifiable, pas plus.
+
 **Protocole pré-enregistré** dans [`QUESTION-02.md`](QUESTION-02.md), versionné
 seul (`b0dcf65`, 18:23) deux heures avant ses résultats (`a635124`, 20:30), et
 avant tout téléchargement d'expression.
