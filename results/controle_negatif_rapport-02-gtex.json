@@ -1,0 +1,48 @@
+{
+  "tirages": 32400,
+  "acceptes": 6211,
+  "taux_faux_negatif": 0.19169753086419752,
+  "taux_detection": 0.8083024691358025,
+  "par_nombre_de_decimales": {
+    "0": {
+      "tirages": 21200,
+      "acceptes": 1,
+      "taux_accepte": 4.7169811320754715e-05
+    },
+    "1": {
+      "tirages": 800,
+      "acceptes": 800,
+      "taux_accepte": 1.0
+    },
+    "2": {
+      "tirages": 2800,
+      "acceptes": 2336,
+      "taux_accepte": 0.8342857142857143
+    },
+    "3": {
+      "tirages": 6000,
+      "acceptes": 2401,
+      "taux_accepte": 0.40016666666666667
+    },
+    "4": {
+      "tirages": 1600,
+      "acceptes": 673,
+      "taux_accepte": 0.420625
+    }
+  },
+  "decimales_non_controlees": [
+    1,
+    2
+  ],
+  "nombres_du_rapport_non_controles": [
+    "0,05",
+    "0,06",
+    "0,2",
+    "0,20",
+    "0,21",
+    "1.10",
+    "1.14",
+    "1,2",
+    "3,49"
+  ]
+}

@@ -32,7 +32,7 @@ from scipy import stats
 
 import analyze as A
 import permnull
-from common import DATA, die
+from common import DATA, RESULTS, die
 
 TOL = 1e-10
 N_SETS = 500           # petit cas, suffisant pour detecter un portage faux
@@ -103,11 +103,13 @@ def main() -> None:
 
     print()
     ok = True
+    persist = {"tolerance": TOL, "n_sets": N_SETS, "backends": {}}
     for name, val in results.items():
         delta = float(np.abs(val - ref).max())
         verdict = "OK" if delta <= TOL else "ECART"
         if delta > TOL:
             ok = False
+        persist["backends"][name] = delta
         print(f"  {name:<12} vs reference : max|delta| = {delta:.3e}  [{verdict}]")
 
     # --- pourquoi float64 : demonstration de la perte en float32 ---
@@ -125,8 +127,9 @@ def main() -> None:
         sr = rk.to(_t.float32)
         sr = sr - sr.mean(dim=1, keepdim=True)
         rho32 = ((sr @ at) / _t.sqrt((sr * sr).sum(dim=1) * (at * at).sum())).cpu().numpy()
+        persist["float32_sur_gpu"] = float(np.abs(rho32 - ref).max())
         print(f"\n  (info) meme calcul en float32 sur GPU : "
-              f"max|delta| = {float(np.abs(rho32 - ref).max()):.3e}"
+              f"max|delta| = {persist['float32_sur_gpu']:.3e}"
               f"  -> float64 est impose dans permnull.py")
 
     # ---- deuxieme test : nul sur le SCORE PRIMAIRE (controle soustrait) ----
@@ -148,6 +151,7 @@ def main() -> None:
         torch.cuda.synchronize()
         dt = time.perf_counter() - t0
         delta = float(np.abs(cs_gpu - cs_ref).max())
+        persist["score_primaire_cuda_vs_numpy"] = delta
         v = "OK" if delta <= TOL else "ECART"
         if delta > TOL:
             ok = False
@@ -157,9 +161,16 @@ def main() -> None:
         print("  torch-cuda                : INDISPONIBLE")
 
     print()
+    # Les chiffres de ce test sont cites par les rapports : ils doivent sortir
+    # d'un fichier, comme tous les autres.
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    dest = RESULTS / "tests_concordance.json"
+    persist["concordance_ok"] = ok
+    dest.write_text(json.dumps(persist, indent=2))
     if not ok:
         die(f"concordance ECHOUEE : un backend s'ecarte de plus de {TOL:.0e}")
     print(f"CONCORDANCE OK — tous les backends testes coincident a {TOL:.0e} pres.")
+    print(f"Ecrit : {dest}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+{
+  "tolerance": 1e-10,
+  "n_sets": 500,
+  "backends": {
+    "numpy": 1.1102230246251565e-16,
+    "torch-cpu": 1.1102230246251565e-16,
+    "torch-cuda": 1.1102230246251565e-16
+  },
+  "float32_sur_gpu": 2.868997822647046e-08,
+  "score_primaire_cuda_vs_numpy": 0.0,
+  "concordance_ok": true
+}

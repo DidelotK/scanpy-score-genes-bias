@@ -154,7 +154,8 @@ de calcul énoncée à l'avance — pas après avoir vu un p qui arrangerait.
 ## 5. Limites connues d'avance
 
 - **L'âge GTEx est en 6 tranches**, avec énormément d'ex æquo, et la tranche
-  70-79 ne compte que 33 sujets sur 980. La résolution en âge est faible, et
+  70-79 ne compte que 33 sujets sur les 980 de GTEx, soit 32 sur les 948
+  retenus après déduplication. La résolution en âge est faible, et
   elle l'était tout autant pour markeR.
 - **GTEx est post-mortem et transversal.** Les causes et circonstances de décès
   varient avec l'âge et influencent le transcriptome, en particulier pour les
@@ -189,3 +190,39 @@ que l'effet de la correction soit vérifiable et non seulement affirmé.
 
 Le défaut a été trouvé **par relecture du code pendant l'exécution**, avant tout
 examen des résultats.
+
+
+## A2 — 2026-12-19 : deux chiffres de la motivation sont périmés ou fragiles
+
+La section 0 de ce pré-enregistrement cite deux résultats de l'analyse 01 pour
+motiver la question. Les deux ont bougé depuis, et le texte d'origine est
+conservé tel quel — on n'amende pas un pré-enregistrement en silence.
+
+**1. Le p uniforme du muscle.** La section 0 écrit « il durcit dans le muscle
+(p 0,114 contre 0,021) ». La valeur 0,021 est antérieure à l'amendement A6 de
+[`QUESTION.md`](QUESTION.md), qui corrige un défaut de spécification du nul
+uniforme et la remplace par **0,03704**. Le sens de la phrase est inchangé —
+l'appariement durcit bien dans le muscle — mais le chiffre cité est périmé.
+
+**2. Le décalage du nul dans le muscle était en grande partie un artefact de
+filtrage.** La section 0 écrit que « dans le muscle, des listes de gènes
+tirées au hasard mais appariées en abondance corrèlent en moyenne à ρ = +0,123
+avec l'âge ». C'est l'observation qui a motivé toute cette analyse.
+
+Or le filtre de détection de l'analyse 01 prenait pour seuil le minimum global
+de la matrice, ce qui laissait **36 913 gènes non détectés** dans GSE164471.
+Mesuré depuis (`scripts/measure_filter_defect.py`,
+`results/defaut_filtre.json`) : avec un vrai seuil, le nul du muscle passe de
+**+0,124 à +0,002**. L'observation de départ était donc, pour ce jeu, largement
+un artefact.
+
+**Cela n'invalide pas l'analyse 02**, pour une raison vérifiable : les matrices
+GTEx sont des TPM de minimum 0, où la règle de filtrage employée équivaut
+exactement à « exprimé dans au moins 20 % des échantillons » et retire environ
+40 % des gènes (33 855 conservés sur 54 592 dans l'amygdale). Le défaut est
+propre aux jeux de l'analyse 01.
+
+Mais la motivation énoncée en section 0 est affaiblie : une des deux
+observations qui ont fait naître cette question ne tenait pas. Les résultats
+des 49 tissus, eux, sont obtenus sur des données non concernées et restent
+valides.

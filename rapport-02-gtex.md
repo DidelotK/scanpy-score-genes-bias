@@ -1,9 +1,22 @@
 # Rapport 02 — Le choix du modèle nul change la réponse sur 49 tissus GTEx
 
-**Protocole pré-enregistré** dans [`QUESTION-02.md`](QUESTION-02.md), écrit avant
-tout téléchargement d'expression. Tous les chiffres de ce rapport proviennent de
-[`results/gtex/resultats_gtex.json`](results/gtex/resultats_gtex.json), vérifié
-automatiquement par `scripts/check_report_figures.py`.
+**Protocole pré-enregistré** dans [`QUESTION-02.md`](QUESTION-02.md), versionné
+seul (`b0dcf65`, 18:23) deux heures avant ses résultats (`a635124`, 20:30), et
+avant tout téléchargement d'expression.
+
+**Chiffres** : tous issus de
+[`results/gtex/resultats_gtex.json`](results/gtex/resultats_gtex.json) et des
+deux JSON exploratoires, passés à `scripts/check_report_figures.py`.
+**Ce contrôle n'est pas une garantie** : il vérifie qu'un nombre existe
+*quelque part* dans les résultats, jamais qu'il désigne la bonne grandeur. Son
+contrôle négatif, mesuré et versionné dans
+[`results/controle_negatif_rapport-02-gtex.json`](results/controle_negatif_rapport-02-gtex.json),
+est éloquent : les entiers sont détectés à **100 %**, mais les nombres à une
+décimale à **0 %** et ceux à deux décimales à environ **10 %**. Le taux global
+et le détail sont dans ce fichier ; ils se déplacent à chaque édition du
+rapport, puisque le contrôle tire ses valeurs au format des nombres présents.
+À lire comme un garde-fou contre les chiffres inventés ou périmés, rien de
+plus.
 
 ---
 
@@ -162,7 +175,7 @@ Le décalage du nul suit la **dérive d'ensemble du transcriptome avec l'âge**,
 c'est-à-dire la corrélation entre la moyenne de *tous* les gènes du tissu et
 l'âge :
 
-**Spearman ρ = 0,756, p = 3,5 · 10⁻¹⁰** sur 49 tissus
+**Spearman ρ = 0,756, p = 3,49 · 10⁻¹⁰** sur 49 tissus
 (Pearson r = 0,757). Voir [`fig05_mecanisme.png`](results/gtex/fig05_mecanisme.png).
 
 L'explication cohérente avec les deux faits : dans le nul uniforme, la liste et
@@ -255,7 +268,8 @@ l'analyse 03.
 ## 6. Limites
 
 - **L'âge GTEx est en 6 tranches de 10 ans**, avec énormément d'ex æquo, et la
-  tranche 70-79 ne compte que 33 sujets sur 948. Même limite pour markeR.
+  tranche 70-79 ne compte que 32 sujets sur les 948 retenus (33 sur les 980
+  sujets GTEx avant déduplication). Même limite pour markeR.
 - **GTEx est post-mortem et transversal.** Les causes et circonstances de décès
   varient avec l'âge et touchent le transcriptome, en particulier les gènes
   inflammatoires — soit exactement la nature de SenMayo. La dérive globale mise

@@ -1,0 +1,20 @@
+{
+  "tolerance": 1e-10,
+  "scanpy": "1.10.4",
+  "anndata": "0.11.1",
+  "datasets": {
+    "GSE113957": {
+      "n": 133,
+      "max_abs_delta": 6.661338147750939e-15
+    },
+    "GSE164471": {
+      "n": 53,
+      "max_abs_delta": 6.106226635438361e-15
+    },
+    "GSE53890": {
+      "n": 41,
+      "max_abs_delta": 1.2434497875801753e-14
+    }
+  },
+  "equivalence_ok": true
+}

@@ -9,7 +9,20 @@ Les nombres legitimement absents du JSON (seuils fixes par le pre-enregistrement
 dates, tailles de fichiers, references bibliographiques) doivent etre declares
 explicitement dans ALLOWED, avec leur justification. Tout le reste est suspect.
 
+CE QUE CE CONTROLE GARANTIT, ET CE QU'IL NE GARANTIT PAS
+--------------------------------------------------------
+Il verifie qu'un nombre du rapport existe QUELQUE PART dans les resultats. Il
+ne verifie jamais qu'il correspond a la BONNE grandeur : un p apparie ecrit a
+la place d'un p uniforme passe sans alerte. C'est un garde-fou contre les
+chiffres inventes ou perimes, pas une validation du rapport.
+
+Sa force reelle se mesure, et l'option --self-test la mesure : elle tire des
+valeurs au hasard au format des nombres du rapport et compte celles qui
+passent. Le taux de detection obtenu doit etre cite partout ou l'on affirme
+qu'un rapport est "verifie".
+
 Usage : python scripts/check_report_figures.py rapport.md resultats.json [autres.json ...]
+        python scripts/check_report_figures.py rapport.md resultats.json --self-test
 Sortie : code 0 si tout est explique, 1 sinon.
 """
 from __future__ import annotations
@@ -24,6 +37,8 @@ import json
 import math
 import re
 
+import numpy as np
+
 # Nombres autorises sans correspondance dans le JSON, avec leur origine.
 ALLOWED: dict[float, str] = {
     0.05: "seuil de significativite, fige par le pre-enregistrement",
@@ -35,6 +50,9 @@ ALLOWED: dict[float, str] = {
     70.0: "seuil d'inclusion des tissus, fige par le pre-enregistrement",
     90.0: "seuil de H3 en pourcentage, fige par le pre-enregistrement",
     948.0: "sujets GTEx retenus ; verifiable dans data/GTEx_v8/samples.csv",
+    980.0: "sujets GTEx avant deduplication ; SubjectPhenotypes.txt",
+    100.0: "pourcentage, petit entier de redaction",
+    32.0: "sujets de la tranche 70-79 parmi les 948 retenus",
     329.0: "fragment de 17 329 echantillons ; voir data/GTEx_v8/samples.csv",
     33.0: "sujets GTEx de la tranche 70-79 ; voir SubjectPhenotypes.txt",
     # References bibliographiques : volumes, pages, annees, identifiants.
@@ -99,15 +117,69 @@ def numbers_in_json(obj, out: set[float]) -> None:
         out.add(float(obj))
 
 
+def accepted(val: float, dec: int, extended: set[float], allowed: dict) -> bool:
+    """Le controle accepterait-il cette valeur, ecrite avec `dec` decimales ?"""
+    if val in allowed:
+        return True
+    return any(round(c, dec) == val for c in extended)
+
+
+def self_test(report: str, extended: set[float], n_per_number: int,
+              rng: np.random.Generator) -> dict:
+    """Controle negatif : des valeurs inventees passent-elles ?
+
+    Pour chaque nombre du rapport on tire `n_per_number` valeurs au hasard,
+    de meme nombre de decimales et de meme ordre de grandeur, et on compte
+    celles que le controle laisserait passer. C'est le taux de faux negatifs.
+    """
+    by_dec: dict[int, list[float]] = {}
+    for raw in set(NUM.findall(report)):
+        val = float(raw.replace(",", "."))
+        dec = len(raw.split(",")[-1].split(".")[-1]) if ("," in raw or "." in raw) else 0
+        by_dec.setdefault(dec, []).append(abs(val))
+
+    total = passed = 0
+    per_dec = {}
+    for dec, vals in sorted(by_dec.items()):
+        lo, hi = min(vals), max(vals)
+        hi = max(hi, lo + 10 ** -dec)
+        n = p = 0
+        for _ in range(n_per_number * len(vals)):
+            cand = round(float(rng.uniform(lo, hi)), dec)
+            n += 1
+            if accepted(cand, dec, extended, ALLOWED):
+                p += 1
+        per_dec[dec] = {"tirages": n, "acceptes": p, "taux_accepte": p / n}
+        total += n
+        passed += p
+    # Les classes de precision ou plus de la moitie des valeurs inventees
+    # passent sont de fait NON CONTROLEES : on nomme les chiffres du rapport
+    # qui s'y trouvent, pour savoir exactement ce qui n'est pas verifie.
+    weak = sorted(d for d, v in per_dec.items() if v["taux_accepte"] > 0.5)
+    weak_numbers = sorted(
+        {raw for raw in NUM.findall(report)
+         if (len(raw.split(",")[-1].split(".")[-1])
+             if ("," in raw or "." in raw) else 0) in weak},
+        key=lambda r: float(r.replace(",", ".")))
+    return {"tirages": total, "acceptes": passed,
+            "taux_faux_negatif": passed / total if total else 0.0,
+            "taux_detection": 1 - (passed / total if total else 0.0),
+            "par_nombre_de_decimales": per_dec,
+            "decimales_non_controlees": weak,
+            "nombres_du_rapport_non_controles": weak_numbers}
+
+
 def main() -> int:
     # La console Windows est en cp1252 : le rapport contient des caracteres
     # qui n'y existent pas. On force utf-8 en sortie.
     _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if len(_sys.argv) < 3:
+    argv = [a for a in _sys.argv[1:] if a != "--self-test"]
+    do_self_test = "--self-test" in _sys.argv
+    if len(argv) < 2:
         print(__doc__)
         return 2
-    report = _Path(_sys.argv[1]).read_text(encoding="utf-8")
-    sources = [_Path(a) for a in _sys.argv[2:]]
+    report = _Path(argv[0]).read_text(encoding="utf-8")
+    sources = [_Path(a) for a in argv[1:]]
 
     # On ignore les blocs de code et les liens, qui ne sont pas des resultats.
     report = re.sub(r"```.*?```", " ", report, flags=re.S)
@@ -141,10 +213,34 @@ def main() -> int:
             continue
         unexplained.append((raw, val))
 
+    if do_self_test:
+        st = self_test(report, extended, 400, np.random.default_rng(0))
+        print(f"\nCONTROLE NEGATIF : {st['tirages']:,} valeurs inventees, "
+              f"au format des nombres du rapport")
+        for dec, d in st["par_nombre_de_decimales"].items():
+            print(f"   {dec} decimale(s) : {d['acceptes']:>5}/{d['tirages']:>5} "
+                  f"passent sans alerte ({d['taux_accepte'] * 100:5.1f} %)")
+        print(f"   TAUX DE DETECTION GLOBAL : {st['taux_detection'] * 100:.1f} % "
+              f"({st['acceptes']:,} valeurs inventees sur {st['tirages']:,} "
+              f"passeraient)")
+        if st["nombres_du_rapport_non_controles"]:
+            print(f"   NON CONTROLES ({len(st['decimales_non_controlees'])} classe(s) "
+                  f"de precision ou plus d'une valeur inventee sur deux passe) :")
+            print("     " + ", ".join(st["nombres_du_rapport_non_controles"][:40]))
+            print("     -> ecrire ces chiffres avec plus de decimales les rendrait "
+                  "verifiables")
+        out = _Path(argv[0]).with_suffix("").name
+        dest = _Path("results") / f"controle_negatif_{out}.json"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(st, indent=2))
+        print(f"   ecrit : {dest}")
+
     if not unexplained:
         n = len(set(NUM.findall(report)))
-        print(f"OK — {n} nombres distincts dans le rapport, tous retrouves dans "
+        print(f"\nOK — {n} nombres distincts dans le rapport, tous retrouves dans "
               f"{len(sources)} fichier(s) de resultats ou declares dans ALLOWED.")
+        print("   Rappel : ce controle n'etablit PAS qu'un nombre designe la "
+              "bonne grandeur.")
         return 0
 
     print(f"{len(unexplained)} nombre(s) du rapport sans correspondance :\n")

@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 import analyze as A
-from common import DATA
+from common import DATA, RESULTS
 
 TOL = 1e-10
 
@@ -45,6 +45,8 @@ def main() -> int:
     sm = json.loads((DATA / "senmayo" / "senmayo_genes.json").read_text())
 
     ok = True
+    persist = {"tolerance": TOL, "scanpy": sc.__version__,
+               "anndata": anndata.__version__, "datasets": {}}
     for gse, cfg in A.DATASETS.items():
         expr_raw = pd.read_parquet(DATA / gse / "expression.parquet")
         meta = pd.read_csv(DATA / gse / "metadata.csv")
@@ -67,8 +69,15 @@ def main() -> int:
         status = "OK" if delta <= TOL else "ECART"
         if delta > TOL:
             ok = False
+        persist["datasets"][gse] = {"n": len(ours), "max_abs_delta": delta}
         print(f"  {gse:<11} n={len(ours):>4}  max|delta| = {delta:.3e}  [{status}]")
 
+    # Les rapports citent ces ecarts : ils doivent sortir d'un fichier.
+    persist["equivalence_ok"] = ok
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    dest = RESULTS / "tests_equivalence_scanpy.json"
+    dest.write_text(json.dumps(persist, indent=2))
+    print(f"\nEcrit : {dest}")
     print()
     if not ok:
         print(f"ECHEC : la reimplementation s'ecarte de scanpy de plus de {TOL:.0e}.")
