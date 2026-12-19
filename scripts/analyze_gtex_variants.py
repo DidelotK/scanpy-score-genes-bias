@@ -53,7 +53,15 @@ PRIMARY = "B_pr4373_gene"
 CKPT = OUT / "variantes_par_tissu"
 
 
-def run_tissue(slug, tissue, samples, senmayo, n_random, device):
+def tissue_list(samples):
+    """Les 49 tissus, dans un ordre stable. Partage avec analyze_gtex_cprime
+    pour que les deux pipelines parcourent exactement la meme liste."""
+    return (samples[["tissue", "tissue_slug"]].drop_duplicates()
+            .sort_values("tissue").values.tolist())
+
+
+def run_tissue(slug, tissue, samples, senmayo, n_random, device,
+               variants=None):
     expr_raw = pd.read_parquet(GTEX / "tissues" / f"{slug}.parquet")
     sub = samples[samples["tissue_slug"] == slug]
     cols = [c for c in expr_raw.columns if c in set(sub["sampid"])]
@@ -70,7 +78,7 @@ def run_tissue(slug, tissue, samples, senmayo, n_random, device):
     row = {"tissue": tissue, "slug": slug, "n_samples": len(cols),
            "n_genes": int(expr.shape[0]), "n_senmayo_present": len(present)}
 
-    for name, cfg in VARIANTS.items():
+    for name, cfg in (variants or VARIANTS).items():
         bins = permnull.scanpy_bins(mean_expr, cfg["n_bins"])
         kw = dict(variant=cfg["variant"], ctrl_size=cfg["ctrl_size"],
                   exclude_set=cfg["exclude_set"])
@@ -205,8 +213,7 @@ def main() -> None:
 
     senmayo = json.loads((DATA / "senmayo" / "senmayo_genes.json").read_text())["genes"]
     samples = pd.read_csv(GTEX / "samples.csv")
-    tissues = (samples[["tissue", "tissue_slug"]].drop_duplicates()
-               .sort_values("tissue").values.tolist())
+    tissues = tissue_list(samples)
     if args.limit:
         tissues = tissues[: args.limit]
 

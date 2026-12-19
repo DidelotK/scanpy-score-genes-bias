@@ -235,8 +235,8 @@ Sur les 49 tissus, en comparant C′ à B tissu par tissu :
 dans ce document depuis sa rédaction initiale, et environ cinq fois le
 plancher de bruit — l'erreur-type de la moyenne d'un nul à 20 000 tirages vaut
 0,00086 pour la variante B. La marge est donc à la fois atteignable et
-exigeante. `M ≥ 0,020` pour la non-équivalence : quatre fois la marge, et du
-même ordre que le décalage résiduel déjà mesuré pour C.
+exigeante. `M ≥ 0,020` pour la non-équivalence : **quatre fois la marge
+d'équivalence**, et rien d'autre.
 
 `0,95 ≤ R ≤ 1,05` : un nul 5 % plus étroit déplace un score standardisé de
 5 %. Pour un tissu juste au seuil (z ≈ 1,96, p ≈ 0,050), cela donne z ≈ 2,06
@@ -261,3 +261,43 @@ un seul jeu de données.
 - Changer `M`, `R` ou leurs seuils après avoir vu un résultat de C′.
 - Rapporter l'équivalence sur une seule des deux grandeurs.
 - Présenter C′ comme une mesure de Seurat.
+
+
+### La divulgation ci-dessus appelle sa défense, et un test
+
+J'ai écrit plus haut que les chiffres de A, B et C m'étaient connus en fixant
+ces seuils. Un relecteur ira au bout du raisonnement : **la grille a-t-elle
+été taillée pour que C′ atterrisse dans la case voulue ?**
+
+**La défense : aucun des quatre seuils ne dérive d'une mesure de C.**
+
+- `R` à 5 % et 10 % vient d'une conséquence arithmétique — un nul 5 % plus
+  étroit porte un p de 0,050 à 0,039, un nul 10 % plus étroit à 0,029. Ce
+  calcul ne contient aucune donnée de ce dépôt.
+- `M < 0,005` vient du dixième du seuil de 0,05 déclaré dans ce document avant
+  tout calcul, et se compare au plancher de bruit mesuré, 0,00086.
+- `M ≥ 0,020` vaut quatre fois la marge d'équivalence.
+
+**Le test, applicable tout de suite** : puisque je connais les chiffres de C,
+je peux le passer dans la grille avant que C′ existe. Si la grille était
+taillée pour produire un verdict confortable, elle classerait C proprement.
+
+| | mesuré pour C | seuil d'équivalence | seuil de non-équivalence |
+|---|---|---|---|
+| `M` | **0,0163** | < 0,005 — échoue | ≥ 0,020 — n'atteint pas |
+| `R` | **0,9783** | 0,95–1,05 — satisfait | hors 0,90–1,10 — non |
+
+**Verdict de la grille pour C : indéterminé.** Elle ne le classe ni d'un côté
+ni de l'autre.
+
+C'est la preuve demandée, et il faut dire pourquoi elle vaut quelque chose :
+si j'avais voulu une grille commode, il me suffisait de poser le seuil de
+non-équivalence à 0,015 au lieu de 0,020. C eût alors été déclaré non
+équivalent, et le résultat de C′ en aurait paru écrit d'avance. Le seuil
+dérivé de la marge, lui, laisse C dans la zone inconfortable — et laisse donc
+C′ libre de tomber dans n'importe laquelle des trois cases.
+
+Je note aussi, puisque cela joue contre moi, que `M` pour C vaut 0,0163, soit
+**à peine 18 % sous** le seuil de non-équivalence. Si C′ se comporte comme C,
+il sera lui aussi indéterminé, et je devrai le rapporter comme tel sans
+chercher à trancher.
