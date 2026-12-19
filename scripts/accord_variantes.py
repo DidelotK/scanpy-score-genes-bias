@@ -1,0 +1,72 @@
+"""Accord entre les trois variantes de controle, sur les 49 tissus.
+
+Le rapport 03 cite la correlation des rho entre variantes et l'ecart median
+des moyennes de nul. Ces chiffres doivent sortir d'un script rejouable, pas
+d'un calcul jetable : ce fichier les recalcule depuis resultats_variantes.json
+et les ecrit dans results/gtex/accord_variantes.json.
+
+Usage : python scripts/accord_variantes.py
+"""
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+
+import _torch_first  # noqa: F401  -- doit rester le premier import
+import json
+import itertools
+
+import numpy as np
+from scipy import stats
+
+from analyze_gtex import OUT
+
+V = ["A_scanpy_bin", "B_pr4373_gene", "C_seurat"]
+
+
+def main() -> int:
+    src = OUT / "resultats_variantes.json"
+    if not src.exists():
+        print(f"absent : {src}\nLancer d'abord scripts/analyze_gtex_variants.py")
+        return 2
+    rows = json.loads(src.read_text(encoding="utf-8"))["tissues"]
+    out = {"n_tissues": len(rows), "paires": {}, "erreur_type_moyenne_nul": {}}
+
+    for a, b in itertools.combinations(V, 2):
+        ra = np.array([r[f"{a}__rho"] for r in rows])
+        rb = np.array([r[f"{b}__rho"] for r in rows])
+        na = np.array([r[f"{a}__null_matched_mean"] for r in rows])
+        nb = np.array([r[f"{b}__null_matched_mean"] for r in rows])
+        out["paires"][f"{a}_vs_{b}"] = {
+            "spearman_des_rho": float(stats.spearmanr(ra, rb).statistic),
+            "ecart_median_rho": float(np.median(np.abs(ra - rb))),
+            "spearman_des_moyennes_de_nul": float(stats.spearmanr(na, nb).statistic),
+            "ecart_median_moyennes_de_nul": float(np.median(np.abs(na - nb))),
+            "ecart_q90_moyennes_de_nul": float(np.quantile(np.abs(na - nb), 0.9)),
+            "ecart_max_moyennes_de_nul": float(np.abs(na - nb).max()),
+            "n_tissus_nul_b_plus_ample": int((np.abs(nb) > np.abs(na)).sum()),
+        }
+        print(f"{a:<14} vs {b:<14} rho des rho = "
+              f"{out['paires'][f'{a}_vs_{b}']['spearman_des_rho']:+.4f}  "
+              f"ecart median rho = "
+              f"{out['paires'][f'{a}_vs_{b}']['ecart_median_rho']:.4f}")
+
+    # Plancher de bruit : erreur-type de la MOYENNE du nul. C'est l'echelle
+    # sous laquelle aucun ecart entre variantes n'est interpretable.
+    n_draws = json.loads(src.read_text(encoding="utf-8"))["parameters"]["n_random_sets"]
+    for v in V:
+        sd = np.array([r[f"{v}__null_matched_sd"] for r in rows])
+        out["erreur_type_moyenne_nul"][v] = {
+            "sd_median": float(np.median(sd)),
+            "erreur_type_median": float(np.median(sd) / np.sqrt(n_draws)),
+        }
+        print(f"{v:<14} sd du nul median = {np.median(sd):.4f}  -> erreur-type de "
+              f"la moyenne = {np.median(sd) / np.sqrt(n_draws):.5f}")
+
+    dest = OUT / "accord_variantes.json"
+    dest.write_text(json.dumps(out, indent=2))
+    print(f"\nEcrit : {dest}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

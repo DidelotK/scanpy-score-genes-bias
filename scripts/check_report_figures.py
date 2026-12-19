@@ -52,6 +52,18 @@ ALLOWED: dict[float, str] = {
     948.0: "sujets GTEx retenus ; verifiable dans data/GTEx_v8/samples.csv",
     980.0: "sujets GTEx avant deduplication ; SubjectPhenotypes.txt",
     100.0: "pourcentage, petit entier de redaction",
+    # Numeros de ligne cites dans les sources lues. Verifiables en ouvrant le
+    # fichier nomme a cote du chiffre, pas dans un JSON de resultats.
+    241.0: "scanpy 1.10.4 _score_genes.py l.241, boucle sur les classes",
+    249.0: "scanpy 1.10.4 _score_genes.py l.249-250, tirage par classe",
+    250.0: "scanpy 1.10.4 _score_genes.py l.249-250, tirage par classe",
+    155.0: "scanpy 1.10.4 _score_genes.py l.155, union des controles",
+    163.0: "scanpy 1.10.4 _score_genes.py l.163-167, moyenne a plat",
+    167.0: "scanpy 1.10.4 _score_genes.py l.163-167, moyenne a plat",
+    287.0: "Seurat R/utilities.R l.287-298, boucle sur les genes",
+    298.0: "Seurat R/utilities.R l.287-298, boucle sur les genes",
+    299.0: "Seurat R/utilities.R l.299, unique()",
+    307.0: "Seurat R/utilities.R l.307, colMeans",
     32.0: "sujets de la tranche 70-79 parmi les 948 retenus",
     329.0: "fragment de 17 329 echantillons ; voir data/GTEx_v8/samples.csv",
     33.0: "sujets GTEx de la tranche 70-79 ; voir SubjectPhenotypes.txt",

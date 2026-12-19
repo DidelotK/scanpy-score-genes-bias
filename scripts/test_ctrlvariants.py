@@ -24,6 +24,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _torch_first  # noqa: F401
 
 import argparse
+import json
 
 import numpy as np
 import pandas as pd
@@ -31,6 +32,7 @@ import pandas as pd
 import ctrlvariants as CV
 import permnull
 from analyze import N_BINS, score_control_subtracted
+from common import RESULTS
 
 TOL = 1e-10
 
@@ -96,6 +98,8 @@ def main() -> int:
     exp1 = x[si[1]].mean(axis=0) - (0.5 * x[3] + 0.5 * x[7]) / 1.0
     d1 = max(float(np.max(np.abs(got[0] - exp0))), float(np.max(np.abs(got[1] - exp1))))
     st = "OK" if d1 < TOL else "ECHEC"; ok &= st == "OK"
+    persist = {"tolerance": TOL}
+    persist["moyenne_ponderee_vs_main"] = float(d1)
     print(f"1. moyenne ponderee contre calcul a la main : {d1:.3e}  [{st}]")
 
     # -- 2. "bin" reproduit exactement le score valide contre scanpy ------
@@ -110,6 +114,7 @@ def main() -> int:
                                        n_bins=N_BINS, random_state=seed)
         worst = max(worst, float(np.max(np.abs(mine - ref))))
     st = "OK" if worst < TOL else "ECHEC"; ok &= st == "OK"
+    persist["meme_controles_que_scanpy_12_graines"] = float(worst)
     print(f"2. meme jeu de controles que scanpy -> meme score (12 graines) : "
           f"{worst:.3e}  [{st}]")
 
@@ -146,6 +151,7 @@ def main() -> int:
                    bool(np.max(np.abs(got_u - exp_u)) < 4 * np.sqrt(exp_u).max())))
     for label, good in checks:
         ok &= good
+        persist.setdefault("invariants", {})[label] = bool(good)
         print(f"   {'OK   ' if good else 'ECHEC'} {label}")
 
     # -- 4. backends ------------------------------------------------------
@@ -167,6 +173,7 @@ def main() -> int:
             continue
         d = float(np.max(np.abs(a - b)))
         st = "OK" if d < TOL else "ECHEC"; ok &= st == "OK"
+        persist.setdefault("numpy_vs_cuda", {})[variant] = float(d)
         print(f"   {variant:<7} max|delta| = {d:.3e}  [{st}]")
 
     # -- 5. moyenne du nul, avec son erreur type --------------------------
@@ -186,10 +193,18 @@ def main() -> int:
                                      ctrl_size=ctrl, rng=np.random.default_rng(21),
                                      exclude_set=excl, device=args.device)
         se = v.std() / np.sqrt(len(v))
+        persist.setdefault("moyenne_du_nul", {})[variant] = {
+            "moyenne": float(v.mean()), "erreur_type": float(se)}
         print(f"   {variant:<7} moyenne {v.mean():+.4f} +/- {se:.4f} "
               f"(ecart-type {v.std():.4f})")
 
+    # Le rapport 03 cite ces ecarts : ils doivent sortir d'un fichier.
+    persist["tout_concorde"] = bool(ok)
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    dest = RESULTS / "tests_variantes_controle.json"
+    dest.write_text(json.dumps(persist, indent=2))
     print("\n" + ("TOUT CONCORDE" if ok else "ECHEC — ne pas utiliser ces variantes"))
+    print(f"Ecrit : {dest}")
     return 0 if ok else 1
 
 

@@ -1,0 +1,46 @@
+{
+  "n_tissues": 49,
+  "paires": {
+    "A_scanpy_bin_vs_B_pr4373_gene": {
+      "spearman_des_rho": 0.9824489795918365,
+      "ecart_median_rho": 0.011510357814420585,
+      "spearman_des_moyennes_de_nul": 0.4471428571428571,
+      "ecart_median_moyennes_de_nul": 0.051301038558895645,
+      "ecart_q90_moyennes_de_nul": 0.1434135068794905,
+      "ecart_max_moyennes_de_nul": 0.19420947077303038,
+      "n_tissus_nul_b_plus_ample": 4
+    },
+    "A_scanpy_bin_vs_C_seurat": {
+      "spearman_des_rho": 0.9826530612244897,
+      "ecart_median_rho": 0.010504604220772318,
+      "spearman_des_moyennes_de_nul": 0.8063265306122449,
+      "ecart_median_moyennes_de_nul": 0.036838653339499476,
+      "ecart_q90_moyennes_de_nul": 0.10644981786796669,
+      "ecart_max_moyennes_de_nul": 0.1456872065280918,
+      "n_tissus_nul_b_plus_ample": 11
+    },
+    "B_pr4373_gene_vs_C_seurat": {
+      "spearman_des_rho": 0.9988775510204081,
+      "ecart_median_rho": 0.002890857616109521,
+      "spearman_des_moyennes_de_nul": 0.4935714285714285,
+      "ecart_median_moyennes_de_nul": 0.01626000086309489,
+      "ecart_q90_moyennes_de_nul": 0.038301060627563645,
+      "ecart_max_moyennes_de_nul": 0.0889690706605734,
+      "n_tissus_nul_b_plus_ample": 42
+    }
+  },
+  "erreur_type_moyenne_nul": {
+    "A_scanpy_bin": {
+      "sd_median": 0.08485933609833188,
+      "erreur_type_median": 0.0006000461200211885
+    },
+    "B_pr4373_gene": {
+      "sd_median": 0.12154878377880697,
+      "erreur_type_median": 0.0008594796925497183
+    },
+    "C_seurat": {
+      "sd_median": 0.11574710984460489,
+      "erreur_type_median": 0.0008184556627386431
+    }
+  }
+}
