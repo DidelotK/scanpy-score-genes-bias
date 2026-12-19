@@ -40,7 +40,11 @@ N_RANDOM = 100_000       # listes aleatoires appariees.
                          # change ; le test et le seuil de decision (0,05)
                          # sont ceux du pre-enregistrement.
 N_BINS = 25              # classes d'abondance (meme valeur que scanpy par defaut)
-MIN_DETECTED_FRAC = 0.20  # un gene doit etre detecte dans >= 20 % des echantillons
+MIN_DETECTED_FRAC = 0.20
+# Seuil de la regle "absolute" de filter_genes, sur des valeurs log2(x+1) :
+# 1 correspond a une unite d'expression, en-dessous de quoi un gene est
+# tenu pour non detecte. Non utilise par les analyses 01 a 03.
+DETECTION_THRESHOLD = 1.0  # un gene doit etre detecte dans >= 20 % des echantillons
                           # (QUESTION.md : "retire les genes non detectes dans
                           #  plus de 80 % des echantillons")
 
@@ -80,11 +84,55 @@ def normalise(expr: pd.DataFrame, how: str) -> pd.DataFrame:
     raise ValueError(f"normalisation inconnue : {how}")
 
 
-def filter_genes(expr: pd.DataFrame) -> pd.DataFrame:
-    """Retire les genes non detectes dans plus de 80 % des echantillons."""
-    detected = (expr > expr.min().min()).mean(axis=1)
-    keep = detected >= MIN_DETECTED_FRAC
-    return expr.loc[keep]
+def filter_genes(expr: pd.DataFrame, rule: str = "legacy") -> pd.DataFrame:
+    """Retire les genes detectes dans moins de MIN_DETECTED_FRAC des echantillons.
+
+    DEFAUT CONNU de la regle "legacy", releve le 2026-12-19 : elle prend pour
+    seuil de detection le minimum GLOBAL de la matrice. Sur du RNA-seq ce
+    minimum vaut 0 et la regle fait ce qu'on attend (38 % des cellules de
+    GSE113957 et 28 % de celles de GSE164471 sont a zero). Sur du microarray,
+    ou le minimum est une valeur de fond quelconque, elle ne retire
+    pratiquement rien : GSE53890 n'a QU'UNE SEULE cellule a son minimum
+    (2,333) sur 887 855, donc le filtre y est un no-op et les sondes de bruit
+    de fond peuplent les classes d'abondance basses.
+
+    La regle "legacy" reste le defaut parce que c'est elle qu'ont employee les
+    analyses 01, 02 et 03 : la changer silencieusement rendrait leurs resultats
+    irreproductibles a partir du code publie.
+
+    Ampleur mesuree, et non supposee (scripts/measure_filter_defect.py,
+    results/defaut_filtre.json, 20 000 tirages) :
+
+      GSE113957  18 401 -> 12 471 genes   nul apparie -0,140 -> -0,108
+      GSE164471  52 661 -> 15 748 genes   nul apparie +0,124 -> +0,002
+      GSE53890   21 655 -> 21 655 genes   aucun changement
+
+    Le muscle est le cas grave : la regle "legacy" y laissait 36 913 genes non
+    detectes, qui peuplaient les classes d'abondance basses. Le decalage du nul
+    de +0,124, mis en avant par l'analyse 01 et qui a motive l'analyse 02,
+    tombe a +0,002 avec un vrai seuil. C'etait donc en grande partie un
+    artefact de filtrage.
+
+    GTEx n'est PAS concerne : ses matrices sont des TPM, de minimum 0, ou la
+    regle "legacy" equivaut exactement a "exprime dans au moins
+    MIN_DETECTED_FRAC des echantillons" et retire environ 40 % des genes
+    (33 855 gardes sur 54 592 dans l'amygdale). Les analyses 02 et 03 sont donc
+    saines sur ce point.
+
+    LIMITE DE LA REGLE "absolute" : un seuil absolu sur des log2(x+1) n'a pas
+    de sens sur du microarray, dont les intensites sont deja sur une autre
+    echelle. GSE53890 a pour minimum 2,333, donc tout y passe le seuil et la
+    regle "absolute" y est elle aussi un no-op. Ce jeu demanderait un critere
+    de detection propre a sa plateforme (appels presence/absence, ou un
+    quantile), qui n'est pas implemente ici.
+    """
+    if rule == "legacy":
+        detected = (expr > expr.min().min()).mean(axis=1)
+    elif rule == "absolute":
+        detected = (expr > DETECTION_THRESHOLD).mean(axis=1)
+    else:
+        raise ValueError(f"regle de filtrage inconnue : {rule!r}")
+    return expr.loc[detected >= MIN_DETECTED_FRAC]
 
 
 def score_zmean(expr: pd.DataFrame, genes: list[str]) -> np.ndarray:
@@ -260,7 +308,6 @@ def run_dataset(gse: str, cfg: dict, senmayo: dict, device: str = "numpy") -> di
         "null_matched_sd_rho": float(null_rho.std()),
         "null_uniform_mean_rho": float(unif_rho.mean()),
         "null_uniform_sd_rho": float(unif_rho.std()),
-        "null_matched_pct_above": float((null_rho >= rho_s).mean()),
         "null_matched_q": {q: float(np.quantile(null_rho, q))
                            for q in (0.01, 0.05, 0.5, 0.95, 0.99)},
         "null_uniform_q": {q: float(np.quantile(unif_rho, q))

@@ -56,7 +56,6 @@
       "null_matched_sd_rho": 0.2645502494650601,
       "null_uniform_mean_rho": -0.004165199056270762,
       "null_uniform_sd_rho": 0.28370489517318637,
-      "null_matched_pct_above": 0.21736,
       "null_matched_q": {
         "0.01": -0.5919488179404787,
         "0.05": -0.5137493945502215,
@@ -515,7 +514,6 @@
       "null_matched_sd_rho": 0.11900275795091594,
       "null_uniform_mean_rho": -0.004684868392814976,
       "null_uniform_sd_rho": 0.1501709911660949,
-      "null_matched_pct_above": 0.35064,
       "null_matched_q": {
         "0.01": -0.14799128041777107,
         "0.05": -0.06889242302622198,
@@ -732,7 +730,6 @@
       "null_matched_sd_rho": 0.34579981968431783,
       "null_uniform_mean_rho": -0.009233509072087916,
       "null_uniform_sd_rho": 0.3440411173004226,
-      "null_matched_pct_above": 0.09222,
       "null_matched_q": {
         "0.01": -0.6872876421954869,
         "0.05": -0.5792454672053241,

@@ -1,0 +1,61 @@
+{
+  "note": "mesure du defaut du filtre de detection, releve le 2026-12-19",
+  "n_random_sets": 20000,
+  "seed": 0,
+  "datasets": [
+    {
+      "dataset": "GSE113957",
+      "n_genes_before": 27142,
+      "matrix_min": 0.0,
+      "legacy__n_genes": 18401,
+      "legacy__n_senmayo": 108,
+      "legacy__rho": 0.35526615671887984,
+      "legacy__p_matched": 0.0431978401079946,
+      "legacy__null_mean": -0.13960897124981064,
+      "legacy__null_sd": 0.2656398942052827,
+      "absolute__n_genes": 12471,
+      "absolute__n_senmayo": 82,
+      "absolute__rho": 0.3984769952464033,
+      "absolute__p_matched": 0.038148092595370234,
+      "absolute__null_mean": -0.10769962586944462,
+      "absolute__null_sd": 0.2769518592443339,
+      "genes_removed_by_rule": 5930
+    },
+    {
+      "dataset": "GSE164471",
+      "n_genes_before": 55773,
+      "matrix_min": 0.0,
+      "legacy__n_genes": 52661,
+      "legacy__n_senmayo": 120,
+      "legacy__rho": 0.26825689690126103,
+      "legacy__p_matched": 0.11704414779261037,
+      "legacy__null_mean": 0.12423355449686198,
+      "legacy__null_sd": 0.11880661178623146,
+      "absolute__n_genes": 15748,
+      "absolute__n_senmayo": 58,
+      "absolute__rho": 0.25562497141155227,
+      "absolute__p_matched": 0.052597370131493425,
+      "absolute__null_mean": 0.0019573794088939933,
+      "absolute__null_sd": 0.15538536929672986,
+      "genes_removed_by_rule": 36913
+    },
+    {
+      "dataset": "GSE53890",
+      "n_genes_before": 21655,
+      "matrix_min": 2.332845739,
+      "legacy__n_genes": 21655,
+      "legacy__n_senmayo": 122,
+      "legacy__rho": 0.544306021906086,
+      "legacy__p_matched": 0.04589770511474426,
+      "legacy__null_mean": -0.04149797562698269,
+      "legacy__null_sd": 0.3449203921520996,
+      "absolute__n_genes": 21655,
+      "absolute__n_senmayo": 122,
+      "absolute__rho": 0.544306021906086,
+      "absolute__p_matched": 0.04589770511474426,
+      "absolute__null_mean": -0.04149797562698269,
+      "absolute__null_sd": 0.3449203921520996,
+      "genes_removed_by_rule": 0
+    }
+  ]
+}
