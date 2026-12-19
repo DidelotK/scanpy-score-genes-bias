@@ -192,3 +192,28 @@ scripts/
 data/                        gitignoré — re-téléchargeable intégralement
 results/                     chiffres et figures produits par analyze.py
 ```
+
+## Analyse 02 — GTEx, 49 tissus
+
+Pré-enregistrement : [`QUESTION-02.md`](QUESTION-02.md).
+Rapport : [`rapport-02-gtex.md`](rapport-02-gtex.md).
+
+```powershell
+python scripts/download_gtex.py        # 1,6 Go, decoupe en 49 parquet (2,3 Go)
+python scripts/analyze_gtex.py --device cuda --n-random 20000   # ~31 min
+python scripts/explore_mecanisme_nul.py --tendance              # exploratoire
+python scripts/check_report_figures.py rapport-02-gtex.md results/gtex/resultats_gtex.json results/gtex/tendance_globale.json results/gtex/mecanisme_nul.json
+```
+
+Le choix du modèle nul fait passer le nombre de tissus où SenMayo est
+significativement associé à l'âge de 2 à 25 sur 49 (après FDR). Le nul apparié
+n'est pas centré sur zéro dans 53 % des tissus, alors que le nul uniforme l'est
+dans 49 tissus sur 49.
+
+## Vérification des rapports
+
+`scripts/check_report_figures.py` relit un rapport et signale tout nombre qui
+n'existe dans aucun JSON de résultats. Les nombres légitimement absents
+(seuils pré-enregistrés, références bibliographiques) sont déclarés un par un
+dans `ALLOWED`, avec leur origine. Code de sortie 1 s'il reste un chiffre
+inexpliqué.
