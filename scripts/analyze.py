@@ -210,7 +210,14 @@ def run_dataset(gse: str, cfg: dict, senmayo: dict, device: str = "numpy") -> di
     rng_u = np.random.default_rng(SEED + 2)
     idx_u = permnull.sample_uniform_indices(
         x.shape[0], sig_pos, len(present), N_RANDOM, rng_u)
-    ctrl_u = permnull.sample_bin_controls(bins_arr, occupied, 50, N_RANDOM, rng_u)
+    # Les genes de controle doivent provenir des classes d'abondance occupees
+    # par la liste SCOREE, comme le fait scanpy. Une liste tiree uniformement
+    # couvre quasiment toutes les classes (124 genes sur 25 classes en touchent
+    # ~24,8), d'ou TOUTES les classes ici -- et non celles de SenMayo, qui
+    # n'en occupe qu'une partie. Voir scripts/test_uniform_null_bins.py.
+    occupied_all = np.unique(bins_arr)
+    ctrl_u = permnull.sample_bin_controls(bins_arr, occupied_all, 50,
+                                          N_RANDOM, rng_u)
     unif_rho = permnull.spearman_null_control_subtracted(
         x, idx_u, ctrl_u, age, device=device)
     t_uniform = time.perf_counter() - t0
@@ -262,6 +269,10 @@ def run_dataset(gse: str, cfg: dict, senmayo: dict, device: str = "numpy") -> di
         "seconds_matched_null": round(t_matched, 2),
         "seconds_uniform_null": round(t_uniform, 2),
         "min_detectable_rho": min_detectable_rho(n_samples),
+        # Ecart-type que le test de Spearman suppose implicitement, convention
+        # de Fisher (QUESTION.md sect. 5). Compare a null_matched_sd_rho, il
+        # dit de combien le p nominal se trompe.
+        "spearman_assumed_sd": float(1.0 / np.sqrt(n_samples - 3)),
         "rho_cytokines": rho_cyto,
         "rho_non_cytokines": rho_noncyto,
         "n_cytokines": len(cyto),

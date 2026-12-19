@@ -99,8 +99,11 @@ def run_tissue(slug: str, tissue: str, samples: pd.DataFrame,
     rng_u = np.random.default_rng(SEED + 2)
     idx_u = permnull.sample_uniform_indices(
         x.shape[0], sig_pos, len(present), n_random, rng_u)
-    ctrl_u = permnull.sample_bin_controls(bins_arr, occupied, CTRL_SIZE,
-                                          n_random, rng_u)
+    # Controles tires dans les classes occupees par la liste SCOREE : une liste
+    # uniforme les couvre quasiment toutes, d'ou np.unique(bins_arr) et non les
+    # seules classes de SenMayo. Voir scripts/test_uniform_null_bins.py.
+    ctrl_u = permnull.sample_bin_controls(bins_arr, np.unique(bins_arr),
+                                          CTRL_SIZE, n_random, rng_u)
     null_u = permnull.spearman_null_control_subtracted(
         x, idx_u, ctrl_u, age, device=device)
     p_uniform = float((np.sum(null_u >= rho_p) + 1) / (n_random + 1))

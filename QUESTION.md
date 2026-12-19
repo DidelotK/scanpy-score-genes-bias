@@ -346,3 +346,53 @@ arbitrage dans `results/resultats.json` (`verdict` pour le critère primaire,
 `verdict_secondary_score` pour le secondaire, `robustness_check_passed` pour
 leur accord). Un lecteur en désaccord avec cette règle dispose de tout le
 nécessaire pour conclure autrement.
+
+## A6 — 2026-12-19 : correction d'un défaut de spécification du nul uniforme
+
+**Corrigé** : dans le nul **uniforme** (celui qui imite markeR), les gènes de
+contrôle étaient tirés dans les classes d'abondance occupées par **SenMayo**.
+Ils sont désormais tirés dans **toutes** les classes.
+
+**Motif** : `scanpy.tl.score_genes` tire ses gènes de contrôle dans les classes
+occupées par **la liste qu'il score**. Pour le nul **apparié**, les listes
+aléatoires occupent par construction exactement les mêmes classes que SenMayo,
+et l'ancien code était donc **exact**. Pour le nul **uniforme**, les listes
+couvrent quasiment toutes les classes (124 gènes répartis sur 25 classes en
+touchent ≈ 24,8 en moyenne) : leur imposer les classes de SenMayo était une
+erreur de spécification. Elle ne concernait que le nul uniforme, jamais le nul
+apparié ni le score observé.
+
+**Ampleur, mesurée et non supposée** (`scripts/test_uniform_null_bins.py`,
+20 000 tirages) :
+
+Valeurs de production, les seules qui font foi (100 000 tirages, `analyze.py`) :
+
+| Jeu | p uniforme avant | p uniforme après | p **apparié** avant et après | classes occupées par SenMayo |
+|---|---|---|---|---|
+| GSE113957 | 0,12135 | 0,12135 | 0,04259 → 0,04259 | 24 sur 24 — aucun écart possible |
+| GSE164471 | 0,02074 | 0,03704 | 0,11431 → 0,11431 | 22 sur 25 |
+| GSE53890 | 0,04100 | 0,05090 | 0,04502 → 0,04502 | 22 sur 25 |
+
+Les p du nul **apparié** sont identiques au chiffre près après correction, ce
+qui vérifie que celle-ci n'a touché que ce qu'elle devait toucher.
+
+Le diagnostic préalable (`scripts/test_uniform_null_bins.py`, 20 000 tirages)
+donnait les mêmes écarts à la résolution près : 0,1175 → 0,1175 ; 0,0197 →
+0,0355 ; 0,0396 → 0,0498.
+
+Le nul correctement spécifié est bien **centré sur zéro** (moyenne −0,005 ;
+−0,005 ; −0,010) alors que l'ancien était décalé (−0,005 ; −0,037 ; −0,045),
+ce qui confirme le diagnostic.
+
+**Portée sur les conclusions** : **aucune**. Le nul uniforme ne servait dans
+l'analyse 01 qu'à la comparaison descriptive de la section 4.4 du rapport, et
+son sens est inchangé — l'appariement durcit dans le muscle (0,114 contre
+0,037), assouplit dans la peau (0,043 contre 0,121), est neutre dans le cerveau
+(0,045 contre 0,051). Le verdict rapporté reste INDÉCIDABLE.
+
+Un point mérite d'être noté plutôt que caché : dans GSE53890 le p uniforme
+passe de 0,041 à 0,051, donc traverse le seuil de 0,05. Cela ne change aucun
+verdict, qui repose sur le nul apparié, mais illustre la fragilité d'une
+décision binaire prise à proximité immédiate d'un seuil.
+
+**Trouvé par relecture du code**, pas par un résultat qui surprenait.

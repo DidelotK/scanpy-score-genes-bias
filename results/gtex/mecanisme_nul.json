@@ -1,0 +1,9 @@
+{
+  "exploratoire": true,
+  "non_preenregistre": true,
+  "spearman_rho": 0.20959183673469384,
+  "spearman_p": 0.14835186770957104,
+  "pearson_r": 0.16875769387092016,
+  "ecart_median_absolu": 0.04141421894874649,
+  "n_tissues": 49
+}

@@ -1,0 +1,50 @@
+slug,tissue,rho_global,null_matched_mean
+adipose_subcutaneous,Adipose - Subcutaneous,0.17631115680221915,0.006692311947381604
+adipose_visceral_omentum,Adipose - Visceral (Omentum),0.2939347026399308,0.14817525242114515
+adrenal_gland,Adrenal Gland,-0.05519841322616832,-0.07677084949153706
+artery_aorta,Artery - Aorta,0.12897243573701123,0.009393427943027883
+artery_coronary,Artery - Coronary,0.06679451761865465,0.005686271784808458
+artery_tibial,Artery - Tibial,0.27577112446030333,-0.03983368041051118
+brain_amygdala,Brain - Amygdala,-0.19094164565167465,-0.2083675291589344
+brain_anterior_cingulate_cortex_ba24,Brain - Anterior cingulate cortex (BA24),-0.15792173576288432,-0.14399247383563513
+brain_caudate_basal_ganglia,Brain - Caudate (basal ganglia),-0.05634099421326628,-0.06805048967317136
+brain_cerebellar_hemisphere,Brain - Cerebellar Hemisphere,-0.22806295965169787,-0.03377353419412086
+brain_cerebellum,Brain - Cerebellum,-0.2555896583142855,-0.07638288369736158
+brain_cortex,Brain - Cortex,-0.08088750638556108,-0.07254592799354098
+brain_frontal_cortex_ba9,Brain - Frontal Cortex (BA9),-0.19298980947140565,-0.17585057909856083
+brain_hippocampus,Brain - Hippocampus,-0.12664341272991675,-0.129350775895418
+brain_hypothalamus,Brain - Hypothalamus,-0.1922650931061692,-0.15760196465084683
+brain_nucleus_accumbens_basal_ganglia,Brain - Nucleus accumbens (basal ganglia),-0.15627016217348888,-0.12007225891613225
+brain_putamen_basal_ganglia,Brain - Putamen (basal ganglia),-0.05334419960086598,-0.04996334183287373
+brain_spinal_cord_cervical_c_1,Brain - Spinal cord (cervical c-1),-0.05366893058884005,-0.028957652042064727
+brain_substantia_nigra,Brain - Substantia nigra,-0.18151479649074112,-0.1421075548290127
+breast_mammary_tissue,Breast - Mammary Tissue,-0.031321338245526194,-0.018244916276303872
+cells_cultured_fibroblasts,Cells - Cultured fibroblasts,-0.1133365481744336,0.02428573864947789
+cells_ebv_transformed_lymphocytes,Cells - EBV-transformed lymphocytes,-0.08583207391011456,-0.028361214490807366
+colon_sigmoid,Colon - Sigmoid,0.11073286504244881,0.07980473429902325
+colon_transverse,Colon - Transverse,0.19535530274326618,0.08960224859862946
+esophagus_gastroesophageal_junction,Esophagus - Gastroesophageal Junction,0.08182945945617838,-0.06411254764656175
+esophagus_mucosa,Esophagus - Mucosa,0.10881417886090532,-0.01941856864783244
+esophagus_muscularis,Esophagus - Muscularis,0.05277887408926828,-0.05265199730501121
+heart_atrial_appendage,Heart - Atrial Appendage,0.056420357275877304,0.02614647341677936
+heart_left_ventricle,Heart - Left Ventricle,-0.19288762800335918,-0.19304477545354606
+kidney_cortex,Kidney - Cortex,0.034783176899114775,0.0010809592552387547
+liver,Liver,-0.05938797976122558,-0.038347236142431934
+lung,Lung,0.02966905909852826,0.02366249275516379
+minor_salivary_gland,Minor Salivary Gland,0.08948418315407772,-0.018163805015626137
+muscle_skeletal,Muscle - Skeletal,0.13320957883550785,0.07957584273371983
+nerve_tibial,Nerve - Tibial,0.17994007978750526,0.010642117407660745
+ovary,Ovary,-0.08883260964283334,-0.003684239637713914
+pancreas,Pancreas,0.038788852776182485,0.005901106552735709
+pituitary,Pituitary,-0.14320303874224946,-0.05783762320909359
+prostate,Prostate,-0.007227845128836103,-0.015273390827742367
+skin_not_sun_exposed_suprapubic,Skin - Not Sun Exposed (Suprapubic),0.12033567374216013,0.08156284941904088
+skin_sun_exposed_lower_leg,Skin - Sun Exposed (Lower leg),0.16194270710348324,0.08799965115827912
+small_intestine_terminal_ileum,Small Intestine - Terminal Ileum,-0.20408739053201258,-0.1390055177433582
+spleen,Spleen,0.14537210842373968,0.01694288172326729
+stomach,Stomach,-0.11209810384079887,-0.12667546167179874
+testis,Testis,0.053933078196893636,-0.014264462077992892
+thyroid,Thyroid,0.12780080826448945,0.06184034351791854
+uterus,Uterus,0.16929851706007387,-0.05331710743022833
+vagina,Vagina,0.2892744715377682,-0.0004116938341710558
+whole_blood,Whole Blood,-0.15720409850631173,-0.1815917436074111

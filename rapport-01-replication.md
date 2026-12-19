@@ -144,8 +144,8 @@ des expressions z-scorées. **100 000 listes aléatoires** appariées par nul.
 | Jeu | ρ(score, âge) | p nominal | **p apparié** | p uniforme (type markeR) |
 |---|---|---|---|---|
 | GSE113957 (peau) | **+0,355** | 2,7·10⁻⁵ | **0,0426** | 0,121 |
-| GSE164471 (muscle) | +0,268 | 0,052 | **0,114** | 0,021 |
-| GSE53890 (cerveau) | **+0,544** | 2,3·10⁻⁴ | **0,0450** | 0,041 |
+| GSE164471 (muscle) | +0,268 | 0,052 | **0,114** | 0,037 |
+| GSE53890 (cerveau) | **+0,544** | 2,3·10⁻⁴ | **0,0450** | 0,051 |
 
 ### 4.2 Score secondaire — le contrôle de robustesse, qui échoue
 
@@ -176,9 +176,12 @@ C'est l'observation la plus instructive du lot.
 
 | Jeu | moyenne du nul apparié | écart-type | q95 | écart-type supposé par le p nominal |
 |---|---|---|---|---|
-| GSE113957 | −0,140 | **0,265** | +0,338 | 0,087 |
-| GSE164471 | **+0,123** | 0,119 | +0,323 | 0,139 |
-| GSE53890 | −0,039 | **0,346** | +0,534 | 0,158 |
+| GSE113957 | −0,140 | **0,265** | +0,338 | 0,088 |
+| GSE164471 | **+0,123** | 0,119 | +0,323 | 0,141 |
+| GSE53890 | −0,039 | **0,346** | +0,534 | 0,162 |
+
+La dernière colonne vaut 1/√(n−3), la convention de Fisher annoncée en
+section 5 de `QUESTION.md`.
 
 Deux choses à lire ici.
 
@@ -189,22 +192,33 @@ n'importe quel panel de même abondance capterait. Ce n'est pas un artefact de
 SenMayo, c'est une propriété du jeu de données — mais c'est exactement ce que le
 p nominal ignore.
 
-**Ensuite, l'écart-type du nul apparié est 2 à 3 fois supérieur à celui que
-suppose le test de Spearman.** Le p nominal traite une liste de gènes comme un
-échantillon indépendant ; or une liste de gènes co-régulés et abondants a une
-variabilité d'association à l'âge bien plus grande. D'où l'effondrement des
-p-values : 2,7·10⁻⁵ → 0,043 dans la peau, soit **un facteur ~1 500**.
+**Ensuite, l'écart-type du nul apparié ne vaut pas celui que suppose le test de
+Spearman — et il n'en diffère pas dans un sens constant.** Dans la peau il est
+3 fois plus large (0,265 contre 0,088), dans le cerveau 2 fois (0,346 contre
+0,162), mais dans le muscle il est au contraire **plus étroit** (0,119 contre
+0,141). Le p nominal traite une liste de gènes comme un échantillon
+indépendant ; une liste de gènes co-régulés et abondants n'en est pas un, et
+l'erreur qui en résulte ne va pas toujours dans le même sens.
+
+Là où l'écart-type est sous-estimé, l'effondrement des p est spectaculaire :
+2,7·10⁻⁵ → 0,043 dans la peau, soit **un facteur ~1 500**.
+
+*(Correction : une version antérieure de ce rapport affirmait un écart-type
+« 2 à 3 fois supérieur » dans les trois jeux, et calculait la dernière colonne
+avec 1/√(n−1) au lieu de 1/√(n−3). Le muscle contredisait déjà cette
+affirmation dans les chiffres publiés. Le [rapport 02](rapport-02-gtex.md)
+mesure la chose sur 49 tissus et confirme qu'elle va dans les deux sens.)*
 
 ### 4.4 Le nul apparié n'est pas systématiquement plus sévère — mon hypothèse de départ était fausse
 
 Je m'attendais à ce que l'appariement sur l'abondance durcisse toujours le test.
 C'est faux :
 
-- **muscle** : apparié 0,114 contre uniforme 0,021 → l'appariement **durcit**,
+- **muscle** : apparié 0,114 contre uniforme 0,037 → l'appariement **durcit**,
   comme prévu ;
 - **peau** : apparié 0,043 contre uniforme 0,121 → l'appariement **assouplit**,
   contre toute attente ;
-- **cerveau** : 0,045 contre 0,041 → sans effet notable.
+- **cerveau** : 0,045 contre 0,051 → sans effet notable.
 
 La conclusion correcte n'est donc pas « le nul de markeR est trop permissif »,
 mais la version plus faible et plus défendable : **le choix du nul change la

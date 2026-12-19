@@ -165,3 +165,27 @@ de calcul énoncée à l'avance — pas après avoir vu un p qui arrangerait.
   deux sites de peau, trois artères, et surtout les mêmes sujets contribuent à
   de nombreux tissus. La correction FDR traite les tests comme indépendants,
   ce qui est faux, et sera rappelé dans le rapport.
+
+---
+
+# AMENDEMENTS
+
+## A1 — 2026-12-19 : correction du nul uniforme, avant publication du résultat
+
+Même correction que l'amendement A6 de [`QUESTION.md`](QUESTION.md) : dans le
+nul **uniforme**, les gènes de contrôle sont tirés dans **toutes** les classes
+d'abondance, et non dans les seules classes occupées par SenMayo.
+
+Ici l'enjeu est plus grand que dans l'analyse 01, parce que le nul uniforme est
+**l'un des deux objets comparés** par les hypothèses H1 et H3. Une première
+exécution complète des 49 tissus avait été lancée avec la version mal
+spécifiée ; elle a été **relancée intégralement** après correction, et c'est la
+seconde qui est rapportée.
+
+Les deux jeux de chiffres sont conservés : `results/gtex/resultats_gtex.json`
+(corrigé, celui du rapport) et
+`results/gtex/_avant_correction_nul_uniforme.json` (première exécution), pour
+que l'effet de la correction soit vérifiable et non seulement affirmé.
+
+Le défaut a été trouvé **par relecture du code pendant l'exécution**, avant tout
+examen des résultats.
