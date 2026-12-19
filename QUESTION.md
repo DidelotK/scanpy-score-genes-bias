@@ -321,3 +321,28 @@ vérifiés à la source primaire et ajoutés au rapport :
 **prétention à la nouveauté** : des non-réplications de SenMayo existent déjà.
 L'apport de ce travail n'est donc pas « personne n'a vérifié », mais
 « personne n'a testé la signature contre un nul apparié sur l'abondance ».
+
+## A5 — 2026-12-19 : règle de décision ajoutée (conservatrice), déclarée comme telle
+
+**Ajouté** : le champ `verdict_reported` de `results/resultats.json` applique une
+règle qui ne figurait **pas** dans la section 3 — si le verdict obtenu sur le
+score primaire diffère de celui obtenu sur le score secondaire, le verdict
+rapporté devient `INDÉCIDABLE`.
+
+**Motif** : la section 6.4 annonçait le score secondaire comme un contrôle
+destiné à « vérifier que le verdict ne dépend pas du choix de méthode », mais
+sans dire ce qu'il fallait conclure si le contrôle échouait. Le cas s'est
+produit. Laisser passer un verdict `RÉPLIQUE` alors que le contrôle de
+robustesse prévu échoue serait contraire à l'intention explicite de la
+section 6.4.
+
+**Portée et biais** : cette règle est **strictement conservatrice** — elle ne
+peut qu'affaiblir une conclusion, jamais la renforcer, et ne peut pas
+transformer un échec en réplication. Elle est néanmoins ajoutée **après** avoir
+vu les résultats, et doit donc être lue comme telle.
+
+**Transparence** : les deux verdicts bruts restent publiés séparément et sans
+arbitrage dans `results/resultats.json` (`verdict` pour le critère primaire,
+`verdict_secondary_score` pour le secondaire, `robustness_check_passed` pour
+leur accord). Un lecteur en désaccord avec cette règle dispose de tout le
+nécessaire pour conclure autrement.

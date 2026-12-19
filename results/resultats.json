@@ -72,8 +72,8 @@
         "0.99": 0.5438653438250718
       },
       "device": "cuda",
-      "seconds_matched_null": 50.29,
-      "seconds_uniform_null": 60.36,
+      "seconds_matched_null": 49.38,
+      "seconds_uniform_null": 55.52,
       "min_detectable_rho": 0.24088675387391642,
       "rho_cytokines": 0.3412426604745891,
       "rho_non_cytokines": -0.08884779037655326,
@@ -530,8 +530,8 @@
         "0.99": 0.31337708545317583
       },
       "device": "cuda",
-      "seconds_matched_null": 143.7,
-      "seconds_uniform_null": 169.56,
+      "seconds_matched_null": 109.93,
+      "seconds_uniform_null": 155.44,
       "min_detectable_rho": 0.37669626558347646,
       "rho_cytokines": 0.11348554146025969,
       "rho_non_cytokines": 0.1875820756427052,
@@ -746,8 +746,8 @@
         "0.99": 0.6538294202630494
       },
       "device": "cuda",
-      "seconds_matched_null": 50.73,
-      "seconds_uniform_null": 63.66,
+      "seconds_matched_null": 49.02,
+      "seconds_uniform_null": 55.74,
       "min_detectable_rho": 0.4255722531985657,
       "rho_cytokines": 0.32952863371999636,
       "rho_non_cytokines": 0.4842729101575198,

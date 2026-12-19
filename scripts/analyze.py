@@ -360,8 +360,8 @@ def make_figures(results: list[dict]) -> None:
                     f"p uniforme = {r['p_uniform_null']:.5f}",
                     xy=(.03, .72), xycoords="axes fraction", fontsize=8,
                     family="monospace")
-    fig.suptitle("Contrôle negatif : SenMayo contre 1000 listes de genes aleatoires",
-                 fontsize=11)
+    fig.suptitle(f"Controle negatif : SenMayo contre {N_RANDOM:,} listes de genes "
+                 f"aleatoires, appariees ou non sur l'abondance", fontsize=11)
     fig.tight_layout()
     fig.savefig(RESULTS / "fig02_nul_apparie.png", dpi=150)
     plt.close(fig)
