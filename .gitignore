@@ -1,0 +1,14 @@
+# Données brutes : jamais commitées, toujours re-téléchargeables par scripts/
+data/
+
+# Environnements virtuels
+.venv/
+.venv-scanpy-test/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Snapshots de comparaison entre backends (reproductibles par bench_backends.py)
+results/_resultats_*

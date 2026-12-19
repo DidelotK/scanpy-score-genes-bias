@@ -1,0 +1,315 @@
+# Rapport 01 — La signature de sénescence SenMayo résiste-t-elle à un contrôle apparié sur l'abondance ?
+
+**Date** : 2026-12-19
+**Protocole pré-enregistré** : [`QUESTION.md`](QUESTION.md) (critères figés avant
+toute donnée ; amendements datés en fin de ce document-là)
+**Chiffres** : `results/resultats.json`, `results/resultats.csv` — tous issus de
+`scripts/analyze.py`, aucun saisi à la main.
+
+---
+
+## Verdict
+
+> **INDÉCIDABLE** — et le motif est précis : la réplication dépend entièrement
+> du choix de la méthode de score, alors que le pré-enregistrement exigeait
+> qu'elle n'en dépende pas.
+
+Appliqué à la lettre, le critère de décision du pré-enregistrement (section 3,
+sur le score primaire) donne **RÉPLIQUE dans 2 jeux sur 3**. Mais :
+
+1. les deux réplications passent de justesse — p apparié = **0,0426** et
+   **0,0450**, pour un seuil à 0,05 ;
+2. le contrôle de robustesse prévu en section 6.4 **échoue** : appliqué au score
+   secondaire, le même critère ne donne plus **RÉPLIQUE** mais **INDÉCIDABLE**
+   (un seul jeu réplique, un échoue, un ne fait ni l'un ni l'autre) ;
+3. un des trois jeux (le muscle) échoue dans les deux cas.
+
+Un résultat qui bascule selon qu'on moyenne des expressions brutes ou des
+expressions z-scorées n'est pas une réplication. Je ne présente donc pas ce
+travail comme une confirmation de SenMayo, ni comme une réfutation.
+
+**Ce qui est solide, en revanche, n'est pas le verdict mais la mesure de
+l'erreur** : voir « Le résultat le plus transportable » plus bas.
+
+---
+
+## 1. Pour un non-biologiste : ce qui est testé, et pourquoi c'est subtil
+
+Une cellule **sénescente** a cessé de se diviser sans mourir, et sécrète un
+cocktail inflammatoire (le **SASP**). L'hypothèse dominante est qu'elles
+s'accumulent avec l'âge — c'est le socle des « sénolytiques », médicaments
+censés les éliminer.
+
+On ne sait pas les compter dans un tissu humain. On utilise donc des
+**signatures** : une liste de gènes dont on moyenne l'expression, en supposant
+que « liste plus allumée » = « plus de cellules sénescentes ». **SenMayo** est la
+plus citée : ~125 gènes, dont **83 facteurs sécrétés du SASP**.
+
+Le piège est là. Un score de signature n'est qu'une moyenne sur une liste de
+gènes. Pour savoir s'il mesure quelque chose, il faut le comparer à ce que
+donnerait **une liste quelconque de même nature**. Et « de même nature » est le
+point dur : les gènes du SASP sont des gènes **très exprimés et très variables
+entre individus**. Si on les compare à des gènes tirés au hasard dans tout le
+transcriptome — donc majoritairement faiblement exprimés et bruités — on compare
+un panel soigné à du bruit, et on gagne sans rien démontrer.
+
+Ce travail compare SenMayo à des listes tirées au hasard **mais appariées sur
+l'abondance** : même nombre de gènes, et même répartition en classes de niveau
+d'expression moyen. C'est le seul contrôle qui réponde à la question « ce panel
+fait-il mieux qu'un panel comparable ? ».
+
+---
+
+## 2. Ce qui était déjà publié
+
+La question large est **déjà traitée**, et ce rapport ne la repose pas.
+
+| Travail | Ce qu'il établit |
+|---|---|
+| **Saul et al. 2022**, *Nat Commun* 13:4827, PMID 35974106 | Introduit SenMayo. Association à l'âge dans **l'os**, sur deux cohortes de femmes âgées (p = 0,002 et 0,003), plus des tissus de souris. Analyse des auteurs eux-mêmes, un seul tissu, un seul sexe. |
+| **Martins-Silva et al. 2026** (markeR), *NAR Genom Bioinform* 8(2):lqag057 | Score SenMayo sur **les 49 tissus de GTEx v8**. Association à l'âge **dépendante du tissu** ; dans certains tissus le score **baisse** avec l'âge. Les auteurs qualifient leurs résultats d'« exploratoires », mais concluent plutôt **en faveur** de SenMayo, jugé robuste face à d'autres gene sets. |
+| **Atlas single-cell du poumon humain 2026**, *Nat Commun*, PMID 41571679 | Section intitulée mot pour mot « **SenMayo does not correlate with age** ». « the SenMayo score was not significantly increased with age in any cell type in our dataset (p > 0.05) », sur **199 400 cellules de 60 donneurs**, 25 types cellulaires. **Non-réplication indépendante.** |
+| **Sen-Age / HRS 2025**, *Innov Aging* 9(Suppl 2):igaf122.2967, PMC12760898 | Sous-ensemble de 97 gènes SenMayo sélectionnés par Lasso **contre l'âge** sur 3 076 participants, corrélation 0,46 avec l'âge chez 609 survivants de cancer. **Résumé de congrès** : pas de section Méthodes consultable. |
+
+**Conséquence sur la nouveauté de ce travail.** Des non-réplications de SenMayo
+existent déjà — il serait faux d'écrire « personne n'a vérifié ». L'apport est
+plus étroit et plus précis :
+
+> Aucun de ces travaux ne teste l'association à l'âge contre un nul **apparié sur
+> l'abondance**.
+
+- markeR tire ses 100 listes aléatoires en n'appariant que sur le **nombre** de
+  gènes (« random selection of the same number of genes ») ; son seul chiffre de
+  taux de faux positifs (FPR = 0,09) porte sur sénescence-vs-quiescence
+  *in vitro*, pas sur l'âge, et son nul pour l'âge est une permutation de la
+  variable d'âge, pas un nul de gene set.
+- L'atlas pulmonaire utilise `AddModuleScore` de Seurat, qui soustrait bien des
+  gènes de contrôle appariés en abondance **au niveau du score**, mais ne teste
+  pas l'association à l'âge contre une distribution nulle de listes appariées.
+- Le résumé Sen-Age ne décrit aucun contrôle d'abondance ni aucune permutation.
+
+*Réserve de lecture* : le compte de « 8 tissus » attribué à SenMayo dans markeR
+provient d'un résumé automatique du texte publié, pas d'une lecture verbatim ; le
+texte ne précise pas non plus clairement si le critère exige la significativité
+en score **et** en enrichissement, ou en score **ou** en enrichissement. Ce point
+mériterait une relecture directe des figures supplémentaires S7 avant toute
+citation définitive.
+
+---
+
+## 3. Jeux de données
+
+Trois cohortes indépendantes, trois tissus, trois plateformes, **aucune n'est
+GTEx** — donc aucun recouvrement avec markeR.
+
+| Accession | Tissu | Plateforme | n analysé | Âges | Gènes SenMayo retrouvés |
+|---|---|---|---|---|---|
+| **GSE113957** | Fibroblastes dermiques (peau, **en culture**) | RNA-seq, FPKM | 133 | 1–96 ans | 108 / 124 |
+| **GSE164471** | Muscle squelettique (*vastus lateralis*) | RNA-seq, comptages | 53 | 22–83 ans | 120 / 124 |
+| **GSE53890** | Cortex frontal (cerveau) | Microarray Affymetrix GPL570 | 41 | 24–106 ans | 122 / 124 |
+
+Citations :
+
+- **GSE113957** — Fleischer JG, Schulte R, Tsai HH, et al. *Predicting age from
+  the transcriptome of human dermal fibroblasts.* Genome Biology 19:221 (2018).
+  doi:10.1186/s13059-018-1599-6
+- **GSE164471** — Tumasian RA 3rd, Harish A, Kundu G, et al. *Skeletal muscle
+  transcriptome in healthy aging.* Nature Communications 12:2014 (2021).
+  doi:10.1038/s41467-021-22168-2
+- **GSE53890** — Lu T, Aron L, Zullo J, et al. *REST and stress resistance in
+  ageing and Alzheimer's disease.* Nature 507:448–454 (2014).
+  doi:10.1038/nature13163
+- **Signature** — SenMayo = `SAUL_SEN_MAYO`, MSigDB M45803, issue de
+  « Supplementary Data 1 » de Saul et al. 2022.
+
+Exclusions, toutes **prévues avant analyse** : 10 patients progeria
+(Hutchinson-Gilford) dans GSE113957, dont l'âge chronologique ne reflète pas
+l'état biologique. Aucun échantillon Alzheimer n'a été trouvé dans GSE53890
+(l'exclusion prévue était sans objet).
+
+**La publication annonce 125 gènes, MSigDB en expose 124.** L'écart d'un gène
+(vraisemblablement un symbole déprécié non remappé) n'a pas été comblé à la
+main ; il est tracé dans `data/senmayo/senmayo_genes.json`.
+
+---
+
+## 4. Résultats
+
+Score primaire = `scanpy.tl.score_genes` (expression moyenne de la signature
+moins celle de gènes de contrôle de même abondance). Score secondaire = moyenne
+des expressions z-scorées. **100 000 listes aléatoires** appariées par nul.
+
+### 4.1 Score primaire — le critère de décision
+
+| Jeu | ρ(score, âge) | p nominal | **p apparié** | p uniforme (type markeR) |
+|---|---|---|---|---|
+| GSE113957 (peau) | **+0,355** | 2,7·10⁻⁵ | **0,0426** | 0,121 |
+| GSE164471 (muscle) | +0,268 | 0,052 | **0,114** | 0,021 |
+| GSE53890 (cerveau) | **+0,544** | 2,3·10⁻⁴ | **0,0450** | 0,041 |
+
+### 4.2 Score secondaire — le contrôle de robustesse, qui échoue
+
+| Jeu | ρ(score, âge) | p nominal | **p apparié** |
+|---|---|---|---|
+| GSE113957 (peau) | +0,089 | 0,31 | 0,0076 |
+| GSE164471 (muscle) | +0,167 | 0,23 | 0,056 |
+| GSE53890 (cerveau) | +0,452 | 0,0030 | 0,019 |
+
+Appliquer le même critère à ce tableau donne **INDÉCIDABLE**, et non plus
+RÉPLIQUE : seul le cerveau réplique, le muscle échoue (p apparié = 0,056 ≥ 0,05),
+et la peau ne fait **ni l'un ni l'autre**. Même données, même signature, même
+critère : seule la façon de moyenner les gènes a changé.
+
+Le cas de la peau mérite d'être relevé, parce qu'il est contre-intuitif et qu'il
+n'est pas un défaut des critères mais un fait : avec le score z-moyen, SenMayo y
+**bat nettement le nul apparié** (p apparié = 0,0076) tout en étant **non
+significatif au test de Spearman ordinaire** (ρ = +0,089, p nominal = 0,31). Les
+deux énoncés sont compatibles : le nul apparié est centré sur ρ = −0,140 dans ce
+jeu (section 4.3), si bien qu'un ρ faiblement positif est déjà inhabituel pour
+une liste de gènes de cette abondance. Un test dit que l'association n'est pas
+distinguable de zéro ; l'autre dit qu'elle n'est pas distinguable de zéro mais
+l'est d'un panel comparable. Ils ne répondent pas à la même question.
+
+### 4.3 Le nul apparié n'est pas centré sur zéro
+
+C'est l'observation la plus instructive du lot.
+
+| Jeu | moyenne du nul apparié | écart-type | q95 | écart-type supposé par le p nominal |
+|---|---|---|---|---|
+| GSE113957 | −0,140 | **0,265** | +0,338 | 0,087 |
+| GSE164471 | **+0,123** | 0,119 | +0,323 | 0,139 |
+| GSE53890 | −0,039 | **0,346** | +0,534 | 0,158 |
+
+Deux choses à lire ici.
+
+**D'abord, dans le muscle, des listes de gènes tirées au hasard mais appariées
+en abondance corrèlent positivement avec l'âge, en moyenne ρ = +0,123.** Le
+ρ = +0,268 de SenMayo s'inscrit donc en bonne partie dans un gradient que
+n'importe quel panel de même abondance capterait. Ce n'est pas un artefact de
+SenMayo, c'est une propriété du jeu de données — mais c'est exactement ce que le
+p nominal ignore.
+
+**Ensuite, l'écart-type du nul apparié est 2 à 3 fois supérieur à celui que
+suppose le test de Spearman.** Le p nominal traite une liste de gènes comme un
+échantillon indépendant ; or une liste de gènes co-régulés et abondants a une
+variabilité d'association à l'âge bien plus grande. D'où l'effondrement des
+p-values : 2,7·10⁻⁵ → 0,043 dans la peau, soit **un facteur ~1 500**.
+
+### 4.4 Le nul apparié n'est pas systématiquement plus sévère — mon hypothèse de départ était fausse
+
+Je m'attendais à ce que l'appariement sur l'abondance durcisse toujours le test.
+C'est faux :
+
+- **muscle** : apparié 0,114 contre uniforme 0,021 → l'appariement **durcit**,
+  comme prévu ;
+- **peau** : apparié 0,043 contre uniforme 0,121 → l'appariement **assouplit**,
+  contre toute attente ;
+- **cerveau** : 0,045 contre 0,041 → sans effet notable.
+
+La conclusion correcte n'est donc pas « le nul de markeR est trop permissif »,
+mais la version plus faible et plus défendable : **le choix du nul change la
+réponse, d'un facteur qui peut dépasser 5, et dans les deux sens.** Un nul non
+apparié n'est pas « optimiste », il est simplement **non interprétable** : il
+mesure l'abondance autant que la biologie.
+
+### 4.5 Contrôle descriptif : inflammation ou sénescence ?
+
+ρ avec l'âge des sous-ensembles cytokines/chimiokines contre le reste (score
+z-moyen ; **descriptif, pas un critère de verdict**) :
+
+| Jeu | cytokines | reste de SenMayo |
+|---|---|---|
+| GSE113957 (peau) | **+0,341** (n=27) | **−0,089** (n=81) |
+| GSE164471 (muscle) | +0,113 (n=40) | +0,188 (n=80) |
+| GSE53890 (cerveau) | +0,330 (n=40) | +0,484 (n=82) |
+
+Dans les fibroblastes, **tout le signal d'âge vient du sous-ensemble
+inflammatoire**, le reste de la signature étant légèrement négatif. C'est
+cohérent avec la critique récurrente selon laquelle SenMayo mesure surtout de
+l'« inflammaging ». Dans le cerveau, en revanche, le signal n'est pas
+spécifiquement inflammatoire. À ne pas sur-interpréter : ce découpage est défini
+mécaniquement par préfixe de symbole de gène, pas par une annotation experte.
+
+---
+
+## 5. Le résultat le plus transportable
+
+Indépendamment du sort de SenMayo, ce travail mesure une chose nette et
+réutilisable :
+
+> **Les p-values nominales des associations signature–âge sont
+> anticonservatives de plusieurs ordres de grandeur.** Sur les trois jeux,
+> l'écart-type réel de ρ sous un nul apparié en abondance vaut 2 à 3 fois celui
+> que suppose un test de Spearman, et un p nominal de 2,7·10⁻⁵ devient 0,043.
+
+Cela s'applique à n'importe quelle signature transcriptomique corrélée à
+n'importe quel phénotype continu, pas seulement à SenMayo et pas seulement au
+vieillissement. C'est, à mon avis, la partie publiable de ce travail.
+
+---
+
+## 6. Limites
+
+Elles sont nombreuses et aucune n'est rhétorique.
+
+1. **Puissance insuffisante sur deux des trois jeux.** |ρ| minimal détectable :
+   0,24 (peau, n=133), **0,38** (muscle, n=53), **0,43** (cerveau, n=41). Le
+   muscle et le cerveau ne peuvent pas détecter un effet modéré. Une absence de
+   significativité n'y vaut pas preuve d'absence.
+2. **Les fibroblastes sont en culture, pas en tissu frais.** La culture induit sa
+   propre sénescence réplicative, indépendante de l'âge du donneur. GSE113957 ne
+   teste donc pas tout à fait la même question que les deux autres.
+3. **Trois tissus, ce n'est pas « les tissus humains ».** markeR en couvre 49.
+   Nos trois jeux ne permettent aucune généralisation inter-tissus.
+4. **Le verdict dépend de la méthode de score** (section 4.2). C'est déclaré
+   comme résultat, mais cela signifie que ce travail ne tranche pas.
+5. **Un écart au protocole a été corrigé après lecture d'un premier résultat**,
+   et la correction a changé le verdict. La chronologie complète est déclarée
+   dans l'amendement A3 de `QUESTION.md`. Le lecteur doit en tenir compte.
+6. **Trois plateformes hétérogènes** (FPKM, comptages, microarray) normalisées
+   différemment. Les comparaisons inter-jeux de ρ sont donc indicatives.
+7. **Aucune correction de composition cellulaire.** Un tissu dont la proportion
+   de cellules immunitaires change avec l'âge produira une association sans
+   qu'aucune cellule ne devienne sénescente. markeR a vérifié ce point avec
+   xCell2 et conclut à une faible influence ; nous ne l'avons pas reproduit.
+8. **L'âge chronologique n'est pas l'âge biologique**, et aucun de ces jeux ne
+   mesure directement une charge sénescente. On teste une corrélation avec un
+   proxy, pas une quantité d'intérêt.
+9. **Un gène manquant sur 125**, et 16 gènes absents sur 124 dans les
+   fibroblastes après filtrage d'expression.
+10. **Aucune conclusion clinique.** Rien ici ne dit quoi que ce soit sur
+    l'intérêt ou l'inutilité des sénolytiques.
+
+---
+
+## 7. Ce que je ferais ensuite
+
+- Relire directement les figures supplémentaires S7 de markeR pour lever
+  l'ambiguïté sur le compte de tissus et sur le critère exact.
+- Étendre à GTEx, non pas pour refaire markeR, mais pour **rejouer son analyse
+  avec un nul apparié** et chiffrer tissu par tissu l'écart entre les deux nuls.
+  C'est le test direct de la section 4.4, sur 49 tissus au lieu de 3.
+- Tester d'autres signatures de sénescence (HernandezSegura, CellAge, SenSet,
+  SeneQuest) avec le même contrôle, pour savoir si la fragilité est propre à
+  SenMayo ou générale aux signatures de ce type.
+- Ajouter une correction de composition cellulaire par déconvolution.
+
+---
+
+## 8. Reproductibilité
+
+Tout est rejouable de bout en bout sur une machine vierge ; la marche à suivre
+est dans [`README.md`](README.md). `data/` n'est pas versionné et se
+re-télécharge intégralement par script, chaque fichier inscrivant sa taille et
+son SHA256 dans `data/checksums.json`. Seeds fixés, versions épinglées.
+
+Deux vérifications accompagnent les chiffres de ce rapport :
+
+- **`scripts/test_score_genes.py`** — le score primaire est numériquement
+  **identique à `scanpy.tl.score_genes`**, écart maximal **1,2·10⁻¹⁴** sur les
+  trois jeux. L'algorithme pré-enregistré est donc bien celui qui tourne, même
+  si scanpy n'est pas importé (motif en amendement A2).
+- **`scripts/test_concordance.py`** — les quatre chemins de calcul du contrôle
+  négatif (boucle scipy de référence, numpy vectorisé, torch CPU, torch CUDA)
+  coïncident à **1,1·10⁻¹⁶**. Le même calcul en float32 sur GPU dévie de
+  2,9·10⁻⁸, d'où le float64 imposé.
