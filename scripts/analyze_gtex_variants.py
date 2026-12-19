@@ -1,0 +1,248 @@
+"""Analyse 03 — que survit-il de l'analyse 02 sous la correction de PR #4373 ?
+
+Execute le protocole fige dans QUESTION-03.md. Ne modifie aucun critere.
+
+Rejoue les 49 tissus de GTEx v8 sous les trois variantes de jeu de controles
+(voir ctrlvariants.py), avec les memes echantillons, le meme filtrage, la meme
+graine et le meme nombre de tirages que l'analyse 02. Seule change la facon de
+constituer les controles.
+
+Sorties (results/gtex/) :
+  resultats_variantes.json / .csv  tous les chiffres, source unique du rapport
+  fig06_variantes.png              p apparie, variante A contre variante B
+  fig07_decalage_variantes.png     decalage du nul par variante
+
+Usage : python scripts/analyze_gtex_variants.py [--device cuda] [--n-random 20000]
+"""
+from __future__ import annotations
+
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import _torch_first  # noqa: F401
+
+import argparse
+import json
+import time
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+import ctrlvariants as CV
+import permnull
+from analyze import N_BINS, SEED, filter_genes
+from analyze_gtex import GTEX, OUT, benjamini_hochberg
+from common import DATA, die
+
+# QUESTION-03.md sect. 2. `exclude_set` suit chaque implementation : scanpy
+# retire les genes de la signature de ses controles (l. 252), Seurat non.
+VARIANTS = {
+    "A_scanpy_bin": dict(variant="bin", ctrl_size=50, n_bins=25, exclude_set=True),
+    "B_pr4373_gene": dict(variant="gene", ctrl_size=50, n_bins=25, exclude_set=True),
+    "C_seurat": dict(variant="seurat", ctrl_size=100, n_bins=24, exclude_set=False),
+}
+PRIMARY = "B_pr4373_gene"
+
+
+def run_tissue(slug, tissue, samples, senmayo, n_random, device):
+    expr_raw = pd.read_parquet(GTEX / "tissues" / f"{slug}.parquet")
+    sub = samples[samples["tissue_slug"] == slug]
+    cols = [c for c in expr_raw.columns if c in set(sub["sampid"])]
+    age = sub.set_index("sampid").loc[cols, "age"].to_numpy(dtype=float)
+    expr = filter_genes(np.log2(expr_raw[cols].astype(np.float64) + 1.0))
+    x = expr.to_numpy(dtype=np.float64)
+    mean_expr = expr.mean(axis=1).to_numpy()
+    gene_pos = {g: i for i, g in enumerate(expr.index)}
+    present = [g for g in senmayo if g in gene_pos]
+    if len(present) < 50:
+        die(f"{slug} : seulement {len(present)} genes SenMayo retrouves")
+    sig_pos = np.array([gene_pos[g] for g in present])
+
+    row = {"tissue": tissue, "slug": slug, "n_samples": len(cols),
+           "n_genes": int(expr.shape[0]), "n_senmayo_present": len(present)}
+
+    for name, cfg in VARIANTS.items():
+        bins = permnull.scanpy_bins(mean_expr, cfg["n_bins"])
+        kw = dict(variant=cfg["variant"], ctrl_size=cfg["ctrl_size"],
+                  exclude_set=cfg["exclude_set"])
+
+        # Score observe : moyenne sur 25 tirages de controles, pour que le
+        # resultat ne depende pas d'un tirage particulier. Le nul subit
+        # exactement le meme traitement (un tirage par liste), donc la
+        # comparaison reste valide.
+        rng_o = np.random.default_rng(SEED)
+        obs = np.mean([CV.observed_score(x, sig_pos, bins, rng=rng_o, **kw)
+                       for _ in range(25)], axis=0)
+        rho = float(stats.spearmanr(obs, age)[0])
+
+        rng_m = np.random.default_rng(SEED + 1)
+        idx_m = permnull.sample_matched_indices(bins, sig_pos, n_random, rng_m)
+        null_m = CV.spearman_null_variant(x, idx_m, bins, age, rng=rng_m,
+                                          device=device, chunk=64, **kw)
+        rng_u = np.random.default_rng(SEED + 2)
+        idx_u = permnull.sample_uniform_indices(x.shape[0], sig_pos,
+                                                len(present), n_random, rng_u)
+        null_u = CV.spearman_null_variant(x, idx_u, bins, age, rng=rng_u,
+                                          device=device, chunk=64, **kw)
+
+        row[f"{name}__rho"] = rho
+        row[f"{name}__p_nominal"] = float(stats.spearmanr(obs, age)[1])
+        row[f"{name}__p_matched"] = float((np.sum(null_m >= rho) + 1) / (n_random + 1))
+        row[f"{name}__p_uniform"] = float((np.sum(null_u >= rho) + 1) / (n_random + 1))
+        row[f"{name}__null_matched_mean"] = float(null_m.mean())
+        row[f"{name}__null_matched_sd"] = float(null_m.std())
+        row[f"{name}__null_uniform_mean"] = float(null_u.mean())
+    return row
+
+
+def evaluate(res, n_random):
+    """Applique LITTERALEMENT les criteres de QUESTION-03.md sect. 3."""
+    ev = {"n_tissues": len(res), "n_random_sets": n_random,
+          "primary_variant": PRIMARY}
+    for name in VARIANTS:
+        pm = np.array([r[f"{name}__p_matched"] for r in res])
+        pu = np.array([r[f"{name}__p_uniform"] for r in res])
+        qm, qu = benjamini_hochberg(pm), benjamini_hochberg(pu)
+        for r, a, b in zip(res, qm, qu):
+            r[f"{name}__q_matched"] = float(a)
+            r[f"{name}__q_uniform"] = float(b)
+        nm = np.array([r[f"{name}__null_matched_mean"] for r in res])
+        rho = np.array([r[f"{name}__rho"] for r in res])
+        ev[name] = {
+            "discordance_raw": int(np.sum((pm < 0.05) != (pu < 0.05))),
+            "discordance_fdr": int(np.sum((qm < 0.05) != (qu < 0.05))),
+            "frac_null_biased": float(np.mean(np.abs(nm) > 0.05)),
+            "null_mean_min": float(nm.min()), "null_mean_max": float(nm.max()),
+            "n_signif_matched_raw": int(np.sum(pm < 0.05)),
+            "n_signif_matched_fdr": int(np.sum(qm < 0.05)),
+            "n_signif_uniform_fdr": int(np.sum(qu < 0.05)),
+            "median_rho": float(np.median(rho)),
+            "n_positive_rho": int(np.sum(rho > 0)),
+        }
+
+    d = ev[PRIMARY]["discordance_raw"]
+    f = ev[PRIMARY]["frac_null_biased"]
+    ev["H1_D_B"] = d
+    ev["H1_verdict"] = (
+        "la discordance S'EFFONDRE : l'analyse 02 decrivait l'artefact logiciel"
+        if d <= 5 else
+        "la discordance PERSISTE : l'appariement sur l'abondance pose un "
+        "probleme propre" if d >= 12 else
+        "intermediaire : les deux causes contribuent")
+    ev["H2_F_B"] = f
+    ev["H2_verdict"] = (
+        "le decalage du nul etait CAUSE par le defaut de ponderation"
+        if f < 0.15 else
+        "le decalage N'EST PAS un artefact de ponderation" if f >= 0.35 else
+        "intermediaire")
+    ev["H3_S_B"] = ev[PRIMARY]["n_signif_matched_fdr"]
+    return ev
+
+
+def make_figures(res, ev):
+    OUT.mkdir(parents=True, exist_ok=True)
+    pa = np.array([r["A_scanpy_bin__p_matched"] for r in res])
+    pb = np.array([r[f"{PRIMARY}__p_matched"] for r in res])
+    flip = (pa < 0.05) != (pb < 0.05)
+    fig, ax = plt.subplots(figsize=(7.2, 6.8))
+    lo = max(min(pa.min(), pb.min()) / 2, 1e-5)
+    ax.plot([lo, 1], [lo, 1], ls="--", lw=1, color="#cbd5e0", zorder=1)
+    ax.axhline(0.05, color="#c53030", lw=.9, ls=":")
+    ax.axvline(0.05, color="#c53030", lw=.9, ls=":")
+    ax.scatter(pa[~flip], pb[~flip], s=36, color="#2b6cb0", alpha=.75,
+               edgecolor="none", label="meme conclusion", zorder=3)
+    ax.scatter(pa[flip], pb[flip], s=64, color="#c53030", alpha=.9,
+               edgecolor="white", linewidth=.6,
+               label=f"conclusion changee (n={int(flip.sum())})", zorder=4)
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(lo, 1.3); ax.set_ylim(lo, 1.3)
+    ax.set_xlabel("p contre nul apparie — scanpy actuel (variante A)")
+    ax.set_ylabel("p contre nul apparie — correction PR #4373 (variante B)")
+    ax.set_title("Ce que la correction de scanpy change, sur 49 tissus GTEx\n"
+                 "Un point par tissu ; lignes rouges au seuil 0,05", fontsize=10)
+    ax.legend(fontsize=8, loc="upper left")
+    fig.tight_layout(); fig.savefig(OUT / "fig06_variantes.png", dpi=150)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(8.6, max(7, .22 * len(res))))
+    order = np.argsort([r["A_scanpy_bin__null_matched_mean"] for r in res])
+    y = np.arange(len(res))
+    for name, color, lab in (("A_scanpy_bin", "#c53030", "A — scanpy actuel"),
+                             (PRIMARY, "#2b6cb0", "B — correction PR #4373"),
+                             ("C_seurat", "#2f855a", "C — Seurat")):
+        v = np.array([res[i][f"{name}__null_matched_mean"] for i in order])
+        ax.scatter(v, y, s=22, color=color, label=lab, alpha=.85, edgecolor="none")
+    ax.axvline(0, color="black", lw=.9)
+    for s in (-0.05, 0.05):
+        ax.axvline(s, color="#718096", lw=.8, ls=":")
+    ax.set_yticks(y); ax.set_yticklabels([res[i]["tissue"] for i in order], fontsize=6.5)
+    ax.set_xlabel("rho moyen des listes de genes aleatoires appariees, contre l'age")
+    ax.set_title("Le decalage du nul survit-il a la correction ?\n"
+                 "Chaque tissu sous les trois facons de constituer les controles",
+                 fontsize=10)
+    ax.legend(fontsize=8, loc="lower right")
+    fig.tight_layout(); fig.savefig(OUT / "fig07_decalage_variantes.png", dpi=150)
+    plt.close(fig)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", default="cuda", choices=["numpy", "cpu", "cuda"])
+    ap.add_argument("--n-random", type=int, default=20_000)
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args()
+
+    senmayo = json.loads((DATA / "senmayo" / "senmayo_genes.json").read_text())["genes"]
+    samples = pd.read_csv(GTEX / "samples.csv")
+    tissues = (samples[["tissue", "tissue_slug"]].drop_duplicates()
+               .sort_values("tissue").values.tolist())
+    if args.limit:
+        tissues = tissues[: args.limit]
+
+    print(f"GTEx v8 | {len(tissues)} tissus | {len(VARIANTS)} variantes | "
+          f"{args.n_random:,} listes par nul | {args.device} | graine {SEED}\n")
+    res, t0 = [], time.perf_counter()
+    for i, (tissue, slug) in enumerate(tissues, 1):
+        t = time.perf_counter()
+        r = run_tissue(slug, tissue, samples, senmayo, args.n_random, args.device)
+        res.append(r)
+        print(f"[{i:2d}/{len(tissues)}] {tissue:<44} n={r['n_samples']:>3}  "
+              f"A p={r['A_scanpy_bin__p_matched']:.4f} nul={r['A_scanpy_bin__null_matched_mean']:+.3f} | "
+              f"B p={r[f'{PRIMARY}__p_matched']:.4f} nul={r[f'{PRIMARY}__null_matched_mean']:+.3f} | "
+              f"C p={r['C_seurat__p_matched']:.4f} nul={r['C_seurat__null_matched_mean']:+.3f} "
+              f"({time.perf_counter() - t:.0f}s)", flush=True)
+
+    ev = evaluate(res, args.n_random)
+    print(f"\ntotal {(time.perf_counter() - t0) / 60:.1f} min")
+    print("=" * 76)
+    for name in VARIANTS:
+        e = ev[name]
+        print(f"{name:<16} discordance {e['discordance_raw']:>2}/49 brute, "
+              f"{e['discordance_fdr']:>2}/49 FDR | nul decale "
+              f"{e['frac_null_biased'] * 100:>3.0f}% "
+              f"({e['null_mean_min']:+.3f} a {e['null_mean_max']:+.3f}) | "
+              f"signif FDR {e['n_signif_matched_fdr']:>2}")
+    print("-" * 76)
+    print(f"H1  D_B = {ev['H1_D_B']}/49  -> {ev['H1_verdict']}")
+    print(f"H2  F_B = {ev['H2_F_B'] * 100:.0f} %  -> {ev['H2_verdict']}")
+    print(f"H3  S_B = {ev['H3_S_B']}/49 tissus significatifs (variante A : "
+          f"{ev['A_scanpy_bin']['n_signif_matched_fdr']}/49)")
+    print("=" * 76)
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "resultats_variantes.json").write_text(json.dumps(
+        {"source": "GTEx v8", "variants": VARIANTS,
+         "parameters": {"seed": SEED, "n_random_sets": args.n_random,
+                        "device": args.device},
+         "evaluation": ev, "tissues": res}, indent=2))
+    pd.DataFrame(res).to_csv(OUT / "resultats_variantes.csv", index=False)
+    make_figures(res, ev)
+    print(f"\nEcrit : {OUT / 'resultats_variantes.json'}")
+
+
+if __name__ == "__main__":
+    main()

@@ -88,20 +88,26 @@ def control_weights(
 
     # B et C : un tirage par GENE de la signature. On groupe par classe pour
     # vectoriser, en gardant un tirage independant par gene.
+    # L'accumulation passe par np.bincount sur un indice aplati plutot que par
+    # np.add.at, bien plus lent : c'est le goulot du calcul.
+    flat_idx, flat_val = [], []
     for b in np.unique(b_of):
         mask = b_of == b                                     # (c, k)
-        rows = np.repeat(np.arange(c), mask.sum(axis=1))
         n_draws = int(mask.sum())
         if n_draws == 0:
             continue
+        rows = np.repeat(np.arange(c), mask.sum(axis=1))
         pool = pools[int(b)]
         take = min(ctrl_size, pool.size)
         drawn = _draw(pool, n_draws, take, rng)              # (n_draws, take)
         # B : chaque gene pese 1, reparti sur ses `take` controles.
         # C : on ne retient que la presence, la deduplication venant apres.
         contrib = (1.0 / take) if variant == "gene" else 1.0
-        np.add.at(w, (np.repeat(rows, take), drawn.ravel()),
-                  np.full(drawn.size, contrib))
+        flat_idx.append(np.repeat(rows, take) * n_genes + drawn.ravel())
+        flat_val.append(np.full(drawn.size, contrib))
+    if flat_idx:
+        w = np.bincount(np.concatenate(flat_idx), np.concatenate(flat_val),
+                        minlength=c * n_genes).reshape(c, n_genes)
     if variant == "seurat":
         np.minimum(w, 1.0, out=w)                            # unique()
     return w
