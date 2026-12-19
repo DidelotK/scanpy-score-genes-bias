@@ -62,6 +62,37 @@ def main() -> int:
         print(f"{v:<14} sd du nul median = {np.median(sd):.4f}  -> erreur-type de "
               f"la moyenne = {np.median(sd) / np.sqrt(n_draws):.5f}")
 
+    # Les deux defauts du nul se composent : decalage ET etroitesse. On les
+    # mesure separement, parce que rien ne garantit qu'une variante les
+    # corrige dans la meme proportion -- et de fait, Seurat ne le fait pas.
+    comp = {}
+    ref = "B_pr4373_gene"
+    sb = np.array([r[f"{ref}__null_matched_sd"] for r in rows])
+    mb = np.abs([r[f"{ref}__null_matched_mean"] for r in rows])
+    for v in V:
+        if v == ref:
+            continue
+        sv = np.array([r[f"{v}__null_matched_sd"] for r in rows])
+        mv = np.abs([r[f"{v}__null_matched_mean"] for r in rows])
+        comp[v] = {
+            "n_tissus_plus_etroit_que_B": int((sv < sb).sum()),
+            "rapport_sd_median": float(np.median(sv / sb)),
+            "rapport_sd_max": float((sv / sb).max()),
+            "n_tissus_plus_decale_que_B": int((mv > mb).sum()),
+            "decalage_absolu_median": float(np.median(mv)),
+            "facteur_decalage_median_vs_B": float(np.median(mv) / np.median(mb)),
+        }
+        print(f"{v:<14} plus etroit que B dans "
+              f"{comp[v]['n_tissus_plus_etroit_que_B']}/{len(rows)} tissus "
+              f"(rapport median {comp[v]['rapport_sd_median']:.4f}) | "
+              f"|decalage| median {comp[v]['decalage_absolu_median']:.4f} "
+              f"(x{comp[v]['facteur_decalage_median_vs_B']:.1f})")
+    comp["B_pr4373_gene_reference"] = {
+        "sd_median": float(np.median(sb)),
+        "decalage_absolu_median": float(np.median(mb)),
+    }
+    out["composition_des_defauts"] = comp
+
     dest = OUT / "accord_variantes.json"
     dest.write_text(json.dumps(out, indent=2))
     print(f"\nEcrit : {dest}")

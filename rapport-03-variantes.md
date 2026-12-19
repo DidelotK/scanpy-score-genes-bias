@@ -10,6 +10,25 @@ L'analyse 02 décrivait pour l'essentiel un artefact logiciel. C'est la
 conclusion que son pré-enregistrement m'engageait à écrire sans détour si
 `D_B ≤ 5`, et `D_B = 0`.
 
+> ### Deux précisions à lire avant de citer ce rapport
+>
+> **1. Ceci ne dit pas que SenMayo ne corrèle avec rien.** Avant correction
+> pour tests multiples, **16 tissus sur 49** restent significatifs sous la
+> variante corrigée, contre 26 sous la variante défectueuse. La chute de 25 à
+> 2 vient surtout du FDR. Le défaut ne créait pas des associations à partir de
+> rien : **il transformait des associations faibles en associations
+> écrasantes.** Un résumé qui écrirait « SenMayo ne corrèle avec rien » serait
+> faux.
+>
+> **2. Le défaut fausse la référence, pas le score.** Les trois variantes
+> donnent pratiquement le même score observé (corrélation des ρ = 0,9824 et
+> 0,9989). Ce qui est faux, c'est la distribution nulle à laquelle on le
+> compare — et elle l'est de deux façons qui se composent. Le nul de scanpy
+> est **plus étroit que le nul corrigé dans 49 tissus sur 49**, sans une seule
+> exception, et son décalage absolu médian vaut **dix fois** celui du nul
+> corrigé : **0,0530 contre 0,0053**. Une référence à la fois déplacée dix fois
+> trop et resserrée ne peut que produire des significativités écrasantes.
+
 **Protocole pré-enregistré** dans [`QUESTION-03.md`](QUESTION-03.md), versionné
 seul (`f243258`, 21:20) avant la première ligne du scoring corrigé. Les seuils
 de décision — `D_B ≤ 5`, `F_B < 0,15` — y sont fixés avant tout calcul, et
@@ -112,9 +131,21 @@ Et il la fausse deux fois :
 | C | −0,0144 | −0,1012 à +0,0188 | — |
 
 Le nul de A est **décalé** (53 % des tissus au-delà de 0,05) et, en même temps,
-**30 % trop étroit**. Un score observé comparé à une distribution à la fois
-déplacée et resserrée paraît bien plus extrême qu'il ne l'est. Les deux effets
-vont dans le même sens et se composent.
+**trop étroit**. Un score observé comparé à une distribution à la fois déplacée
+et resserrée paraît bien plus extrême qu'il ne l'est. Les deux effets vont dans
+le même sens et se composent.
+
+L'étroitesse n'est pas une tendance moyenne, c'est une **régularité sans
+exception** : le nul de A est plus étroit que celui de B dans **49 tissus sur
+49**, de rapport médian **0,7535**, et le plus défavorable des 49 vaut encore
+**0,9725**. Aucun tissu n'échappe à l'un des deux défauts non plus : le
+décalage absolu médian vaut **0,0530** sous A contre **0,0053** sous B — un
+ordre de grandeur.
+
+Cette universalité compte au-delà de l'élégance. Une médiane peut tenir à
+l'échantillon de tissus retenus ; une régularité qui ne souffre aucune
+exception sur 49 tissus indépendants écarte le hasard d'échantillonnage sans
+qu'il soit besoin d'un test.
 
 ### H1 — la discordance entre les deux nuls
 

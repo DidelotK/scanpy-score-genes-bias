@@ -42,5 +42,27 @@
       "sd_median": 0.11574710984460489,
       "erreur_type_median": 0.0008184556627386431
     }
+  },
+  "composition_des_defauts": {
+    "A_scanpy_bin": {
+      "n_tissus_plus_etroit_que_B": 49,
+      "rapport_sd_median": 0.7535483985304507,
+      "rapport_sd_max": 0.9725100396279104,
+      "n_tissus_plus_decale_que_B": 45,
+      "decalage_absolu_median": 0.05297465988938841,
+      "facteur_decalage_median_vs_B": 9.992634433959315
+    },
+    "C_seurat": {
+      "n_tissus_plus_etroit_que_B": 46,
+      "rapport_sd_median": 0.9783204320463214,
+      "rapport_sd_max": 1.003614924705691,
+      "n_tissus_plus_decale_que_B": 42,
+      "decalage_absolu_median": 0.017711874858663216,
+      "facteur_decalage_median_vs_B": 3.3409990922491914
+    },
+    "B_pr4373_gene_reference": {
+      "sd_median": 0.12154878377880697,
+      "decalage_absolu_median": 0.0053013707485743185
+    }
   }
 }

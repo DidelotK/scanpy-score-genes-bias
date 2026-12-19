@@ -146,3 +146,118 @@ SenMayo, pas à trancher une hypothèse.
 - **Rien ne sera publié, soumis ni commenté en ligne.** Aucun compte ne sera
   ouvert. Le matériel est préparé ; la décision de contribuer à la discussion
   amont appartient à Kévin.
+
+---
+
+## A1 — 2026-12-20 : variante C′, et sa marge d'équivalence
+
+**Écrit après les résultats des variantes A, B et C, et avant la première
+ligne de calcul de C′.** Les chiffres de A, B et C cités ci-dessous sont donc
+connus de moi au moment où j'écris ; ceux de C′ ne le sont pas. Ce n'est pas
+un pré-enregistrement aveugle, et le dire est la condition pour qu'il vaille
+quelque chose.
+
+### La question
+
+Le rapport 03 constate que la variante C (Seurat) se place entre A et B. Mais
+C diffère de B par **trois** choses — déduplication par `unique()`,
+`ctrl = 100` au lieu de 50, `nbin = 24` au lieu de 25, et pas d'exclusion des
+gènes de la signature — et rien ne permet d'attribuer l'écart à l'une d'elles.
+
+**C′ isole la déduplication** : `ctrl = 50`, `nbin = 25`, exclusion activée,
+union dédupliquée au lieu de pondérée. Tout le reste identique à B.
+
+La question est celle posée publiquement le 28/09/2026 sous la PR #4373 par un
+mainteneur de scanpy, restée sans réponse : *la déduplication suffit-elle à
+reproduire la pondération que la PR ajoute explicitement ?* L'auteur de la PR
+reconnaît que Tirosh ne décrit aucune pondération. Ce n'est pas un défaut
+caché, c'est **une ambiguïté de la référence** que deux implémentations ont
+tranchée différemment.
+
+### Pourquoi une marge, et pourquoi elle doit être écrite maintenant
+
+C'est une question d'**équivalence**, pas de différence. Un test de différence
+non significatif ne démontre jamais une équivalence : il constate seulement
+qu'on n'a pas assez de puissance pour trancher. Il faut donc déclarer
+**avant** le calcul quel écart sera tenu pour négligeable, sous peine de le
+choisir après coup en fonction de ce qui arrange.
+
+### Sur quelle grandeur, et pourquoi pas sur le p
+
+**Je calibre sur les propriétés du nul, pas sur le p apparié ni sur le nombre
+de tissus significatifs.** Raison : le p apparié est une fonction non linéaire
+et discontinue de la position du score dans le nul ; près du seuil de 0,05 il
+s'effondre, et loin de lui il est insensible. Une marge posée dessus mesurerait
+pour l'essentiel la position des tissus par rapport à un seuil arbitraire, pas
+la ressemblance entre deux façons de tirer des contrôles. Le nombre de tissus
+significatifs après FDR est pire encore, puisqu'il dépend des 48 autres tissus.
+
+Le décalage et la largeur du nul sont au contraire les grandeurs que le défaut
+altère directement, et ce sont elles que la correction vise.
+
+### Sur les deux grandeurs, et non une seule
+
+Le défaut de pondération abîme le nul de deux façons qui se composent, et les
+mesures des variantes A et C montrent que **ces deux défauts ne sont pas
+corrigés dans la même proportion** :
+
+| | écart-type du nul, rapport à B | décalage absolu médian |
+|---|---|---|
+| A (scanpy) | 0,7535 — plus étroit dans 49/49 tissus | 0,0530 |
+| C (Seurat) | 0,9783 — plus étroit dans 46/49 tissus | 0,0177 |
+| B (référence) | 1 par construction | 0,0053 |
+
+La déduplication de Seurat rétablit donc **presque entièrement la largeur**
+tout en laissant un décalage encore plus de trois fois celui de B. Une marge
+portant sur la seule moyenne conclurait à la non-équivalence en ignorant que
+la largeur, elle, est rétablie ; une marge sur le seul écart-type conclurait à
+l'équivalence en ignorant le décalage résiduel.
+
+**La marge porte donc sur les deux, et l'équivalence exige que les deux soient
+satisfaites.**
+
+### Les seuils, fixés maintenant
+
+Sur les 49 tissus, en comparant C′ à B tissu par tissu :
+
+- `M` = médiane sur 49 tissus de `|moyenne_nul(C′) − moyenne_nul(B)|`
+- `R` = médiane sur 49 tissus de `écart-type_nul(C′) / écart-type_nul(B)`
+
+| condition | lecture |
+|---|---|
+| **`M < 0,005` ET `0,95 ≤ R ≤ 1,05`** | La déduplication **suffit** : elle reproduit la pondération aux deux grandeurs que le défaut altère. |
+| **`M ≥ 0,020` OU `R < 0,90` OU `R > 1,10`** | La déduplication **ne suffit pas**. |
+| tout le reste | **Indéterminé**, rapporté comme tel, sans conclusion. |
+
+**D'où viennent ces nombres.**
+
+`M < 0,005` : c'est le dixième du seuil de 0,05 qui définit un nul « décalé »
+dans ce document depuis sa rédaction initiale, et environ cinq fois le
+plancher de bruit — l'erreur-type de la moyenne d'un nul à 20 000 tirages vaut
+0,00086 pour la variante B. La marge est donc à la fois atteignable et
+exigeante. `M ≥ 0,020` pour la non-équivalence : quatre fois la marge, et du
+même ordre que le décalage résiduel déjà mesuré pour C.
+
+`0,95 ≤ R ≤ 1,05` : un nul 5 % plus étroit déplace un score standardisé de
+5 %. Pour un tissu juste au seuil (z ≈ 1,96, p ≈ 0,050), cela donne z ≈ 2,06
+et p ≈ 0,039 — un écart réel mais qui ne renverse aucune conclusion. À 10 %,
+z ≈ 2,18 et p ≈ 0,029, ce qui en renverse. D'où la bande d'équivalence à 5 %
+et la bande de non-équivalence au-delà de 10 %.
+
+### Ce que ce résultat ne dira pas
+
+**C′ n'est pas Seurat.** C'est la variante B dont on a remplacé la pondération
+par une déduplication, c'est-à-dire **une variante construite pour isoler un
+mécanisme**, et non une réimplémentation de `AddModuleScore`. Si C′ s'avère
+équivalente à B, cela ne dira pas que Seurat est équivalent à la PR #4373 —
+Seurat diffère encore par `ctrl`, `nbin` et l'absence d'exclusion. Si C′ s'en
+écarte, cela ne dira pas que Seurat est fautif, puisque Tirosh ne tranche pas.
+
+Le résultat portera sur un seul mécanisme, nommé, dans un pipeline unique, sur
+un seul jeu de données.
+
+### Ce qui invaliderait cet amendement
+
+- Changer `M`, `R` ou leurs seuils après avoir vu un résultat de C′.
+- Rapporter l'équivalence sur une seule des deux grandeurs.
+- Présenter C′ comme une mesure de Seurat.
