@@ -178,12 +178,58 @@ def epreuve_2() -> None:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def epreuve_3() -> None:
+    """Des lignes incoherentes doivent echouer en nommant le probleme."""
+    print("\n3. Variante declaree absente des lignes reprises")
+    from analyze_gtex_variants import VARIANTS, evaluate
+
+    noms = list(VARIANTS)
+
+    def ligne(slug, variantes):
+        r = {"tissue": slug, "slug": slug}
+        for v in variantes:
+            r.update({f"{v}__p_matched": 0.01, f"{v}__p_uniform": 0.02,
+                      f"{v}__null_matched_mean": 0.0, f"{v}__rho": 0.1})
+        return r
+
+    # Trois variantes DEMANDEES, deux presentes : doit echouer bruyamment.
+    try:
+        evaluate([ligne("t", noms[:2])], 100, expected=noms)
+        verdict, detail = False, "aucune exception : l'incoherence passe"
+    except KeyError as exc:
+        verdict, detail = False, f"KeyError nu : {exc}"
+    except ValueError as exc:
+        verdict, detail = True, str(exc)[:88]
+    check("une variante demandee mais absente echoue bruyamment",
+          verdict, detail)
+
+    # Deux lignes qui ne portent pas les memes variantes.
+    try:
+        evaluate([ligne("a", noms[:2]), ligne("b", noms)], 100)
+        verdict, detail = False, "aucune exception"
+    except KeyError as exc:
+        verdict, detail = False, f"KeyError nu : {exc}"
+    except ValueError as exc:
+        verdict, detail = True, str(exc)[:88]
+    check("des lignes heterogenes echouent bruyamment", verdict, detail)
+
+    # Un sous-ensemble COHERENT doit marcher : c'est le cas de C'.
+    try:
+        ev = evaluate([ligne("a", noms[:1]), ligne("b", noms[:1])], 100)
+        verdict = noms[0] in ev and len(ev) >= 1
+        detail = f"variantes evaluees : {[k for k in ev if k in noms]}"
+    except Exception as exc:                                  # noqa: BLE001
+        verdict, detail = False, f"{type(exc).__name__}: {exc}"
+    check("un sous-ensemble coherent est evalue sans erreur", verdict, detail)
+
+
 def main() -> int:
     print("Epreuves du chemin de reprise")
     print("=" * 70)
     epreuve_1()
     epreuve_1bis()
     epreuve_2()
+    epreuve_3()
     print("=" * 70)
     bad = [l for l, p, _ in results if not p]
     print(f"{len(results) - len(bad)}/{len(results)} epreuves passees")

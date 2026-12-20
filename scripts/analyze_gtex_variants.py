@@ -170,11 +170,64 @@ def run_tissue(slug, tissue, samples, senmayo, n_random, device,
     return row
 
 
-def evaluate(res, n_random):
-    """Applique LITTERALEMENT les criteres de QUESTION-03.md sect. 3."""
+def variants_present(res):
+    """Les variantes reellement portees par les lignes, et non celles qui sont
+    declarees dans le module.
+
+    evaluate() iterait sur le global VARIANTS au-dessus de lignes relues du
+    disque : declarer une quatrieme variante au-dessus de points de reprise a
+    trois levait un KeyError a la toute fin de l'agregation, apres des heures
+    de calcul. On lit donc ce que les donnees contiennent, et on exige qu'elles
+    soient homogenes.
+    """
+    def noms(row):
+        return {k.rsplit("__", 1)[0] for k in row if k.endswith("__p_matched")}
+
+    if not res:
+        raise ValueError("aucun tissu a evaluer")
+    ref = noms(res[0])
+    if not ref:
+        raise ValueError(
+            f"le tissu {res[0].get('slug', '?')!r} ne porte aucune variante : "
+            "point de reprise incomplet ou d'un autre format")
+    for row in res[1:]:
+        got = noms(row)
+        if got != ref:
+            manque = sorted(ref - got) or sorted(got - ref)
+            raise ValueError(
+                f"lignes heterogenes : le tissu {row.get('slug', '?')!r} porte "
+                f"{sorted(got)} alors que {res[0].get('slug', '?')!r} porte "
+                f"{sorted(ref)} (ecart : {manque}). Supprimer le repertoire de "
+                "reprise avant de relancer.")
+    declarees = set(VARIANTS)
+    if not ref <= declarees:
+        raise ValueError(
+            f"variantes inconnues dans les resultats : {sorted(ref - declarees)}")
+    if ref != declarees:
+        print(f"  (note) {len(ref)} variante(s) sur {len(declarees)} declarees "
+              f"evaluees : {sorted(ref)}")
+    # Ordre stable : celui de VARIANTS, restreint a ce qui est present.
+    return [v for v in VARIANTS if v in ref]
+
+
+def evaluate(res, n_random, expected=None):
+    """Applique LITTERALEMENT les criteres de QUESTION-03.md sect. 3.
+
+    `expected` : les variantes que l'appelant a DEMANDEES. Si elles ne sont pas
+    toutes presentes, on echoue plutot que d'evaluer silencieusement un
+    sous-ensemble -- c'est le cas d'une variante ajoutee au-dessus de points de
+    reprise plus anciens. Omis, un sous-ensemble coherent est accepte : c'est
+    l'usage legitime d'un run restreint a une variante.
+    """
+    noms = variants_present(res)
+    if expected is not None and set(noms) != set(expected):
+        raise ValueError(
+            f"variantes demandees {sorted(expected)} mais les resultats "
+            f"portent {sorted(noms)}. Supprimer le repertoire de reprise avant "
+            "de relancer, ou relancer avec --no-resume.")
     ev = {"n_tissues": len(res), "n_random_sets": n_random,
-          "primary_variant": PRIMARY}
-    for name in VARIANTS:
+          "primary_variant": PRIMARY, "variantes_evaluees": noms}
+    for name in noms:
         pm = np.array([r[f"{name}__p_matched"] for r in res])
         pu = np.array([r[f"{name}__p_uniform"] for r in res])
         qm, qu = benjamini_hochberg(pm), benjamini_hochberg(pu)
@@ -195,6 +248,10 @@ def evaluate(res, n_random):
             "n_positive_rho": int(np.sum(rho > 0)),
         }
 
+    if PRIMARY not in ev:
+        print(f"  (note) H1-H3 non evaluees : la variante primaire {PRIMARY} "
+              "est absente de ce run")
+        return ev
     d = ev[PRIMARY]["discordance_raw"]
     f = ev[PRIMARY]["frac_null_biased"]
     ev["H1_D_B"] = d
@@ -216,6 +273,10 @@ def evaluate(res, n_random):
 
 def make_figures(res, ev):
     OUT.mkdir(parents=True, exist_ok=True)
+    if ("A_scanpy_bin__p_matched" not in res[0]
+            or f"{PRIMARY}__p_matched" not in res[0]):
+        print("  (note) figure 6 sautee : elle compare A et B, absentes de ce run")
+        return
     pa = np.array([r["A_scanpy_bin__p_matched"] for r in res])
     pb = np.array([r[f"{PRIMARY}__p_matched"] for r in res])
     flip = (pa < 0.05) != (pb < 0.05)
@@ -245,6 +306,8 @@ def make_figures(res, ev):
     for name, color, lab in (("A_scanpy_bin", "#c53030", "A — scanpy actuel"),
                              (PRIMARY, "#2b6cb0", "B — correction PR #4373"),
                              ("C_seurat", "#2f855a", "C — Seurat")):
+        if f"{name}__null_matched_mean" not in res[0]:
+            continue          # variante absente de ce run : on ne la trace pas
         v = np.array([res[i][f"{name}__null_matched_mean"] for i in order])
         ax.scatter(v, y, s=22, color=color, label=lab, alpha=.85, edgecolor="none")
     ax.axvline(0, color="black", lw=.9)
@@ -300,7 +363,7 @@ def main() -> None:
               f"C p={r['C_seurat__p_matched']:.4f} nul={r['C_seurat__null_matched_mean']:+.3f} "
               f"({time.perf_counter() - t:.0f}s)", flush=True)
 
-    ev = evaluate(res, args.n_random)
+    ev = evaluate(res, args.n_random, expected=VARIANTS)
     print(f"\ntotal {(time.perf_counter() - t0) / 60:.1f} min")
     print("=" * 76)
     for name in VARIANTS:
