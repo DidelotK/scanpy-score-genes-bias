@@ -66,14 +66,13 @@ TAILLES = [30, 60, 124, 250, 500]
 N_PAR_TAILLE = 10          # listes retenues par taille, etalees sur W
 N_VIVIER = 400             # moitie uniformes, moitie de structure forcee
 N_NULL = 1000              # moyenne de nul : erreur type ~0,004 par tissu
-CKPT = OUT / "calib04_par_liste"
 
 
-def empreinte(n_null: int, tailles, n_par_taille: int) -> str:
+def empreinte(n_null: int, tailles, n_par_taille: int, graine: int) -> str:
     """Tout ce qui determine les chiffres d'une liste."""
     cle = json.dumps({"n_null": n_null, "tailles": tailles,
                       "n_par_taille": n_par_taille, "n_vivier": N_VIVIER,
-                      "seed": SEED, "n_bins": N_BINS,
+                      "seed": graine, "n_bins": N_BINS,
                       "ponderations": PONDERATIONS}, sort_keys=True)
     return hashlib.sha256(cle.encode()).hexdigest()[:16]
 
@@ -101,13 +100,13 @@ def charge_tissus(samples: pd.DataFrame, slugs: list[str]) -> dict:
 
 
 def decalages_d_une_liste(tissus: dict, slugs: list[str], genes: list[str],
-                          n_null: int, device: str) -> dict:
+                          n_null: int, device: str, graine: int) -> dict:
     """|moyenne du nul apparie| sous A et sous B, tissu par tissu."""
     out, impossibles = {}, {}
     for slug in slugs:
         t = tissus[slug]
         sig = np.array([t["pos"][g] for g in genes])
-        rng_m = np.random.default_rng(SEED + 1)
+        rng_m = np.random.default_rng(graine + 1)
         try:
             idx = permnull.sample_matched_indices(t["bins"], sig, n_null, rng_m,
                                                   contexte=f"{slug}, calibration 04")
@@ -121,7 +120,7 @@ def decalages_d_une_liste(tissus: dict, slugs: list[str], genes: list[str],
             continue
         bloc = {}
         for nom, cfg in PONDERATIONS.items():
-            rng = np.random.default_rng(SEED + 1)
+            rng = np.random.default_rng(graine + 1)
             nul = CV.spearman_null_variant(t["x"], idx, t["bins"], t["age"],
                                            rng=rng, device=device, chunk=64, **cfg)
             bloc[nom] = {"moyenne": float(nul.mean()), "sd": float(nul.std()),
@@ -136,7 +135,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--n-null", type=int, default=N_NULL)
+    ap.add_argument("--graine", type=int, default=SEED,
+                    help="graine du tirage des listes ET du nul ; "
+                         "la graine 1 est la replication imposee par l'amendement 1")
     args = ap.parse_args()
+    suffixe = "" if args.graine == SEED else f"_g{args.graine}"
+    ckpt = OUT / f"calib04_par_liste{suffixe}"
+    fichier_sortie = OUT / f"calib_artefact04{suffixe}.json"
     t0 = time.perf_counter()
 
     samples = pd.read_csv(GTEX / "samples.csv")
@@ -145,8 +150,8 @@ def main() -> int:
     if len(slugs) != 49:
         die(f"{len(slugs)} tissus au lieu de 49 : le perimetre de l'analyse 02 a change")
 
-    emp = empreinte(args.n_null, TAILLES, N_PAR_TAILLE)
-    CKPT.mkdir(parents=True, exist_ok=True)
+    emp = empreinte(args.n_null, TAILLES, N_PAR_TAILLE, args.graine)
+    ckpt.mkdir(parents=True, exist_ok=True)
     tissus = charge_tissus(samples, slugs)
 
     commun = sorted(set.intersection(*(set(t["pos"]) for t in tissus.values())))
@@ -159,7 +164,7 @@ def main() -> int:
     print(f"\nunivers commun : {len(commun)} genes")
 
     # --- choix des listes : vivier, W, puis strates sur W ---------------
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(args.graine)
     a_faire = []
 
     def vivier_biaise(k: int, n: int) -> np.ndarray:
@@ -218,7 +223,7 @@ def main() -> int:
 
     faits = []
     for n, d in enumerate(a_faire, 1):
-        fich = CKPT / f"{d['id']}.json"
+        fich = ckpt / f"{d['id']}.json"
         if fich.exists():
             dejala = json.loads(fich.read_text(encoding="utf-8"))
             if dejala.get("empreinte") == emp:
@@ -227,7 +232,8 @@ def main() -> int:
                 continue
         t1 = time.perf_counter()
         dec, impossibles = decalages_d_une_liste(tissus, slugs, d["genes"],
-                                                 args.n_null, args.device)
+                                                 args.n_null, args.device,
+                                                 args.graine)
         utilisables = [s for s in slugs if s in dec]
         # Une liste dont le nul apparie manque dans plus d'un dixieme des tissus
         # n'est pas comparable aux autres : elle est ECARTEE et COMPTEE, jamais
@@ -269,7 +275,7 @@ def main() -> int:
               f"({time.perf_counter() - t1:.0f}s)", flush=True)
 
     sortie = {
-        "graine": SEED, "n_null": args.n_null, "n_tissus": len(slugs),
+        "graine": args.graine, "n_null": args.n_null, "n_tissus": len(slugs),
         "n_grappes": len(cles_grappes), "empreinte": emp,
         "nature": "calibration : AUCUN seuil n'est fixe ici, aucune signature "
                   "publiee hors SenMayo (non aveugle)",
@@ -280,10 +286,10 @@ def main() -> int:
         "listes": [{kk: vv for kk, vv in f.items() if kk != "par_tissu"}
                    for f in faits],
     }
-    (OUT / "calib_artefact04.json").write_text(
+    fichier_sortie.write_text(
         json.dumps(sortie, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\n{(time.perf_counter() - t0) / 60:.1f} min")
-    print(f"Ecrit : {OUT / 'calib_artefact04.json'}")
+    print(f"Ecrit : {fichier_sortie}")
     return 0
 
 

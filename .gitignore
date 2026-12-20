@@ -18,3 +18,4 @@ results/gtex/variantes_par_tissu/
 # Points de reprise par liste de la calibration 04 : volumineux et
 # reproductibles depuis les scripts, comme results/gtex/cprime_par_tissu.
 results/gtex/calib04_par_liste/
+results/gtex/calib04_par_liste_g*/
