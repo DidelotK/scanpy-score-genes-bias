@@ -128,11 +128,62 @@ def epreuve_1bis() -> None:
           f"{repris}/{len(files)} repris")
 
 
+def epreuve_2() -> None:
+    """Un fichier tronque doit etre traite comme absent, pas faire planter."""
+    print("\n2. Fichier de reprise tronque au milieu d'une cle")
+    from analyze_gtex_variants import (checkpoint_fingerprint, checkpoint_load,
+                                       checkpoint_write)
+
+    tmp = _Path(tempfile.mkdtemp(prefix="reprise2_"))
+    try:
+        fp = checkpoint_fingerprint(["A", "B"], n_random=10)
+        ck = tmp / "t.json"
+        checkpoint_write(ck, {"rho": 0.3, "n_samples": 42}, fp)
+        entier = ck.read_text()
+
+        # --- preuve du defaut : json.loads sur un fichier tronque ---
+        coupe = entier[: len(entier) // 2]
+        ck.write_text(coupe)
+        try:
+            json.loads(ck.read_text())
+            brut_leve = False
+        except json.JSONDecodeError:
+            brut_leve = True
+        check("[defaut] json.loads brut leve sur un fichier tronque", brut_leve,
+              "l'ancien chemin faisait exactement cet appel, sans garde")
+
+        check("la nouvelle garde traite le tronque comme absent",
+              checkpoint_load(ck, fp) is None)
+
+        for label, contenu in (("vide", ""), ("binaire", "\x00\x01\x02"),
+                               ("liste au lieu d'un objet", "[1, 2, 3]")):
+            ck.write_text(contenu)
+            check(f"fichier {label} traite comme absent",
+                  checkpoint_load(ck, fp) is None)
+
+        # L'ecriture ne doit jamais laisser de .part derriere elle.
+        checkpoint_write(ck, {"rho": 0.3, "n_samples": 42}, fp)
+        restes = list(tmp.glob("*.part"))
+        check("aucun fichier .part ne subsiste apres ecriture", not restes,
+              f"{[r.name for r in restes]}" if restes else "")
+        check("le fichier reecrit est relu correctement",
+              (checkpoint_load(ck, fp) or {}).get("n_samples") == 42)
+
+        # Une ecriture interrompue ne doit pas corrompre le fichier existant.
+        tmp2 = ck.with_suffix(ck.suffix + ".part")
+        tmp2.write_text('{"rho": 0.9, "incomple')      # mort avant le replace
+        check("un .part abandonne ne corrompt pas le fichier valide",
+              (checkpoint_load(ck, fp) or {}).get("n_samples") == 42)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main() -> int:
     print("Epreuves du chemin de reprise")
     print("=" * 70)
     epreuve_1()
     epreuve_1bis()
+    epreuve_2()
     print("=" * 70)
     bad = [l for l, p, _ in results if not p]
     print(f"{len(results) - len(bad)}/{len(results)} epreuves passees")
