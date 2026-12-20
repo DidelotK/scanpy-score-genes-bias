@@ -79,7 +79,11 @@ def main() -> int:
     # Signature deliberement desequilibree sur les classes d'abondance : c'est
     # exactement le cas ou les variantes doivent differer.
     order = np.argsort(-x.mean(axis=1))
-    sig_pos = np.sort(np.r_[order[:90], order[n_g // 2: n_g // 2 + 20], order[-14:]])
+    # 90 genes pris dans la classe la plus abondante (~166 genes) n'y laissaient
+    # pas 90 genes hors signature : la garde du defaut 5 arretait la suite avant
+    # l'epreuve 4, et les resultats persistes dataient d'avant cette garde. 60
+    # garde le desequilibre voulu tout en laissant un nul apparie possible.
+    sig_pos = np.sort(np.r_[order[:60], order[n_g // 2: n_g // 2 + 20], order[-14:]])
     sig_names = [names[i] for i in sig_pos]
     occ = np.unique(bins[sig_pos])
     counts = np.array([(bins[sig_pos] == b).sum() for b in occ])
@@ -118,6 +122,56 @@ def main() -> int:
     print(f"2. meme jeu de controles que scanpy -> meme score (12 graines) : "
           f"{worst:.3e}  [{st}]")
 
+    # -- 2 bis. B et C contre une implementation naive, ecrite separement --
+    # Le pre-enregistrement exigeait une implementation de reference naive pour
+    # CHAQUE variante. L'epreuve 2 ne couvrait que A, alors que B est la variante
+    # PRIMAIRE : c'est elle qui porte D_B, F_B et S_B, et c'est contre elle que C
+    # et C' sont mesurees. Une relecture adverse l'a releve.
+    #
+    # L'appariement du tirage aleatoire n'est pas le sujet : on FIXE ici une
+    # affectation de controles par gene, puis on compare deux calculs du score a
+    # partir de la meme affectation. Formule naive, derivee du principe et non du
+    # code : B donne a chaque gene de la signature un poids 1 reparti sur ses
+    # `take` controles, donc
+    #     score = moyenne(signature) - (1/k) * somme_genes moyenne(x[controles du gene])
+    # et C prend l'UNION des controles, chacun pesant 1 :
+    #     score = moyenne(signature) - moyenne(x[union des controles])
+    rng_fix = np.random.default_rng(777)
+    pools_fix = CV.bin_pools(bins)
+    affect = [rng_fix.choice(pools_fix[int(bins[g])],
+                             size=min(50, pools_fix[int(bins[g])].size),
+                             replace=False) for g in sig_pos]
+
+    w_b = np.zeros((1, n_g))
+    for ctrl in affect:
+        w_b[0, ctrl] += 1.0 / ctrl.size
+    got_b = CV.scores_weighted(x, np.array([sig_pos]), w_b, exclude_set=True)[0]
+    # L'exclusion retire les genes de la signature APRES ponderation, donc la
+    # renormalisation se fait sur le poids RESTANT : on la refait depuis le
+    # principe, pas depuis le code teste.
+    poids_restant = sum(sum(1 / ctrl.size for c in ctrl if c not in set(sig_pos))
+                        for ctrl in affect)
+    naif_b = x[sig_pos].mean(axis=0) - sum(
+        sum(x[c] / ctrl.size for c in ctrl if c not in set(sig_pos))
+        for ctrl in affect) / poids_restant
+    d_b = float(np.max(np.abs(got_b - naif_b)))
+    st = "OK" if d_b < TOL else "ECHEC"; ok &= st == "OK"
+    persist["B_contre_implementation_naive"] = d_b
+    print(f"2 bis. B contre une implementation naive (affectation fixee) : "
+          f"{d_b:.3e}  [{st}]")
+
+    w_c = np.zeros((1, n_g))
+    for ctrl in affect:
+        w_c[0, ctrl] = 1.0
+    got_c = CV.scores_weighted(x, np.array([sig_pos]), w_c, exclude_set=False)[0]
+    union = sorted(set(int(c) for ctrl in affect for c in ctrl))
+    naif_c = x[sig_pos].mean(axis=0) - x[union].mean(axis=0)
+    d_c = float(np.max(np.abs(got_c - naif_c)))
+    st = "OK" if d_c < TOL else "ECHEC"; ok &= st == "OK"
+    persist["C_contre_implementation_naive"] = d_c
+    print(f"       C contre une implementation naive (meme affectation) : "
+          f"{d_c:.3e}  [{st}]")
+
     # -- 3. invariants structurels des poids ------------------------------
     print("\n3. invariants des poids")
     pools = CV.bin_pools(bins)
@@ -146,9 +200,44 @@ def main() -> int:
     exp_u = np.array([(P := pools[int(b)].size) *
                       (1 - (1 - min(100, P) / P) ** n)
                       for b, n in zip(occ, counts)])
-    checks.append((f"seurat : nombre de controles uniques = saturation attendue "
-                   f"(ecart max {np.max(np.abs(got_u - exp_u)):.1f} gene(s))",
+    # Cette epreuve-ci ne discrimine presque rien, et il faut le dire : avec
+    # ctrl = 100 dans des pools de ~166, quelques tirages epuisent le pool, les
+    # deux membres valent P, et la tolerance admet 4*sqrt(P) genes d'ecart. Toute
+    # implementation qui unionne assez de tirages la passe.
+    checks.append((f"seurat : saturation attendue en regime SATURE, peu "
+                   f"discriminant (ecart max {np.max(np.abs(got_u - exp_u)):.1f} "
+                   f"gene(s), tolerance {4 * np.sqrt(exp_u).max():.1f})",
                    bool(np.max(np.abs(got_u - exp_u)) < 4 * np.sqrt(exp_u).max())))
+    # Le regime de GTEx est l'inverse : ~34 500 genes sur 24 classes, donc des
+    # pools d'environ 1 440 pour ctrl = 100 et 1 a 20 genes de signature par
+    # classe. La deduplication n'y pondere que PARTIELLEMENT, et c'est la que se
+    # joue le rapport de largeur R = 0,9783. On le teste donc aussi la. Le jeu
+    # synthetique a 60 genes de signature dans sa plus grosse classe, contre 1 a
+    # 20 sur GTEx : ce n'est pas le rapport ctrl/pool qu'on reproduit, mais le
+    # TAUX D'OCCUPATION du pool, qui vaut ici 0,22 a 0,66 contre 0,24 a 0,93 sur
+    # GTEx. La formule y est informative, au lieu de degenerer en P.
+    ctrl_ns = 3
+    ws_ns = CV.control_weights("seurat", bins, sset, pools, ctrl_ns,
+                               np.random.default_rng(2))
+    got_ns = np.array([ws_ns[0][pools[int(b)]].sum() for b in occ])
+    exp_ns = np.array([(P := pools[int(b)].size) *
+                       (1 - (1 - min(ctrl_ns, P) / P) ** n)
+                       for b, n in zip(occ, counts)])
+    # Ecart-type du nombre de genes uniques, loi d'occupation : chaque gene du
+    # pool est pris ou non, independamment des autres a cette approximation.
+    q_ns = np.array([(1 - min(ctrl_ns, pools[int(b)].size) / pools[int(b)].size) ** n
+                     for b, n in zip(occ, counts)])
+    pools_sizes = np.array([pools[int(b)].size for b in occ])
+    sd_ns = np.sqrt(pools_sizes * q_ns * (1 - q_ns))
+    sature = bool(np.all(exp_ns < 0.95 * pools_sizes))
+    checks.append((f"seurat : regime NON sature teste "
+                   f"(attendu {exp_ns.min():.0f}-{exp_ns.max():.0f} genes uniques "
+                   f"sur des pools de {pools_sizes.min()}-{pools_sizes.max()}, "
+                   f"loin de la saturation : {sature})", sature))
+    checks.append((f"seurat : saturation attendue en regime NON sature "
+                   f"(ecart max {np.max(np.abs(got_ns - exp_ns)):.1f} gene(s), "
+                   f"tolerance 4 ET = {4 * sd_ns.max():.1f})",
+                   bool(np.max(np.abs(got_ns - exp_ns)) < 4 * sd_ns.max())))
     for label, good in checks:
         ok &= good
         persist.setdefault("invariants", {})[label] = bool(good)

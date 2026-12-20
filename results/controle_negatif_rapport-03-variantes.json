@@ -1,38 +1,50 @@
 {
-  "tirages": 32000,
-  "acceptes": 4527,
-  "taux_faux_negatif": 0.14146875,
-  "taux_detection": 0.85853125,
+  "tirages": 44400,
+  "acceptes": 8925,
+  "taux_faux_negatif": 0.20101351351351351,
+  "taux_detection": 0.7989864864864865,
   "par_nombre_de_decimales": {
     "0": {
-      "tirages": 16000,
-      "acceptes": 670,
-      "taux_accepte": 0.041875
+      "tirages": 17200,
+      "acceptes": 942,
+      "taux_accepte": 0.054767441860465116,
+      "taux_detection": 0.9452325581395349,
+      "taux_detection_pourcent": 94.52325581395348
     },
     "1": {
       "tirages": 400,
       "acceptes": 400,
-      "taux_accepte": 1.0
+      "taux_accepte": 1.0,
+      "taux_detection": 0.0,
+      "taux_detection_pourcent": 0.0
     },
     "2": {
-      "tirages": 1600,
-      "acceptes": 1555,
-      "taux_accepte": 0.971875
+      "tirages": 3200,
+      "acceptes": 3200,
+      "taux_accepte": 1.0,
+      "taux_detection": 0.0,
+      "taux_detection_pourcent": 0.0
     },
     "3": {
-      "tirages": 2000,
-      "acceptes": 620,
-      "taux_accepte": 0.31
+      "tirages": 2800,
+      "acceptes": 1115,
+      "taux_accepte": 0.3982142857142857,
+      "taux_detection": 0.6017857142857144,
+      "taux_detection_pourcent": 60.17857142857144
     },
     "4": {
-      "tirages": 10800,
-      "acceptes": 1136,
-      "taux_accepte": 0.10518518518518519
+      "tirages": 19200,
+      "acceptes": 3001,
+      "taux_accepte": 0.15630208333333334,
+      "taux_detection": 0.8436979166666667,
+      "taux_detection_pourcent": 84.36979166666667
     },
     "5": {
-      "tirages": 1200,
-      "acceptes": 146,
-      "taux_accepte": 0.12166666666666667
+      "tirages": 1600,
+      "acceptes": 267,
+      "taux_accepte": 0.166875,
+      "taux_detection": 0.833125,
+      "taux_detection_pourcent": 83.3125
     }
   },
   "decimales_non_controlees": [
@@ -43,6 +55,10 @@
     "0,0",
     "0,05",
     "0,15",
+    "0,90",
+    "0,95",
+    "1,05",
+    "1,10",
     "1.10",
     "1.14"
   ]

@@ -45,8 +45,15 @@ ALLOWED: dict[float, str] = {
     0.25: "seuil de H2, fige par le pre-enregistrement",
     0.10: "seuil de H2/H3, fige par le pre-enregistrement",
     0.90: "seuil de H3, fige par le pre-enregistrement",
-    10.0: "seuil de H1 (>=10/49), fige par le pre-enregistrement",
-    4.0: "seuil de H1 (<=4/49), fige par le pre-enregistrement",
+    # Ce fichier sert les rapports 02 ET 03, qui n'ont pas les memes seuils.
+    # Les deux lignes ci-dessous sont ceux du rapport 02 ; celles du rapport 03
+    # sont D_B <= 5 ou >= 12 et F_B < 0,15 ou >= 0,35.
+    10.0: "seuil de H1 du rapport 02 (>=10/49), fige par son pre-enregistrement",
+    4.0: "seuil de H1 du rapport 02 (<=4/49), fige par son pre-enregistrement",
+    5.0: "seuil de D_B du rapport 03 (<=5/49), fige par son pre-enregistrement",
+    12.0: "seuil de D_B du rapport 03 (>=12/49), fige par son pre-enregistrement",
+    0.15: "seuil de F_B du rapport 03, fige par son pre-enregistrement",
+    0.35: "seuil de F_B du rapport 03, fige par son pre-enregistrement",
     70.0: "seuil d'inclusion des tissus, fige par le pre-enregistrement",
     90.0: "seuil de H3 en pourcentage, fige par le pre-enregistrement",
     948.0: "sujets GTEx retenus ; verifiable dans data/GTEx_v8/samples.csv",
@@ -167,6 +174,12 @@ def self_test(report: str, extended: set[float], n_per_number: int,
     # Les classes de precision ou plus de la moitie des valeurs inventees
     # passent sont de fait NON CONTROLEES : on nomme les chiffres du rapport
     # qui s'y trouvent, pour savoir exactement ce qui n'est pas verifie.
+    # Le rapport cite des TAUX DE DETECTION par classe ; ils n'etaient pas
+    # persistes, donc ces chiffres-la ne sortaient d'aucun fichier et le controle
+    # les refusait a juste titre.
+    for v in per_dec.values():
+        v["taux_detection"] = 1 - v["taux_accepte"]
+        v["taux_detection_pourcent"] = 100 * (1 - v["taux_accepte"])
     weak = sorted(d for d, v in per_dec.items() if v["taux_accepte"] > 0.5)
     weak_numbers = sorted(
         {raw for raw in NUM.findall(report)

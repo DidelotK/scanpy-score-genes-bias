@@ -8,7 +8,12 @@
       "ecart_median_moyennes_de_nul": 0.051301038558895645,
       "ecart_q90_moyennes_de_nul": 0.1434135068794905,
       "ecart_max_moyennes_de_nul": 0.19420947077303038,
-      "n_tissus_nul_b_plus_ample": 4
+      "n_tissus_nul_b_plus_decale": 4,
+      "n_tissus_nul_b_plus_ample": 49,
+      "n_tissus_nul_b_plus_etroit": 0,
+      "ratio_sd_b_sur_a_median": 1.327054774384993,
+      "ratio_sd_b_sur_a_min": 1.0282670196213166,
+      "ratio_sd_b_sur_a_max": 4.556387153982979
     },
     "A_scanpy_bin_vs_C_seurat": {
       "spearman_des_rho": 0.9826530612244897,
@@ -17,7 +22,12 @@
       "ecart_median_moyennes_de_nul": 0.036838653339499476,
       "ecart_q90_moyennes_de_nul": 0.10644981786796669,
       "ecart_max_moyennes_de_nul": 0.1456872065280918,
-      "n_tissus_nul_b_plus_ample": 11
+      "n_tissus_nul_b_plus_decale": 11,
+      "n_tissus_nul_b_plus_ample": 49,
+      "n_tissus_nul_b_plus_etroit": 0,
+      "ratio_sd_b_sur_a_median": 1.3148139453449117,
+      "ratio_sd_b_sur_a_min": 1.018695544422797,
+      "ratio_sd_b_sur_a_max": 3.7552233302797617
     },
     "B_pr4373_gene_vs_C_seurat": {
       "spearman_des_rho": 0.9988775510204081,
@@ -26,7 +36,12 @@
       "ecart_median_moyennes_de_nul": 0.01626000086309489,
       "ecart_q90_moyennes_de_nul": 0.038301060627563645,
       "ecart_max_moyennes_de_nul": 0.0889690706605734,
-      "n_tissus_nul_b_plus_ample": 42
+      "n_tissus_nul_b_plus_decale": 42,
+      "n_tissus_nul_b_plus_ample": 3,
+      "n_tissus_nul_b_plus_etroit": 46,
+      "ratio_sd_b_sur_a_median": 0.9783204320463214,
+      "ratio_sd_b_sur_a_min": 0.8241668680408605,
+      "ratio_sd_b_sur_a_max": 1.003614924705691
     }
   },
   "erreur_type_moyenne_nul": {

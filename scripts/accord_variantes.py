@@ -36,6 +36,8 @@ def main() -> int:
         rb = np.array([r[f"{b}__rho"] for r in rows])
         na = np.array([r[f"{a}__null_matched_mean"] for r in rows])
         nb = np.array([r[f"{b}__null_matched_mean"] for r in rows])
+        sa = np.array([r[f"{a}__null_matched_sd"] for r in rows])
+        sb = np.array([r[f"{b}__null_matched_sd"] for r in rows])
         out["paires"][f"{a}_vs_{b}"] = {
             "spearman_des_rho": float(stats.spearmanr(ra, rb).statistic),
             "ecart_median_rho": float(np.median(np.abs(ra - rb))),
@@ -43,7 +45,17 @@ def main() -> int:
             "ecart_median_moyennes_de_nul": float(np.median(np.abs(na - nb))),
             "ecart_q90_moyennes_de_nul": float(np.quantile(np.abs(na - nb), 0.9)),
             "ecart_max_moyennes_de_nul": float(np.abs(na - nb).max()),
-            "n_tissus_nul_b_plus_ample": int((np.abs(nb) > np.abs(na)).sum()),
+            # Ce champ s'appelait "n_tissus_nul_b_plus_ample" et comptait les tissus
+            # ou le nul de b est plus DECALE, pas plus AMPLE : il est calcule sur les
+            # moyennes. Le rapport 03 a lu le nom et ecrit l'inverse de la verite.
+            # Les deux grandeurs sont desormais calculees, et nommees pour ce
+            # qu'elles sont.
+            "n_tissus_nul_b_plus_decale": int((np.abs(nb) > np.abs(na)).sum()),
+            "n_tissus_nul_b_plus_ample": int((sb > sa).sum()),
+            "n_tissus_nul_b_plus_etroit": int((sb < sa).sum()),
+            "ratio_sd_b_sur_a_median": float(np.median(sb / sa)),
+            "ratio_sd_b_sur_a_min": float((sb / sa).min()),
+            "ratio_sd_b_sur_a_max": float((sb / sa).max()),
         }
         print(f"{a:<14} vs {b:<14} rho des rho = "
               f"{out['paires'][f'{a}_vs_{b}']['spearman_des_rho']:+.4f}  "

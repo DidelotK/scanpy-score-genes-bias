@@ -1,14 +1,18 @@
 {
   "tolerance": 1e-10,
   "moyenne_ponderee_vs_main": 0.0,
-  "meme_controles_que_scanpy_12_graines": 3.552713678800501e-15,
+  "meme_controles_que_scanpy_12_graines": 4.440892098500626e-15,
+  "B_contre_implementation_naive": 9.769962616701378e-15,
+  "C_contre_implementation_naive": 7.105427357601002e-15,
   "invariants": {
     "bin : poids tous a 1": true,
     "bin : 150 controles, un tirage par classe occupee": true,
-    "gene : poids total = 124 (un par gene de la signature)": true,
+    "gene : poids total = 94 (un par gene de la signature)": true,
     "gene : poids par classe proportionnel au nombre de genes": true,
     "seurat : poids binaires apres unique()": true,
-    "seurat : nombre de controles uniques = saturation attendue (ecart max 0.0 gene(s))": true
+    "seurat : saturation attendue en regime SATURE, peu discriminant (ecart max 0.0 gene(s), tolerance 51.7)": true,
+    "seurat : regime NON sature teste (attendu 37-109 genes uniques sur des pools de 160-167, loin de la saturation : True)": true,
+    "seurat : saturation attendue en regime NON sature (ecart max 1.6 gene(s), tolerance 4 ET = 23.8)": true
   },
   "numpy_vs_cuda": {
     "bin": 0.0,
@@ -17,16 +21,16 @@
   },
   "moyenne_du_nul": {
     "bin": {
-      "moyenne": 0.1725210752986941,
-      "erreur_type": 0.0012452679771751633
+      "moyenne": 0.12167999444290081,
+      "erreur_type": 0.0016473641818923498
     },
     "gene": {
-      "moyenne": 0.16310430675187554,
-      "erreur_type": 0.0007837253609508746
+      "moyenne": 0.10354401222561824,
+      "erreur_type": 0.0015120630953952907
     },
     "seurat": {
-      "moyenne": 0.20537570158377327,
-      "erreur_type": 0.0008946496775304408
+      "moyenne": 0.13997186718532925,
+      "erreur_type": 0.0014839219093304564
     }
   },
   "tout_concorde": true

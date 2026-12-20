@@ -1,0 +1,109 @@
+{
+  "n_bootstrap": 10000,
+  "graine": 0,
+  "n_tissus": 49,
+  "n_grappes_anatomiques": 29,
+  "grille": {
+    "M_equivalence": 0.005,
+    "M_non_equivalence": 0.02,
+    "R_equivalence": [
+      0.95,
+      1.05
+    ],
+    "R_non_equivalence_hors": [
+      0.9,
+      1.1
+    ]
+  },
+  "nature": "calcul POST HOC, non pre-enregistre : il ne rejuge aucune hypothese",
+  "blocs": {
+    "par_tissu": {
+      "C_seurat": {
+        "M": 0.01626000086309489,
+        "M_ic95": [
+          0.011223446234640453,
+          0.02155571926049294
+        ],
+        "R": 0.9783204320463214,
+        "R_ic95": [
+          0.9698429485006872,
+          0.9844983301064992
+        ],
+        "M_ic_sous_la_borne_d_equivalence": false,
+        "M_ic_au_dessus_de_la_borne_de_non_equivalence": false,
+        "M_ic_exclut_l_equivalence": true,
+        "R_ic_dans_la_bande_d_equivalence": true,
+        "M_ic_enjambe_un_seuil": true
+      },
+      "Cp_dedup_seule": {
+        "M": 0.00913348756033861,
+        "M_ic95": [
+          0.006294205262602055,
+          0.013112612023952303
+        ],
+        "R": 0.9915039270916662,
+        "R_ic95": [
+          0.9889967196100726,
+          0.9941092249673324
+        ],
+        "M_ic_sous_la_borne_d_equivalence": false,
+        "M_ic_au_dessus_de_la_borne_de_non_equivalence": false,
+        "M_ic_exclut_l_equivalence": true,
+        "R_ic_dans_la_bande_d_equivalence": true,
+        "M_ic_enjambe_un_seuil": true
+      },
+      "difference_M_C_moins_Cp": {
+        "difference": 0.007126513302756281,
+        "ic95": [
+          0.00426049862370984,
+          0.009132312985328185
+        ],
+        "ic_contient_zero": false
+      }
+    },
+    "par_grappe_anatomique": {
+      "C_seurat": {
+        "M": 0.01626000086309489,
+        "M_ic95": [
+          0.01141842357651808,
+          0.02155571926049294
+        ],
+        "R": 0.9783204320463214,
+        "R_ic95": [
+          0.9706817335031048,
+          0.9845861420898606
+        ],
+        "M_ic_sous_la_borne_d_equivalence": false,
+        "M_ic_au_dessus_de_la_borne_de_non_equivalence": false,
+        "M_ic_exclut_l_equivalence": true,
+        "R_ic_dans_la_bande_d_equivalence": true,
+        "M_ic_enjambe_un_seuil": true
+      },
+      "Cp_dedup_seule": {
+        "M": 0.00913348756033861,
+        "M_ic95": [
+          0.006677127347041531,
+          0.012686220582910138
+        ],
+        "R": 0.9915039270916662,
+        "R_ic95": [
+          0.9894239218219855,
+          0.9952327611250241
+        ],
+        "M_ic_sous_la_borne_d_equivalence": false,
+        "M_ic_au_dessus_de_la_borne_de_non_equivalence": false,
+        "M_ic_exclut_l_equivalence": true,
+        "R_ic_dans_la_bande_d_equivalence": true,
+        "M_ic_enjambe_un_seuil": true
+      },
+      "difference_M_C_moins_Cp": {
+        "difference": 0.007126513302756281,
+        "ic95": [
+          0.00426049862370984,
+          0.00960651599406611
+        ],
+        "ic_contient_zero": false
+      }
+    }
+  }
+}

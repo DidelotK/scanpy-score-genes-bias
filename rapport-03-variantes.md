@@ -3,7 +3,8 @@
 **Verdict : les trois hypothèses pré-enregistrées tombent du même côté.** Avec un
 échantillonnage des contrôles par gène plutôt que par classe d'abondance, la
 discordance entre nul apparié et nul uniforme passe de 17 tissus sur 49 à
-**0 sur 49**, le décalage du nul disparaît dans **49 tissus sur 49**, et le
+**0 sur 49**, le décalage du nul passe sous la tolérance déclarée de 0,05 dans
+**49 tissus sur 49** — il ne s'annule pas pour autant, voir le §4 —, et le
 nombre de tissus où SenMayo reste associé à l'âge après FDR tombe de **25 à 2**.
 
 L'analyse 02 décrivait pour l'essentiel un artefact logiciel. C'est la
@@ -34,12 +35,25 @@ seul (`f243258`, 21:20) avant la première ligne du scoring corrigé. Les seuils
 de décision — `D_B ≤ 5`, `F_B < 0,15` — y sont fixés avant tout calcul, et
 n'ont pas été touchés depuis.
 
-**Chiffres** : tous issus de
-[`results/gtex/resultats_variantes.json`](results/gtex/resultats_variantes.json).
-Ils passent `scripts/check_report_figures.py`, **qui n'est pas une garantie** :
-ce contrôle vérifie qu'un nombre existe quelque part dans les résultats, jamais
-qu'il désigne la bonne grandeur. Son contrôle négatif mesuré détecte 100 % des
-entiers inventés, mais 0 % des nombres à une décimale.
+**Chiffres** : issus de quatre fichiers — `results/gtex/resultats_variantes.json`,
+`results/gtex/resultats_cprime.json`, `results/gtex/accord_variantes.json` et
+`results/tests_variantes_controle.json` — plus `results/gtex/ic_grille_cprime.json`
+pour les intervalles ajoutés au §6 bis et `results/gtex/resultats_gtex.json` pour
+les renvois à l'analyse 02. Une version antérieure n'en citait qu'un,
+et la commande du §8 échouait donc sur seize nombres. Ils passent
+`scripts/check_report_figures.py`, **qui n'est pas une garantie** : ce contrôle
+vérifie qu'un nombre existe quelque part dans les résultats, jamais qu'il désigne
+la bonne grandeur — et trois erreurs de grandeur, corrigées le 20 décembre au soir,
+sont passées exactement par là. Une version antérieure annonçait que son contrôle
+négatif « détecte 100 % des entiers inventés » : c'était faux, la mesure n'a
+jamais donné 100 %, et les entiers sont précisément la classe des chiffres
+porteurs de ce rapport (17/49, 0/49, 25 → 2, 49/49). Les taux par classe de
+précision sont mesurés à chaque exécution et écrits dans
+`results/controle_negatif_rapport-03-variantes.json` — ils ne sont pas recopiés
+ici, parce qu'ils dépendent des nombres du rapport et changent donc avec lui.
+Deux classes y sont **non contrôlées** de bout en bout : les nombres à une
+décimale et ceux à deux décimales, où plus d'une valeur inventée sur deux
+passerait.
 
 ---
 
@@ -91,7 +105,7 @@ choses à la fois**, pas seulement par la déduplication. Voir §6.
 
 Vérification de l'implémentation, dans `scripts/test_ctrlvariants.py` : la
 variante A, alimentée par un ensemble de contrôles rejoué à l'identique depuis
-scanpy, redonne le score de `score_control_subtracted` à 3,553 · 10⁻¹⁵ près sur
+scanpy, redonne le score de `score_control_subtracted` à 4,441 · 10⁻¹⁵ près sur
 12 graines ; la saturation attendue de la déduplication de C, `P(1−(1−t/P)^n)`,
 est retrouvée à **0,0 gène** près ; numpy et CUDA coïncident exactement pour les
 trois variantes.
@@ -103,7 +117,9 @@ variante : score de SenMayo par échantillon, corrélation de Spearman avec la
 tranche d'âge, puis p empirique contre **20 000 listes de gènes tirées au
 hasard**, sous deux nuls — apparié en abondance, et uniforme (même nombre de
 gènes seulement). FDR de Benjamini-Hochberg sur les 49 tissus. Graine 0,
-float64, GPU. 180 minutes de calcul.
+float64, GPU. Environ trois heures de calcul (durée relevée à l'exécution, non
+persistée : c'est le seul nombre de ce rapport qui ne sorte pas d'un fichier, et
+il ne porte aucun résultat).
 
 ## 4. Résultats
 
@@ -128,7 +144,7 @@ Et il la fausse deux fois :
 |---|---|---|---|
 | A | −0,0288 | **−0,2082 à +0,1487** | 0,0849 |
 | B | −0,0049 | −0,0163 à +0,0075 | 0,1215 |
-| C | −0,0144 | −0,1012 à +0,0188 | — |
+| C | −0,0144 | −0,1012 à +0,0188 | 0,1157 |
 
 Le nul de A est **décalé** (53 % des tissus au-delà de 0,05) et, en même temps,
 **trop étroit**. Un score observé comparé à une distribution à la fois déplacée
@@ -143,9 +159,17 @@ décalage absolu médian vaut **0,0530** sous A contre **0,0053** sous B — un
 ordre de grandeur.
 
 Cette universalité compte au-delà de l'élégance. Une médiane peut tenir à
-l'échantillon de tissus retenus ; une régularité qui ne souffre aucune
-exception sur 49 tissus indépendants écarte le hasard d'échantillonnage sans
-qu'il soit besoin d'un test.
+l'échantillon de tissus retenus ; une régularité qui ne souffre aucune exception
+sur les 49 tissus est difficile à mettre sur le compte du hasard
+d'échantillonnage.
+
+**Mais elle ne vaut pas 49 tirages indépendants, et une version antérieure de ce
+rapport écrivait « 49 tissus indépendants ».** Les 49 tissus partagent les 948
+mêmes sujets, 13 sont des régions cérébrales, 2 des sites de peau, 3 des artères
+— l'analyse 02 portait cette limite en toutes lettres et celle-ci l'avait perdue.
+Des régimes d'abondance corrélés sur les mêmes sujets peuvent produire 49 accords
+de signe sans valoir 49 observations. Il faut donc lire « sur les 49 tissus, sans
+exception » comme un constat descriptif, et non comme un argument de preuve.
 
 ### H1 — la discordance entre les deux nuls
 
@@ -188,14 +212,17 @@ Descriptif, sans seuil, comme pré-enregistré.
 
 Sous la variante corrigée, il ne reste que **le sein (ρ = +0,302, q = 0,0453)
 et le sang total (ρ = +0,376, q = 0,0453)**, tous deux au bord du seuil. Les
-13 régions cérébrales que l'analyse 02 donnait toutes significatives
-disparaissent, amygdale comprise (q = 0,0003 sous A).
+12 régions cérébrales sur 13 que l'analyse 02 donnait significatives
+disparaissent, amygdale comprise (q = 0,0003 sous A). La treizième, l'hémisphère
+cérébelleux, ne l'était déjà pas (q = 0,3235 en analyse 02, 0,3042 sous A) : une
+version antérieure écrivait « toutes », en reprenant un 13 sur 13 qui, dans le
+rapport 02, portait sur le signe du nul et non sur la significativité.
 
 Il faut être précis sur la mécanique, parce qu'elle n'est pas intuitive :
 16 tissus sur 49 restent significatifs **avant** FDR sous B, contre 26 sous A.
 La chute de 25 à 2 vient donc surtout de la correction pour tests multiples :
 les p de A étaient si petits — **0,00005**, la résolution plancher de
-20 000 tirages, pour quatre tissus — qu'ils traversaient le FDR sans dommage,
+20 000 tirages, pour **neuf** tissus, tous au même q = 0,00027 — qu'ils traversaient le FDR sans dommage,
 tandis que ceux de B, qui vont de **0,00145 à 0,03680** pour les 16 tissus
 significatifs bruts, n'y survivent pas. Autrement dit, **le défaut ne créait pas des associations à partir de
 rien : il transformait des associations faibles en associations écrasantes.**
@@ -230,11 +257,22 @@ avec un seuil de détection correct (amendement A2 de
 C est plus proche de B que de A, sans lui être identique : décalage du nul dans
 4 tissus sur 49 contre 0, discordance 4/49 contre 0/49, et 10 tissus
 significatifs contre 2. L'écart médian entre les moyennes de nul de C et de B
-vaut 0,0163, et le nul de C est plus ample que celui de B dans **42 tissus sur
-49**.
+vaut 0,0163, et le nul de C est **plus étroit** que celui de B dans **46 tissus
+sur 49** (rapport des écarts-types : médiane 0,9783).
 
-Cet écart n'est pas du bruit : l'erreur-type de la moyenne d'un nul à 20 000
-tirages vaut environ 0,0009, soit dix-huit fois moins.
+**Une version antérieure de ce rapport écrivait l'inverse**, « plus ample dans 42
+tissus sur 49 », en lisant un champ dont le nom mentait : `accord_variantes.py`
+appelait `n_tissus_nul_b_plus_ample` un compte établi sur les **moyennes**, donc
+sur le décalage et non sur la largeur. Le champ est désormais scindé en deux,
+nommés pour ce qu'ils mesurent, et le script imprimait déjà le bon chiffre. Le
+fait réel est plus défavorable à Seurat que ce qui était écrit : **C partage le
+resserrement du nul de A, en atténué**, au lieu de s'en écarter.
+
+Le décalage, lui, est bien plus grand chez C : |écart| médian 0,0177 contre
+0,0053 pour B, et c'est dans 42 tissus sur 49 que le nul de C est le plus décalé
+des deux. Cet écart dépasse le plancher de bruit de Monte-Carlo, qui vaut environ
+0,0009 — mais ce plancher est l'incertitude d'un nul sur un tissu, pas celle d'une
+médiane sur 49 tissus : l'intervalle qui manquait est au §6 bis.
 
 Mais **on ne peut pas encore en conclure quoi que ce soit sur la déduplication
 de Seurat**, parce que C diffère de B par trois choses à la fois : la
@@ -271,12 +309,53 @@ rapportée telle quelle.
 non-équivalence. La grille refuse de classer C′, comme elle refusait déjà de
 classer C.
 
-Ce qu'on peut dire sans sortir de ce que la grille autorise :
+### Les intervalles qui manquaient
 
-- Le décalage résiduel **diminue** quand on isole la déduplication : 0,0163
-  pour C contre **0,0091** pour C′. Une partie de l'écart de Seurat à la
-  variante corrigée tient donc à ses autres réglages — `ctrl`, `nbin`, absence
-  d'exclusion — et non à sa déduplication.
+La grille compare des **estimations ponctuelles** à des seuils fixes : `M` et `R`
+sont des médianes sur 49 tissus, et aucun intervalle ne les accompagnait. Une
+version antérieure écartait la question en invoquant le plancher de bruit de
+Monte-Carlo (0,0009), qui est l'incertitude de la moyenne d'**un** nul sur **un**
+tissu — pas celle d'une médiane sur 49. Le calcul manquant a donc été fait,
+**après coup et hors pré-enregistrement** : il ne rejuge aucune hypothèse et ne
+change aucun verdict, il dit seulement ce que la grille ponctuelle ne pouvait pas
+dire (`scripts/ic_grille_cprime.py`, 10 000 rééchantillonnages, graine 0).
+
+| | `M` | IC 95 % de `M` | `R` | IC 95 % de `R` |
+|---|---:|---:|---:|---:|
+| C (Seurat complet) | 0,0163 | [0,0112 ; 0,0216] | 0,9783 | [0,9698 ; 0,9845] |
+| **C′ (déduplication seule)** | **0,0091** | **[0,0063 ; 0,0131]** | **0,9915** | **[0,9890 ; 0,9941]** |
+
+Trois lectures, et la première corrige le rapport lui-même :
+
+1. **L'IC de `M` pour C′ est entièrement au-dessus de la borne d'équivalence
+   (0,005) et entièrement sous celle de non-équivalence (0,020).** L'équivalence
+   n'est donc pas seulement « non atteinte » : elle est **exclue par les
+   données**. L'indétermination est réelle, et elle tient à l'emplacement de
+   l'écart, pas à la précision — ce que le rapport affirmait sans l'avoir mesuré.
+2. **L'IC de `R` tient tout entier dans la bande d'équivalence** [0,95 ; 1,05].
+   Sur la largeur du nul, C′ est équivalente à B ; c'est le décalage, et lui
+   seul, qui résiste.
+3. Ces intervalles **sous-estiment l'incertitude**, puisqu'ils rééchantillonnent
+   des tissus qui partagent leurs sujets. Un second calcul regroupe les régions
+   cérébrales, les sites de peau et les artères en grappes uniques (29 unités au
+   lieu de 49) : les intervalles bougent à peine — `M` de C′ passe à
+   [0,0067 ; 0,0127]. Cela retire la part la plus visible de la dépendance, pas
+   toute.
+
+Ce qu'on peut dire, maintenant qu'il y a de quoi le dire :
+
+- Le décalage résiduel **diminue** quand on isole la déduplication : 0,0163 pour
+  C contre **0,0091** pour C′, et cette différence est **établie**, appariée
+  tissu par tissu : +0,0071, IC 95 % [0,0043 ; 0,0091]. Une partie de l'écart de
+  Seurat à la variante corrigée tient donc à ses autres réglages — `ctrl`,
+  `nbin`, absence d'exclusion — et non à sa déduplication. Une version antérieure
+  avançait cette conclusion **sans aucun test**, deux paragraphes après s'être
+  interdit de conclure sur un écart plus grand : le reproche était fondé, et le
+  test, fait depuis, lui donne raison sur le fond.
+- **`nbin` ne change pas que les pools de contrôles.** C tire ses 24 classes
+  quand A, B et C′ en tirent 25 : les 20 000 listes du nul apparié de C ne sont
+  donc **pas les mêmes** que celles de B. La comparaison C contre B est appariée
+  par tissu, pas par liste — celle de C′ contre B l'est aux deux niveaux.
 - La déduplication seule ne l'annule pas pour autant. Le nul de C′ reste plus
   décalé que celui de B dans **42 tissus sur 49**, et plus étroit dans **49 sur
   49** (rapport minimal 0,9339). L'écart le plus défavorable atteint 0,0508.
@@ -289,9 +368,10 @@ réponse-là reste disponible, et il serait malhonnête de la contourner
 maintenant en invoquant une tendance.
 
 **Ce qu'il faudrait pour trancher** : la question n'est pas de refaire le même
-calcul avec plus de tirages — le plancher de bruit vaut 0,0009, vingt fois
-sous `M`, donc l'indétermination n'est pas un manque de précision. Elle est
-réelle : C′ est à mi-chemin. Trancher demanderait de décider si un décalage de
+calcul avec plus de tirages. Les intervalles ci-dessus le montrent au lieu de
+l'affirmer : `M` est établi au-dessus de la borne d'équivalence et sous celle de
+non-équivalence. C′ est à mi-chemin, et c'est une mesure, pas une limite de
+résolution. Trancher demanderait de décider si un décalage de
 0,0091 est acceptable, ce qui est un jugement sur l'usage et non une mesure.
 
 ## 7. Limites
@@ -302,8 +382,8 @@ réelle : C′ est à mi-chemin. Trancher demanderait de décider si un décalag
    une réimplémentation.
 2. **B n'est pas scanpy.** La PR #4373 n'est pas fusionnée. B reproduit sa
    logique de tirage par gène, pas son code.
-3. **20 000 tirages** bornent la résolution des p empiriques à 5 · 10⁻⁵. Les
-   q = 0,0003 de la variante A sont à cette limite.
+3. **20 000 tirages** bornent la résolution des p empiriques à 5 · 10⁻⁵. Neuf
+   tissus y sont sous la variante A, tous au même q = 0,00027.
 4. **L'âge de GTEx est en six tranches de dix ans**, pas en années, et la
    tranche 70-79 ne compte que 32 sujets sur les 948 retenus. Toutes les
    corrélations en sont atténuées, dans les trois variantes également.
@@ -314,19 +394,57 @@ réelle : C′ est à mi-chemin. Trancher demanderait de décider si un décalag
    cellules ; c'est une limite du support, pas une réfutation de la biologie.
 6. **Un seul jeu de données.** GTEx v8, un seul assemblage, une seule
    quantification.
+7. **Les 49 tissus ne sont pas indépendants**, et le FDR les traite comme s'ils
+   l'étaient : 13 régions cérébrales, 2 sites de peau, 3 artères, et les mêmes
+   948 sujets contribuent à de nombreux tissus. Tous les comptes « après FDR » de
+   ce rapport — 25, 2, 10, les discordances — sont donc **optimistes**. Cette
+   limite figurait dans l'analyse 02 et avait disparu ici.
+8. **GTEx est post-mortem et transversal.** Les conditions du décès et l'intervalle
+   avant prélèvement influencent les gènes inflammatoires, soit exactement la
+   nature de SenMayo, et aucune correction de composition cellulaire n'est
+   appliquée. Deux limites de l'analyse 02 qui valent tout autant ici.
+9. **Aucune correction de multiplicité au-delà du FDR par variante.** Les
+   comparaisons entre variantes du §4 et du §6, les intervalles post hoc du
+   §6 bis et les 49 tissus de chaque famille ne sont pas corrigés ensemble. Le
+   FDR est appliqué par variante et par nul séparément, donc deux familles
+   corrigées indépendamment sont parfois comparées l'une à l'autre.
+10. **Le score observé et le nul ne subissent pas le même traitement**, contrairement
+    à ce qu'affirmait un commentaire de `analyze_gtex_variants.py`. L'observé est
+    une moyenne sur 25 tirages de contrôles ; chaque réplique du nul n'en subit
+    qu'un. Le nul est donc un peu plus dispersé que la distribution
+    d'échantillonnage de la statistique observée, ce qui rend les `p_matched`
+    **conservateurs** — biais dans le sens de la conclusion du rapport, non
+    quantifié, et qui contamine aussi les rapports de largeur `R`.
+11. **La vérification contre une implémentation naïve** exigée par le
+    pré-enregistrement ne couvrait au départ que la variante A, alors que B est la
+    variante primaire. Elle couvre désormais B et C, sur une affectation de
+    contrôles fixée (épreuve 2 bis de `test_ctrlvariants.py`) : l'appariement des
+    tirages aléatoires, lui, n'est toujours pas vérifié contre un second calcul.
 
 ## 8. Reproduire
 
 ```
 python scripts/test_ctrlvariants.py
 python scripts/analyze_gtex_variants.py --device cuda --n-random 20000
+python scripts/analyze_gtex_cprime.py --device cuda --n-random 20000
+python scripts/accord_variantes.py
+python scripts/ic_grille_cprime.py
 python scripts/check_report_figures.py rapport-03-variantes.md \
-    results/gtex/resultats_variantes.json --self-test
+    results/gtex/resultats_variantes.json results/gtex/resultats_cprime.json \
+    results/gtex/accord_variantes.json results/gtex/ic_grille_cprime.json \
+    results/gtex/resultats_gtex.json results/tests_variantes_controle.json \
+    --self-test
 ```
 
-Le pipeline écrit un fichier par tissu dans `results/gtex/variantes_par_tissu/`
-et reprend où il s'est arrêté. Vérifié : deux appels sur un même tissu séparés
-par un appel sur un autre donnent 26 champs sur 26 identiques.
+**Deux mises au point sur la reprise**, parce qu'une version antérieure de cette
+section décrivait un mécanisme qui n'a pas servi. Le répertoire
+`results/gtex/variantes_par_tissu/` **n'a jamais été créé** : le calcul de trois
+heures avait démarré avant que la reprise ne soit ajoutée, et il a donc tourné
+sans elle. Les chiffres des §4 à §6 ne sortent pas de ce chemin. Seule l'analyse
+C′ en a bénéficié (`results/gtex/cprime_par_tissu/`, 49 fichiers). Et la preuve
+citée ici — « 26 champs sur 26 identiques » — est celle que le dépôt a lui-même
+récusée depuis : elle établissait le déterminisme, pas l'identité attendue. Un
+invariant vrai, vérifié, et hors sujet.
 
 Figures : [`fig06_variantes.png`](results/gtex/fig06_variantes.png),
 [`fig07_decalage_variantes.png`](results/gtex/fig07_decalage_variantes.png).
