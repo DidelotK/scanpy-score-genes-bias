@@ -1,0 +1,15 @@
+{
+  "tissue": "Adipose - Subcutaneous",
+  "slug": "adipose_subcutaneous",
+  "n_samples": 663,
+  "n_genes": 34562,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.28221927700854454,
+  "Cp_dedup_seule__p_nominal": 1.3202320090428772e-13,
+  "Cp_dedup_seule__p_matched": 0.0024998750062496873,
+  "Cp_dedup_seule__p_uniform": 0.0012499375031248437,
+  "Cp_dedup_seule__null_matched_mean": -0.023252580944677765,
+  "Cp_dedup_seule__null_matched_sd": 0.13075598238610783,
+  "Cp_dedup_seule__null_uniform_mean": -0.00558473870834258,
+  "_n_random": 20000
+}

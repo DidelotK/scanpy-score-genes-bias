@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Spinal cord (cervical c-1)",
+  "slug": "brain_spinal_cord_cervical_c_1",
+  "n_samples": 159,
+  "n_genes": 33967,
+  "n_senmayo_present": 117,
+  "Cp_dedup_seule__rho": 0.09054886210241433,
+  "Cp_dedup_seule__p_nominal": 0.2563324466871251,
+  "Cp_dedup_seule__p_matched": 0.15489225538723064,
+  "Cp_dedup_seule__p_uniform": 0.17249137543122844,
+  "Cp_dedup_seule__null_matched_mean": -0.009113016464536267,
+  "Cp_dedup_seule__null_matched_sd": 0.09479548545593132,
+  "Cp_dedup_seule__null_uniform_mean": -0.0018676983216034638,
+  "_n_random": 20000
+}

@@ -1,0 +1,15 @@
+{
+  "tissue": "Skin - Not Sun Exposed (Suprapubic)",
+  "slug": "skin_not_sun_exposed_suprapubic",
+  "n_samples": 604,
+  "n_genes": 35549,
+  "n_senmayo_present": 123,
+  "Cp_dedup_seule__rho": 0.07230541016396014,
+  "Cp_dedup_seule__p_nominal": 0.07579044180692307,
+  "Cp_dedup_seule__p_matched": 0.28808559572021397,
+  "Cp_dedup_seule__p_uniform": 0.25803709814509274,
+  "Cp_dedup_seule__null_matched_mean": 0.008967480560788351,
+  "Cp_dedup_seule__null_matched_sd": 0.10741948966886401,
+  "Cp_dedup_seule__null_uniform_mean": -0.0007410018722182487,
+  "_n_random": 20000
+}

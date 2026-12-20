@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Substantia nigra",
+  "slug": "brain_substantia_nigra",
+  "n_samples": 139,
+  "n_genes": 33620,
+  "n_senmayo_present": 117,
+  "Cp_dedup_seule__rho": 0.08513388252296722,
+  "Cp_dedup_seule__p_nominal": 0.3190265382101426,
+  "Cp_dedup_seule__p_matched": 0.2000399980001,
+  "Cp_dedup_seule__p_uniform": 0.24823758812059396,
+  "Cp_dedup_seule__null_matched_mean": -0.020261822206544104,
+  "Cp_dedup_seule__null_matched_sd": 0.11856781830292672,
+  "Cp_dedup_seule__null_uniform_mean": -0.0010704024667928295,
+  "_n_random": 20000
+}

@@ -1,0 +1,15 @@
+{
+  "tissue": "Colon - Transverse",
+  "slug": "colon_transverse",
+  "n_samples": 406,
+  "n_genes": 35202,
+  "n_senmayo_present": 123,
+  "Cp_dedup_seule__rho": 0.1623488982181606,
+  "Cp_dedup_seule__p_nominal": 0.0010272347104667782,
+  "Cp_dedup_seule__p_matched": 0.3023348832558372,
+  "Cp_dedup_seule__p_uniform": 0.2771861406929654,
+  "Cp_dedup_seule__null_matched_mean": 0.0050859126816692225,
+  "Cp_dedup_seule__null_matched_sd": 0.19836249609115564,
+  "Cp_dedup_seule__null_uniform_mean": -0.001011446099534219,
+  "_n_random": 20000
+}

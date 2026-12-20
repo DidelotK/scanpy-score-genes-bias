@@ -1,0 +1,15 @@
+{
+  "tissue": "Prostate",
+  "slug": "prostate",
+  "n_samples": 245,
+  "n_genes": 36135,
+  "n_senmayo_present": 123,
+  "Cp_dedup_seule__rho": 0.3650215251959273,
+  "Cp_dedup_seule__p_nominal": 3.892096757374222e-09,
+  "Cp_dedup_seule__p_matched": 0.007749612519374031,
+  "Cp_dedup_seule__p_uniform": 0.006499675016249188,
+  "Cp_dedup_seule__null_matched_mean": -0.0126090152648599,
+  "Cp_dedup_seule__null_matched_sd": 0.17294740179453552,
+  "Cp_dedup_seule__null_uniform_mean": -0.008134867460302534,
+  "_n_random": 20000
+}

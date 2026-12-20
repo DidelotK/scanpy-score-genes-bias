@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Hippocampus",
+  "slug": "brain_hippocampus",
+  "n_samples": 197,
+  "n_genes": 34494,
+  "n_senmayo_present": 119,
+  "Cp_dedup_seule__rho": 0.2512395058030405,
+  "Cp_dedup_seule__p_nominal": 0.0003692120206583709,
+  "Cp_dedup_seule__p_matched": 0.02544872756362182,
+  "Cp_dedup_seule__p_uniform": 0.03009849507524624,
+  "Cp_dedup_seule__null_matched_mean": -0.02516294729321683,
+  "Cp_dedup_seule__null_matched_sd": 0.14769218434982365,
+  "Cp_dedup_seule__null_uniform_mean": -0.0044009108824756395,
+  "_n_random": 20000
+}

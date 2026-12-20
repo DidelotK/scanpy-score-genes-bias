@@ -1,0 +1,15 @@
+{
+  "tissue": "Spleen",
+  "slug": "spleen",
+  "n_samples": 241,
+  "n_genes": 35107,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.09643186352152862,
+  "Cp_dedup_seule__p_nominal": 0.13550977360107613,
+  "Cp_dedup_seule__p_matched": 0.13904304784760763,
+  "Cp_dedup_seule__p_uniform": 0.18024098795060248,
+  "Cp_dedup_seule__null_matched_mean": -0.01615349147374103,
+  "Cp_dedup_seule__null_matched_sd": 0.10003989417040259,
+  "Cp_dedup_seule__null_uniform_mean": -0.0001234280807085783,
+  "_n_random": 20000
+}

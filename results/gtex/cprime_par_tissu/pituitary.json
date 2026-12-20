@@ -1,0 +1,15 @@
+{
+  "tissue": "Pituitary",
+  "slug": "pituitary",
+  "n_samples": 283,
+  "n_genes": 36759,
+  "n_senmayo_present": 121,
+  "Cp_dedup_seule__rho": 0.129586723787262,
+  "Cp_dedup_seule__p_nominal": 0.029291902759264354,
+  "Cp_dedup_seule__p_matched": 0.04979751012449377,
+  "Cp_dedup_seule__p_uniform": 0.053547322633868306,
+  "Cp_dedup_seule__null_matched_mean": -0.010246093881149304,
+  "Cp_dedup_seule__null_matched_sd": 0.08404711775072692,
+  "Cp_dedup_seule__null_uniform_mean": -0.0035682847055601846,
+  "_n_random": 20000
+}

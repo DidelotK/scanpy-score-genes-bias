@@ -1,0 +1,15 @@
+{
+  "tissue": "Nerve - Tibial",
+  "slug": "nerve_tibial",
+  "n_samples": 619,
+  "n_genes": 35737,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": -0.010633927011218097,
+  "Cp_dedup_seule__p_nominal": 0.7917477648328501,
+  "Cp_dedup_seule__p_matched": 0.4941252937353132,
+  "Cp_dedup_seule__p_uniform": 0.5333733313334333,
+  "Cp_dedup_seule__null_matched_mean": -0.010776938179433685,
+  "Cp_dedup_seule__null_matched_sd": 0.13222715519694292,
+  "Cp_dedup_seule__null_uniform_mean": 0.0005345221275176962,
+  "_n_random": 20000
+}

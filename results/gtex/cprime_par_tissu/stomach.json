@@ -1,0 +1,15 @@
+{
+  "tissue": "Stomach",
+  "slug": "stomach",
+  "n_samples": 359,
+  "n_genes": 34013,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.051360368031464806,
+  "Cp_dedup_seule__p_nominal": 0.3318537093123832,
+  "Cp_dedup_seule__p_matched": 0.14759262036898155,
+  "Cp_dedup_seule__p_uniform": 0.2280885955702215,
+  "Cp_dedup_seule__null_matched_mean": -0.0233700416524393,
+  "Cp_dedup_seule__null_matched_sd": 0.07334402218920757,
+  "Cp_dedup_seule__null_uniform_mean": -0.0025890766070467528,
+  "_n_random": 20000
+}

@@ -1,0 +1,15 @@
+{
+  "tissue": "Muscle - Skeletal",
+  "slug": "muscle_skeletal",
+  "n_samples": 803,
+  "n_genes": 31420,
+  "n_senmayo_present": 117,
+  "Cp_dedup_seule__rho": 0.30168243015347873,
+  "Cp_dedup_seule__p_nominal": 2.3317309980567833e-18,
+  "Cp_dedup_seule__p_matched": 0.005549722513874306,
+  "Cp_dedup_seule__p_uniform": 0.004899755012249388,
+  "Cp_dedup_seule__null_matched_mean": -0.0023375930188366803,
+  "Cp_dedup_seule__null_matched_sd": 0.12958144411764771,
+  "Cp_dedup_seule__null_uniform_mean": -0.00553333969878668,
+  "_n_random": 20000
+}

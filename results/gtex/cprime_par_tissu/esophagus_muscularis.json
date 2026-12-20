@@ -1,0 +1,15 @@
+{
+  "tissue": "Esophagus - Muscularis",
+  "slug": "esophagus_muscularis",
+  "n_samples": 515,
+  "n_genes": 33550,
+  "n_senmayo_present": 119,
+  "Cp_dedup_seule__rho": 0.22248577879157067,
+  "Cp_dedup_seule__p_nominal": 3.3820952909371773e-07,
+  "Cp_dedup_seule__p_matched": 0.01584920753962302,
+  "Cp_dedup_seule__p_uniform": 0.020248987550622467,
+  "Cp_dedup_seule__null_matched_mean": -0.03365114857310009,
+  "Cp_dedup_seule__null_matched_sd": 0.11888111447649242,
+  "Cp_dedup_seule__null_uniform_mean": -0.005113039527499322,
+  "_n_random": 20000
+}

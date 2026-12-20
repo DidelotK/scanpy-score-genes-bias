@@ -1,0 +1,15 @@
+{
+  "tissue": "Whole Blood",
+  "slug": "whole_blood",
+  "n_samples": 755,
+  "n_genes": 30090,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": 0.37206969961324315,
+  "Cp_dedup_seule__p_nominal": 3.350051281163616e-26,
+  "Cp_dedup_seule__p_matched": 0.0008999550022498875,
+  "Cp_dedup_seule__p_uniform": 0.002049897505124744,
+  "Cp_dedup_seule__null_matched_mean": -0.05929571484652288,
+  "Cp_dedup_seule__null_matched_sd": 0.19252984523136848,
+  "Cp_dedup_seule__null_uniform_mean": -0.009406744122544495,
+  "_n_random": 20000
+}

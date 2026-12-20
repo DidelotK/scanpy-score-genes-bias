@@ -1,0 +1,15 @@
+{
+  "tissue": "Colon - Sigmoid",
+  "slug": "colon_sigmoid",
+  "n_samples": 373,
+  "n_genes": 34100,
+  "n_senmayo_present": 121,
+  "Cp_dedup_seule__rho": -0.046699283191131424,
+  "Cp_dedup_seule__p_nominal": 0.3684521175522587,
+  "Cp_dedup_seule__p_matched": 0.6306684665766712,
+  "Cp_dedup_seule__p_uniform": 0.6147192640367981,
+  "Cp_dedup_seule__null_matched_mean": 0.010143801326842262,
+  "Cp_dedup_seule__null_matched_sd": 0.15191319415540086,
+  "Cp_dedup_seule__null_uniform_mean": 0.0029411959557978334,
+  "_n_random": 20000
+}

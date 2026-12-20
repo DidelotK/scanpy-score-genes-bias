@@ -1,0 +1,15 @@
+{
+  "tissue": "Artery - Aorta",
+  "slug": "artery_aorta",
+  "n_samples": 432,
+  "n_genes": 33721,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.12389015841416755,
+  "Cp_dedup_seule__p_nominal": 0.009952229094964344,
+  "Cp_dedup_seule__p_matched": 0.24548772561371932,
+  "Cp_dedup_seule__p_uniform": 0.2232388380580971,
+  "Cp_dedup_seule__null_matched_mean": 0.0015220728352696934,
+  "Cp_dedup_seule__null_matched_sd": 0.16418315634487846,
+  "Cp_dedup_seule__null_uniform_mean": -0.003954325449157866,
+  "_n_random": 20000
+}

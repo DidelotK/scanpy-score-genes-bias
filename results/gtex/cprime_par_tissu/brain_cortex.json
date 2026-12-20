@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Cortex",
+  "slug": "brain_cortex",
+  "n_samples": 255,
+  "n_genes": 35331,
+  "n_senmayo_present": 117,
+  "Cp_dedup_seule__rho": 0.19399707733138327,
+  "Cp_dedup_seule__p_nominal": 0.0018564502750278674,
+  "Cp_dedup_seule__p_matched": 0.07494625268736563,
+  "Cp_dedup_seule__p_uniform": 0.07664616769161542,
+  "Cp_dedup_seule__null_matched_mean": -0.013357394262187239,
+  "Cp_dedup_seule__null_matched_sd": 0.13757004622590804,
+  "Cp_dedup_seule__null_uniform_mean": -0.004413084166953515,
+  "_n_random": 20000
+}

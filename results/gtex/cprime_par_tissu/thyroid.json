@@ -1,0 +1,15 @@
+{
+  "tissue": "Thyroid",
+  "slug": "thyroid",
+  "n_samples": 653,
+  "n_genes": 35668,
+  "n_senmayo_present": 123,
+  "Cp_dedup_seule__rho": 0.16327196921157952,
+  "Cp_dedup_seule__p_nominal": 2.760186673671133e-05,
+  "Cp_dedup_seule__p_matched": 0.08139593020348983,
+  "Cp_dedup_seule__p_uniform": 0.0567971601419929,
+  "Cp_dedup_seule__null_matched_mean": 0.004982441107098148,
+  "Cp_dedup_seule__null_matched_sd": 0.11005042605928177,
+  "Cp_dedup_seule__null_uniform_mean": -0.004071254287686956,
+  "_n_random": 20000
+}

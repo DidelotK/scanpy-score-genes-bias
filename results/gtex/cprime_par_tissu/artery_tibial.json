@@ -1,0 +1,15 @@
+{
+  "tissue": "Artery - Tibial",
+  "slug": "artery_tibial",
+  "n_samples": 663,
+  "n_genes": 33006,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": 0.3131058272801138,
+  "Cp_dedup_seule__p_nominal": 1.514615688861681e-16,
+  "Cp_dedup_seule__p_matched": 0.006949652517374131,
+  "Cp_dedup_seule__p_uniform": 0.009099545022748862,
+  "Cp_dedup_seule__null_matched_mean": -0.04406414283431895,
+  "Cp_dedup_seule__null_matched_sd": 0.1481245385215237,
+  "Cp_dedup_seule__null_uniform_mean": -0.012104671937902312,
+  "_n_random": 20000
+}

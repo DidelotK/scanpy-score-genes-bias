@@ -1,0 +1,15 @@
+{
+  "tissue": "Artery - Coronary",
+  "slug": "artery_coronary",
+  "n_samples": 240,
+  "n_genes": 34412,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.012643691868078033,
+  "Cp_dedup_seule__p_nominal": 0.8455022480452595,
+  "Cp_dedup_seule__p_matched": 0.4215289235538223,
+  "Cp_dedup_seule__p_uniform": 0.44847757612119393,
+  "Cp_dedup_seule__null_matched_mean": -0.005186420356648002,
+  "Cp_dedup_seule__null_matched_sd": 0.0941276843564236,
+  "Cp_dedup_seule__null_uniform_mean": -9.142794329131214e-05,
+  "_n_random": 20000
+}

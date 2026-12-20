@@ -1,0 +1,15 @@
+{
+  "tissue": "Adipose - Visceral (Omentum)",
+  "slug": "adipose_visceral_omentum",
+  "n_samples": 541,
+  "n_genes": 34591,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": -0.14547331367913346,
+  "Cp_dedup_seule__p_nominal": 0.00068913096251929,
+  "Cp_dedup_seule__p_matched": 0.799910004499775,
+  "Cp_dedup_seule__p_uniform": 0.8099095045247737,
+  "Cp_dedup_seule__null_matched_mean": 0.00579313268887003,
+  "Cp_dedup_seule__null_matched_sd": 0.15917211385581892,
+  "Cp_dedup_seule__null_uniform_mean": 0.0031284020526966194,
+  "_n_random": 20000
+}

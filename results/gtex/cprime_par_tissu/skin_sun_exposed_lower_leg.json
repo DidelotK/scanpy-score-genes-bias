@@ -1,0 +1,15 @@
+{
+  "tissue": "Skin - Sun Exposed (Lower leg)",
+  "slug": "skin_sun_exposed_lower_leg",
+  "n_samples": 701,
+  "n_genes": 35493,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.18438114191052937,
+  "Cp_dedup_seule__p_nominal": 8.867390825975355e-07,
+  "Cp_dedup_seule__p_matched": 0.029048547572621368,
+  "Cp_dedup_seule__p_uniform": 0.023448827558622067,
+  "Cp_dedup_seule__null_matched_mean": -0.0004573527568824905,
+  "Cp_dedup_seule__null_matched_sd": 0.09825298353143537,
+  "Cp_dedup_seule__null_uniform_mean": -0.0020332289907584217,
+  "_n_random": 20000
+}

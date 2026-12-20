@@ -1,0 +1,15 @@
+{
+  "tissue": "Adrenal Gland",
+  "slug": "adrenal_gland",
+  "n_samples": 258,
+  "n_genes": 33702,
+  "n_senmayo_present": 121,
+  "Cp_dedup_seule__rho": 0.13541324386040576,
+  "Cp_dedup_seule__p_nominal": 0.029665907373016994,
+  "Cp_dedup_seule__p_matched": 0.1056447177641118,
+  "Cp_dedup_seule__p_uniform": 0.11954402279886006,
+  "Cp_dedup_seule__null_matched_mean": -0.01479032756412831,
+  "Cp_dedup_seule__null_matched_sd": 0.1166086906802723,
+  "Cp_dedup_seule__null_uniform_mean": -0.004487810847378474,
+  "_n_random": 20000
+}

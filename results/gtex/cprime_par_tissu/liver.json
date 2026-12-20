@@ -1,0 +1,15 @@
+{
+  "tissue": "Liver",
+  "slug": "liver",
+  "n_samples": 226,
+  "n_genes": 32232,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": -0.0845397639064982,
+  "Cp_dedup_seule__p_nominal": 0.2054658942492577,
+  "Cp_dedup_seule__p_matched": 0.7977101144942753,
+  "Cp_dedup_seule__p_uniform": 0.8102594870256488,
+  "Cp_dedup_seule__null_matched_mean": -0.00406335351804438,
+  "Cp_dedup_seule__null_matched_sd": 0.09171757148335989,
+  "Cp_dedup_seule__null_uniform_mean": 0.0025510435485246027,
+  "_n_random": 20000
+}

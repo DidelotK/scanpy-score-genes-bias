@@ -1,0 +1,15 @@
+{
+  "tissue": "Kidney - Cortex",
+  "slug": "kidney_cortex",
+  "n_samples": 85,
+  "n_genes": 34980,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.15009832176787252,
+  "Cp_dedup_seule__p_nominal": 0.170334383568377,
+  "Cp_dedup_seule__p_matched": 0.05064746762661867,
+  "Cp_dedup_seule__p_uniform": 0.07629618519074047,
+  "Cp_dedup_seule__null_matched_mean": -0.012031043297848348,
+  "Cp_dedup_seule__null_matched_sd": 0.09963279338989464,
+  "Cp_dedup_seule__null_uniform_mean": -0.004892010783930134,
+  "_n_random": 20000
+}

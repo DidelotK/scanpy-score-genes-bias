@@ -1,0 +1,15 @@
+{
+  "tissue": "Pancreas",
+  "slug": "pancreas",
+  "n_samples": 328,
+  "n_genes": 32921,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": -0.07734000433928555,
+  "Cp_dedup_seule__p_nominal": 0.16228323537099973,
+  "Cp_dedup_seule__p_matched": 0.8278086095695215,
+  "Cp_dedup_seule__p_uniform": 0.8418079096045198,
+  "Cp_dedup_seule__null_matched_mean": -0.004480816376904453,
+  "Cp_dedup_seule__null_matched_sd": 0.07580908034275576,
+  "Cp_dedup_seule__null_uniform_mean": 0.00045328487492406324,
+  "_n_random": 20000
+}

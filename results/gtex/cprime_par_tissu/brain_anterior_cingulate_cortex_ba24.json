@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Anterior cingulate cortex (BA24)",
+  "slug": "brain_anterior_cingulate_cortex_ba24",
+  "n_samples": 176,
+  "n_genes": 34560,
+  "n_senmayo_present": 119,
+  "Cp_dedup_seule__rho": 0.27173554792712223,
+  "Cp_dedup_seule__p_nominal": 0.00026410353605881037,
+  "Cp_dedup_seule__p_matched": 0.00599970001499925,
+  "Cp_dedup_seule__p_uniform": 0.008199590020498975,
+  "Cp_dedup_seule__null_matched_mean": -0.024295866462257076,
+  "Cp_dedup_seule__null_matched_sd": 0.1285819547405335,
+  "Cp_dedup_seule__null_uniform_mean": -0.006358938895995753,
+  "_n_random": 20000
+}

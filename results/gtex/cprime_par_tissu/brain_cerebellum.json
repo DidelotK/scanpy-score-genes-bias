@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Cerebellum",
+  "slug": "brain_cerebellum",
+  "n_samples": 241,
+  "n_genes": 35316,
+  "n_senmayo_present": 116,
+  "Cp_dedup_seule__rho": 0.15746644620541506,
+  "Cp_dedup_seule__p_nominal": 0.014400564741525852,
+  "Cp_dedup_seule__p_matched": 0.0711464426778661,
+  "Cp_dedup_seule__p_uniform": 0.07884605769711514,
+  "Cp_dedup_seule__null_matched_mean": -0.007313328728094669,
+  "Cp_dedup_seule__null_matched_sd": 0.11022477817966253,
+  "Cp_dedup_seule__null_uniform_mean": -0.003119864945521646,
+  "_n_random": 20000
+}

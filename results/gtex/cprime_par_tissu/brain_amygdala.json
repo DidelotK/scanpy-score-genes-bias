@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Amygdala",
+  "slug": "brain_amygdala",
+  "n_samples": 152,
+  "n_genes": 33855,
+  "n_senmayo_present": 119,
+  "Cp_dedup_seule__rho": 0.32056396343989785,
+  "Cp_dedup_seule__p_nominal": 5.665343361789614e-05,
+  "Cp_dedup_seule__p_matched": 0.004599770011499425,
+  "Cp_dedup_seule__p_uniform": 0.009699515024248788,
+  "Cp_dedup_seule__null_matched_mean": -0.050271047574040405,
+  "Cp_dedup_seule__null_matched_sd": 0.15391224479555418,
+  "Cp_dedup_seule__null_uniform_mean": -0.009229949008444394,
+  "_n_random": 20000
+}

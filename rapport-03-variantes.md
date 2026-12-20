@@ -250,10 +250,49 @@ aucune pondération. **Ce n'est pas un scandale : c'est une ambiguïté de la
 référence**, que deux implémentations ont tranchée différemment.
 
 Y répondre demande une variante C′ — déduplication seule, à `ctrl = 50`,
-`nbin = 25`, exclusion activée — et c'est une question d'**équivalence**, qui
-ne se démontre pas par un test de différence non significatif. Elle fera
-l'objet d'un amendement daté à `QUESTION-03.md`, fixant sa marge d'équivalence
-avant tout calcul. Rien n'est calculé à ce stade.
+`nbin = 25`, exclusion activée. C'est une question d'**équivalence**, qui ne se
+démontre pas par un test de différence non significatif : l'amendement A1 de
+[`QUESTION-03.md`](QUESTION-03.md) fixe donc sa marge avant tout calcul.
+Résultat ci-dessous.
+
+## 6 bis. C′ : la grille ne tranche pas
+
+**Verdict : indéterminé.** C'est l'une des trois issues prévues, et elle est
+rapportée telle quelle.
+
+| | `M` (décalage) | `R` (largeur) |
+|---|---|---|
+| seuil d'équivalence | < 0,005 | 0,95 à 1,05 |
+| seuil de non-équivalence | ≥ 0,020 | hors 0,90 à 1,10 |
+| C (Seurat complet) | 0,0163 | 0,9783 |
+| **C′ (déduplication seule)** | **0,0091** | **0,9915** |
+
+`R` satisfait la bande d'équivalence ; `M` la manque sans atteindre le seuil de
+non-équivalence. La grille refuse de classer C′, comme elle refusait déjà de
+classer C.
+
+Ce qu'on peut dire sans sortir de ce que la grille autorise :
+
+- Le décalage résiduel **diminue** quand on isole la déduplication : 0,0163
+  pour C contre **0,0091** pour C′. Une partie de l'écart de Seurat à la
+  variante corrigée tient donc à ses autres réglages — `ctrl`, `nbin`, absence
+  d'exclusion — et non à sa déduplication.
+- La déduplication seule ne l'annule pas pour autant. Le nul de C′ reste plus
+  décalé que celui de B dans **42 tissus sur 49**, et plus étroit dans **49 sur
+  49** (rapport minimal 0,9339). L'écart le plus défavorable atteint 0,0508.
+- Trois tissus sur 49 dépassent encore le seuil de 0,05 en décalage absolu,
+  contre zéro pour B.
+
+Ce qu'on **ne peut pas** dire : que la déduplication suffit, ni qu'elle ne
+suffit pas. La marge a été écrite avant le calcul précisément pour que cette
+réponse-là reste disponible, et il serait malhonnête de la contourner
+maintenant en invoquant une tendance.
+
+**Ce qu'il faudrait pour trancher** : la question n'est pas de refaire le même
+calcul avec plus de tirages — le plancher de bruit vaut 0,0009, vingt fois
+sous `M`, donc l'indétermination n'est pas un manque de précision. Elle est
+réelle : C′ est à mi-chemin. Trancher demanderait de décider si un décalage de
+0,0091 est acceptable, ce qui est un jugement sur l'usage et non une mesure.
 
 ## 7. Limites
 

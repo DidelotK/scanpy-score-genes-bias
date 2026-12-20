@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Hypothalamus",
+  "slug": "brain_hypothalamus",
+  "n_samples": 202,
+  "n_genes": 35229,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": 0.1783423438970802,
+  "Cp_dedup_seule__p_nominal": 0.011104853446095485,
+  "Cp_dedup_seule__p_matched": 0.05889705514724264,
+  "Cp_dedup_seule__p_uniform": 0.06929653517324134,
+  "Cp_dedup_seule__null_matched_mean": -0.020887650253265985,
+  "Cp_dedup_seule__null_matched_sd": 0.1249002822465789,
+  "Cp_dedup_seule__null_uniform_mean": -0.006881753782783285,
+  "_n_random": 20000
+}

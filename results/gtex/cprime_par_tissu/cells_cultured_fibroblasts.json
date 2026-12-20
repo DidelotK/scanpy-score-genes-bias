@@ -1,0 +1,15 @@
+{
+  "tissue": "Cells - Cultured fibroblasts",
+  "slug": "cells_cultured_fibroblasts",
+  "n_samples": 504,
+  "n_genes": 31952,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": -0.05914880588297904,
+  "Cp_dedup_seule__p_nominal": 0.18492212122677776,
+  "Cp_dedup_seule__p_matched": 0.775461226938653,
+  "Cp_dedup_seule__p_uniform": 0.7223138843057847,
+  "Cp_dedup_seule__null_matched_mean": 0.014101289758159292,
+  "Cp_dedup_seule__null_matched_sd": 0.08729090162852234,
+  "Cp_dedup_seule__null_uniform_mean": 3.982560610248761e-05,
+  "_n_random": 20000
+}

@@ -1,0 +1,15 @@
+{
+  "tissue": "Testis",
+  "slug": "testis",
+  "n_samples": 361,
+  "n_genes": 44935,
+  "n_senmayo_present": 124,
+  "Cp_dedup_seule__rho": 0.013782349119770918,
+  "Cp_dedup_seule__p_nominal": 0.7941165307689281,
+  "Cp_dedup_seule__p_matched": 0.4303284835758212,
+  "Cp_dedup_seule__p_uniform": 0.43897805109744514,
+  "Cp_dedup_seule__null_matched_mean": -0.0030123084523206323,
+  "Cp_dedup_seule__null_matched_sd": 0.09170413815222254,
+  "Cp_dedup_seule__null_uniform_mean": 0.00013196956708247037,
+  "_n_random": 20000
+}

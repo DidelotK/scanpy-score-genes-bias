@@ -1,0 +1,15 @@
+{
+  "tissue": "Vagina",
+  "slug": "vagina",
+  "n_samples": 156,
+  "n_genes": 35348,
+  "n_senmayo_present": 121,
+  "Cp_dedup_seule__rho": 0.08359049682489061,
+  "Cp_dedup_seule__p_nominal": 0.2995191216107966,
+  "Cp_dedup_seule__p_matched": 0.35643217839108043,
+  "Cp_dedup_seule__p_uniform": 0.3729813509324534,
+  "Cp_dedup_seule__null_matched_mean": -0.012097648061696801,
+  "Cp_dedup_seule__null_matched_sd": 0.19442580507884144,
+  "Cp_dedup_seule__null_uniform_mean": 0.003592637471007907,
+  "_n_random": 20000
+}

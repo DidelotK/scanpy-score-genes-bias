@@ -1,0 +1,15 @@
+{
+  "tissue": "Small Intestine - Terminal Ileum",
+  "slug": "small_intestine_terminal_ileum",
+  "n_samples": 187,
+  "n_genes": 35987,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.052317260348534636,
+  "Cp_dedup_seule__p_nominal": 0.47701116253034925,
+  "Cp_dedup_seule__p_matched": 0.2832358382080896,
+  "Cp_dedup_seule__p_uniform": 0.3407829608519574,
+  "Cp_dedup_seule__null_matched_mean": -0.01582636762113164,
+  "Cp_dedup_seule__null_matched_sd": 0.11285088591703227,
+  "Cp_dedup_seule__null_uniform_mean": -0.0007154729384158951,
+  "_n_random": 20000
+}

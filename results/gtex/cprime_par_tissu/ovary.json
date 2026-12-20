@@ -1,0 +1,15 @@
+{
+  "tissue": "Ovary",
+  "slug": "ovary",
+  "n_samples": 180,
+  "n_genes": 35193,
+  "n_senmayo_present": 119,
+  "Cp_dedup_seule__rho": -0.20590883965119253,
+  "Cp_dedup_seule__p_nominal": 0.005552667099912182,
+  "Cp_dedup_seule__p_matched": 0.8661566921653917,
+  "Cp_dedup_seule__p_uniform": 0.8693565321733914,
+  "Cp_dedup_seule__null_matched_mean": 0.009454821453245476,
+  "Cp_dedup_seule__null_matched_sd": 0.18250509599555778,
+  "Cp_dedup_seule__null_uniform_mean": 0.004429543288005928,
+  "_n_random": 20000
+}

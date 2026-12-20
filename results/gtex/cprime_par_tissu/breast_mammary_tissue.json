@@ -1,0 +1,15 @@
+{
+  "tissue": "Breast - Mammary Tissue",
+  "slug": "breast_mammary_tissue",
+  "n_samples": 459,
+  "n_genes": 35626,
+  "n_senmayo_present": 121,
+  "Cp_dedup_seule__rho": 0.29876908562063154,
+  "Cp_dedup_seule__p_nominal": 6.434845257289644e-11,
+  "Cp_dedup_seule__p_matched": 0.0024998750062496873,
+  "Cp_dedup_seule__p_uniform": 0.001399930003499825,
+  "Cp_dedup_seule__null_matched_mean": -0.003305670493482566,
+  "Cp_dedup_seule__null_matched_sd": 0.11283294932434738,
+  "Cp_dedup_seule__null_uniform_mean": -0.007290190022329261,
+  "_n_random": 20000
+}

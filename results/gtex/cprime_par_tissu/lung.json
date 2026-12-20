@@ -1,0 +1,15 @@
+{
+  "tissue": "Lung",
+  "slug": "lung",
+  "n_samples": 578,
+  "n_genes": 35877,
+  "n_senmayo_present": 123,
+  "Cp_dedup_seule__rho": 0.1230326939287035,
+  "Cp_dedup_seule__p_nominal": 0.003048874972765003,
+  "Cp_dedup_seule__p_matched": 0.2368881555922204,
+  "Cp_dedup_seule__p_uniform": 0.19329033548322583,
+  "Cp_dedup_seule__null_matched_mean": 0.00661256286749812,
+  "Cp_dedup_seule__null_matched_sd": 0.1424832431503288,
+  "Cp_dedup_seule__null_uniform_mean": -0.004098671746501694,
+  "_n_random": 20000
+}

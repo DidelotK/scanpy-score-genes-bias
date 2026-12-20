@@ -121,7 +121,6 @@ def main() -> int:
             "ratio_sd_min": float(ratio.min()),
             "ratio_sd_max": float(ratio.max()),
             "n_tissus_plus_etroit_que_B": int((ratio < 1).sum()),
-            "n_signif_matched_fdr": None,
         },
         "tissues": res,
     }

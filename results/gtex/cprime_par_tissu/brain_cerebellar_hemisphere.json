@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Cerebellar Hemisphere",
+  "slug": "brain_cerebellar_hemisphere",
+  "n_samples": 215,
+  "n_genes": 34957,
+  "n_senmayo_present": 116,
+  "Cp_dedup_seule__rho": 0.05636170625427013,
+  "Cp_dedup_seule__p_nominal": 0.4109283671824966,
+  "Cp_dedup_seule__p_matched": 0.28513574321283935,
+  "Cp_dedup_seule__p_uniform": 0.2991850407479626,
+  "Cp_dedup_seule__null_matched_mean": -0.00508521008729762,
+  "Cp_dedup_seule__null_matched_sd": 0.10436459703696267,
+  "Cp_dedup_seule__null_uniform_mean": -0.0028594287772140247,
+  "_n_random": 20000
+}

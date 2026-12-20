@@ -1,0 +1,15 @@
+{
+  "tissue": "Esophagus - Mucosa",
+  "slug": "esophagus_mucosa",
+  "n_samples": 555,
+  "n_genes": 33993,
+  "n_senmayo_present": 122,
+  "Cp_dedup_seule__rho": 0.1422948455972459,
+  "Cp_dedup_seule__p_nominal": 0.0007743398354090389,
+  "Cp_dedup_seule__p_matched": 0.16099195040247988,
+  "Cp_dedup_seule__p_uniform": 0.19414029298535074,
+  "Cp_dedup_seule__null_matched_mean": -0.023323010194582716,
+  "Cp_dedup_seule__null_matched_sd": 0.15286373993377209,
+  "Cp_dedup_seule__null_uniform_mean": -0.0008051588748368189,
+  "_n_random": 20000
+}

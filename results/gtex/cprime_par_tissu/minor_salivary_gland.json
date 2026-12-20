@@ -1,0 +1,15 @@
+{
+  "tissue": "Minor Salivary Gland",
+  "slug": "minor_salivary_gland",
+  "n_samples": 162,
+  "n_genes": 35823,
+  "n_senmayo_present": 123,
+  "Cp_dedup_seule__rho": 0.09360349132064694,
+  "Cp_dedup_seule__p_nominal": 0.23611413668281797,
+  "Cp_dedup_seule__p_matched": 0.2415379231038448,
+  "Cp_dedup_seule__p_uniform": 0.2605869706514674,
+  "Cp_dedup_seule__null_matched_mean": -0.012780389748750799,
+  "Cp_dedup_seule__null_matched_sd": 0.1520313880506989,
+  "Cp_dedup_seule__null_uniform_mean": -0.0029282206656737436,
+  "_n_random": 20000
+}

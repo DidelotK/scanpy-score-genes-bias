@@ -1,0 +1,15 @@
+{
+  "tissue": "Heart - Left Ventricle",
+  "slug": "heart_left_ventricle",
+  "n_samples": 432,
+  "n_genes": 31724,
+  "n_senmayo_present": 117,
+  "Cp_dedup_seule__rho": 0.2021421773587619,
+  "Cp_dedup_seule__p_nominal": 2.3054254668527057e-05,
+  "Cp_dedup_seule__p_matched": 0.010199490025498725,
+  "Cp_dedup_seule__p_uniform": 0.027648617569121545,
+  "Cp_dedup_seule__null_matched_mean": -0.06303412507544982,
+  "Cp_dedup_seule__null_matched_sd": 0.11497685256613199,
+  "Cp_dedup_seule__null_uniform_mean": -0.005786152545247572,
+  "_n_random": 20000
+}

@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Putamen (basal ganglia)",
+  "slug": "brain_putamen_basal_ganglia",
+  "n_samples": 205,
+  "n_genes": 34022,
+  "n_senmayo_present": 116,
+  "Cp_dedup_seule__rho": 0.1861673770013692,
+  "Cp_dedup_seule__p_nominal": 0.0075262013274306995,
+  "Cp_dedup_seule__p_matched": 0.022348882555872206,
+  "Cp_dedup_seule__p_uniform": 0.022898855057247137,
+  "Cp_dedup_seule__null_matched_mean": -0.01227350078141624,
+  "Cp_dedup_seule__null_matched_sd": 0.09503040734794849,
+  "Cp_dedup_seule__null_uniform_mean": -0.006732393279831201,
+  "_n_random": 20000
+}

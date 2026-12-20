@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Nucleus accumbens (basal ganglia)",
+  "slug": "brain_nucleus_accumbens_basal_ganglia",
+  "n_samples": 246,
+  "n_genes": 35048,
+  "n_senmayo_present": 116,
+  "Cp_dedup_seule__rho": 0.1434154848768028,
+  "Cp_dedup_seule__p_nominal": 0.024476331413552165,
+  "Cp_dedup_seule__p_matched": 0.06279686015699215,
+  "Cp_dedup_seule__p_uniform": 0.07829608519574022,
+  "Cp_dedup_seule__null_matched_mean": -0.021860858877501912,
+  "Cp_dedup_seule__null_matched_sd": 0.10379890049940803,
+  "Cp_dedup_seule__null_uniform_mean": -0.004627430731680068,
+  "_n_random": 20000
+}

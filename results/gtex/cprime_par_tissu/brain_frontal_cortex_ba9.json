@@ -1,0 +1,15 @@
+{
+  "tissue": "Brain - Frontal Cortex (BA9)",
+  "slug": "brain_frontal_cortex_ba9",
+  "n_samples": 209,
+  "n_genes": 34819,
+  "n_senmayo_present": 117,
+  "Cp_dedup_seule__rho": 0.22899330844582833,
+  "Cp_dedup_seule__p_nominal": 0.0008527157804671378,
+  "Cp_dedup_seule__p_matched": 0.03079846007699615,
+  "Cp_dedup_seule__p_uniform": 0.03674816259187041,
+  "Cp_dedup_seule__null_matched_mean": -0.0225928491522931,
+  "Cp_dedup_seule__null_matched_sd": 0.1409805044859158,
+  "Cp_dedup_seule__null_uniform_mean": -0.005874023757428672,
+  "_n_random": 20000
+}

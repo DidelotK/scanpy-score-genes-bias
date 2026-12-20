@@ -1,0 +1,15 @@
+{
+  "tissue": "Uterus",
+  "slug": "uterus",
+  "n_samples": 142,
+  "n_genes": 34788,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": -0.19207895668129718,
+  "Cp_dedup_seule__p_nominal": 0.02202010285924908,
+  "Cp_dedup_seule__p_matched": 0.7302134893255338,
+  "Cp_dedup_seule__p_uniform": 0.7859107044647767,
+  "Cp_dedup_seule__null_matched_mean": -0.028264306665183894,
+  "Cp_dedup_seule__null_matched_sd": 0.23497260736430506,
+  "Cp_dedup_seule__null_uniform_mean": 0.006815895674350256,
+  "_n_random": 20000
+}

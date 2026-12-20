@@ -1,0 +1,15 @@
+{
+  "tissue": "Heart - Atrial Appendage",
+  "slug": "heart_atrial_appendage",
+  "n_samples": 429,
+  "n_genes": 33534,
+  "n_senmayo_present": 120,
+  "Cp_dedup_seule__rho": 0.07420107697811751,
+  "Cp_dedup_seule__p_nominal": 0.12490472969491022,
+  "Cp_dedup_seule__p_matched": 0.24308784560771962,
+  "Cp_dedup_seule__p_uniform": 0.2329383530823459,
+  "Cp_dedup_seule__null_matched_mean": -0.0008437521489314357,
+  "Cp_dedup_seule__null_matched_sd": 0.09865952966395948,
+  "Cp_dedup_seule__null_uniform_mean": -0.002774002251069033,
+  "_n_random": 20000
+}
