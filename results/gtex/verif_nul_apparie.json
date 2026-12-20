@@ -1,0 +1,498 @@
+{
+  "n_tissus": 49,
+  "n_tissus_defaut_actif": 0,
+  "marge_minimale_globale": 1213,
+  "tissu_le_plus_serre": "Whole Blood",
+  "tissus": [
+    {
+      "tissue": "Adipose - Subcutaneous",
+      "slug": "adipose_subcutaneous",
+      "n_genes": 34562,
+      "n_signature": 122,
+      "marge_min_24bins": 1443,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1386,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Adipose - Visceral (Omentum)",
+      "slug": "adipose_visceral_omentum",
+      "n_genes": 34591,
+      "n_signature": 122,
+      "marge_min_24bins": 1440,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1381,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Adrenal Gland",
+      "slug": "adrenal_gland",
+      "n_genes": 33702,
+      "n_signature": 121,
+      "marge_min_24bins": 1431,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1370,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Artery - Aorta",
+      "slug": "artery_aorta",
+      "n_genes": 33721,
+      "n_signature": 122,
+      "marge_min_24bins": 1416,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1357,
+      "classes_occupees_25bins": 20
+    },
+    {
+      "tissue": "Artery - Coronary",
+      "slug": "artery_coronary",
+      "n_genes": 34412,
+      "n_signature": 122,
+      "marge_min_24bins": 1442,
+      "classes_occupees_24bins": 20,
+      "marge_min_25bins": 1379,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Artery - Tibial",
+      "slug": "artery_tibial",
+      "n_genes": 33006,
+      "n_signature": 120,
+      "marge_min_24bins": 1389,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1329,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Amygdala",
+      "slug": "brain_amygdala",
+      "n_genes": 33855,
+      "n_signature": 119,
+      "marge_min_24bins": 1446,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1381,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Anterior cingulate cortex (BA24)",
+      "slug": "brain_anterior_cingulate_cortex_ba24",
+      "n_genes": 34560,
+      "n_signature": 119,
+      "marge_min_24bins": 1475,
+      "classes_occupees_24bins": 22,
+      "marge_min_25bins": 1418,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Brain - Caudate (basal ganglia)",
+      "slug": "brain_caudate_basal_ganglia",
+      "n_genes": 34944,
+      "n_signature": 116,
+      "marge_min_24bins": 1493,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1432,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Cerebellar Hemisphere",
+      "slug": "brain_cerebellar_hemisphere",
+      "n_genes": 34957,
+      "n_signature": 116,
+      "marge_min_24bins": 1494,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1435,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Cerebellum",
+      "slug": "brain_cerebellum",
+      "n_genes": 35316,
+      "n_signature": 116,
+      "marge_min_24bins": 1513,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1444,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Cortex",
+      "slug": "brain_cortex",
+      "n_genes": 35331,
+      "n_signature": 117,
+      "marge_min_24bins": 1516,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1450,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Frontal Cortex (BA9)",
+      "slug": "brain_frontal_cortex_ba9",
+      "n_genes": 34819,
+      "n_signature": 117,
+      "marge_min_24bins": 1488,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1419,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Hippocampus",
+      "slug": "brain_hippocampus",
+      "n_genes": 34494,
+      "n_signature": 119,
+      "marge_min_24bins": 1471,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1413,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Hypothalamus",
+      "slug": "brain_hypothalamus",
+      "n_genes": 35229,
+      "n_signature": 120,
+      "marge_min_24bins": 1502,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1442,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Brain - Nucleus accumbens (basal ganglia)",
+      "slug": "brain_nucleus_accumbens_basal_ganglia",
+      "n_genes": 35048,
+      "n_signature": 116,
+      "marge_min_24bins": 1501,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1438,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Putamen (basal ganglia)",
+      "slug": "brain_putamen_basal_ganglia",
+      "n_genes": 34022,
+      "n_signature": 116,
+      "marge_min_24bins": 1455,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1385,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Brain - Spinal cord (cervical c-1)",
+      "slug": "brain_spinal_cord_cervical_c_1",
+      "n_genes": 33967,
+      "n_signature": 117,
+      "marge_min_24bins": 1446,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1387,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Brain - Substantia nigra",
+      "slug": "brain_substantia_nigra",
+      "n_genes": 33620,
+      "n_signature": 117,
+      "marge_min_24bins": 1429,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1370,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Breast - Mammary Tissue",
+      "slug": "breast_mammary_tissue",
+      "n_genes": 35626,
+      "n_signature": 121,
+      "marge_min_24bins": 1499,
+      "classes_occupees_24bins": 20,
+      "marge_min_25bins": 1434,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Cells - Cultured fibroblasts",
+      "slug": "cells_cultured_fibroblasts",
+      "n_genes": 31952,
+      "n_signature": 120,
+      "marge_min_24bins": 1343,
+      "classes_occupees_24bins": 22,
+      "marge_min_25bins": 1285,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Cells - EBV-transformed lymphocytes",
+      "slug": "cells_ebv_transformed_lymphocytes",
+      "n_genes": 33591,
+      "n_signature": 121,
+      "marge_min_24bins": 1434,
+      "classes_occupees_24bins": 22,
+      "marge_min_25bins": 1368,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Colon - Sigmoid",
+      "slug": "colon_sigmoid",
+      "n_genes": 34100,
+      "n_signature": 121,
+      "marge_min_24bins": 1431,
+      "classes_occupees_24bins": 22,
+      "marge_min_25bins": 1374,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Colon - Transverse",
+      "slug": "colon_transverse",
+      "n_genes": 35202,
+      "n_signature": 123,
+      "marge_min_24bins": 1483,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1424,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Esophagus - Gastroesophageal Junction",
+      "slug": "esophagus_gastroesophageal_junction",
+      "n_genes": 33829,
+      "n_signature": 119,
+      "marge_min_24bins": 1422,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1354,
+      "classes_occupees_25bins": 20
+    },
+    {
+      "tissue": "Esophagus - Mucosa",
+      "slug": "esophagus_mucosa",
+      "n_genes": 33993,
+      "n_signature": 122,
+      "marge_min_24bins": 1436,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1374,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Esophagus - Muscularis",
+      "slug": "esophagus_muscularis",
+      "n_genes": 33550,
+      "n_signature": 119,
+      "marge_min_24bins": 1409,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1355,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Heart - Atrial Appendage",
+      "slug": "heart_atrial_appendage",
+      "n_genes": 33534,
+      "n_signature": 120,
+      "marge_min_24bins": 1416,
+      "classes_occupees_24bins": 20,
+      "marge_min_25bins": 1357,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Heart - Left Ventricle",
+      "slug": "heart_left_ventricle",
+      "n_genes": 31724,
+      "n_signature": 117,
+      "marge_min_24bins": 1349,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1289,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Kidney - Cortex",
+      "slug": "kidney_cortex",
+      "n_genes": 34980,
+      "n_signature": 122,
+      "marge_min_24bins": 1481,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1409,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Liver",
+      "slug": "liver",
+      "n_genes": 32232,
+      "n_signature": 120,
+      "marge_min_24bins": 1365,
+      "classes_occupees_24bins": 20,
+      "marge_min_25bins": 1307,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Lung",
+      "slug": "lung",
+      "n_genes": 35877,
+      "n_signature": 123,
+      "marge_min_24bins": 1502,
+      "classes_occupees_24bins": 18,
+      "marge_min_25bins": 1437,
+      "classes_occupees_25bins": 19
+    },
+    {
+      "tissue": "Minor Salivary Gland",
+      "slug": "minor_salivary_gland",
+      "n_genes": 35823,
+      "n_signature": 123,
+      "marge_min_24bins": 1510,
+      "classes_occupees_24bins": 18,
+      "marge_min_25bins": 1451,
+      "classes_occupees_25bins": 19
+    },
+    {
+      "tissue": "Muscle - Skeletal",
+      "slug": "muscle_skeletal",
+      "n_genes": 31420,
+      "n_signature": 117,
+      "marge_min_24bins": 1344,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1289,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Nerve - Tibial",
+      "slug": "nerve_tibial",
+      "n_genes": 35737,
+      "n_signature": 122,
+      "marge_min_24bins": 1502,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1441,
+      "classes_occupees_25bins": 24
+    },
+    {
+      "tissue": "Ovary",
+      "slug": "ovary",
+      "n_genes": 35193,
+      "n_signature": 119,
+      "marge_min_24bins": 1488,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1424,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Pancreas",
+      "slug": "pancreas",
+      "n_genes": 32921,
+      "n_signature": 120,
+      "marge_min_24bins": 1401,
+      "classes_occupees_24bins": 22,
+      "marge_min_25bins": 1336,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Pituitary",
+      "slug": "pituitary",
+      "n_genes": 36759,
+      "n_signature": 121,
+      "marge_min_24bins": 1568,
+      "classes_occupees_24bins": 20,
+      "marge_min_25bins": 1496,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Prostate",
+      "slug": "prostate",
+      "n_genes": 36135,
+      "n_signature": 123,
+      "marge_min_24bins": 1529,
+      "classes_occupees_24bins": 20,
+      "marge_min_25bins": 1458,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Skin - Not Sun Exposed (Suprapubic)",
+      "slug": "skin_not_sun_exposed_suprapubic",
+      "n_genes": 35549,
+      "n_signature": 123,
+      "marge_min_24bins": 1500,
+      "classes_occupees_24bins": 20,
+      "marge_min_25bins": 1443,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Skin - Sun Exposed (Lower leg)",
+      "slug": "skin_sun_exposed_lower_leg",
+      "n_genes": 35493,
+      "n_signature": 122,
+      "marge_min_24bins": 1501,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1441,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Small Intestine - Terminal Ileum",
+      "slug": "small_intestine_terminal_ileum",
+      "n_genes": 35987,
+      "n_signature": 122,
+      "marge_min_24bins": 1514,
+      "classes_occupees_24bins": 19,
+      "marge_min_25bins": 1457,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Spleen",
+      "slug": "spleen",
+      "n_genes": 35107,
+      "n_signature": 122,
+      "marge_min_24bins": 1476,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1413,
+      "classes_occupees_25bins": 21
+    },
+    {
+      "tissue": "Stomach",
+      "slug": "stomach",
+      "n_genes": 34013,
+      "n_signature": 122,
+      "marge_min_24bins": 1438,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1379,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Testis",
+      "slug": "testis",
+      "n_genes": 44935,
+      "n_signature": 124,
+      "marge_min_24bins": 1926,
+      "classes_occupees_24bins": 22,
+      "marge_min_25bins": 1846,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Thyroid",
+      "slug": "thyroid",
+      "n_genes": 35668,
+      "n_signature": 123,
+      "marge_min_24bins": 1505,
+      "classes_occupees_24bins": 23,
+      "marge_min_25bins": 1444,
+      "classes_occupees_25bins": 23
+    },
+    {
+      "tissue": "Uterus",
+      "slug": "uterus",
+      "n_genes": 34788,
+      "n_signature": 120,
+      "marge_min_24bins": 1457,
+      "classes_occupees_24bins": 21,
+      "marge_min_25bins": 1393,
+      "classes_occupees_25bins": 22
+    },
+    {
+      "tissue": "Vagina",
+      "slug": "vagina",
+      "n_genes": 35348,
+      "n_signature": 121,
+      "marge_min_24bins": 1489,
+      "classes_occupees_24bins": 19,
+      "marge_min_25bins": 1424,
+      "classes_occupees_25bins": 20
+    },
+    {
+      "tissue": "Whole Blood",
+      "slug": "whole_blood",
+      "n_genes": 30090,
+      "n_signature": 120,
+      "marge_min_24bins": 1268,
+      "classes_occupees_24bins": 22,
+      "marge_min_25bins": 1213,
+      "classes_occupees_25bins": 23
+    }
+  ]
+}

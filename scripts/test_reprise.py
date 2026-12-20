@@ -327,6 +327,93 @@ def epreuve_3() -> None:
     check("un sous-ensemble coherent est evalue sans erreur", verdict, detail)
 
 
+def epreuve_4() -> None:
+    """Une signature qui epuise une classe doit echouer en la nommant.
+
+    Cette epreuve utilise une matrice CONSTRUITE pour epuiser un pool. Les
+    donnees GTEx ne le permettent pas -- elle prouve donc que la garde
+    fonctionne, et non que le pipeline etait sain sur GTEx. Ce second point se
+    mesure a part, par scripts/verifie_nul_apparie.py.
+    """
+    print("\n4. Classe d'abondance epuisee par la signature")
+    import permnull
+
+    bins = np.repeat([0, 1, 2, 3], 10)          # 4 classes de 10 genes
+    sig = np.arange(12)                          # la classe 0 est prise entiere
+    rng = lambda: np.random.default_rng(0)       # noqa: E731
+
+    # --- preuve du defaut : le code d'avant, lu dans git ---
+    import re
+    import subprocess
+    try:
+        old = subprocess.run(
+            ["git", "show", "f06b28e:scripts/permnull.py"],
+            capture_output=True, text=True, encoding="utf-8", timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        old = ""
+    check("[fidelite] le code d'avant contient bien la troncature silencieuse",
+          "take = int(min(k, pool.size))" in old
+          and "if pool.size == 0:" in old,
+          "`min(k, pool.size)` et le `continue` sur pool vide")
+
+    # Reimplementation verbatim du comportement d'avant.
+    def avant():
+        b, c = np.unique(bins[sig], return_counts=True)
+        ss = set(sig.tolist())
+        blocks = []
+        for bb, kk in zip(b, c):
+            pool = np.array([i for i in np.flatnonzero(bins == bb) if i not in ss])
+            if pool.size == 0:
+                continue
+            take = int(min(kk, pool.size))
+            order = np.argsort(rng().random((5, pool.size)), axis=1)[:, :take]
+            blocks.append(pool[order])
+        return np.concatenate(blocks, axis=1)
+
+    taille_avant = avant().shape[1]
+    check("[defaut] l'ancien code produit un nul plus petit, sans rien dire",
+          taille_avant < sig.size,
+          f"{taille_avant} genes pour une signature de {sig.size}")
+
+    # --- la correction echoue-t-elle, et nomme-t-elle le coupable ? ---
+    try:
+        permnull.sample_matched_indices(bins, sig, 5, rng(), contexte="amygdale")
+        leve, msg = False, "aucune exception"
+    except ValueError as exc:
+        leve, msg = True, str(exc)
+    check("la correction echoue bruyamment", leve, msg[:84])
+    check("le message nomme le tissu", leve and "amygdale" in msg)
+    check("le message nomme la classe et les tailles",
+          leve and "classe 0" in msg and "10" in msg and "0" in msg)
+
+    # --- et elle ne doit pas gener un cas normal ---
+    bins_ok = np.repeat(np.arange(4), 100)
+    sig_ok = np.array([0, 1, 100, 101, 200, 300])
+    try:
+        idx = permnull.sample_matched_indices(bins_ok, sig_ok, 5, rng())
+        ok, detail = idx.shape[1] == sig_ok.size, f"{idx.shape[1]} genes"
+    except Exception as exc:                                   # noqa: BLE001
+        ok, detail = False, f"{type(exc).__name__}: {exc}"
+    check("un cas normal passe et garde la taille de la signature", ok, detail)
+
+
+def epreuve_4bis() -> None:
+    """Le defaut 5 s'est-il declenche sur les vraies matrices GTEx ?"""
+    print("\n4bis. Mesure sur GTEx (decide du sort des rapports 02 et 03)")
+    import json as _json
+    f = _Path("results/gtex/verif_nul_apparie.json")
+    if not f.exists():
+        print("        (saute : lancer scripts/verifie_nul_apparie.py)")
+        return
+    d = _json.loads(f.read_text())
+    check("aucun tissu GTEx ne declenche le defaut",
+          d["n_tissus_defaut_actif"] == 0,
+          f"{d['n_tissus_defaut_actif']}/{d['n_tissus']} tissus")
+    check("la marge la plus serree reste largement positive",
+          d["marge_minimale_globale"] > 0,
+          f"{d['marge_minimale_globale']:+d} genes ({d['tissu_le_plus_serre']})")
+
+
 def main() -> int:
     print("Epreuves du chemin de reprise")
     print("=" * 70)
@@ -334,6 +421,8 @@ def main() -> int:
     epreuve_1bis()
     epreuve_2()
     epreuve_3()
+    epreuve_4()
+    epreuve_4bis()
     print("=" * 70)
     bad = [l for l, p, _ in results if not p]
     print(f"{len(results) - len(bad)}/{len(results)} epreuves passees")

@@ -36,6 +36,7 @@ def zscore_matrix(expr_values: np.ndarray) -> np.ndarray:
 
 def sample_matched_indices(
     bin_ids: np.ndarray, sig_pos: np.ndarray, n_sets: int, rng: np.random.Generator,
+    contexte: str = "",
 ) -> np.ndarray:
     """Indices des R listes aleatoires appariees sur l'abondance.
 
@@ -45,15 +46,33 @@ def sample_matched_indices(
     bins, counts = np.unique(bin_ids[sig_pos], return_counts=True)
     sig_set = set(sig_pos.tolist())
     blocks = []
+    # Une classe d'abondance dont le pool est epuise faisait disparaitre le
+    # bloc entier, et `min(k, pool.size)` le faisait retrecir : les listes du
+    # nul comptaient alors MOINS de genes que la signature, en silence, tandis
+    # que le nul uniforme en renvoyait toujours exactement k. Les deux nuls
+    # n'etaient plus comparables, ce dont depend toute l'analyse 02.
+    manquants = []
     for b, k in zip(bins, counts):
         pool = np.array([i for i in np.flatnonzero(bin_ids == b) if i not in sig_set])
-        if pool.size == 0:
+        if pool.size < k:
+            manquants.append((int(b), int(k), int(pool.size)))
             continue
         take = int(min(k, pool.size))
         # Tirage sans remise a l'interieur de chaque classe, independamment par
         # liste : argsort d'uniformes, vectorise sur les R listes.
         order = np.argsort(rng.random((n_sets, pool.size)), axis=1)[:, :take]
         blocks.append(pool[order])
+    if manquants:
+        ou = f"{contexte} : " if contexte else ""
+        detail = "; ".join(
+            f"classe {b} demande {k} genes, le pool n'en offre que {p}"
+            for b, k, p in manquants)
+        raise ValueError(
+            f"{ou}nul apparie impossible, {len(manquants)} classe(s) "
+            f"d'abondance epuisee(s) -- {detail}. Les listes du nul seraient "
+            f"plus petites que la signature ({len(sig_pos)} genes), donc non "
+            "comparables au nul uniforme. Signature trop grande ou trop "
+            "concentree pour ce jeu de donnees.")
     if not blocks:
         raise ValueError("aucune classe d'abondance exploitable")
     return np.concatenate(blocks, axis=1)
@@ -100,6 +119,17 @@ def sample_bin_controls(
         take = int(min(ctrl_size, pool.size))
         order = np.argsort(rng.random((n_sets, pool.size)), axis=1)[:, :take]
         blocks.append(pool[order])
+    if manquants:
+        ou = f"{contexte} : " if contexte else ""
+        detail = "; ".join(
+            f"classe {b} demande {k} genes, le pool n'en offre que {p}"
+            for b, k, p in manquants)
+        raise ValueError(
+            f"{ou}nul apparie impossible, {len(manquants)} classe(s) "
+            f"d'abondance epuisee(s) -- {detail}. Les listes du nul seraient "
+            f"plus petites que la signature ({len(sig_pos)} genes), donc non "
+            "comparables au nul uniforme. Signature trop grande ou trop "
+            "concentree pour ce jeu de donnees.")
     if not blocks:
         raise ValueError("aucune classe d'abondance occupee")
     return np.concatenate(blocks, axis=1)
