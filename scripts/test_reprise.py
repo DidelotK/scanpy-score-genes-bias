@@ -39,6 +39,81 @@ def check(label: str, passed: bool, detail: str = "") -> None:
 
 
 # --------------------------------------------------------------------------
+# Le chemin de reprise D'AVANT, reconstruit depuis git et epingle a son source.
+#
+# Prouver qu'un defaut existait ne prouve pas qu'une epreuve l'attraperait. On
+# applique donc les ASSERTIONS des epreuves au code d'avant : elles doivent y
+# echouer. Si elles passaient des deux cotes, elles ne discrimineraient rien et
+# ne protegeraient pas d'une reintroduction.
+# --------------------------------------------------------------------------
+COMMIT_AVANT = "4519c8a"
+
+
+def source_du_chemin_avant():
+    """Le code de reprise tel qu'il etait, lu dans git. None si indisponible."""
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["git", "show", f"{COMMIT_AVANT}:scripts/analyze_gtex_variants.py"],
+            capture_output=True, text=True, encoding="utf-8", timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if out.returncode != 0:
+        return None
+    import re
+    m = re.search(r"ck = CKPT.*?continue", out.stdout, re.S)
+    return m.group(0) if m else None
+
+
+def reprise_avant(path, n_random):
+    """Reimplementation VERBATIM du chemin d'avant.
+
+    Epinglee : `verifie_fidelite()` compare ligne a ligne avec le source lu
+    dans git, pour qu'on ne puisse pas caricaturer l'ancien code afin de le
+    faire echouer.
+    """
+    if path.exists():
+        saved = json.loads(path.read_text())          # pas de garde
+        if saved.get("_n_random") == n_random:        # seule condition
+            return {k: v for k, v in saved.items() if not k.startswith("_")}
+    return None
+
+
+def verifie_fidelite() -> None:
+    src = source_du_chemin_avant()
+    if src is None:
+        check("[fidelite] source d'avant lu dans git", False,
+              f"indisponible (commit {COMMIT_AVANT})")
+        return
+    attendu = ['saved = json.loads(ck.read_text())',
+               'saved.get("_n_random") == args.n_random',
+               'if not k.startswith("_")']
+    manquant = [a for a in attendu if a not in src]
+    check("[fidelite] la reimplementation correspond au source d'avant",
+          not manquant,
+          f"introuvables : {manquant}" if manquant
+          else f"trois marqueurs retrouves dans {COMMIT_AVANT}")
+
+
+def discrimine(label, assertion, detail_ok="") -> None:
+    """`assertion(reprise)` doit ECHOUER sur l'ancien chemin, PASSER sur le neuf."""
+    from analyze_gtex_variants import checkpoint_load
+
+    def tente(fn):
+        try:
+            return bool(assertion(fn))
+        except Exception:                                      # noqa: BLE001
+            return False
+
+    vieux = tente(lambda p, fp, n: reprise_avant(p, n))
+    neuf = tente(lambda p, fp, n: checkpoint_load(p, fp))
+    check(f"[discrimine] {label}", (not vieux) and neuf,
+          f"ancien={'passe' if vieux else 'echoue'}, "
+          f"neuf={'passe' if neuf else 'echoue'}"
+          + (f" — {detail_ok}" if detail_ok else ""))
+
+
+# --------------------------------------------------------------------------
 # Defaut 1 : le point de reprise n'identifie pas la signature ni la config.
 # --------------------------------------------------------------------------
 def epreuve_1() -> None:
@@ -78,6 +153,16 @@ def epreuve_1() -> None:
               got is None,
               "reprise refusee" if got is None
               else f"REPRIS A TORT : rho={got.get('rho')}")
+
+        # --- l'epreuve discrimine-t-elle ? ---
+        etranger = tmp / "etranger.json"
+        etranger.write_text(json.dumps({"rho": 0.42, "_n_random": 100,
+                                        "_fingerprint": fp_a}))
+        discrimine(
+            "le fichier d'une autre signature n'est pas repris",
+            lambda reprise: reprise(etranger, fp_b, 100) is None,
+            "l'ancien l'accepte : _n_random concorde, l'empreinte lui est "
+            "invisible")
 
         # La meme signature, elle, doit reprendre.
         got_same = checkpoint_load(ck, fp_a)
@@ -174,6 +259,25 @@ def epreuve_2() -> None:
         tmp2.write_text('{"rho": 0.9, "incomple')      # mort avant le replace
         check("un .part abandonne ne corrompt pas le fichier valide",
               (checkpoint_load(ck, fp) or {}).get("n_samples") == 42)
+
+        # --- l'epreuve discrimine-t-elle ? ---
+        # On applique l'ASSERTION de cette epreuve au chemin d'avant : elle
+        # doit y echouer, sinon elle ne protegerait pas d'une reintroduction.
+        verifie_fidelite()
+
+        tronque = tmp / "tronque.json"
+        checkpoint_write(tronque, {"rho": 0.3}, fp)
+        txt = tronque.read_text()
+        tronque.write_text(txt[: len(txt) // 2])
+        discrimine(
+            "un fichier tronque est traite comme absent",
+            lambda reprise: reprise(tronque, fp, 10) is None,
+            "l'ancien leve JSONDecodeError au lieu de renvoyer None")
+
+        vide = tmp / "vide.json"
+        vide.write_text("")
+        discrimine("un fichier vide est traite comme absent",
+                   lambda reprise: reprise(vide, fp, 10) is None)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
