@@ -97,10 +97,42 @@ def epreuve_1() -> None:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def epreuve_1bis() -> None:
+    """Les points de reprise reellement ecrits par l'ancien code sont-ils
+    rejetes ? Teste sur les 49 fichiers de C', ecrits avant la correction.
+
+    Cette epreuve se saute si les fichiers ne sont plus la : elle porte sur un
+    artefact d'execution, pas sur le depot.
+    """
+    print("\n1bis. Points de reprise reels, ecrits par l'ancien code")
+    import json as _json
+
+    from analyze_gtex_cprime import CFG
+    from analyze_gtex_variants import checkpoint_fingerprint, checkpoint_load
+    from common import DATA
+
+    d = _Path("results/gtex/cprime_par_tissu")
+    files = sorted(d.glob("*.json")) if d.exists() else []
+    if not files:
+        print("        (saute : aucun fichier de l'ancien format sur disque)")
+        return
+    sig = _json.loads(
+        (DATA / "senmayo" / "senmayo_genes.json").read_text())["genes"]
+    fp = checkpoint_fingerprint(sig, 20000, variants=CFG)
+    sans_empreinte = sum(
+        1 for f in files if "_fingerprint" not in _json.loads(f.read_text()))
+    repris = sum(1 for f in files if checkpoint_load(f, fp) is not None)
+    check("les fichiers de l'ancien format n'ont pas d'empreinte",
+          sans_empreinte == len(files), f"{sans_empreinte}/{len(files)}")
+    check("aucun n'est repris par la nouvelle garde", repris == 0,
+          f"{repris}/{len(files)} repris")
+
+
 def main() -> int:
     print("Epreuves du chemin de reprise")
     print("=" * 70)
     epreuve_1()
+    epreuve_1bis()
     print("=" * 70)
     bad = [l for l, p, _ in results if not p]
     print(f"{len(results) - len(bad)}/{len(results)} epreuves passees")
