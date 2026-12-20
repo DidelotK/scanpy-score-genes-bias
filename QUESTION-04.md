@@ -270,3 +270,129 @@ appartient à Kévin seul.**
   que par absence d'effet.
 - Transformer un « non établi » en « nul ». Le dépôt l'a fait deux fois et a dû
   se corriger deux fois.
+
+---
+
+# Amendement 1 — les seuils, fixés le 2026-12-20 au soir
+
+**Position dans l'ordre imposé par la section 5.** Les étapes 1 à 3 sont faites et
+commitées : la distribution de `W` en `76653cc`, celle de `Δ` en `434f43a`. Aucune
+signature publiée autre que SenMayo n'a été téléchargée ni scorée à la date de cet
+amendement — `git log` le montre, et c'est la vérification à faire si l'on doute.
+Cet amendement est l'étape 4. L'étape 5 ne commence qu'après son commit.
+
+## A1.1 Ce que la calibration a mesuré
+
+51 listes, 1 000 réplicats nuls par liste et par tissu, 49 tissus, graine 0,
+112,7 minutes. Les chiffres cités ici sortent de `results/gtex/calib_artefact04.json`
+et de `results/gtex/calib_structure04.json`.
+
+- `Δ` médiane par grappe anatomique (le chiffre à citer, section 7) va de **0,0037
+  à 0,1031** sur les 50 listes aléatoires ; par tissu, de 0,0089 à 0,1096. Les deux
+  agrégations diffèrent jusqu'à 0,0398 sur une même liste, ce qui justifie à
+  posteriori d'avoir fixé d'avance lequel des deux se cite.
+- **`Δ` est strictement positif pour les 50 listes**, au minimum à 2,46 erreurs
+  types de Monte-Carlo (erreur type médiane 0,0026, maximale 0,0037). La
+  pondération de scanpy décale le nul apparié davantage que la pondération
+  corrigée pour *toutes* les structures testées, pas seulement pour SenMayo.
+- `Δ` croît d'abord avec la taille : Spearman `k` ~ `Δ` = 0,77 (p = 8·10⁻¹¹).
+  À taille contrôlée — résidus de `Δ` et de `W` après régression sur `log k` —
+  Spearman `W` ~ `Δ` = **0,656** (p = 2,3·10⁻⁷) par grappe, 0,651 par tissu.
+  La corrélation brute, tailles confondues, n'est que de 0,34 : sans contrôle de
+  la taille, `W` seul prédit mal.
+- Écart-type de `Δ` **à taille fixée** : 0,0124 / 0,0246 / 0,0188 / 0,0167 /
+  0,0163 pour k = 30 / 60 / 124 / 250 / 500, par grappe.
+- `W` des listes uniformes : médiane 0,2095 à 0,2262 selon la taille, bande
+  5–95 % d'environ 0,19–0,24. Le vivier à structure forcée porte la plage
+  effective à 0,150–0,543.
+- Aucune liste écartée. Une liste (k = 250) n'a pas de nul apparié dans 2 tissus
+  sur 49 ; sous la règle déclarée avant le calcul (écartement au-delà de 4 tissus
+  sur 49), elle est conservée et le défaut est compté.
+- **Repère non aveugle, jamais test** : SenMayo, `W` = 0,2767, `Δ` = 0,0327 par
+  grappe et 0,0532 par tissu, aucun tissu sans nul apparié.
+
+## A1.2 Une concession qu'il faut écrire avant les seuils : H1 est déjà consommée
+
+La section 5 demandait de caractériser la distribution de `Δ` sur des listes
+aléatoires avant de fixer les seuils. Or H1 **est** la corrélation entre `W` et `Δ`
+sur des listes aléatoires. En faisant la calibration, j'ai donc exécuté le test de
+H1 avant d'avoir le droit d'en fixer le seuil. Ce n'est pas rattrapable : fixer
+maintenant un seuil de 0,40 en sachant que la mesure vaut 0,656 serait exactement
+le premier élément de la section 10.
+
+Ce qui est décidé ici, en conséquence :
+
+1. **Le résultat de H1 est rapporté comme mesuré, pas comme un verdict contre un
+   seuil.** Le rapport écrira la corrélation partielle, son p de permutation et sa
+   dépendance au contrôle de la taille, en disant que le seuil n'a pas précédé la
+   mesure et que H1 n'a donc pas la valeur probante des autres hypothèses.
+2. **Une réplication sur un tirage indépendant est obligatoire** : même protocole,
+   même grille de tailles, **graine 1**, 50 listes nouvelles, avant le rapport. Le
+   seuil pour cette réplication est fixé ici et vaut pour elle seule :
+   **corrélation partielle de Spearman ≥ 0,40 avec p de permutation < 0,01**.
+   Elle ne teste que la reproductibilité du tirage, pas l'hypothèse — et le
+   rapport le dira ainsi, sans la présenter comme une confirmation indépendante.
+3. Si la réplication passe sous 0,40, **les deux chiffres sont rapportés**, et la
+   conclusion devient que la relation n'est pas stable d'un tirage à l'autre.
+
+## A1.3 Les seuils
+
+Fixés maintenant, avant toute signature. Trois issues partout : **atteinte**,
+**rejetée**, **indéterminée** — jamais deux.
+
+**H1 (réplication seule).** Corrélation partielle de Spearman entre `W` et `Δ`,
+résidus après régression sur `log k`, sur le tirage de graine 1.
+Atteinte si ρ ≥ 0,40 et p de permutation < 0,01 ; rejetée si ρ < 0,20 ou p ≥ 0,05 ;
+indéterminée entre les deux. 10 000 permutations, graine 1.
+
+**H2 — marge d'équivalence.** Pour chaque signature, **au moins 30 listes
+aléatoires appariées** sont tirées à sa taille `k` (± 10 %) et dans une bande de
+`W` de ± 0,02 autour du sien, graine 2. Soient `m` et `s` la médiane et
+l'écart-type de leurs `Δ` par grappe.
+Atteinte si `Δ` de la signature est dans la bande 5–95 % des appariées **et**
+`|Δ − m| ≤ 1,5 s` ; rejetée si hors de la bande **et** `|Δ − m| > 1,5 s` ;
+indéterminée sinon.
+La marge est auto-échelonnée sur la dispersion des listes appariées plutôt que
+fixée en valeur absolue, parce que l'écart-type intra-taille varie du simple au
+double entre k = 30 et k = 60. Elle est **large** : l'atteindre est une preuve
+faible, et le rapport l'écrira — la seule référence disponible est la dispersion
+des listes aléatoires elles-mêmes.
+Si moins de 30 listes appariées sont tirables pour une signature (bande de `W`
+trop extrême), H2 est **indéterminée** pour elle, et le nombre de listes
+réellement obtenues est publié. Le garde-fou échoue, il ne complète pas.
+
+**H3 — quantile.** `W` d'une signature est dans la queue haute si elle dépasse le
+**95ᵉ centile** de `W` des listes aléatoires de même taille, interpolé entre les
+tailles de la grille. Pour la collection de signatures : atteinte si une majorité
+stricte les dépasse, avec test binomial contre l'attente de 5 % sous le hasard,
+p < 0,01 ; rejetée si la proportion n'excède pas 5 % ; indéterminée sinon. Le
+compte brut est publié dans tous les cas. SenMayo est hors du décompte.
+
+**H4 — tolérance, et son contrôle de puissance.** `D_B = 0` pour toutes les
+listes, publiées comme aléatoires. Atteinte si `D_B = 0` partout ; rejetée si une
+seule liste a `D_B ≥ 1` ; pas d'état intermédiaire — la tolérance est zéro.
+**Mais** : `D_A` est publié pour les mêmes listes comme contrôle positif. Si
+`D_A ≤ 2` en médiane sur les listes, le dispositif n'a pas montré qu'il savait
+détecter une discordance, et H4 est déclarée **indéterminée par manque de
+puissance**, quoi que vaille `D_B`. C'est l'avant-dernier point de la section 10,
+rendu opérationnel.
+
+## A1.4 Deux faits de la calibration qui iront dans le rapport comme limites
+
+**Le vivier n'est plus « au hasard » au sens du brief.** Les listes tirées
+uniformément couvrent une plage de `W` de 0,19 à 0,23 seulement. Tester une
+relation entre `W` et `Δ` sur cette plage n'aurait rien testé, et une absence de
+corrélation y aurait été ininterprétable. La moitié du vivier est donc tirée avec
+une structure forcée — échantillonnage autour d'une classe d'abondance centrale,
+largeur variable — ce qui porte la plage à 0,150–0,543 et englobe SenMayo. Le
+contenu reste aléatoire et sans rapport avec l'âge ; la structure, elle, est
+choisie. Le rapport dira que la corrélation est mesurée sur une plage de `W`
+construite, pas rencontrée, et que l'extrapolation hors de 0,15–0,54 n'est pas
+couverte.
+
+**Le nul apparié n'existe pas toujours.** Pour certaines listes, une classe
+d'abondance ne contient que le gène de la liste : aucun contrôle apparié n'est
+disponible et la garde du défaut 5 interrompt le tissu. C'est la première fois
+qu'elle se déclenche hors test, et elle fait ce qu'on lui demande — échouer, au
+lieu de rétrécir le nul en silence. C'est une limite du dispositif de nul apparié
+lui-même, pas un incident de calcul, et elle sera énoncée comme telle.
