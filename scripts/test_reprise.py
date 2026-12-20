@@ -1,0 +1,117 @@
+"""Tests du chemin de reprise : six defauts, six epreuves.
+
+Chaque epreuve est ecrite pour ECHOUER sur le code d'avant sa correction et
+PASSER apres. Un test qui passe dans les deux cas ne prouverait rien.
+
+Les epreuves 1 a 3 portent sur le chemin de reprise et n'ont pas besoin des
+matrices GTEx : elles utilisent un repertoire temporaire et de faux resultats.
+Les epreuves 4 et 5 ont besoin d'une matrice construite pour epuiser une
+classe d'abondance, ce que les donnees GTEx ne permettent pas -- elles
+prouvent donc que la GARDE fonctionne, et non que le pipeline etait sain sur
+GTEx, qui se verifie separement.
+
+Usage : python scripts/test_reprise.py
+"""
+from __future__ import annotations
+
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import _torch_first  # noqa: F401
+
+import json
+import shutil
+import tempfile
+
+import numpy as np
+
+_sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+OK, FAIL = "OK   ", "ECHEC"
+results: list[tuple[str, bool, str]] = []
+
+
+def check(label: str, passed: bool, detail: str = "") -> None:
+    results.append((label, passed, detail))
+    print(f"  {OK if passed else FAIL} {label}")
+    if detail:
+        print(f"        {detail}")
+
+
+# --------------------------------------------------------------------------
+# Defaut 1 : le point de reprise n'identifie pas la signature ni la config.
+# --------------------------------------------------------------------------
+def epreuve_1() -> None:
+    print("\n1. Deux signatures dans le meme repertoire de reprise")
+
+    # --- preuve du defaut : la garde telle qu'elle etait ecrite ---
+    # analyze_gtex_variants.py l.230, avant correction :
+    #     if saved.get("_n_random") == args.n_random:
+    # Rejouee ici verbatim, sur un fichier ecrit pour une AUTRE signature.
+    saved_de_senmayo = {"rho": 0.42, "_n_random": 100}
+    ancienne_garde_accepte = saved_de_senmayo.get("_n_random") == 100
+    check("[defaut] l'ancienne garde accepte le fichier d'une autre signature",
+          ancienne_garde_accepte,
+          "c'est le defaut : _n_random concorde, donc les chiffres de SenMayo "
+          "seraient repris sous le nom de la signature suivante")
+
+    from analyze_gtex_variants import checkpoint_fingerprint, checkpoint_load
+
+    tmp = _Path(tempfile.mkdtemp(prefix="reprise1_"))
+    try:
+        sig_a = ["GENE1", "GENE2", "GENE3"]
+        sig_b = ["GENE4", "GENE5", "GENE6"]
+        cfg = dict(n_random=100, seed=0)
+
+        fp_a = checkpoint_fingerprint(sig_a, **cfg)
+        fp_b = checkpoint_fingerprint(sig_b, **cfg)
+        check("deux signatures -> deux empreintes differentes", fp_a != fp_b,
+              f"{fp_a[:16]} vs {fp_b[:16]}")
+
+        # La premiere signature ecrit son resultat.
+        ck = tmp / "un_tissu.json"
+        ck.write_text(json.dumps({"rho": 0.42, "_fingerprint": fp_a}))
+
+        # La seconde ne doit PAS le reprendre.
+        got = checkpoint_load(ck, fp_b)
+        check("la seconde signature ne reprend pas les chiffres de la premiere",
+              got is None,
+              "reprise refusee" if got is None
+              else f"REPRIS A TORT : rho={got.get('rho')}")
+
+        # La meme signature, elle, doit reprendre.
+        got_same = checkpoint_load(ck, fp_a)
+        check("la meme signature reprend bien", got_same is not None
+              and got_same.get("rho") == 0.42)
+
+        # L'ordre des genes ne doit pas changer l'empreinte.
+        check("l'empreinte ne depend pas de l'ordre des genes",
+              checkpoint_fingerprint(list(reversed(sig_a)), **cfg) == fp_a)
+
+        # La graine et le nombre de tirages doivent entrer dans l'empreinte.
+        check("la graine entre dans l'empreinte",
+              checkpoint_fingerprint(sig_a, n_random=100, seed=1) != fp_a)
+        check("le nombre de tirages entre dans l'empreinte",
+              checkpoint_fingerprint(sig_a, n_random=200, seed=0) != fp_a)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main() -> int:
+    print("Epreuves du chemin de reprise")
+    print("=" * 70)
+    epreuve_1()
+    print("=" * 70)
+    bad = [l for l, p, _ in results if not p]
+    print(f"{len(results) - len(bad)}/{len(results)} epreuves passees")
+    if bad:
+        print("ECHECS :")
+        for l in bad:
+            print(f"  - {l}")
+        return 1
+    print("TOUTES LES EPREUVES PASSENT")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

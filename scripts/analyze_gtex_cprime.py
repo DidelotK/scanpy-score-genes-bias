@@ -26,7 +26,9 @@ import numpy as np
 import pandas as pd
 
 from analyze_gtex import GTEX, OUT
-from analyze_gtex_variants import SEED, run_tissue, tissue_list
+from analyze_gtex_variants import (SEED, checkpoint_fingerprint,
+                                   checkpoint_load, checkpoint_write,
+                                   run_tissue, tissue_list)
 from common import DATA, die
 
 NAME = "Cp_dedup_seule"
@@ -62,6 +64,8 @@ def main() -> int:
         (DATA / "senmayo" / "senmayo_genes.json").read_text())["genes"]
     tissues = tissue_list(samples)
     CKPT.mkdir(parents=True, exist_ok=True)
+    fingerprint = checkpoint_fingerprint(senmayo, args.n_random, variants=CFG)
+    print(f"empreinte des parametres : {fingerprint[:16]}")
     print(f"Variante C' | {len(tissues)} tissus | {args.n_random:,} tirages | "
           f"{args.device} | graine {SEED}\nreprise : {CKPT}\n")
 
@@ -69,16 +73,14 @@ def main() -> int:
     for i, (tissue, slug) in enumerate(tissues, 1):
         t = time.perf_counter()
         ck = CKPT / f"{slug}.json"
-        if ck.exists() and not args.no_resume:
-            saved = json.loads(ck.read_text())
-            if saved.get("_n_random") == args.n_random:
-                res.append({k: v for k, v in saved.items()
-                            if not k.startswith("_")})
-                print(f"[{i:2d}/{len(tissues)}] {tissue:<44} repris", flush=True)
-                continue
+        saved = None if args.no_resume else checkpoint_load(ck, fingerprint)
+        if saved is not None:
+            res.append(saved)
+            print(f"[{i:2d}/{len(tissues)}] {tissue:<44} repris", flush=True)
+            continue
         r = run_tissue(slug, tissue, samples, senmayo, args.n_random,
                        args.device, variants=CFG)
-        ck.write_text(json.dumps({**r, "_n_random": args.n_random}, indent=2))
+        checkpoint_write(ck, r, fingerprint)
         res.append(r)
         dm = r[f"{NAME}__null_matched_mean"] - ref[slug][f"{REF}__null_matched_mean"]
         rr = r[f"{NAME}__null_matched_sd"] / ref[slug][f"{REF}__null_matched_sd"]

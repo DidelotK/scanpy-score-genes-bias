@@ -22,6 +22,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _torch_first  # noqa: F401
 
 import argparse
+import hashlib
 import json
 import time
 
@@ -51,6 +52,63 @@ PRIMARY = "B_pr4373_gene"
 # (les generateurs aleatoires sont crees a l'interieur de run_tissue, a partir
 # de SEED seul), donc l'ordre et la reprise ne changent aucun chiffre.
 CKPT = OUT / "variantes_par_tissu"
+
+
+def checkpoint_fingerprint(signature, n_random, seed=SEED, variants=None,
+                           filter_rule="legacy", device=None):
+    """Empreinte de TOUT ce qui determine les chiffres d'un tissu.
+
+    La version precedente ne gardait que `n_random`. C'etait le mauvais
+    invariant : il garantissait le determinisme -- deux executions des memes
+    parametres donnent les memes chiffres -- et non l'IDENTITE -- ce fichier
+    a-t-il ete produit par les memes parametres ? Une seconde signature passee
+    dans le meme repertoire y retrouvait les 49 fichiers de la premiere, voyait
+    `n_random` concorder, et reprenait ses chiffres sous un nouveau nom.
+
+    La liste de genes entre ici triee, pour qu'un simple reordonnancement ne
+    force pas un recalcul de trois heures. Le device en est volontairement
+    EXCLU : numpy et CUDA coincident a 0,000e+00 (test_concordance.py), donc
+    changer de backend ne doit pas invalider un point de reprise.
+    """
+    payload = {
+        "signature": sorted(signature),
+        "n_random": int(n_random),
+        "seed": int(seed),
+        "variants": {k: dict(sorted(v.items()))
+                     for k, v in sorted((variants or VARIANTS).items())},
+        "filter_rule": filter_rule,
+    }
+    blob = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def checkpoint_write(path, row, fingerprint):
+    """Ecriture atomique : un fichier .part puis un renommage.
+
+    `Path.write_text` ouvre en mode "w", donc tronque avant d'ecrire : un
+    processus tue pendant l'ecriture laissait un JSON incomplet, et la reprise
+    echouait sur le tissu precis qu'elle devait sauver. Meme motif que
+    common.download.
+    """
+    tmp = path.with_suffix(path.suffix + ".part")
+    tmp.write_text(json.dumps({**row, "_fingerprint": fingerprint}, indent=2))
+    tmp.replace(path)
+
+
+def checkpoint_load(path, fingerprint):
+    """Le resultat sauvegarde, ou None s'il est absent, illisible ou etranger.
+
+    Un fichier tronque est traite comme absent : on recalcule, on n'echoue pas.
+    """
+    if not path.exists():
+        return None
+    try:
+        saved = json.loads(path.read_text())
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError):
+        return None
+    if not isinstance(saved, dict) or saved.get("_fingerprint") != fingerprint:
+        return None
+    return {k: v for k, v in saved.items() if not k.startswith("_")}
 
 
 def tissue_list(samples):
@@ -218,6 +276,8 @@ def main() -> None:
         tissues = tissues[: args.limit]
 
     CKPT.mkdir(parents=True, exist_ok=True)
+    fingerprint = checkpoint_fingerprint(senmayo, args.n_random)
+    print(f"empreinte des parametres : {fingerprint[:16]}")
     print(f"GTEx v8 | {len(tissues)} tissus | {len(VARIANTS)} variantes | "
           f"{args.n_random:,} listes par nul | {args.device} | graine {SEED}")
     print(f"reprise : {CKPT}\n")
@@ -225,16 +285,14 @@ def main() -> None:
     for i, (tissue, slug) in enumerate(tissues, 1):
         t = time.perf_counter()
         ck = CKPT / f"{slug}.json"
-        if ck.exists() and not args.no_resume:
-            saved = json.loads(ck.read_text())
-            if saved.get("_n_random") == args.n_random:
-                res.append({k: v for k, v in saved.items()
-                            if not k.startswith("_")})
-                print(f"[{i:2d}/{len(tissues)}] {tissue:<44} repris du disque",
-                      flush=True)
-                continue
+        saved = None if args.no_resume else checkpoint_load(ck, fingerprint)
+        if saved is not None:
+            res.append(saved)
+            print(f"[{i:2d}/{len(tissues)}] {tissue:<44} repris du disque",
+                  flush=True)
+            continue
         r = run_tissue(slug, tissue, samples, senmayo, args.n_random, args.device)
-        ck.write_text(json.dumps({**r, "_n_random": args.n_random}, indent=2))
+        checkpoint_write(ck, r, fingerprint)
         res.append(r)
         print(f"[{i:2d}/{len(tissues)}] {tissue:<44} n={r['n_samples']:>3}  "
               f"A p={r['A_scanpy_bin__p_matched']:.4f} nul={r['A_scanpy_bin__null_matched_mean']:+.3f} | "
