@@ -34,9 +34,22 @@ RHO_ATTEINTE, P_ATTEINTE = 0.40, 0.01
 RHO_REJET, P_REJET = 0.20, 0.05
 N_PERM = 10_000
 CHAMP = "delta_median_par_grappe"      # le chiffre a citer (section 7)
+CHAMP_W = "W_median_par_grappe"        # idem pour W -- voir la note ci-dessous
+
+# W AU BON NIVEAU D'AGREGATION. Ce script correlait le W **par tissu** avec le
+# Delta **par grappe**, et son JSON annoncait pourtant « par grappe ». La
+# section 7 du pre-enregistrement dit que le chiffre a citer est celui par
+# grappe, et H2 comme H3 s'y conformaient deja. Le W par grappe des listes de la
+# calibration n'etait nulle part -- la ligne persistee retire `genes` -- et il
+# est desormais produit par `w_par_grappe_calib04.py`, qui regenere les listes
+# depuis la graine et echoue si leur W par tissu ne reproduit pas celui des
+# fichiers commites. Les deux niveaux sont publies ; c'est la grappe qui decide,
+# comme la section 7 l'exigeait avant tout resultat.
+FICHIER_W = "w_par_grappe_calib04.json"
 
 
-def partielle(w: np.ndarray, d: np.ndarray, k: np.ndarray) -> float:
+def partielle(w: np.ndarray, d: np.ndarray,
+              k: np.ndarray) -> tuple[float, np.ndarray, np.ndarray]:
     """Spearman entre W et Delta, residus apres regression sur log k.
 
     Sans ce controle la correlation brute melange deux effets : Delta croit
@@ -46,6 +59,19 @@ def partielle(w: np.ndarray, d: np.ndarray, k: np.ndarray) -> float:
     rw = w - np.polyval(np.polyfit(lk, w, 1), lk)
     rd = d - np.polyval(np.polyfit(lk, d, 1), lk)
     return float(stats.spearmanr(rw, rd).statistic), rw, rd
+
+
+def w_par_grappe(graine: int) -> dict:
+    """{id de liste: W median par grappe}, produit par w_par_grappe_calib04.py."""
+    f = OUT / FICHIER_W
+    if not f.exists():
+        die(f"{FICHIER_W} absent : lancer scripts/w_par_grappe_calib04.py. "
+            f"Sans lui, H1 correlerait deux niveaux d'agregation differents, "
+            f"ce qui est precisement le defaut corrige ici.")
+    bloc = json.loads(f.read_text(encoding="utf-8"))["tirages"].get(str(graine))
+    if bloc is None:
+        die(f"{FICHIER_W} ne couvre pas la graine {graine}")
+    return {x["id"]: x for x in bloc["listes"]}
 
 
 def un_tirage(fichier: _Path, graine_perm: int) -> dict:
@@ -60,15 +86,31 @@ def un_tirage(fichier: _Path, graine_perm: int) -> dict:
     if len(retenues) < 20:
         die(f"{len(retenues)} listes retenues : trop peu pour une correlation")
 
+    wg = w_par_grappe(d["graine"])
+    manquantes = [x["id"] for x in retenues if x["id"] not in wg]
+    if manquantes:
+        die(f"{len(manquantes)} liste(s) sans W par grappe ({manquantes[:3]}) : "
+            f"relancer w_par_grappe_calib04.py plutot que de retomber sur le W "
+            f"par tissu en silence")
+
     k = np.array([x["k"] for x in retenues], float)
-    w = np.array([x["W"] for x in retenues])
+    w = np.array([wg[x["id"]][CHAMP_W] for x in retenues])
+    w_tissu = np.array([x["W"] for x in retenues])
     delta = np.array([x[CHAMP] for x in retenues])
 
     rho, rw, rd = partielle(w, delta, k)
     rng = np.random.default_rng(graine_perm)
     nul = np.array([stats.spearmanr(rng.permutation(rw), rd).statistic
                     for _ in range(N_PERM)])
-    p = float((np.abs(nul) >= abs(rho)).mean())
+    # Convention (compte + 1) / (n + 1), celle du reste du depot
+    # (analyze_gtex.py, score_signatures04.py). Sans le +1, ce script publiait
+    # `p_permutation: 0.0`, une valeur qu'aucun tirage de permutation ne peut
+    # produire : le plancher est 1/(N+1).
+    p = float((np.sum(np.abs(nul) >= abs(rho)) + 1) / (N_PERM + 1))
+    p_unilateral = float((np.sum(nul >= rho) + 1) / (N_PERM + 1))
+    # Le p bilateral decide : c'est celui qui etait implemente avant qu'un
+    # resultat soit juge, et c'est le plus conservateur des deux.
+    rho_tissu = partielle(w_tissu, delta, k)[0]
 
     # Les listes ecartees le sont parce que le nul apparie n'existe pas dans
     # plus de 4 tissus sur 49 -- et ce sont les listes les PLUS concentrees.
@@ -85,11 +127,17 @@ def un_tirage(fichier: _Path, graine_perm: int) -> dict:
         "k_min": int(k.min()), "k_max": int(k.max()),
         "delta_min": float(delta.min()), "delta_max": float(delta.max()),
         "delta_tous_positifs": bool((delta > 0).all()),
+        "niveau_d_agregation": "W et Delta tous deux par grappe anatomique",
         "rho_partiel": rho,
+        "rho_partiel_W_par_tissu": rho_tissu,
+        "ecart_entre_les_deux_niveaux_de_W": abs(rho - rho_tissu),
         "rho_brut_tailles_confondues":
             float(stats.spearmanr(w, delta).statistic),
         "rho_taille_contre_delta": float(stats.spearmanr(k, delta).statistic),
         "p_permutation": p,
+        "p_permutation_unilateral": p_unilateral,
+        "convention_p": "(compte + 1) / (N + 1), plancher 1/(N+1) = "
+                        f"{1 / (N_PERM + 1):.5f} ; le bilateral decide",
         "n_permutations": N_PERM,
         "graine_permutation": graine_perm,
     }
@@ -118,8 +166,10 @@ def main() -> int:
             "rejetee": f"rho < {RHO_REJET} ou p >= {P_REJET}",
             "fixes_le": "2026-12-20, avant que ce calcul existe",
         },
-        "definition": ("Spearman entre W et Delta par grappe anatomique, "
-                       "residus apres regression sur log k, p par permutation"),
+        "definition": ("Spearman entre W par grappe et Delta par grappe, "
+                       "residus apres regression sur log k, p par permutation ; "
+                       "les deux quantites sont au MEME niveau d'agregation, ce "
+                       "qui n'etait pas le cas avant la correction du 21/12"),
         "graine_0_mesure_non_un_verdict": {
             **mesure,
             "statut": "MESURE, pas verdict : la calibration a execute le test "
@@ -143,6 +193,7 @@ def main() -> int:
     for cle in ("graine_0_mesure_non_un_verdict", "graine_1_replication"):
         b = sortie[cle]
         print(f"{cle:<34} rho_partiel {b['rho_partiel']:+.4f}  "
+              f"(W par tissu : {b['rho_partiel_W_par_tissu']:+.4f})  "
               f"p {b['p_permutation']:.5f}  "
               f"brut {b['rho_brut_tailles_confondues']:+.3f}  "
               f"n={b['n_listes_retenues']} ecartees={b['n_listes_ecartees']}")

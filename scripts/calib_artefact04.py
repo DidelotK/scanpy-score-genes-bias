@@ -131,40 +131,17 @@ def decalages_d_une_liste(tissus: dict, slugs: list[str], genes: list[str],
     return out, impossibles
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--device", default="cuda")
-    ap.add_argument("--n-null", type=int, default=N_NULL)
-    ap.add_argument("--graine", type=int, default=SEED,
-                    help="graine du tirage des listes ET du nul ; "
-                         "la graine 1 est la replication imposee par l'amendement 1")
-    args = ap.parse_args()
-    suffixe = "" if args.graine == SEED else f"_g{args.graine}"
-    ckpt = OUT / f"calib04_par_liste{suffixe}"
-    fichier_sortie = OUT / f"calib_artefact04{suffixe}.json"
-    t0 = time.perf_counter()
+def listes_a_calculer(commun, bins_mat, slugs, pos_commun, graine: int) -> list:
+    """Les listes a scorer : vivier, stratification sur W, puis SenMayo.
 
-    samples = pd.read_csv(GTEX / "samples.csv")
-    slugs = sorted(samples["tissue_slug"].unique())
-    noms = {s: samples[samples["tissue_slug"] == s]["tissue"].iloc[0] for s in slugs}
-    if len(slugs) != 49:
-        die(f"{len(slugs)} tissus au lieu de 49 : le perimetre de l'analyse 02 a change")
-
-    emp = empreinte(args.n_null, TAILLES, N_PAR_TAILLE, args.graine)
-    ckpt.mkdir(parents=True, exist_ok=True)
-    tissus = charge_tissus(samples, slugs)
-
-    commun = sorted(set.intersection(*(set(t["pos"]) for t in tissus.values())))
-    pos_commun = {g: i for i, g in enumerate(commun)}
-    bins_mat = np.stack([
-        np.array([tissus[s]["bins"][tissus[s]["pos"][g]] for g in commun])
-        for s in slugs])
-    grappes = np.array([grappe(noms[s]) for s in slugs])
-    cles_grappes = sorted(set(grappes))
-    print(f"\nunivers commun : {len(commun)} genes")
-
-    # --- choix des listes : vivier, W, puis strates sur W ---------------
-    rng = np.random.default_rng(args.graine)
+    EXTRAITE DE `main` SANS CHANGEMENT DE COMPORTEMENT, pour qu'un autre script
+    puisse regenerer exactement les memes listes sans rescorer -- le W par
+    grappe des listes deja calculees n'etait nulle part, parce que la ligne
+    persistee retire `genes`. La preuve que l'extraction est fidele est dans
+    `w_par_grappe_calib04.py`, qui echoue si le W par tissu regenere ne
+    reproduit pas celui des fichiers commites, liste par liste.
+    """
+    rng = np.random.default_rng(graine)
     a_faire = []
 
     def vivier_biaise(k: int, n: int) -> np.ndarray:
@@ -218,6 +195,43 @@ def main() -> int:
                              for i in range(len(slugs))]))
     a_faire.append({"id": "senmayo_non_aveugle", "k": len(sen), "W": w_sen,
                     "genes": sen, "non_aveugle": True})
+    return a_faire
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--n-null", type=int, default=N_NULL)
+    ap.add_argument("--graine", type=int, default=SEED,
+                    help="graine du tirage des listes ET du nul ; "
+                         "la graine 1 est la replication imposee par l'amendement 1")
+    args = ap.parse_args()
+    suffixe = "" if args.graine == SEED else f"_g{args.graine}"
+    ckpt = OUT / f"calib04_par_liste{suffixe}"
+    fichier_sortie = OUT / f"calib_artefact04{suffixe}.json"
+    t0 = time.perf_counter()
+
+    samples = pd.read_csv(GTEX / "samples.csv")
+    slugs = sorted(samples["tissue_slug"].unique())
+    noms = {s: samples[samples["tissue_slug"] == s]["tissue"].iloc[0] for s in slugs}
+    if len(slugs) != 49:
+        die(f"{len(slugs)} tissus au lieu de 49 : le perimetre de l'analyse 02 a change")
+
+    emp = empreinte(args.n_null, TAILLES, N_PAR_TAILLE, args.graine)
+    ckpt.mkdir(parents=True, exist_ok=True)
+    tissus = charge_tissus(samples, slugs)
+
+    commun = sorted(set.intersection(*(set(t["pos"]) for t in tissus.values())))
+    pos_commun = {g: i for i, g in enumerate(commun)}
+    bins_mat = np.stack([
+        np.array([tissus[s]["bins"][tissus[s]["pos"][g]] for g in commun])
+        for s in slugs])
+    grappes = np.array([grappe(noms[s]) for s in slugs])
+    cles_grappes = sorted(set(grappes))
+    print(f"\nunivers commun : {len(commun)} genes")
+
+    # --- choix des listes : vivier, W, puis strates sur W ---------------
+    a_faire = listes_a_calculer(commun, bins_mat, slugs, pos_commun, args.graine)
     print(f"{len(a_faire)} listes a calculer, W de "
           f"{min(d['W'] for d in a_faire):.4f} a {max(d['W'] for d in a_faire):.4f}\n")
 

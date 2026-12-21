@@ -1,0 +1,941 @@
+{
+  "nature": "W aux deux niveaux d'agregation ; aucun score, aucun age, aucun seuil. Les listes sont regenerees depuis la graine, pas relues : leur composition n'est pas persistee.",
+  "garde": "echoue si le W par tissu regenere ne reproduit pas celui des fichiers commites, liste par liste",
+  "tolerance_de_reproduction": 1e-12,
+  "tirages": {
+    "0": {
+      "fichier_confronte": "calib_artefact04.json",
+      "empreinte_du_tirage": "6582c3b58687a19c",
+      "n_listes": 51,
+      "pire_ecart_de_reproduction": 0.0,
+      "listes": [
+        {
+          "id": "k30_s0",
+          "k": 30,
+          "W_median_par_tissu": 0.2,
+          "W_median_par_grappe": 0.20392156862745098,
+          "W_commite": 0.2,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s1",
+          "k": 30,
+          "W_median_par_tissu": 0.203921568627451,
+          "W_median_par_grappe": 0.19298245614035087,
+          "W_commite": 0.203921568627451,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s2",
+          "k": 30,
+          "W_median_par_tissu": 0.20512820512820512,
+          "W_median_par_grappe": 0.20512820512820512,
+          "W_commite": 0.20512820512820512,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s3",
+          "k": 30,
+          "W_median_par_tissu": 0.212280701754386,
+          "W_median_par_grappe": 0.206140350877193,
+          "W_commite": 0.212280701754386,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s4",
+          "k": 30,
+          "W_median_par_tissu": 0.21904761904761905,
+          "W_median_par_grappe": 0.2142857142857143,
+          "W_commite": 0.21904761904761905,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s5",
+          "k": 30,
+          "W_median_par_tissu": 0.22564102564102567,
+          "W_median_par_grappe": 0.2153846153846154,
+          "W_commite": 0.22564102564102567,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s6",
+          "k": 30,
+          "W_median_par_tissu": 0.23333333333333336,
+          "W_median_par_grappe": 0.2333333333333333,
+          "W_commite": 0.23333333333333336,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s7",
+          "k": 30,
+          "W_median_par_tissu": 0.2523809523809524,
+          "W_median_par_grappe": 0.25606060606060604,
+          "W_commite": 0.2523809523809524,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s8",
+          "k": 30,
+          "W_median_par_tissu": 0.2777777777777778,
+          "W_median_par_grappe": 0.2777777777777778,
+          "W_commite": 0.2777777777777778,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s9",
+          "k": 30,
+          "W_median_par_tissu": 0.4,
+          "W_median_par_grappe": 0.4,
+          "W_commite": 0.4,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s0",
+          "k": 60,
+          "W_median_par_tissu": 0.20833333333333334,
+          "W_median_par_grappe": 0.2095238095238095,
+          "W_commite": 0.20833333333333334,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s1",
+          "k": 60,
+          "W_median_par_tissu": 0.21904761904761905,
+          "W_median_par_grappe": 0.21666666666666667,
+          "W_commite": 0.21904761904761905,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s2",
+          "k": 60,
+          "W_median_par_tissu": 0.22424242424242424,
+          "W_median_par_grappe": 0.2285714285714286,
+          "W_commite": 0.22424242424242424,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s3",
+          "k": 60,
+          "W_median_par_tissu": 0.22941176470588237,
+          "W_median_par_grappe": 0.23851674641148324,
+          "W_commite": 0.22941176470588237,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s4",
+          "k": 60,
+          "W_median_par_tissu": 0.23421052631578948,
+          "W_median_par_grappe": 0.23809523809523808,
+          "W_commite": 0.23421052631578948,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s5",
+          "k": 60,
+          "W_median_par_tissu": 0.24298245614035088,
+          "W_median_par_grappe": 0.25,
+          "W_commite": 0.24298245614035088,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s6",
+          "k": 60,
+          "W_median_par_tissu": 0.25757575757575757,
+          "W_median_par_grappe": 0.2571428571428571,
+          "W_commite": 0.25757575757575757,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s7",
+          "k": 60,
+          "W_median_par_tissu": 0.28421052631578947,
+          "W_median_par_grappe": 0.28809523809523807,
+          "W_commite": 0.28421052631578947,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s8",
+          "k": 60,
+          "W_median_par_tissu": 0.319047619047619,
+          "W_median_par_grappe": 0.3055555555555556,
+          "W_commite": 0.319047619047619,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s9",
+          "k": 60,
+          "W_median_par_tissu": 0.4083333333333333,
+          "W_median_par_grappe": 0.430952380952381,
+          "W_commite": 0.4083333333333333,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s0",
+          "k": 124,
+          "W_median_par_tissu": 0.1868279569892473,
+          "W_median_par_grappe": 0.1879382889200561,
+          "W_commite": 0.1868279569892473,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s1",
+          "k": 124,
+          "W_median_par_tissu": 0.20231416549789624,
+          "W_median_par_grappe": 0.20049725870202728,
+          "W_commite": 0.20231416549789624,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s2",
+          "k": 124,
+          "W_median_par_tissu": 0.2096774193548387,
+          "W_median_par_grappe": 0.21908602150537632,
+          "W_commite": 0.2096774193548387,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s3",
+          "k": 124,
+          "W_median_par_tissu": 0.21774193548387094,
+          "W_median_par_grappe": 0.21077712609970672,
+          "W_commite": 0.21774193548387094,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s4",
+          "k": 124,
+          "W_median_par_tissu": 0.22826086956521738,
+          "W_median_par_grappe": 0.2394810659186536,
+          "W_commite": 0.22826086956521738,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s5",
+          "k": 124,
+          "W_median_par_tissu": 0.2507012622720898,
+          "W_median_par_grappe": 0.25806451612903225,
+          "W_commite": 0.2507012622720898,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s6",
+          "k": 124,
+          "W_median_par_tissu": 0.29417952314165496,
+          "W_median_par_grappe": 0.29500768049155146,
+          "W_commite": 0.29417952314165496,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s7",
+          "k": 124,
+          "W_median_par_tissu": 0.34274193548387094,
+          "W_median_par_grappe": 0.3704301075268817,
+          "W_commite": 0.34274193548387094,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s8",
+          "k": 124,
+          "W_median_par_tissu": 0.3809297912713473,
+          "W_median_par_grappe": 0.4005376344086022,
+          "W_commite": 0.3809297912713473,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s9",
+          "k": 124,
+          "W_median_par_tissu": 0.482258064516129,
+          "W_median_par_grappe": 0.4811827956989247,
+          "W_commite": 0.482258064516129,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s0",
+          "k": 250,
+          "W_median_par_tissu": 0.15999999999999998,
+          "W_median_par_grappe": 0.16666666666666666,
+          "W_commite": 0.15999999999999998,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s1",
+          "k": 250,
+          "W_median_par_tissu": 0.18633333333333335,
+          "W_median_par_grappe": 0.18866666666666665,
+          "W_commite": 0.18633333333333335,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s2",
+          "k": 250,
+          "W_median_par_tissu": 0.19433333333333336,
+          "W_median_par_grappe": 0.19833333333333333,
+          "W_commite": 0.19433333333333336,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s3",
+          "k": 250,
+          "W_median_par_tissu": 0.20278260869565218,
+          "W_median_par_grappe": 0.2,
+          "W_commite": 0.20278260869565218,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s4",
+          "k": 250,
+          "W_median_par_tissu": 0.21266666666666667,
+          "W_median_par_grappe": 0.22716666666666666,
+          "W_commite": 0.21266666666666667,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s5",
+          "k": 250,
+          "W_median_par_tissu": 0.24566666666666664,
+          "W_median_par_grappe": 0.24278260869565219,
+          "W_commite": 0.24566666666666664,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s6",
+          "k": 250,
+          "W_median_par_tissu": 0.30869565217391304,
+          "W_median_par_grappe": 0.311047619047619,
+          "W_commite": 0.30869565217391304,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s7",
+          "k": 250,
+          "W_median_par_tissu": 0.37269565217391304,
+          "W_median_par_grappe": 0.3979999999999999,
+          "W_commite": 0.37269565217391304,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s8",
+          "k": 250,
+          "W_median_par_tissu": 0.42199999999999993,
+          "W_median_par_grappe": 0.4270588235294117,
+          "W_commite": 0.42199999999999993,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s9",
+          "k": 250,
+          "W_median_par_tissu": 0.5426666666666666,
+          "W_median_par_grappe": 0.5403076923076923,
+          "W_commite": 0.5426666666666666,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s0",
+          "k": 500,
+          "W_median_par_tissu": 0.14999999999999997,
+          "W_median_par_grappe": 0.16066666666666668,
+          "W_commite": 0.14999999999999997,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s1",
+          "k": 500,
+          "W_median_par_tissu": 0.171,
+          "W_median_par_grappe": 0.17700000000000002,
+          "W_commite": 0.171,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s2",
+          "k": 500,
+          "W_median_par_tissu": 0.1786666666666667,
+          "W_median_par_grappe": 0.18233333333333332,
+          "W_commite": 0.1786666666666667,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s3",
+          "k": 500,
+          "W_median_par_tissu": 0.18566666666666665,
+          "W_median_par_grappe": 0.18666666666666665,
+          "W_commite": 0.18566666666666665,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s4",
+          "k": 500,
+          "W_median_par_tissu": 0.19466666666666668,
+          "W_median_par_grappe": 0.20633333333333334,
+          "W_commite": 0.19466666666666668,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s5",
+          "k": 500,
+          "W_median_par_tissu": 0.22533333333333333,
+          "W_median_par_grappe": 0.23533333333333334,
+          "W_commite": 0.22533333333333333,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s6",
+          "k": 500,
+          "W_median_par_tissu": 0.3074285714285714,
+          "W_median_par_grappe": 0.32299999999999995,
+          "W_commite": 0.3074285714285714,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s7",
+          "k": 500,
+          "W_median_par_tissu": 0.3989473684210526,
+          "W_median_par_grappe": 0.392,
+          "W_commite": 0.3989473684210526,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s8",
+          "k": 500,
+          "W_median_par_tissu": 0.4552727272727273,
+          "W_median_par_grappe": 0.465,
+          "W_commite": 0.4552727272727273,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s9",
+          "k": 500,
+          "W_median_par_tissu": 0.534,
+          "W_median_par_grappe": 0.5343636363636364,
+          "W_commite": 0.534,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "senmayo_non_aveugle",
+          "k": 111,
+          "W_median_par_tissu": 0.27670527670527667,
+          "W_median_par_grappe": 0.28378378378378377,
+          "W_commite": 0.27670527670527667,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": true
+        }
+      ]
+    },
+    "1": {
+      "fichier_confronte": "calib_artefact04_g1.json",
+      "empreinte_du_tirage": "aab6a6096414da3e",
+      "n_listes": 51,
+      "pire_ecart_de_reproduction": 0.0,
+      "listes": [
+        {
+          "id": "k30_s0",
+          "k": 30,
+          "W_median_par_tissu": 0.20000000000000004,
+          "W_median_par_grappe": 0.20000000000000004,
+          "W_commite": 0.20000000000000004,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s1",
+          "k": 30,
+          "W_median_par_tissu": 0.203921568627451,
+          "W_median_par_grappe": 0.2,
+          "W_commite": 0.203921568627451,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s2",
+          "k": 30,
+          "W_median_par_tissu": 0.2041666666666667,
+          "W_median_par_grappe": 0.20416666666666666,
+          "W_commite": 0.2041666666666667,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s3",
+          "k": 30,
+          "W_median_par_tissu": 0.20952380952380956,
+          "W_median_par_grappe": 0.20416666666666666,
+          "W_commite": 0.20952380952380956,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s4",
+          "k": 30,
+          "W_median_par_tissu": 0.2238095238095238,
+          "W_median_par_grappe": 0.23589743589743595,
+          "W_commite": 0.2238095238095238,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s5",
+          "k": 30,
+          "W_median_par_tissu": 0.23157894736842105,
+          "W_median_par_grappe": 0.23157894736842105,
+          "W_commite": 0.23157894736842105,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s6",
+          "k": 30,
+          "W_median_par_tissu": 0.2363636363636364,
+          "W_median_par_grappe": 0.24761904761904763,
+          "W_commite": 0.2363636363636364,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s7",
+          "k": 30,
+          "W_median_par_tissu": 0.2545454545454545,
+          "W_median_par_grappe": 0.23589743589743595,
+          "W_commite": 0.2545454545454545,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s8",
+          "k": 30,
+          "W_median_par_tissu": 0.2777777777777778,
+          "W_median_par_grappe": 0.28205128205128205,
+          "W_commite": 0.2777777777777778,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k30_s9",
+          "k": 30,
+          "W_median_par_tissu": 0.36666666666666664,
+          "W_median_par_grappe": 0.38333333333333336,
+          "W_commite": 0.36666666666666664,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s0",
+          "k": 60,
+          "W_median_par_tissu": 0.20507246376811594,
+          "W_median_par_grappe": 0.20454545454545456,
+          "W_commite": 0.20507246376811594,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s1",
+          "k": 60,
+          "W_median_par_tissu": 0.21904761904761905,
+          "W_median_par_grappe": 0.22380952380952382,
+          "W_commite": 0.21904761904761905,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s2",
+          "k": 60,
+          "W_median_par_tissu": 0.225,
+          "W_median_par_grappe": 0.22536231884057972,
+          "W_commite": 0.225,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s3",
+          "k": 60,
+          "W_median_par_tissu": 0.23095238095238096,
+          "W_median_par_grappe": 0.22878787878787882,
+          "W_commite": 0.23095238095238096,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s4",
+          "k": 60,
+          "W_median_par_tissu": 0.23787878787878788,
+          "W_median_par_grappe": 0.2394736842105263,
+          "W_commite": 0.23787878787878788,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s5",
+          "k": 60,
+          "W_median_par_tissu": 0.24523809523809526,
+          "W_median_par_grappe": 0.24523809523809526,
+          "W_commite": 0.24523809523809526,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s6",
+          "k": 60,
+          "W_median_par_tissu": 0.2649122807017544,
+          "W_median_par_grappe": 0.27380952380952384,
+          "W_commite": 0.2649122807017544,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s7",
+          "k": 60,
+          "W_median_par_tissu": 0.29583333333333334,
+          "W_median_par_grappe": 0.30000000000000004,
+          "W_commite": 0.29583333333333334,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s8",
+          "k": 60,
+          "W_median_par_tissu": 0.32564102564102565,
+          "W_median_par_grappe": 0.33333333333333337,
+          "W_commite": 0.32564102564102565,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k60_s9",
+          "k": 60,
+          "W_median_par_tissu": 0.45714285714285713,
+          "W_median_par_grappe": 0.4642857142857143,
+          "W_commite": 0.45714285714285713,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s0",
+          "k": 124,
+          "W_median_par_tissu": 0.1906158357771261,
+          "W_median_par_grappe": 0.18841642228739003,
+          "W_commite": 0.1906158357771261,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s1",
+          "k": 124,
+          "W_median_par_tissu": 0.20231416549789621,
+          "W_median_par_grappe": 0.20833333333333331,
+          "W_commite": 0.20231416549789621,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s2",
+          "k": 124,
+          "W_median_par_tissu": 0.20897615708274894,
+          "W_median_par_grappe": 0.21047165200391008,
+          "W_commite": 0.20897615708274894,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s3",
+          "k": 124,
+          "W_median_par_tissu": 0.21669004207573633,
+          "W_median_par_grappe": 0.21669004207573633,
+          "W_commite": 0.21669004207573633,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s4",
+          "k": 124,
+          "W_median_par_tissu": 0.22580645161290322,
+          "W_median_par_grappe": 0.22873900293255134,
+          "W_commite": 0.22580645161290322,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s5",
+          "k": 124,
+          "W_median_par_tissu": 0.2458064516129032,
+          "W_median_par_grappe": 0.25,
+          "W_commite": 0.2458064516129032,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s6",
+          "k": 124,
+          "W_median_par_tissu": 0.28445747800586507,
+          "W_median_par_grappe": 0.28445747800586507,
+          "W_commite": 0.28445747800586507,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s7",
+          "k": 124,
+          "W_median_par_tissu": 0.3338709677419355,
+          "W_median_par_grappe": 0.3353942652329749,
+          "W_commite": 0.3338709677419355,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s8",
+          "k": 124,
+          "W_median_par_tissu": 0.37672811059907835,
+          "W_median_par_grappe": 0.39943074003795065,
+          "W_commite": 0.37672811059907835,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k124_s9",
+          "k": 124,
+          "W_median_par_tissu": 0.46774193548387094,
+          "W_median_par_grappe": 0.48533724340175954,
+          "W_commite": 0.46774193548387094,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s0",
+          "k": 250,
+          "W_median_par_tissu": 0.15933333333333335,
+          "W_median_par_grappe": 0.16330434782608694,
+          "W_commite": 0.15933333333333335,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s1",
+          "k": 250,
+          "W_median_par_tissu": 0.183,
+          "W_median_par_grappe": 0.1766666666666667,
+          "W_commite": 0.183,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s2",
+          "k": 250,
+          "W_median_par_tissu": 0.19266666666666668,
+          "W_median_par_grappe": 0.1953333333333333,
+          "W_commite": 0.19266666666666668,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s3",
+          "k": 250,
+          "W_median_par_tissu": 0.2,
+          "W_median_par_grappe": 0.2033333333333333,
+          "W_commite": 0.2,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s4",
+          "k": 250,
+          "W_median_par_tissu": 0.20866666666666667,
+          "W_median_par_grappe": 0.2097391304347826,
+          "W_commite": 0.20866666666666667,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s5",
+          "k": 250,
+          "W_median_par_tissu": 0.22966666666666669,
+          "W_median_par_grappe": 0.22966666666666669,
+          "W_commite": 0.22966666666666669,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s6",
+          "k": 250,
+          "W_median_par_tissu": 0.29180952380952385,
+          "W_median_par_grappe": 0.2921904761904762,
+          "W_commite": 0.29180952380952385,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s7",
+          "k": 250,
+          "W_median_par_tissu": 0.3754285714285714,
+          "W_median_par_grappe": 0.36742857142857144,
+          "W_commite": 0.3754285714285714,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s8",
+          "k": 250,
+          "W_median_par_tissu": 0.4235555555555556,
+          "W_median_par_grappe": 0.4280294117647059,
+          "W_commite": 0.4235555555555556,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k250_s9",
+          "k": 250,
+          "W_median_par_tissu": 0.5346086956521738,
+          "W_median_par_grappe": 0.5737777777777778,
+          "W_commite": 0.5346086956521738,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s0",
+          "k": 500,
+          "W_median_par_tissu": 0.14833333333333334,
+          "W_median_par_grappe": 0.15,
+          "W_commite": 0.14833333333333334,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s1",
+          "k": 500,
+          "W_median_par_tissu": 0.17233333333333334,
+          "W_median_par_grappe": 0.18466666666666667,
+          "W_commite": 0.17233333333333334,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s2",
+          "k": 500,
+          "W_median_par_tissu": 0.18033333333333335,
+          "W_median_par_grappe": 0.18816666666666668,
+          "W_commite": 0.18033333333333335,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s3",
+          "k": 500,
+          "W_median_par_tissu": 0.18733333333333335,
+          "W_median_par_grappe": 0.19216666666666668,
+          "W_commite": 0.18733333333333335,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s4",
+          "k": 500,
+          "W_median_par_tissu": 0.195,
+          "W_median_par_grappe": 0.198,
+          "W_commite": 0.195,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s5",
+          "k": 500,
+          "W_median_par_tissu": 0.22433333333333333,
+          "W_median_par_grappe": 0.22433333333333333,
+          "W_commite": 0.22433333333333333,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s6",
+          "k": 500,
+          "W_median_par_tissu": 0.3041904761904762,
+          "W_median_par_grappe": 0.31869565217391305,
+          "W_commite": 0.3041904761904762,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s7",
+          "k": 500,
+          "W_median_par_tissu": 0.390695652173913,
+          "W_median_par_grappe": 0.41000000000000003,
+          "W_commite": 0.390695652173913,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s8",
+          "k": 500,
+          "W_median_par_tissu": 0.45311111111111113,
+          "W_median_par_grappe": 0.4616521739130435,
+          "W_commite": 0.45311111111111113,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "k500_s9",
+          "k": 500,
+          "W_median_par_tissu": 0.558,
+          "W_median_par_grappe": 0.558,
+          "W_commite": 0.558,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": false
+        },
+        {
+          "id": "senmayo_non_aveugle",
+          "k": 111,
+          "W_median_par_tissu": 0.27670527670527667,
+          "W_median_par_grappe": 0.28378378378378377,
+          "W_commite": 0.27670527670527667,
+          "ecart_a_la_valeur_commitee": 0.0,
+          "non_aveugle": true
+        }
+      ]
+    }
+  }
+}
