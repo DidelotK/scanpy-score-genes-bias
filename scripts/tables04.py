@@ -9,8 +9,8 @@ fichiers de résultats, met les chiffres en forme, et persiste dans
 sommes, écarts, minima sur une collection, mantisses et exposants des p-values
 écrites en notation scientifique. La prose n'en recalcule aucune.
 
-PHASES INCOMPLÈTES. H2 et H4 sont en cours de calcul à la date de ce script. Leurs
-agrégats (`signatures04_H2.json`, `signatures04_H4.json`) n'existent pas encore.
+PHASES INCOMPLÈTES. Quand H2 ou H4 est encore en cours de calcul, leurs
+agrégats (`signatures04_H2.json`, `signatures04_H4.json`) n'existent pas.
 Les tableaux correspondants sont alors rendus comme **tableaux d'attente** : ils
 disent quel fichier manque et quelles unités sont déjà sur disque, et ils ne
 rendent **aucune** valeur partielle. Rendre les D_A / D_B des trois signatures déjà
@@ -25,7 +25,10 @@ Rejouer :
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+import numpy as np
 
 RACINE = Path(__file__).resolve().parent.parent
 OUT = RACINE / "results" / "gtex"
@@ -353,6 +356,44 @@ else:
           "", f"**{H2['avertissement']}.**",
           "", f"**Les listes appariées ne sont pas « au hasard » au sens du brief** : "
               f"{H2['nature_des_listes_appariees']}"]
+
+    # Obligation C2.2 : la clause de marge est-elle inerte dans la branche de rejet ?
+    # Elle l'est du côté où la bande empirique s'étend au-delà de 1,5 écart-type.
+    vb = []
+    for x in H2["signatures"]:
+        if "q05_appariees" not in x:
+            continue
+        m, sd = x["mediane_appariees"], x["ecart_type_appariees"]
+        vb.append({"nom": x["nom"],
+                   "bord_bas_en_ecarts_types": (m - x["q05_appariees"]) / sd,
+                   "bord_haut_en_ecarts_types": (x["q95_appariees"] - m) / sd,
+                   "seuil_bas_de_rejet": min(x["q05_appariees"],
+                                             m - s2["facteur_sd"] * sd),
+                   "seuil_haut_de_rejet": max(x["q95_appariees"],
+                                              m + s2["facteur_sd"] * sd),
+                   "rang_parmi_les_appariees": int(sum(
+                       d < x["delta_signature"] for d in x["deltas_appariees"])),
+                   "sous_la_mediane": x["delta_signature"] < m})
+    DERIVES["h2_verification_c22"] = vb
+    DERIVES["h2_n_marge_active_en_bas"] = sum(
+        v["bord_bas_en_ecarts_types"] < s2["facteur_sd"] for v in vb)
+    DERIVES["h2_n_marge_active_en_haut"] = sum(
+        v["bord_haut_en_ecarts_types"] < s2["facteur_sd"] for v in vb)
+    DERIVES["h2_n_sous_la_mediane"] = sum(v["sous_la_mediane"] for v in vb)
+    DERIVES["h2_n_jugees"] = len(vb)
+    DERIVES["h2_n_seuil_bas_negatif"] = sum(v["seuil_bas_de_rejet"] <= 0 for v in vb)
+    for lib in ("atteinte", "rejetee", "indeterminee"):
+        DERIVES[f"h2_n_{lib}"] = sum(x["verdict"] == lib for x in H2["signatures"])
+    L += ["", "**Ce que la règle pouvait rejeter — vérification exigée par la "
+              "correction 2 (C2.2), hors verdict.** Un Δ n'est rejeté qu'en dehors "
+              "de l'intervalle des deux dernières colonnes.", "",
+          "| Signature | Bord bas de la bande, en écarts-types | Bord haut, en "
+          "écarts-types | Appariées de Δ inférieur | Rejet au-dessous de | Rejet "
+          "au-dessus de |", "|---|---:|---:|---:|---:|---:|"]
+    L += [f"| {v['nom']} | {n(v['bord_bas_en_ecarts_types'], 2)} "
+          f"| {n(v['bord_haut_en_ecarts_types'], 2)} "
+          f"| {v['rang_parmi_les_appariees']} | {n(v['seuil_bas_de_rejet'])} "
+          f"| {n(v['seuil_haut_de_rejet'])} |" for v in vb]
     S.append(("H2, les signatures publiées comparées à des listes de structure "
               "appariée", L))
 
@@ -451,6 +492,55 @@ else:
               f"{s4['controle_de_puissance']} ». D_A est le **contrôle positif** : "
               f"sans discordance détectée sous la pondération fautive, un D_B nul ne "
               f"démontrerait rien."]
+
+    # Décomposition POST HOC des discordances : bascules franches, ou p voisines
+    # de part et d'autre de 0,05 ? Aucun verdict n'en dépend.
+    paires = {w: [(s["nom"], l["slug"], l[f"{w}__p_apparie"], l[f"{w}__p_uniforme"])
+                  for s in H4["signatures"] for l in s["par_tissu"]]
+              for w in ("A_scanpy_bin", "B_pr4373_gene")}
+    deco = {}
+    for w, pp in paires.items():
+        disc = [x for x in pp if (x[2] < 0.05) != (x[3] < 0.05)]
+        ec = sorted(abs(x[2] - x[3]) for x in disc)
+        deco[w] = {
+            "n_comparaisons": len(pp), "n_discordances": len(disc),
+            "n_significatif_apparie_seul": sum(x[2] < 0.05 for x in disc),
+            "n_significatif_uniforme_seul": sum(x[3] < 0.05 for x in disc),
+            "ecart_p_median_des_discordances": float(np.median(ec)),
+            "ecart_p_max_des_discordances": float(ec[-1]),
+            "ecart_p_median_toutes_comparaisons": float(
+                np.median([abs(x[2] - x[3]) for x in pp])),
+            "p_min_des_discordances": min(min(x[2:]) for x in disc),
+            "p_max_des_discordances": max(max(x[2:]) for x in disc)}
+    disc_b = sorted((x for x in paires["B_pr4373_gene"]
+                     if (x[2] < 0.05) != (x[3] < 0.05)), key=lambda x: (x[0], x[1]))
+    if deco["B_pr4373_gene"]["n_discordances"] != H4["D_B_total"] or \
+            deco["A_scanpy_bin"]["n_discordances"] != H4["D_A_total"]:
+        sys.exit("ARRÊT : la décomposition ne retrouve pas les totaux de H4.")
+    DERIVES["decomposition_h4"] = deco
+    DERIVES["discordances_residuelles_h4"] = [
+        dict(zip(("signature", "tissu", "p_apparie", "p_uniforme"), x)) for x in disc_b]
+    da, db = deco["A_scanpy_bin"], deco["B_pr4373_gene"]
+    L += ["", "**Décomposition des discordances — lecture post hoc, hors verdict.**", "",
+          "| | Pondération scanpy | Pondération corrigée |", "|---|---:|---:|"]
+    for lib, cle, f in (
+            ("Comparaisons signature × tissu", "n_comparaisons", str),
+            ("Discordances", "n_discordances", str),
+            ("dont significatives sous le nul apparié seul",
+             "n_significatif_apparie_seul", str),
+            ("dont significatives sous le nul uniforme seul",
+             "n_significatif_uniforme_seul", str),
+            ("Écart médian entre les deux p, discordances seules",
+             "ecart_p_median_des_discordances", n),
+            ("Écart maximal entre les deux p, discordances seules",
+             "ecart_p_max_des_discordances", n),
+            ("Écart médian entre les deux p, toutes comparaisons",
+             "ecart_p_median_toutes_comparaisons", n)):
+        L.append(f"| {lib} | {f(da[cle])} | {f(db[cle])} |")
+    L += ["", "Les discordances qui subsistent sous la pondération corrigée, une par "
+              "une :", "", "| Signature | Tissu | p apparié | p uniforme |",
+          "|---|---|---:|---:|"]
+    L += [f"| {a} | `{b}` | {n(pa)} | {n(pu)} |" for a, b, pa, pu in disc_b]
     S.append(("H4, le choix du nul sous la pondération corrigée", L))
 
 out = ["<!-- Généré par scripts/tables04.py. Ne pas éditer à la main. -->\n"]

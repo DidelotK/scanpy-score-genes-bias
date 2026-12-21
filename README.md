@@ -11,8 +11,10 @@ il évalue un **instrument de mesure**, pas un phénomène.
 > pre-registered hypotheses written before any computation. Main results: the bias is
 > present for **every** list structure tested; its magnitude is predictable from a purely
 > structural property of the list, computable from the expression matrix alone; and the
-> correction proposed in [PR #4373](https://github.com/scverse/scanpy/pull/4373) reduces it
-> by about 80 % **without eliminating it**. All figures are reproducible from scratch;
+> correction proposed in [PR #4373](https://github.com/scverse/scanpy/pull/4373) cuts the
+> number of tissues where the choice of null flips the significance call **from 87 to 17**
+> out of 637; what remains is marginal (both p-values between 0.039 and 0.076, straddling
+> 0.05), not opposite conclusions. All figures are reproducible from scratch;
 > no patient-level or controlled-access data is used. Reports and pre-registrations are in
 > French, code and data provenance are language-independent.
 
@@ -51,9 +53,9 @@ après coup ; les amendements sont additifs et datés.
 | | question | verdict | chiffre principal |
 |---|---|---|---|
 | **H1** | le biais est-il prédictible depuis la seule structure de la liste ? | **atteinte**, répliquée | ρ partiel 0,661 puis **0,728** sur une seconde graine (seuil 0,40) |
-| **H2** | change-t-il les conclusions publiées ? | **en cours** | — |
+| **H2** | à structure égale, une signature publiée subit-elle le même biais qu'une liste aléatoire ? | **en cours** | — |
 | **H3** | les signatures de sénescence ont-elles cette structure ? | atteinte, **réserve sérieuse** | 10 jeux sur 11 jugeables au-dessus du 95ᵉ centile |
-| **H4** | la correction annule-t-elle le biais ? | **rejetée** | 86 désaccords → **17**, soit −80 % ; 7 listes sur 12 en gardent |
+| **H4** | la correction supprime-t-elle **tout** désaccord entre les deux nuls ? | **rejetée**, mais les restes sont marginaux | 87 désaccords → **17** sur 637 ; 7 listes sur 13 en gardent |
 
 **H1 — le biais est structurel, et il a un signe.** L'écart entre le nul de `scanpy` et
 le nul corrigé est **positif pour les 99 listes des deux graines**, sans exception, et son
@@ -62,11 +64,15 @@ sans jamais regarder l'âge. *Réserve que nous énonçons nous-mêmes* : `W` et
 structurellement apparentés, la corrélation est proche d'une identité algébrique. C'est
 une vérification de cohérence solide, pas une découverte.
 
-**H4 — la correction réduit fortement, sans annuler.** C'est le résultat principal, et il
-**contredit notre propre analyse 03**, qui concluait à une annulation complète sur la
-seule signature SenMayo. Le contrôle de puissance pré-enregistré est satisfait (médiane
-de `D_A` à 4,5 > 2), donc les zéros signifient quelque chose. La réduction est **très
-inégale** : une liste passe de 19 désaccords à 0, une autre de 5 à 4.
+**H4 — la correction fait l'essentiel du travail.** Le verdict « rejetée » dit seulement
+« pas exactement zéro », et notre règle ne pouvait guère en rendre un autre (correction 2
+du pré-enregistrement). L'information est dans l'ampleur : 87 désaccords deviennent 17, et
+ceux qui restent sont d'une autre nature. Sous scanpy, l'écart médian entre les deux p
+d'un désaccord est de 0,2214 ; sous la correction il est de **0,0144**, de part et d'autre
+de 0,05. Ce sont des franchissements de seuil, pas des conclusions opposées. Cette lecture
+a été faite **après coup**. L'annulation complète que l'analyse 03 tirait de la seule
+SenMayo ne se généralise donc pas à la lettre, mais son sens pratique tient. Le contrôle
+de puissance pré-enregistré est satisfait (médiane de `D_A` à 4 > 2).
 
 **H3 — à lire pour ce qu'elle dit.** Son énoncé honnête n'est pas « les signatures de
 sénescence sont particulières » mais **« les ensembles de gènes annotés ne sont pas des
@@ -105,13 +111,13 @@ dans les résultats, jamais que la phrase l'attache à la *bonne grandeur*.
 
 Travail en cours, et le README le dit plutôt que de laisser croire à un résultat clos.
 
-- **H1, H3, H4 : mesurés.** H4 porte sur 12 des 13 signatures ; son verdict est acquis
-  (la clause de rejet se déclenche dès une seule liste), la 13ᵉ n'affinera que l'ampleur.
-- **H2 : pas encore lancée.** C'est elle qui dira si le biais change des conclusions
-  publiées. Tant qu'elle n'a pas tourné, ce dépôt montre qu'un biais existe et de combien,
-  pas ce qu'il invalide.
+- **H1, H3, H4 : mesurés**, H4 sur les 13 signatures.
+- **H2 : en cours de calcul.** Elle dit si le biais d'une signature publiée est celui de
+  n'importe quelle liste de même structure. Aucune des quatre hypothèses ne dit quelles
+  conclusions publiées seraient à revoir : ce dépôt mesure un biais, pas ce qu'il invalide.
 - **Relecture extérieure : aucune à ce jour.** C'est la limite la plus sérieuse de ce
   travail, et elle n'est pas technique.
+
 ## Analyse 01 — la signature de sénescence SenMayo se réplique-t-elle ?
 
 - **La question, et ses critères de succès et d'échec** : [`QUESTION.md`](QUESTION.md)
@@ -342,9 +348,9 @@ nul, lui, change tout : la discordance entre les deux modèles nuls passe de
 **25 à 2**. L'analyse 02 décrivait l'artefact logiciel.
 
 > **Corrigé par l'analyse 04.** Ce « 0 sur 49 » ne vaut que pour SenMayo. Étendu à
-> 12 autres signatures, il est **faux comme généralité** : 7 listes sur 12 gardent au
-> moins un désaccord après correction. La conclusion d'annulation complète était tirée
-> d'une seule liste. Voir la section suivante.
+> 13 autres signatures, il est **faux comme généralité** : 7 listes sur 13 gardent au
+> moins un désaccord après correction, tous marginaux. La conclusion d'annulation complète
+> était tirée d'une seule liste. Voir la section suivante.
 
 ## Analyse 04 — le biais est-il général, et la correction suffit-elle ?
 

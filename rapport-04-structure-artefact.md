@@ -256,7 +256,7 @@ même artefact qu'une liste aléatoire de mêmes `W` et `k`. Le calcul est en co
 |---|---|
 | Fichier attendu | `results/gtex/signatures04_H2.json` |
 | État | **absent : la phase est en cours de calcul** |
-| Unités déjà sur disque | 0 |
+| Unités déjà sur disque | 3 |
 
 **Aucune valeur partielle n'est rendue ici.** Le verdict de H2 est rendu signature par signature, mais la phase n'est pas terminée et les unités déjà calculées sont celles que l'ordre de passage a servies en premier. En publier les Δ reviendrait à choisir un sous-ensemble après l'avoir vu. Le tableau se remplira sans que cette section change, dès que l'agrégat existera.
 
@@ -323,22 +323,94 @@ comme la règle l'exigeait.
 
 ## 8. H4 — sous la pondération corrigée, le choix du nul change-t-il encore quelque chose ?
 
-**Section en attente.** H4 demande si `D_B`, le nombre de tissus où la conclusion diffère
-entre nul apparié et nul uniforme, vaut zéro pour toutes les listes sous la pondération
-corrigée. L'analyse 03 l'a établi pour SenMayo seule ; rien ne dit que cela vaille pour
-une liste quelconque. Le calcul est en cours.
+H4 demande si `D_B`, le nombre de tissus où la conclusion diffère entre nul apparié et nul
+uniforme, vaut zéro pour toutes les listes sous la pondération corrigée. L'analyse 03
+l'avait établi pour SenMayo seule.
 
-### Tableau 7 — H4, en attente du calcul
+### Tableau 7 — H4, le choix du nul sous la pondération corrigée
 
-| | |
-|---|---|
-| Fichier attendu | `results/gtex/signatures04_H4.json` |
-| État | **absent : la phase est en cours de calcul** |
-| Unités déjà sur disque | 3 |
+| Signature | k | D_A (scanpy) | D_B (corrigée) | Tissus utilisés | Tissus sans nul apparié |
+|---|---:|---:|---:|---:|---:|
+| FRIDMAN_SENESCENCE_UP | 74 | 22 | 1 | 49 | 0 |
+| REACTOME_CELLULAR_SENESCENCE | 127 | 13 | 4 | 49 | 0 |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 51 | 11 | 2 | 49 | 0 |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 28 | 1 | 0 | 49 | 0 |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 63 | 0 | 0 | 49 | 0 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 33 | 5 | 4 | 49 | 0 |
+| GOBP_CELLULAR_SENESCENCE | 78 | 3 | 1 | 49 | 0 |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 101 | 19 | 0 | 49 | 0 |
+| KAMMINGA_SENESCENCE | 37 | 0 | 0 | 49 | 0 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 32 | 4 | 3 | 49 | 0 |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 53 | 0 | 0 | 49 | 0 |
+| DEMAGALHAES_AGING_UP | 53 | 8 | 2 | 49 | 0 |
+| LY_AGING_PREMATURE_DN | 29 | 1 | 0 | 49 | 0 |
+| **médiane** | — | 4,0 | 1,0 | — | — |
+| **total** | — | 87 | 17 | — | — |
 
-**Les D_A et D_B des unités déjà calculées existent sur disque et ne sont délibérément pas rendus ici.** La règle de l'amendement 1 est « rejetée si une seule liste a D_B >= 1 », et elle porte sur l'ensemble des signatures : un verdict lu sur les premières servies serait un verdict choisi par l'ordre de passage. Le contrôle de puissance a la même portée — si D_A médian ne dépasse pas 2, H4 est déclarée indéterminée par manque de puissance quoi que vaille D_B, et cette médiane n'a de sens que sur la collection entière.
+**Verdict : rejetee.** 7 signature(s) gardent une discordance sous la ponderation corrigee
 
-Ce que le tableau contiendra : par signature, D_A sous la pondération de scanpy, D_B sous la pondération corrigée, le nombre de tissus privés de nul apparié ; puis les médianes et les totaux, le contrôle de puissance, et le verdict.
+Seuils de l'amendement 1, fixés le 2026-12-20 (amendement 1) : tolérance 0, contrôle de puissance « D_A median > 2 ». D_A est le **contrôle positif** : sans discordance détectée sous la pondération fautive, un D_B nul ne démontrerait rien.
+
+**Décomposition des discordances — lecture post hoc, hors verdict.**
+
+| | Pondération scanpy | Pondération corrigée |
+|---|---:|---:|
+| Comparaisons signature × tissu | 637 | 637 |
+| Discordances | 87 | 17 |
+| dont significatives sous le nul apparié seul | 87 | 2 |
+| dont significatives sous le nul uniforme seul | 0 | 15 |
+| Écart médian entre les deux p, discordances seules | 0,2214 | 0,0144 |
+| Écart maximal entre les deux p, discordances seules | 0,8373 | 0,0276 |
+| Écart médian entre les deux p, toutes comparaisons | 0,0901 | 0,0093 |
+
+Les discordances qui subsistent sous la pondération corrigée, une par une :
+
+| Signature | Tissu | p apparié | p uniforme |
+|---|---|---:|---:|
+| DEMAGALHAES_AGING_UP | `kidney_cortex` | 0,0485 | 0,0629 |
+| DEMAGALHAES_AGING_UP | `pituitary` | 0,0503 | 0,0427 |
+| FRIDMAN_SENESCENCE_UP | `prostate` | 0,0610 | 0,0450 |
+| GOBP_CELLULAR_SENESCENCE | `lung` | 0,0594 | 0,0421 |
+| REACTOME_CELLULAR_SENESCENCE | `adipose_subcutaneous` | 0,0753 | 0,0495 |
+| REACTOME_CELLULAR_SENESCENCE | `brain_caudate_basal_ganglia` | 0,0511 | 0,0395 |
+| REACTOME_CELLULAR_SENESCENCE | `nerve_tibial` | 0,0701 | 0,0426 |
+| REACTOME_CELLULAR_SENESCENCE | `whole_blood` | 0,0539 | 0,0464 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | `artery_tibial` | 0,0616 | 0,0443 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | `brain_amygdala` | 0,0516 | 0,0390 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | `cells_ebv_transformed_lymphocytes` | 0,0578 | 0,0471 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | `nerve_tibial` | 0,0689 | 0,0413 |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | `brain_cortex` | 0,0712 | 0,0447 |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | `brain_frontal_cortex_ba9` | 0,0683 | 0,0489 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | `brain_hippocampus` | 0,0525 | 0,0455 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | `esophagus_mucosa` | 0,0556 | 0,0463 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | `small_intestine_terminal_ileum` | 0,0491 | 0,0502 |
+
+**Le verdict est « rejetée », et il faut dire tout de suite ce qu'il vaut : il était acquis
+d'avance.** La règle exige zéro discordance sur l'ensemble des comparaisons signature ×
+tissu, à un seuil de 0,05 que des p-values franchissent pour un rien. La correction 2 du
+pré-enregistrement (C2.1) l'a établi avant la rédaction de ce rapport : la branche
+« atteinte » était morte en pratique, la règle ne pouvait guère rendre que ce verdict. Le
+contrôle de puissance est passé, donc le dispositif sait détecter une discordance ; mais
+« rejetée » veut seulement dire « pas exactement zéro ».
+
+**L'information est dans l'ampleur, et elle est favorable à la correction.** Deux constats,
+tous deux descriptifs et le second examiné après coup :
+
+- le nombre de discordances est divisé par cinq environ ;
+- **celles qui restent ne sont pas de même nature.** Sous la pondération de scanpy, les
+  deux p d'une comparaison discordante sont franchement différents, et la discordance va
+  toujours dans le même sens : le nul apparié déclare significatif ce que le nul uniforme
+  ne retient pas. C'est la signature d'un décalage systématique. Sous la pondération
+  corrigée, les deux p sont voisins et tombent de part et d'autre de 0,05, et la plupart
+  des discordances vont en sens inverse. Ce sont des franchissements de seuil, pas des
+  conclusions opposées.
+
+Deux nuls construits différemment n'ont aucune raison de donner exactement la même
+p-value, et un écart résiduel de cette taille **n'est pas la preuve que la correction soit
+insuffisante**. Ce rapport ne dit pas non plus qu'il est nul : le sens majoritaire des
+discordances résiduelles suggère un petit écart systématique, dont la cause n'a pas été
+cherchée. L'énoncé de l'analyse 03, « zéro discordance », était vrai de SenMayo et ne se
+généralise pas à la lettre ; son sens pratique, lui, tient.
 
 ## 9. Ce que ce rapport établit
 
@@ -360,13 +432,14 @@ Ce que le tableau contiendra : par signature, D_A sous la pondération de scanpy
 déplace pas après avoir vu les résultats. Ils sont repris de la correction 1 du
 pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
 
-1. **Les zones de rejet de H3 et H4 sont inatteignables.** Pour H3 avec le nombre de
-   signatures jugeables dont on dispose, la règle de rejet exige zéro réussite, et la
-   clause binomiale est impliquée par la clause de majorité, donc ne contraint rien. Pour
-   H4, la tolérance zéro exige qu'aucune discordance n'apparaisse sur l'ensemble des
-   comparaisons signature × tissu, dont les p-values flottent autour du seuil de 0,05. Ces
-   seuils restent tels quels ; ce qu'il faut écrire, c'est que **ces deux verdicts portent
-   peu d'information**.
+1. **H3 et H4 ont chacune une branche de verdict morte, et ce n'est pas la même.** Pour H3,
+   c'est le **rejet** : avec le nombre de signatures jugeables dont on dispose, il exige
+   zéro réussite, et la clause binomiale est impliquée par la clause de majorité, donc ne
+   contraint rien. Pour H4, c'est l'**atteinte** : la tolérance zéro exige qu'aucune
+   discordance n'apparaisse sur l'ensemble des comparaisons signature × tissu. Le verdict
+   de H3 ne pouvait guère être « rejetée », celui de H4 ne pouvait guère être autre chose.
+   La correction 1 avait décrit H4 à l'envers ; la correction 2 l'a rectifié. Les seuils
+   restent tels quels.
 2. **Le test binomial de H3 suppose les signatures indépendantes, et elles ne le sont
    pas.** Une partie des réussites vient d'une seule hiérarchie, dont un jeu contient
    entièrement plusieurs des autres. Le tableau 6 chiffre les inclusions et le nombre
@@ -429,7 +502,7 @@ trois, et il n'est pas présenté comme une garantie.
 .venv\Scripts\python.exe -I scripts/download_signatures04.py  # signatures et provenance
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H3
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H2   # en cours
-.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H4   # en cours
+.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H4
 .venv\Scripts\python.exe -I scripts/tables04.py            # tableaux de ce rapport
 .venv\Scripts\python.exe -I scripts/assemble04.py          # insertion des tableaux
 .venv\Scripts\python.exe -I scripts/verifie_rapport04.py   # contrôle des chiffres

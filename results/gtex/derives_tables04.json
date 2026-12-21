@@ -16,11 +16,138 @@
   "p_permutation_g0__exposant": -5,
   "p_permutation_g1__mantisse": 9.999000099989999,
   "p_permutation_g1__exposant": -5,
-  "n_unites_H2_deja_sur_disque": 0,
+  "n_unites_H2_deja_sur_disque": 3,
   "p_binomial_h3__mantisse": 1.025390625000009,
   "p_binomial_h3__exposant": -12,
   "n_inclusions_strictes_entre_signatures_retenues": 4,
   "n_signatures_maximales_parmi_les_retenues": 9,
   "n_signatures_maximales_parmi_les_jugeables": 8,
-  "n_unites_H4_deja_sur_disque": 3
+  "decomposition_h4": {
+    "A_scanpy_bin": {
+      "n_comparaisons": 637,
+      "n_discordances": 87,
+      "n_significatif_apparie_seul": 87,
+      "n_significatif_uniforme_seul": 0,
+      "ecart_p_median_des_discordances": 0.22143892805359733,
+      "ecart_p_max_des_discordances": 0.8372581370931453,
+      "ecart_p_median_toutes_comparaisons": 0.09014549272536371,
+      "p_min_des_discordances": 4.999750012499375e-05,
+      "p_max_des_discordances": 0.8849557522123894
+    },
+    "B_pr4373_gene": {
+      "n_comparaisons": 637,
+      "n_discordances": 17,
+      "n_significatif_apparie_seul": 2,
+      "n_significatif_uniforme_seul": 15,
+      "ecart_p_median_des_discordances": 0.014399280035998198,
+      "ecart_p_max_des_discordances": 0.02759862006899655,
+      "ecart_p_median_toutes_comparaisons": 0.009349532523373838,
+      "p_min_des_discordances": 0.03904804759762012,
+      "p_max_des_discordances": 0.07534623268836559
+    }
+  },
+  "discordances_residuelles_h4": [
+    {
+      "signature": "DEMAGALHAES_AGING_UP",
+      "tissu": "kidney_cortex",
+      "p_apparie": 0.04849757512124394,
+      "p_uniforme": 0.06289685515724214
+    },
+    {
+      "signature": "DEMAGALHAES_AGING_UP",
+      "tissu": "pituitary",
+      "p_apparie": 0.05029748512574371,
+      "p_uniforme": 0.042747862606869656
+    },
+    {
+      "signature": "FRIDMAN_SENESCENCE_UP",
+      "tissu": "prostate",
+      "p_apparie": 0.060996950152492374,
+      "p_uniforme": 0.04499775011249438
+    },
+    {
+      "signature": "GOBP_CELLULAR_SENESCENCE",
+      "tissu": "lung",
+      "p_apparie": 0.05944702764861757,
+      "p_uniforme": 0.04214789260536973
+    },
+    {
+      "signature": "REACTOME_CELLULAR_SENESCENCE",
+      "tissu": "adipose_subcutaneous",
+      "p_apparie": 0.07534623268836559,
+      "p_uniforme": 0.049497525123743814
+    },
+    {
+      "signature": "REACTOME_CELLULAR_SENESCENCE",
+      "tissu": "brain_caudate_basal_ganglia",
+      "p_apparie": 0.051147442627868606,
+      "p_uniforme": 0.03949802509874506
+    },
+    {
+      "signature": "REACTOME_CELLULAR_SENESCENCE",
+      "tissu": "nerve_tibial",
+      "p_apparie": 0.07014649267536623,
+      "p_uniforme": 0.04264786760661967
+    },
+    {
+      "signature": "REACTOME_CELLULAR_SENESCENCE",
+      "tissu": "whole_blood",
+      "p_apparie": 0.053897305134743265,
+      "p_uniforme": 0.0464476776161192
+    },
+    {
+      "signature": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+      "tissu": "artery_tibial",
+      "p_apparie": 0.0616469176541173,
+      "p_uniforme": 0.04429778511074446
+    },
+    {
+      "signature": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+      "tissu": "brain_amygdala",
+      "p_apparie": 0.05159742012899355,
+      "p_uniforme": 0.03904804759762012
+    },
+    {
+      "signature": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+      "tissu": "cells_ebv_transformed_lymphocytes",
+      "p_apparie": 0.05784710764461777,
+      "p_uniforme": 0.047097645117744114
+    },
+    {
+      "signature": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+      "tissu": "nerve_tibial",
+      "p_apparie": 0.06889655517224139,
+      "p_uniforme": 0.04129793510324484
+    },
+    {
+      "signature": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+      "tissu": "brain_cortex",
+      "p_apparie": 0.0711964401779911,
+      "p_uniforme": 0.04469776511174441
+    },
+    {
+      "signature": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+      "tissu": "brain_frontal_cortex_ba9",
+      "p_apparie": 0.06834658267086646,
+      "p_uniforme": 0.04889755512224389
+    },
+    {
+      "signature": "TANG_SENESCENCE_TP53_TARGETS_UP",
+      "tissu": "brain_hippocampus",
+      "p_apparie": 0.05254737263136843,
+      "p_uniforme": 0.04554772261386931
+    },
+    {
+      "signature": "TANG_SENESCENCE_TP53_TARGETS_UP",
+      "tissu": "esophagus_mucosa",
+      "p_apparie": 0.05564721763911804,
+      "p_uniforme": 0.046347682615869204
+    },
+    {
+      "signature": "TANG_SENESCENCE_TP53_TARGETS_UP",
+      "tissu": "small_intestine_terminal_ileum",
+      "p_apparie": 0.049147542622868856,
+      "p_uniforme": 0.05024748762561872
+    }
+  ]
 }

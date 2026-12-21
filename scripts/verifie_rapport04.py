@@ -67,12 +67,19 @@ AUTORISES = {
     # dates du pré-enregistrement, de l'amendement et de la correction
     "2026", "19", "20", "21",
     # renvois à des sections de QUESTION-04.md et numéros d'analyse
-    "01", "02", "03", "04", "3", "5", "7", "8", "9", "10", "11",
+    "01", "02", "03", "04", "3", "5", "7", "8", "9", "10", "11", "8.5",
     # référence de la pondération correcte
     "2016", "4373",
     # cités comme citations de l'amendement 1, que la correction 1 rectifie
     "0.19", "0.23",
 }
+
+
+# Valeurs brutes que le rapport ne cite pas. Les accepter saturait l'espace des formes :
+# les milliers de p par tissu de H4 faisaient tomber le contrôle négatif à 50,9 % pour un
+# plancher de 75 %. Le plancher n'a pas bougé ; c'est l'ensemble accepté qui est resserré.
+# Celles que le rapport cite une par une sont persistées dans derives_tables04.json.
+BRUTES_NON_CITEES = {"par_tissu", "deltas_appariees", "W_min_max_des_candidates"}
 
 
 def valeurs_des_fichiers() -> tuple[set, list]:
@@ -82,8 +89,9 @@ def valeurs_des_fichiers() -> tuple[set, list]:
 
     def visite(o):
         if isinstance(o, dict):
-            for v in o.values():
-                visite(v)
+            for cle, v in o.items():
+                if cle not in BRUTES_NON_CITEES:
+                    visite(v)
         elif isinstance(o, list):
             for v in o:
                 visite(v)

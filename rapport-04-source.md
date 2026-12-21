@@ -187,12 +187,38 @@ comme la règle l'exigeait.
 
 ## 8. H4 — sous la pondération corrigée, le choix du nul change-t-il encore quelque chose ?
 
-**Section en attente.** H4 demande si `D_B`, le nombre de tissus où la conclusion diffère
-entre nul apparié et nul uniforme, vaut zéro pour toutes les listes sous la pondération
-corrigée. L'analyse 03 l'a établi pour SenMayo seule ; rien ne dit que cela vaille pour
-une liste quelconque. Le calcul est en cours.
+H4 demande si `D_B`, le nombre de tissus où la conclusion diffère entre nul apparié et nul
+uniforme, vaut zéro pour toutes les listes sous la pondération corrigée. L'analyse 03
+l'avait établi pour SenMayo seule.
 
 <!--T7-->
+
+**Le verdict est « rejetée », et il faut dire tout de suite ce qu'il vaut : il était acquis
+d'avance.** La règle exige zéro discordance sur l'ensemble des comparaisons signature ×
+tissu, à un seuil de 0,05 que des p-values franchissent pour un rien. La correction 2 du
+pré-enregistrement (C2.1) l'a établi avant la rédaction de ce rapport : la branche
+« atteinte » était morte en pratique, la règle ne pouvait guère rendre que ce verdict. Le
+contrôle de puissance est passé, donc le dispositif sait détecter une discordance ; mais
+« rejetée » veut seulement dire « pas exactement zéro ».
+
+**L'information est dans l'ampleur, et elle est favorable à la correction.** Deux constats,
+tous deux descriptifs et le second examiné après coup :
+
+- le nombre de discordances est divisé par cinq environ ;
+- **celles qui restent ne sont pas de même nature.** Sous la pondération de scanpy, les
+  deux p d'une comparaison discordante sont franchement différents, et la discordance va
+  toujours dans le même sens : le nul apparié déclare significatif ce que le nul uniforme
+  ne retient pas. C'est la signature d'un décalage systématique. Sous la pondération
+  corrigée, les deux p sont voisins et tombent de part et d'autre de 0,05, et la plupart
+  des discordances vont en sens inverse. Ce sont des franchissements de seuil, pas des
+  conclusions opposées.
+
+Deux nuls construits différemment n'ont aucune raison de donner exactement la même
+p-value, et un écart résiduel de cette taille **n'est pas la preuve que la correction soit
+insuffisante**. Ce rapport ne dit pas non plus qu'il est nul : le sens majoritaire des
+discordances résiduelles suggère un petit écart systématique, dont la cause n'a pas été
+cherchée. L'énoncé de l'analyse 03, « zéro discordance », était vrai de SenMayo et ne se
+généralise pas à la lettre ; son sens pratique, lui, tient.
 
 ## 9. Ce que ce rapport établit
 
@@ -214,13 +240,14 @@ une liste quelconque. Le calcul est en cours.
 déplace pas après avoir vu les résultats. Ils sont repris de la correction 1 du
 pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
 
-1. **Les zones de rejet de H3 et H4 sont inatteignables.** Pour H3 avec le nombre de
-   signatures jugeables dont on dispose, la règle de rejet exige zéro réussite, et la
-   clause binomiale est impliquée par la clause de majorité, donc ne contraint rien. Pour
-   H4, la tolérance zéro exige qu'aucune discordance n'apparaisse sur l'ensemble des
-   comparaisons signature × tissu, dont les p-values flottent autour du seuil de 0,05. Ces
-   seuils restent tels quels ; ce qu'il faut écrire, c'est que **ces deux verdicts portent
-   peu d'information**.
+1. **H3 et H4 ont chacune une branche de verdict morte, et ce n'est pas la même.** Pour H3,
+   c'est le **rejet** : avec le nombre de signatures jugeables dont on dispose, il exige
+   zéro réussite, et la clause binomiale est impliquée par la clause de majorité, donc ne
+   contraint rien. Pour H4, c'est l'**atteinte** : la tolérance zéro exige qu'aucune
+   discordance n'apparaisse sur l'ensemble des comparaisons signature × tissu. Le verdict
+   de H3 ne pouvait guère être « rejetée », celui de H4 ne pouvait guère être autre chose.
+   La correction 1 avait décrit H4 à l'envers ; la correction 2 l'a rectifié. Les seuils
+   restent tels quels.
 2. **Le test binomial de H3 suppose les signatures indépendantes, et elles ne le sont
    pas.** Une partie des réussites vient d'une seule hiérarchie, dont un jeu contient
    entièrement plusieurs des autres. Le tableau 6 chiffre les inclusions et le nombre
@@ -283,7 +310,7 @@ trois, et il n'est pas présenté comme une garantie.
 .venv\Scripts\python.exe -I scripts/download_signatures04.py  # signatures et provenance
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H3
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H2   # en cours
-.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H4   # en cours
+.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H4
 .venv\Scripts\python.exe -I scripts/tables04.py            # tableaux de ce rapport
 .venv\Scripts\python.exe -I scripts/assemble04.py          # insertion des tableaux
 .venv\Scripts\python.exe -I scripts/verifie_rapport04.py   # contrôle des chiffres
