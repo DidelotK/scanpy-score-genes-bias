@@ -56,6 +56,8 @@ H2_N_APPARIEES_MIN = 30          # en deca : indeterminee, et le compte est dit
 H2_TOLERANCE_K = 0.10            # +/- 10 % sur la taille
 H2_BANDE_W = 0.02                # +/- 0,02 sur W
 H2_FACTEUR_SD = 1.5              # |Delta - mediane| <= 1,5 ecart-type
+H2_GRAINE_APPARIEES = 2          # graine des listes appariees, dite par l'amendement
+H2_N_APPARIEES_CIBLE = 40        # tirees ; « au moins 30 » laisse cette marge
 H3_QUANTILE = 0.95               # 95e centile de W des listes aleatoires
 H3_P_BINOMIAL = 0.01             # test binomial contre l'attente de 5 %
 H4_D_A_MIN_PUISSANCE = 2         # D_A median <= 2 -> H4 indeterminee
@@ -259,26 +261,87 @@ def phase_h3(retenues, exclues, pos, bins_mat, grappes, commun) -> dict:
 
 
 # ------------------------------------------------------------------------ H2
-def vivier_apparie(commun, bins_mat, grappes, k_cible, w_cible, rng, n_max=4000):
+def w_par_grappe_lot(bins_mat: np.ndarray, grappes: np.ndarray,
+                     listes: np.ndarray) -> np.ndarray:
+    """W median par grappe pour chaque ligne de `listes`, en une passe.
+
+    `w_des_listes` est deja vectorise sur les listes : on l'appelle 49 fois, une
+    par tissu, au lieu de 49 fois par liste. C'est ce qui rend un vivier de
+    plusieurs milliers de candidates calculable.
+    """
+    w = np.stack([w_des_listes(bins_mat[i], listes)
+                  for i in range(bins_mat.shape[0])])          # (49, n)
+    par = np.stack([np.median(w[grappes == c], axis=0)
+                    for c in sorted(set(grappes))])            # (29, n)
+    return np.median(par, axis=0)
+
+
+def candidates_structurees(commun, bins_mat, k: int, n: int,
+                           rng: np.random.Generator) -> np.ndarray:
+    """n listes de k genes : moitie uniformes, moitie de structure forcee.
+
+    POURQUOI LA STRUCTURE FORCEE EST INDISPENSABLE ICI. La premiere version de
+    `vivier_apparie` ne tirait que des listes uniformes. Or le W des listes
+    uniformes ne depasse pas 0,2833 sur les 10 000 listes de la calibration
+    structurelle, alors que six des treize signatures retenues ont un W dont le
+    bord bas de bande est AU-DESSUS de ce maximum (jusqu'a 0,4249 pour
+    FRIDMAN_SENESCENCE_UP). Pour ces six-la, aucune liste appariee n'existait et
+    H2 serait sortie « indeterminee » apres avoir depense le calcul pour
+    l'apprendre -- d'autant plus souvent que H3 reussit sur la signature. Les
+    deux hypotheses s'asphyxiaient mutuellement par construction du comparateur.
+
+    CE QUI CHANGE ET CE QUI NE CHANGE PAS. L'amendement 1 fixe la BANDE (k a
+    +/- 10 %, W a +/- 0,02) et le nombre minimal de listes ; il ne dit pas
+    comment les tirer. Atteindre la bande avec un tirage structure respecte donc
+    l'amendement au lieu de le contourner : aucun seuil ne bouge. Le mecanisme
+    est celui de `vivier_biaise` de la calibration -- genes tires autour d'une
+    classe d'abondance centrale, largeur tau variable -- avec une plage de tau
+    elargie vers le bas pour atteindre les W les plus eleves.
+
+    Ces listes ont une structure CHOISIE et un contenu ALEATOIRE. Le contenu
+    reste sans rapport avec l'age, ce qui est la seule chose dont H2 a besoin
+    d'elles. Le rapport dira que les listes appariees ne sont pas « au hasard »
+    au sens du brief.
+    """
+    b0 = bins_mat[0]
+    classes = np.arange(int(b0.max()) + 1)
+    moitie = n // 2
+    uniformes = np.stack([rng.choice(len(commun), size=k, replace=False)
+                          for _ in range(n - moitie)])
+    forcees = []
+    for _ in range(moitie):
+        tau = 10 ** rng.uniform(-1.2, 1.2)        # de ~0,06 a ~16 classes
+        centre = rng.choice(classes)
+        poids = np.exp(-np.abs(b0 - centre) / tau)
+        forcees.append(rng.choice(len(commun), size=k, replace=False,
+                                  p=poids / poids.sum()))
+    return np.concatenate([uniformes, np.stack(forcees)])
+
+
+def vivier_apparie(commun, bins_mat, grappes, k_cible, w_cible, rng,
+                   n_essais_max=24_000, lot=600):
     """Listes aleatoires de taille et de W apparies a la signature.
 
-    Echoue en rendant moins de `H2_N_APPARIEES_MIN` listes plutot que d'elargir
-    la bande : elargir reviendrait a comparer la signature a autre chose que ce
-    que l'amendement a fixe.
+    Rend moins de `H2_N_APPARIEES_MIN` listes plutot que d'elargir la bande :
+    elargir reviendrait a comparer la signature a autre chose que ce que
+    l'amendement a fixe. Le nombre d'essais est rendu avec les listes, pour que
+    « indeterminee » soit publiee avec le cout qui l'etablit.
     """
     k_min = max(1, int(round(k_cible * (1 - H2_TOLERANCE_K))))
     k_max = int(round(k_cible * (1 + H2_TOLERANCE_K)))
-    trouvees = []
-    for _ in range(n_max):
+    trouvees, essais, w_vus = [], 0, []
+    while len(trouvees) < H2_N_APPARIEES_CIBLE and essais < n_essais_max:
         k = int(rng.integers(k_min, k_max + 1))
-        idx = rng.choice(len(commun), size=k, replace=False)
-        w = mediane_par_grappe(w_d_une_liste(bins_mat, idx), grappes)
-        if abs(w - w_cible) <= H2_BANDE_W:
-            trouvees.append({"k": k, "W": w,
-                             "genes": [commun[i] for i in idx]})
-            if len(trouvees) >= H2_N_APPARIEES_MIN:
+        listes = candidates_structurees(commun, bins_mat, k, lot, rng)
+        w = w_par_grappe_lot(bins_mat, grappes, listes)
+        w_vus.append((float(w.min()), float(w.max())))
+        for j in np.flatnonzero(np.abs(w - w_cible) <= H2_BANDE_W):
+            trouvees.append({"k": k, "W": float(w[j]),
+                             "genes": [commun[i] for i in listes[j]]})
+            if len(trouvees) >= H2_N_APPARIEES_CIBLE:
                 break
-    return trouvees
+        essais += lot
+    return trouvees, essais, w_vus
 
 
 def delta_d_une_liste(tissus, slugs, genes, grappes, device, graine) -> dict | None:
@@ -322,9 +385,11 @@ def verdict_h2(delta_sig: float, deltas: np.ndarray) -> tuple[str, dict]:
 
 def phase_h2(retenues, tissus, slugs, commun, pos, bins_mat, grappes,
              device) -> dict:
-    rng = np.random.default_rng(SEED + 4)
     sorties = []
     for s in retenues:
+        rng = np.random.default_rng(
+            [H2_GRAINE_APPARIEES,
+             int.from_bytes(hashlib.sha256(s["nom"].encode()).digest()[:8], "big")])
         nom, genes = s["nom"], s["genes"]
         idx = np.array([pos[g] for g in genes])
         w_cible = mediane_par_grappe(w_d_une_liste(bins_mat, idx), grappes)
@@ -340,8 +405,8 @@ def phase_h2(retenues, tissus, slugs, commun, pos, bins_mat, grappes,
 
         t0 = time.perf_counter()
         d_sig = delta_d_une_liste(tissus, slugs, genes, grappes, device, SEED)
-        appariees = vivier_apparie(commun, bins_mat, grappes, len(genes),
-                                   w_cible, rng)
+        appariees, n_essais, w_vus = vivier_apparie(
+            commun, bins_mat, grappes, len(genes), w_cible, rng)
         deltas, ecartees = [], 0
         for a in appariees:
             r = delta_d_une_liste(tissus, slugs, a["genes"], grappes, device, SEED)
@@ -351,8 +416,11 @@ def phase_h2(retenues, tissus, slugs, commun, pos, bins_mat, grappes,
             deltas.append(r["delta_median_par_grappe"])
 
         bloc = {"nom": nom, "empreinte": emp, "k": len(genes), "W": w_cible,
-                "n_appariees_demandees": H2_N_APPARIEES_MIN,
+                "n_appariees_demandees": H2_N_APPARIEES_CIBLE,
+                "n_appariees_minimum_du_verdict": H2_N_APPARIEES_MIN,
                 "n_appariees_trouvees": len(appariees),
+                "n_listes_candidates_tirees": n_essais,
+                "W_min_max_des_candidates": w_vus,
                 "n_appariees_ecartees": ecartees,
                 "n_appariees_utilisables": len(deltas),
                 "signature_ecartee": d_sig["ecartee"],
@@ -367,8 +435,9 @@ def phase_h2(retenues, tissus, slugs, commun, pos, bins_mat, grappes,
             bloc.update(delta_signature=d_sig["delta_median_par_grappe"],
                         verdict="indeterminee",
                         motif=f"{len(deltas)} listes appariees utilisables pour "
-                              f"{H2_N_APPARIEES_MIN} demandees ; la bande de W "
-                              f"n'est pas elargie")
+                              f"{H2_N_APPARIEES_MIN} demandees sur {n_essais} "
+                              f"candidates tirees ; la bande de W n'est pas "
+                              f"elargie")
         else:
             v, detail = verdict_h2(d_sig["delta_median_par_grappe"],
                                    np.array(deltas))
@@ -384,10 +453,20 @@ def phase_h2(retenues, tissus, slugs, commun, pos, bins_mat, grappes,
     return {"seuils": {"n_appariees_min": H2_N_APPARIEES_MIN,
                        "tolerance_k": H2_TOLERANCE_K, "bande_W": H2_BANDE_W,
                        "facteur_sd": H2_FACTEUR_SD,
+                       "graine_appariees": H2_GRAINE_APPARIEES,
+                       "n_appariees_cible": H2_N_APPARIEES_CIBLE,
                        "fixes_le": "2026-12-20 (amendement 1)"},
             "avertissement": "la marge est large : l'atteindre est une preuve "
                              "faible, la seule reference disponible etant la "
                              "dispersion des listes aleatoires elles-memes",
+            "nature_des_listes_appariees": (
+                "structure CHOISIE, contenu ALEATOIRE. Un tirage uniforme ne "
+                "depasse pas W = 0,2833 et ne pouvait apparier six des treize "
+                "signatures ; les candidates sont donc tirees autour d'une "
+                "classe d'abondance centrale avec une largeur variable. Le "
+                "contenu reste sans rapport avec l'age, ce qui est la seule "
+                "propriete dont H2 a besoin d'elles. Ce ne sont pas des listes "
+                "« au hasard » au sens du brief, et le rapport le dira."),
             "signatures": sorties}
 
 
