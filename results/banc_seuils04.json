@@ -1,0 +1,172 @@
+{
+ "question": "chaque branche de verdict peut-elle se declencher ?",
+ "statut": "controle retrospectif ; aucune regle de decision de l'analyse 04 n'est modifiee par ce fichier, et aucun verdict n'en depend",
+ "plancher_de_branche": 0.01,
+ "n_tirages": 200000,
+ "graine": 0,
+ "ce_que_le_banc_ne_dit_pas": "ni si une hypothese est vraie, ni si son comparateur a un sens. H3 a toutes ses branches vivantes et comparait pourtant des listes curees a un tirage uniforme. Un banc vert n'est pas une validation.",
+ "regles": [
+  {
+   "nom": "H1",
+   "enonce": "rho >= 0,40 et p < 0,01 -> atteinte ; rho < 0,20 ou p >= 0,05 -> rejetee",
+   "frequences_sous_les_lois_declarees": {
+    "atteinte": 0.276455,
+    "rejetee": 0.4764,
+    "indeterminee": 0.247145
+   },
+   "frequences_en_balayage_large": {
+    "atteinte": 0.002985,
+    "rejetee": 0.979855,
+    "indeterminee": 0.01716
+   },
+   "etat_des_branches": {
+    "atteinte": "vivante",
+    "rejetee": "vivante",
+    "indeterminee": "vivante"
+   },
+   "lois": {
+    "rho": {
+     "source": "prior large sur une correlation partielle, aucune mesure",
+     "anteriorite": "non_sourcee"
+    },
+    "p": {
+     "source": "prior large sur un p de permutation, echelle log",
+     "anteriorite": "non_sourcee"
+    }
+   },
+   "lois_non_anterieures": [
+    "p",
+    "rho"
+   ],
+   "notes": [],
+   "verdict_du_banc": "passe",
+   "ou_meurt": []
+  },
+  {
+   "nom": "H2",
+   "enonce": "Delta dans la bande 5-95 % ET |Delta - m| <= 1,5 s -> atteinte ; hors bande ET hors marge -> rejetee ; < 30 appariees -> indeterminee",
+   "frequences_sous_les_lois_declarees": {
+    "atteinte": 0.34152,
+    "rejetee": 0.13521,
+    "indeterminee": 0.52327
+   },
+   "frequences_en_balayage_large": {
+    "atteinte": 0.09374,
+    "rejetee": 0.39655,
+    "indeterminee": 0.50971
+   },
+   "etat_des_branches": {
+    "atteinte": "vivante",
+    "rejetee": "vivante",
+    "indeterminee": "vivante"
+   },
+   "lois": {
+    "z": {
+     "source": "prior large : la signature s'ecarte de ses appariees de l'ordre de quelques ecarts-types",
+     "anteriorite": "non_sourcee"
+    },
+    "n_appariees": {
+     "source": "vivier reel : 30 a 40 appariees visees, 0 pour les signatures de W extreme",
+     "anteriorite": "non_sourcee"
+    }
+   },
+   "lois_non_anterieures": [
+    "n_appariees",
+    "z"
+   ],
+   "notes": [
+    "La bande 5-95 % (+-1,645 s si les Delta apparies sont a peu pres normaux) est PLUS LARGE que la marge 1,5 s. 'Hors bande ET hors marge' se reduit donc a 'hors bande' : la clause de marge ne contraint rien dans la branche de rejet, exactement comme la clause binomiale de H3 est impliquee par sa clause de majorite.",
+    "RESERVE : verifie pour |z| > 1,645, donc sous l'hypothese que les Delta apparies sont a peu pres normaux. La bande est en realite le 5-95 centile EMPIRIQUE des apparies ; si leur distribution est dissymetrique, la bande peut etre plus etroite que 1,5 s d'un cote et la clause de marge reprendrait un role. A verifier sur le vivier reel quand H2 aura tourne."
+   ],
+   "verdict_du_banc": "passe",
+   "ou_meurt": []
+  },
+  {
+   "nom": "H3",
+   "enonce": "sur n = 11 jugeables : majorite stricte ET binomial p < 0,01 -> atteinte ; proportion <= 5 % -> rejetee",
+   "frequences_sous_les_lois_declarees": {
+    "atteinte": 0.497955,
+    "rejetee": 0.083115,
+    "indeterminee": 0.41893
+   },
+   "frequences_en_balayage_large": {
+    "atteinte": 0.453785,
+    "rejetee": 0.09,
+    "indeterminee": 0.456215
+   },
+   "etat_des_branches": {
+    "atteinte": "vivante",
+    "rejetee": "vivante",
+    "indeterminee": "vivante"
+   },
+   "lois": {
+    "n_succes": {
+     "source": "prior large : taux de reussite par signature uniforme sur [0,1]",
+     "anteriorite": "non_sourcee"
+    }
+   },
+   "lois_non_anterieures": [
+    "n_succes"
+   ],
+   "notes": [
+    "Avec n = 11, 'proportion <= 5 %' veut dire k/11 <= 0,05, donc k = 0 : la branche de rejet exige ZERO reussite sur onze.",
+    "La clause binomiale est impliquee par la clause de majorite : p_binom(k = 6, n = 11) = 5.80e-06 < 0,01. Des qu'une majorite stricte est atteinte, le test binomial l'est aussi. Elle ne contraint donc rien.",
+    "LIMITE DU BANC, A LIRE : le banc declare cette branche de rejet VIVANTE, alors qu'on sait par ailleurs qu'elle exige k = 0. Elle ne l'est que parce que le prior uniforme sur [0,1] passe du temps pres de zero. Sous un taux de reussite de 0,5 la branche tombe a 0,0005, et sous 0,7 a zero -- or des jeux de genes ANNOTES sont biaises en abondance, donc le taux realiste est eleve. Le banc n'attrape ce defaut-la que si la loi est sourcee. Un banc dont toutes les lois sont 'non_sourcee' ne detecte que les fautes de logique grossieres."
+   ],
+   "verdict_du_banc": "passe",
+   "ou_meurt": []
+  },
+  {
+   "nom": "H4",
+   "enonce": "D_B = 0 sur les 13 signatures -> atteinte ; une seule D_B >= 1 -> rejetee ; mediane D_A <= 2 -> indeterminee",
+   "frequences_sous_les_lois_declarees": {
+    "atteinte": 0.00484,
+    "rejetee": 0.89566,
+    "indeterminee": 0.0995
+   },
+   "frequences_en_balayage_large": {
+    "atteinte": 0.00145,
+    "rejetee": 0.95749,
+    "indeterminee": 0.04106
+   },
+   "etat_des_branches": {
+    "atteinte": "morte_en_pratique",
+    "rejetee": "vivante",
+    "indeterminee": "vivante"
+   },
+   "lois": {
+    "n_discordances_B": {
+     "source": "prior large : taux de discordance par comparaison entre 0,2 % et 8 % sur les 637 comparaisons. Aucune mesure derriere ce prior, d'ou le balayage ci-dessous.",
+     "anteriorite": "non_sourcee"
+    },
+    "mediane_D_A": {
+     "source": "prior large sur le controle positif",
+     "anteriorite": "non_sourcee"
+    }
+   },
+   "lois_non_anterieures": [
+    "mediane_D_A",
+    "n_discordances_B"
+   ],
+   "notes": [
+    "C'est la branche ATTEINTE qui est en cause pour H4, pas la branche de rejet : A1.3 dit 'atteinte si D_B = 0 partout ; rejetee si une seule liste a D_B >= 1'. Rejeter est donc TRIVIAL, et c'est pire qu'une zone de rejet morte -- cela veut dire que le rejet etait acquis d'avance.",
+    "Atteinte exige la concordance sur les 637 comparaisons : sa probabilite vaut (1 - taux)^637, d'ou le balayage."
+   ],
+   "verdict_du_banc": "echoue",
+   "ou_meurt": [
+    "    taux de discordance par comparaison = 0       -> P(atteinte) = 1.00000  [vivante]",
+    "    taux de discordance par comparaison = 0.0005  -> P(atteinte) = 0.72888  [vivante]",
+    "    taux de discordance par comparaison = 0.001   -> P(atteinte) = 0.52750  [vivante]",
+    "    taux de discordance par comparaison = 0.002   -> P(atteinte) = 0.27512  [vivante]",
+    "    taux de discordance par comparaison = 0.005   -> P(atteinte) = 0.04004  [vivante]",
+    "    taux de discordance par comparaison = 0.01    -> P(atteinte) = 0.00134  [MORTE]",
+    "    taux de discordance par comparaison = 0.02    -> P(atteinte) = 0.00000  [MORTE]",
+    "    taux de discordance par comparaison = 0.05    -> P(atteinte) = 0.00000  [MORTE]"
+   ]
+  }
+ ],
+ "regles_en_echec": [
+  "H4"
+ ],
+ "empreinte": "12d290c353aeec33"
+}

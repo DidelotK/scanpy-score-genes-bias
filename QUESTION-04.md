@@ -532,3 +532,87 @@ tirées pour 30 exigées, « au moins 30 » autorisant cette marge.
   travail distinct**, et la portée de H3 sera énoncée pour ce qu'elle est — « les
   signatures publiées ne sont pas des tirages uniformes », ce qui est beaucoup plus
   faible que ce que §3 laissait entendre.
+
+---
+
+# Correction 2 — le 2026-12-21, après le banc d'essai des seuils
+
+**Ajout, pas réécriture**, comme la Correction 1. Aucun seuil n'est déplacé ici :
+ce qui suit corrige la *description* d'un défaut, en ajoute un qui n'avait été vu
+par aucune des deux relectures, et crée une obligation pour la suite.
+
+`scripts/banc_seuils.py` simule chaque règle de décision sur des lois déclarées
+plausibles et exige que **chaque branche du verdict soit vivante**. Il distingue
+une branche *impossible* — faute de logique — d'une branche *morte en pratique* —
+faute de calibration. Il échoue, code de sortie 1, dès qu'une branche n'est pas
+vivante.
+
+## C2.1 Ce que la Correction 1 a mal décrit : pour H4, c'est la branche ATTEINTE
+
+C1.5 écrit « les zones de rejet de H3 et H4 sont inatteignables ». **C'est faux
+pour H4.** A1.3 dit : « atteinte si `D_B = 0` partout ; rejetée si une seule liste
+a `D_B ≥ 1` ». La branche morte est donc **atteinte**, et la branche de rejet est
+au contraire triviale — le banc la trouve vivante à 0,896.
+
+**Et c'est pire qu'une zone de rejet morte.** Une zone de rejet inatteignable
+signifie qu'on ne pourra pas falsifier. Une zone d'*atteinte* inatteignable
+doublée d'un rejet trivial signifie que **le rejet était acquis d'avance** : la
+règle ne pouvait rendre que ce verdict-là. Le rapport doit l'écrire ainsi, et non
+« le verdict porte peu d'information ».
+
+Le balayage chiffre où la branche meurt : `P(atteinte) = (1 − taux)^637`, soit
+0,275 pour un taux de discordance par comparaison de 0,2 %, 0,040 à 0,5 % et
+**0,0013 à 1 %**. La branche n'était vivante que sous l'hypothèse d'un taux
+inférieur à un demi pour cent, hypothèse que rien dans le dépôt n'étayait.
+
+Le reproche de C1.5 sur H3 reste exact : avec n = 11, « proportion ≤ 5 % » veut
+dire k = 0. Et le banc confirme mécaniquement que la clause binomiale est
+impliquée par la clause de majorité — `p_binom(6, 11) = 5,80·10⁻⁶ < 0,01` — donc
+qu'elle ne contraint rien.
+
+**Les seuils ne bougent pas**, conformément à C1.5. Seule leur description change.
+
+## C2.2 Un défaut que ni l'une ni l'autre relecture n'avait vu : la marge de H2
+
+A1.3 rejette H2 si `Δ` est **hors de la bande 5–95 %** des appariées **et**
+`|Δ − m| > 1,5 s`. Si les `Δ` appariés sont à peu près normaux, la bande vaut
+±1,645 s, donc être hors bande **implique** être hors marge : vérifié, zéro
+contre-exemple sur deux millions de points. La seconde clause ne contraint rien
+dans la branche de rejet — exactement le même défaut que la clause binomiale de
+H3, à un autre endroit.
+
+**Réserve, et elle compte** : la bande est le 5–95ᵉ centile *empirique* des
+appariées, pas ±1,645 s. Si leur distribution est dissymétrique, la bande peut
+être plus étroite que 1,5 s d'un côté et la clause de marge y reprendrait un rôle.
+**À vérifier sur le vivier réel quand H2 aura tourné**, et à ne pas affirmer avant.
+
+## C2.3 La limite du banc, mesurée plutôt qu'annoncée
+
+**Le banc laisse passer H3.** Il déclare sa branche de rejet vivante à 0,083,
+alors qu'on sait qu'elle exige zéro réussite sur onze. Elle ne l'est que parce que
+le prior uniforme sur [0, 1] passe du temps près de zéro. Sous un taux de réussite
+par signature de 0,5 la branche tombe à 0,0005, et sous 0,7 à zéro — or des jeux
+de gènes **annotés** sont biaisés en abondance, donc le taux réaliste est élevé.
+
+Le banc attrape donc les fautes de logique et les fautes de calibration grossières,
+pas les règles rendues vaines par un comparateur mal choisi. **Les sept lois
+déclarées ici sont toutes `non_sourcee`**, et le banc l'imprime : un banc dont
+aucune loi ne s'appuie sur une mesure antérieure ne vaut guère mieux qu'une
+relecture attentive. Sa valeur viendra des pré-enregistrements futurs, où les lois
+pourront être tirées des analyses déjà commitées.
+
+Le banc ne dit pas non plus si une hypothèse est vraie ni si elle est
+intéressante. H3 avait toutes ses branches vivantes et comparait pourtant des
+listes curées à un tirage uniforme. **Un banc vert n'est pas une validation.**
+
+## C2.4 Obligation pour la suite
+
+Tout pré-enregistrement ultérieur de ce dépôt, et tout amendement qui fixe ou
+modifie un seuil, passe par `banc_seuils.py` **avant son commit**, avec ses règles
+et ses lois déclarées, chaque loi portant sa source et son antériorité. Si une
+branche est morte, la règle est réécrite ou l'hypothèse abandonnée, et c'est dit.
+**Déplacer un seuil pour faire passer le banc une fois les données vues serait le
+premier point du §10** : le banc se lance avant, ou il ne sert à rien.
+
+Le plancher de branche de 1 % est lui-même un seuil : le modifier demande un
+amendement daté, au même titre que les autres.
