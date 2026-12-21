@@ -19,3 +19,5 @@ results/gtex/variantes_par_tissu/
 # reproductibles depuis les scripts, comme results/gtex/cprime_par_tissu.
 results/gtex/calib04_par_liste/
 results/gtex/calib04_par_liste_g*/
+# Points de reprise par signature des phases H2/H4 (volumineux, regenerables)
+results/gtex/signatures04_par_unite/
