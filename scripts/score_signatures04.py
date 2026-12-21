@@ -30,6 +30,7 @@ from __future__ import annotations
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import _torch_first  # noqa: F401  -- torch AVANT pyarrow, voir ce module
 
 import argparse
 import hashlib
@@ -535,6 +536,15 @@ def main() -> int:
     args = ap.parse_args()
     t0 = time.perf_counter()
     CKPT.mkdir(parents=True, exist_ok=True)
+
+    if args.phase in ("H2", "H4") and args.device != "numpy":
+        if _torch_first.torch is None:
+            die(f"--device {args.device} demande mais torch n'a pas pu etre "
+                f"charge (voir scripts/_torch_first.py). Un run de plusieurs "
+                f"heures ne doit pas le decouvrir en cours de route.")
+        if args.device.startswith("cuda") and not _torch_first.torch.cuda.is_available():
+            die("--device cuda demande mais aucun GPU CUDA visible")
+        print(f"backend verifie : {args.device}")
 
     (samples, slugs, noms, tissus, commun, pos,
      bins_mat, grappes) = univers_et_tissus()
