@@ -1,0 +1,185 @@
+{
+  "nature": "banc des regles de l'analyse 05, lance avant leur commit",
+  "regles": [
+    {
+      "nom": "K1",
+      "enonce": "rang moyen des signatures parmi leurs comparables",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.37323,
+        "rejetee": 0.449055,
+        "indeterminee": 0.177715
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.304005,
+        "rejetee": 0.41705,
+        "indeterminee": 0.278945
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "moy": {
+          "source": "rang vrai uniforme sur 0,2-0,95, bruit de 9 unites",
+          "anteriorite": "non_sourcee"
+        },
+        "sd": {
+          "source": "0,289 pour un rang uniforme",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "moy",
+        "sd"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "K2",
+      "enonce": "proportion au-dessus du q95 uniforme, dans les 4 collections",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.439215,
+        "rejetee": 0.382545,
+        "indeterminee": 0.17824
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.250085,
+        "rejetee": 0.250615,
+        "indeterminee": 0.4993
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "centre": {
+          "source": "prior large",
+          "anteriorite": "non_sourcee"
+        },
+        "ecart": {
+          "source": "heterogeneite entre collections",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "centre",
+        "ecart"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "K3",
+      "enonce": "correlation partielle W-Delta sur des listes reelles",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.49826,
+        "rejetee": 0.299785,
+        "indeterminee": 0.201955
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.254965,
+        "rejetee": 0.60109,
+        "indeterminee": 0.143945
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "rho": {
+          "source": "prior large ; 0,661 et 0,728 mesures en 04 sur des listes construites",
+          "anteriorite": "non_sourcee"
+        },
+        "demi": {
+          "source": "bootstrap attendu pour n proche de 400",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "demi",
+        "rho"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "K4",
+      "enonce": "rapport D_B / D_A",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.309565,
+        "rejetee": 0.45069,
+        "indeterminee": 0.239745
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.06257,
+        "rejetee": 0.49887,
+        "indeterminee": 0.43856
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "r": {
+          "source": "prior large ; 0,195 mesure en 04",
+          "anteriorite": "non_sourcee"
+        },
+        "demi": {
+          "source": "bootstrap par liste",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "demi",
+        "r"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "K5",
+      "enonce": "part des desaccords residuels ou les deux p different de moins de 0,05",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.139675,
+        "rejetee": 0.56906,
+        "indeterminee": 0.291265
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.06435,
+        "rejetee": 0.84183,
+        "indeterminee": 0.09382
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "f": {
+          "source": "prior large ; 17 sur 17 en 04, lecture post hoc",
+          "anteriorite": "non_sourcee"
+        },
+        "neff": {
+          "source": "environ 200 desaccords, effet de grappe",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "f",
+        "neff"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    }
+  ]
+}

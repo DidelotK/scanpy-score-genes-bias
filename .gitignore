@@ -21,3 +21,6 @@ results/gtex/calib04_par_liste/
 results/gtex/calib04_par_liste_g*/
 # Points de reprise par signature des phases H2/H4 (volumineux, regenerables)
 results/gtex/signatures04_par_unite/
+
+# Points de reprise par liste de l analyse 05
+results/gtex/msigdb05_par_liste/
