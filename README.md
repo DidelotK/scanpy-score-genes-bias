@@ -253,3 +253,56 @@ variantes tolérées (×100, arrondis, mantisses) au point de saturer l'espace
 possible à basse précision. Le test nomme les chiffres du rapport qui tombent
 dans ces classes, pour qu'on sache exactement ce qui n'est pas vérifié.
 Écrire un chiffre de résultat avec plus de décimales le rend vérifiable.
+
+## Un chiffre rapporté n'est pas un résultat tant qu'il n'a pas été re-dérivé depuis les fichiers
+
+Un nombre qui arrive par une prose — le compte rendu d'un agent, d'une autre
+session, un message de commit, ou un message antérieur de celui qui rédige —
+est une **affirmation sur les fichiers**, pas une mesure. Il n'entre dans un
+rapport, un README ou un pré-enregistrement qu'après avoir été relu dans
+`results/**/*.json`, et recalculé depuis les données quand il est dérivé. S'il
+ne peut pas l'être, il n'est pas écrit ; si on l'écrit quand même, on écrit à
+côté qu'il n'a pas été re-dérivé et ce qui manque pour le faire.
+
+La règle vaut aussi, et surtout, pour les chiffres qu'on a produits soi-même
+plus tôt : **la source d'un nombre est le fichier, jamais le souvenir qu'on en
+a.** Lire l'avancement d'un calcul dans ses points de reprise plutôt que dans
+la sortie de la tâche qui le lance relève de la même précaution.
+
+**Pourquoi `check_report_figures.py` ne suffit pas.** Le vérificateur contrôle
+qu'un nombre *existe* dans les résultats, jamais que la phrase l'attache à la
+*bonne grandeur*. Une erreur d'écart-type, de périmètre, de niveau
+d'agrégation ou de branche d'une règle y passe sans alerte. Les deux contrôles
+sont complémentaires et aucun ne remplace l'autre.
+
+**Ce que la règle a déjà attrapé ici.**
+
+- Une erreur d'écart-type rapportée par une relecture de code, donnée comme
+  *l'*erreur type de la médiane alors qu'elle n'en est que la composante
+  Monte-Carlo, celle du tirage des nuls à tissu fixé. La dispersion qui compte
+  pour un intervalle est celle **entre tissus**, et elle est plus grande. En
+  re-dérivant depuis `results/gtex/calib_artefact04.json`, les 51 listes ont une
+  erreur type Monte-Carlo de médiane **0,002585**, entre 0,000595 et 0,003646 :
+  le chiffre rapporté tombait dans cette plage, ce qui le rendait
+  vraisemblable, et il désignait quand même la mauvaise grandeur.
+  - **Ce que cette re-dérivation a révélé en plus** : les Δ par tissu ne sont
+    pas persistés, seuls leurs agrégats le sont. L'erreur type inter-tissus
+    n'est donc pas re-dérivable depuis les résultats commités. C'est une lacune
+    de ce que l'on enregistre, pas un détail de rédaction, et elle est notée
+    ici plutôt que comblée en silence.
+- Une erreur dans la correction 1 du pré-enregistrement 04, écrite de ma main
+  et déjà commitée : elle déclarait inatteignable la zone de **rejet** de H4,
+  alors que c'est sa zone d'**atteinte** qui est morte. Corrigée par ajout en
+  C2.1, jamais par réécriture.
+- Un test de garde-fou qui passait pour la mauvaise raison : la fausse table
+  insérée pour éprouver `assemble04.py` ne correspondait pas au motif de titre
+  que le script découpe, donc elle n'a jamais été vue comme une table. Le
+  garde-fou était bon, c'était le test qui ne testait rien.
+
+Une re-dérivation qui **confirme** le chiffre n'est pas une dépense inutile :
+c'est le seul état dans lequel on sait qu'il est juste. Le compte
+d'indépendance de H3 — **4 inclusions strictes**, donc au plus 9 unités sur 13
+retenues et 8 sur 11 jugeables — a été recalculé depuis
+`data/signatures04/provenance04.json` croisé avec
+`results/gtex/signatures04_H3.json`, et il concordait. On ne le savait pas
+avant de l'avoir fait.
