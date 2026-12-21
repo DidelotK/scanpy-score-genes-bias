@@ -103,33 +103,52 @@ def scanpy_bins(mean_expr: np.ndarray, n_bins: int = 25) -> np.ndarray:
 
 def sample_bin_controls(
     bin_ids: np.ndarray, occupied_bins: np.ndarray, ctrl_size: int,
-    n_sets: int, rng: np.random.Generator,
+    n_sets: int, rng: np.random.Generator, journal: dict | None = None,
 ) -> np.ndarray:
     """(n_sets, m) indices de controle : ctrl_size genes par classe occupee.
 
     Reproduit la selection de scanpy : pour chaque classe ou la signature a au
     moins un gene, on tire ctrl_size genes DANS la classe (par classe, pas par
     gene). Les classes etant disjointes, l'union ne cree pas de doublon.
+
+    POURQUOI IL N'Y A PAS DE GARDE « ECHOUER PLUTOT QUE RETRECIR » ICI.
+    La regle du defaut 5 -- une classe epuisee doit faire echouer le tirage au
+    lieu de le retrecir -- vaut pour le nul APPARIE (`sample_matched_indices`),
+    ou des listes plus petites que la signature cessent d'etre comparables au
+    nul uniforme. Elle ne vaut pas ici : cette fonction existe pour reproduire
+    scanpy, et scanpy prend la classe ENTIERE quand elle est plus petite que
+    ctrl_size, sans erreur (scanpy 1.10.4, _score_genes.py:249 -- `if ctrl_size
+    < len(r_genes): r_genes = ... .sample(ctrl_size)`, donc aucun tirage et
+    aucune plainte quand le pool est plus petit ; l. 243-248, une classe vide
+    est seulement signalee par un avertissement). Y ajouter une erreur ferait
+    diverger du logiciel dont on mesure le defaut.
+
+    Un bloc d'erreur de `sample_matched_indices` avait ete colle ici par
+    `ea4e018` ; il referencait `manquants`, `contexte` et `sig_pos`, absents de
+    cette portee, et `if manquants:` etant evalue a chaque appel, la fonction
+    levait une NameError systematique. Les analyses 01 et 02 ne pouvaient plus
+    produire une ligne.
+
+    Le retrecissement n'est pas silencieux pour autant : passer un dict a
+    `journal` y fait consigner les classes tronquees et les classes vides, pour
+    que l'appelant puisse les rapporter.
     """
-    blocks = []
+    blocks, tronquees, vides = [], [], []
     for b in occupied_bins:
         pool = np.flatnonzero(bin_ids == b)
         if pool.size == 0:
+            vides.append(int(b))
             continue
         take = int(min(ctrl_size, pool.size))
+        if take < ctrl_size:
+            tronquees.append((int(b), int(ctrl_size), int(pool.size)))
         order = np.argsort(rng.random((n_sets, pool.size)), axis=1)[:, :take]
         blocks.append(pool[order])
-    if manquants:
-        ou = f"{contexte} : " if contexte else ""
-        detail = "; ".join(
-            f"classe {b} demande {k} genes, le pool n'en offre que {p}"
-            for b, k, p in manquants)
-        raise ValueError(
-            f"{ou}nul apparie impossible, {len(manquants)} classe(s) "
-            f"d'abondance epuisee(s) -- {detail}. Les listes du nul seraient "
-            f"plus petites que la signature ({len(sig_pos)} genes), donc non "
-            "comparables au nul uniforme. Signature trop grande ou trop "
-            "concentree pour ce jeu de donnees.")
+    if journal is not None:
+        journal["classes_tronquees"] = tronquees
+        journal["classes_vides"] = vides
+        journal["n_controles_par_liste"] = (
+            int(sum(b.shape[1] for b in blocks)) if blocks else 0)
     if not blocks:
         raise ValueError("aucune classe d'abondance occupee")
     return np.concatenate(blocks, axis=1)
