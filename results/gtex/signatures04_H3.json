@@ -1,0 +1,260 @@
+{
+  "seuils": {
+    "quantile": 0.95,
+    "p_binomial": 0.01,
+    "regle": "majorite stricte ET p binomial < 0,01",
+    "fixes_le": "2026-12-20 (amendement 1)"
+  },
+  "n_signatures_testees": 11,
+  "n_signatures_non_jugeables": 2,
+  "signatures_non_jugeables": [
+    {
+      "nom": "REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE",
+      "k": 28,
+      "motif": "k = 28 hors de la grille de calibration de W (30 a 500) : l'amendement 1 n'autorise pas l'extrapolation"
+    },
+    {
+      "nom": "LY_AGING_PREMATURE_DN",
+      "k": 29,
+      "motif": "k = 29 hors de la grille de calibration de W (30 a 500) : l'amendement 1 n'autorise pas l'extrapolation"
+    }
+  ],
+  "defaut_de_mes_propres_regles": "la regle d'inclusion 3 accepte 20 a 600 genes, la grille de calibration de W ne couvre que 30 a 500 : les deux ont ete ecrites a un jour d'intervalle sans se parler. Une signature dans l'ecart est indeterminee sur H3, comptee et dite, jamais extrapolee.",
+  "n_au_dessus_du_q95": 10,
+  "p_binomial": 1.0253906250000092e-12,
+  "verdict": "atteinte",
+  "repere_non_aveugle": [
+    {
+      "nom": "SAUL_SEN_MAYO",
+      "k": 111,
+      "non_aveugle": true,
+      "W_median_par_tissu": 0.27670527670527667,
+      "W_median_par_grappe": 0.28378378378378377,
+      "seuil_q95_interpole": 0.24357358870967744,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    }
+  ],
+  "signatures": [
+    {
+      "nom": "FRIDMAN_SENESCENCE_UP",
+      "k": 74,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.43436293436293427,
+      "W_median_par_grappe": 0.44490644490644493,
+      "seuil_q95_interpole": 0.2482358870967742,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "REACTOME_CELLULAR_SENESCENCE",
+      "k": 127,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.35777559055118113,
+      "W_median_par_grappe": 0.35777559055118113,
+      "seuil_q95_interpole": 0.24157470112869833,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+      "k": 51,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.30316742081447967,
+      "W_median_par_grappe": 0.30316742081447967,
+      "seuil_q95_interpole": 0.245,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE",
+      "k": 28,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.2597402597402597,
+      "W_median_par_grappe": 0.2698412698412698,
+      "seuil_q95_interpole": null,
+      "jugeable": false,
+      "motif_non_jugeable": "k = 28 hors de la grille de calibration de W (30 a 500) : l'amendement 1 n'autorise pas l'extrapolation",
+      "au_dessus_du_q95": null
+    },
+    {
+      "nom": "REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE",
+      "k": 63,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.2844932844932845,
+      "W_median_par_grappe": 0.2777777777777778,
+      "seuil_q95_interpole": 0.24962197580645162,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+      "k": 33,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.26573426573426573,
+      "W_median_par_grappe": 0.25757575757575757,
+      "seuil_q95_interpole": 0.23500000000000001,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "GOBP_CELLULAR_SENESCENCE",
+      "k": 78,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.3153846153846154,
+      "W_median_par_grappe": 0.3252361673414305,
+      "seuil_q95_interpole": 0.2477318548387097,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER",
+      "k": 101,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.3774752475247525,
+      "W_median_par_grappe": 0.390470297029703,
+      "seuil_q95_interpole": 0.24483366935483872,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "KAMMINGA_SENESCENCE",
+      "k": 37,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.2368839427662957,
+      "W_median_par_grappe": 0.23423423423423423,
+      "seuil_q95_interpole": 0.23722222222222222,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": false
+    },
+    {
+      "nom": "TANG_SENESCENCE_TP53_TARGETS_UP",
+      "k": 32,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.26458333333333334,
+      "W_median_par_grappe": 0.26458333333333334,
+      "seuil_q95_interpole": 0.23444444444444446,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "TANG_SENESCENCE_TP53_TARGETS_DN",
+      "k": 53,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.24764150943396226,
+      "W_median_par_grappe": 0.25394623258108273,
+      "seuil_q95_interpole": 0.2461111111111111,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "DEMAGALHAES_AGING_UP",
+      "k": 53,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.3836477987421384,
+      "W_median_par_grappe": 0.39332365747460085,
+      "seuil_q95_interpole": 0.2461111111111111,
+      "jugeable": true,
+      "motif_non_jugeable": null,
+      "au_dessus_du_q95": true
+    },
+    {
+      "nom": "LY_AGING_PREMATURE_DN",
+      "k": 29,
+      "non_aveugle": false,
+      "W_median_par_tissu": 0.23607427055702918,
+      "W_median_par_grappe": 0.2440318302387268,
+      "seuil_q95_interpole": null,
+      "jugeable": false,
+      "motif_non_jugeable": "k = 29 hors de la grille de calibration de W (30 a 500) : l'amendement 1 n'autorise pas l'extrapolation",
+      "au_dessus_du_q95": null
+    }
+  ],
+  "exclusions": [
+    {
+      "nom": "GOBP_AGING",
+      "retenue": false,
+      "motif_exclusion": "telechargement impossible : HTTP Error 400: "
+    },
+    {
+      "nom": "GOBP_CELL_AGING",
+      "retenue": false,
+      "motif_exclusion": "telechargement impossible : HTTP Error 400: "
+    },
+    {
+      "nom": "FRIDMAN_SENESCENCE_DN",
+      "retenue": false,
+      "identifiant_systematique": "M9487",
+      "pmid": "18711403",
+      "source_exacte": "Table 2S: senescent cells",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/download_geneset.jsp?geneSetName=FRIDMAN_SENESCENCE_DN&fileType=json",
+      "n_genes_msigdb": 13,
+      "n_genes_univers_gtex": 11,
+      "n_genes_perdus": 2,
+      "motif_exclusion": "11 genes dans l'univers GTEx, hors de 20-600 (regle d'inclusion 3)"
+    },
+    {
+      "nom": "GOBP_REPLICATIVE_SENESCENCE",
+      "retenue": false,
+      "identifiant_systematique": "M14683",
+      "pmid": null,
+      "source_exacte": "GO:0090399",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/download_geneset.jsp?geneSetName=GOBP_REPLICATIVE_SENESCENCE&fileType=json",
+      "n_genes_msigdb": 14,
+      "n_genes_univers_gtex": 13,
+      "n_genes_perdus": 1,
+      "motif_exclusion": "13 genes dans l'univers GTEx, hors de 20-600 (regle d'inclusion 3)"
+    },
+    {
+      "nom": "COURTOIS_SENESCENCE_TRIGGERS",
+      "retenue": false,
+      "identifiant_systematique": "M1370",
+      "pmid": "18193093",
+      "source_exacte": "Table 1",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/download_geneset.jsp?geneSetName=COURTOIS_SENESCENCE_TRIGGERS&fileType=json",
+      "n_genes_msigdb": 4,
+      "n_genes_univers_gtex": 4,
+      "n_genes_perdus": 0,
+      "motif_exclusion": "4 genes dans l'univers GTEx, hors de 20-600 (regle d'inclusion 3)"
+    },
+    {
+      "nom": "DEMAGALHAES_AGING_DN",
+      "retenue": false,
+      "identifiant_systematique": "M2145",
+      "pmid": "19189975",
+      "source_exacte": "http://genomics.senescence.info/genes/microarray.php?show=4&sort=1&page=1 Underexpressed",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/download_geneset.jsp?geneSetName=DEMAGALHAES_AGING_DN&fileType=json",
+      "n_genes_msigdb": 16,
+      "n_genes_univers_gtex": 15,
+      "n_genes_perdus": 1,
+      "motif_exclusion": "15 genes dans l'univers GTEx, hors de 20-600 (regle d'inclusion 3)"
+    },
+    {
+      "nom": "LY_AGING_OLD_UP",
+      "retenue": false,
+      "identifiant_systematique": "M8910",
+      "pmid": "10741968",
+      "source_exacte": "Table 1, 2: Old Age: FoldD > 0",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/download_geneset.jsp?geneSetName=LY_AGING_OLD_UP&fileType=json",
+      "n_genes_msigdb": 7,
+      "n_genes_univers_gtex": 6,
+      "n_genes_perdus": 1,
+      "motif_exclusion": "6 genes dans l'univers GTEx, hors de 20-600 (regle d'inclusion 3)"
+    }
+  ],
+  "nature": "analyse 04, phase H3 ; seuils de l'amendement 1 du 2026-12-20, anterieurs a ce calcul",
+  "n_signatures_retenues": 13,
+  "n_signatures_ecartees": 7,
+  "minutes": 0.2
+}
