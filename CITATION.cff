@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce travail, merci de le citer ainsi."
+title: "horloges-vieillissement : mesure du biais de pondération de scanpy.tl.score_genes et de l'effet de la correction PR #4373"
+abstract: >-
+  scanpy.tl.score_genes constitue son jeu de contrôle en tirant un groupe témoin par
+  classe d'abondance occupée au lieu d'un par gène de la signature, ce qui biaise le nul
+  apparié. Ce dépôt mesure ce biais sur 49 tissus GTEx et une centaine de listes de gènes,
+  sous des hypothèses pré-enregistrées avant tout calcul. Le biais est présent pour toutes
+  les structures de liste testées ; son ampleur est prédictible depuis une propriété
+  structurelle calculable depuis la seule matrice d'expression ; et la correction proposée
+  en amont le réduit d'environ 80 % sans l'annuler. Aucune conclusion biologique ni
+  clinique n'est tirée : l'objet est un instrument de mesure.
+# Nom complet et ORCID a completer par l'auteur avant publication.
+authors:
+  - name: "Kévin"
+license: MIT
+keywords:
+  - scanpy
+  - score_genes
+  - gene set scoring
+  - matched null
+  - pre-registration
+  - reproducibility
+  - GTEx

@@ -1,10 +1,117 @@
 # horloges-vieillissement
 
-Réanalyse de données omiques publiques sur le vieillissement.
-Sous-projet de [`recherche-bio`](../README.md), dont les principes s'appliquent
-ici : données publiques uniquement, reproductibilité d'abord, honnêteté des
-résultats, aucune conclusion clinique.
+**Ce dépôt mesure un défaut de `scanpy.tl.score_genes`, et l'effet de la correction
+proposée en amont.** Il ne porte aucune conclusion biologique sur le vieillissement :
+il évalue un **instrument de mesure**, pas un phénomène.
 
+> **English summary.** `scanpy.tl.score_genes` builds its control set by sampling one
+> control group **per occupied expression bin** instead of one **per signature gene**
+> ([scverse/scanpy#3845](https://github.com/scverse/scanpy/issues/3845)). This biases the
+> matched null. We measure that bias across 49 GTEx tissues and ~100 gene lists, under
+> pre-registered hypotheses written before any computation. Main results: the bias is
+> present for **every** list structure tested; its magnitude is predictable from a purely
+> structural property of the list, computable from the expression matrix alone; and the
+> correction proposed in [PR #4373](https://github.com/scverse/scanpy/pull/4373) reduces it
+> by about 80 % **without eliminating it**. All figures are reproducible from scratch;
+> no patient-level or controlled-access data is used. Reports and pre-registrations are in
+> French, code and data provenance are language-independent.
+
+Sous-projet de [`recherche-bio`](../README.md), dont les principes s'appliquent ici :
+données publiques uniquement, reproductibilité d'abord, honnêteté des résultats,
+**aucune conclusion clinique**.
+
+## Le défaut, en une image
+
+Pour savoir si une liste de gènes est associée à l'âge, on la compare à des listes
+témoins tirées au hasard **à abondance appariée** : c'est le groupe témoin de
+l'expérience. `score_genes` constitue ce témoin en tirant un jeu de contrôle **par
+classe d'abondance occupée**, et non **un par gène de la signature**. Deux gènes de la
+signature qui tombent dans la même classe comptent donc pour un seul tirage de contrôle,
+et une classe qui n'en contient qu'un pèse autant qu'une classe qui en contient trente.
+Le témoin ne reflète plus la composition de la liste qu'il est censé apparier.
+
+Trois pondérations sont comparées dans ce dépôt :
+
+| | pondération | rôle |
+|---|---|---|
+| **A** | `scanpy` actuel : un jeu de contrôle par classe occupée | le comportement publié |
+| **B** | PR #4373, `ctrl_per_gene` : un jeu par gène de la signature | **primaire**, la correction proposée |
+| **C** | Seurat | comparateur externe |
+
+Le score primaire de ce dépôt est **vérifié identique à `scanpy.tl.score_genes`**
+(scanpy 1.10.4, venv séparé, voir `requirements-scanpy-test.txt`) : ce qui est mesuré ici
+est bien le comportement du logiciel, pas une réimplémentation approximative.
+
+## Ce que ce dépôt établit
+
+Quatre hypothèses, **pré-enregistrées le 20 décembre 2026 avec leurs seuils, avant que
+les calculs existent** ([`QUESTION-04.md`](QUESTION-04.md)). Aucun seuil n'a été déplacé
+après coup ; les amendements sont additifs et datés.
+
+| | question | verdict | chiffre principal |
+|---|---|---|---|
+| **H1** | le biais est-il prédictible depuis la seule structure de la liste ? | **atteinte**, répliquée | ρ partiel 0,661 puis **0,728** sur une seconde graine (seuil 0,40) |
+| **H2** | change-t-il les conclusions publiées ? | **en cours** | — |
+| **H3** | les signatures de sénescence ont-elles cette structure ? | atteinte, **réserve sérieuse** | 10 jeux sur 11 jugeables au-dessus du 95ᵉ centile |
+| **H4** | la correction annule-t-elle le biais ? | **rejetée** | 86 désaccords → **17**, soit −80 % ; 7 listes sur 12 en gardent |
+
+**H1 — le biais est structurel, et il a un signe.** L'écart entre le nul de `scanpy` et
+le nul corrigé est **positif pour les 99 listes des deux graines**, sans exception, et son
+ampleur corrèle avec une quantité `W` qui se calcule depuis la seule matrice d'expression,
+sans jamais regarder l'âge. *Réserve que nous énonçons nous-mêmes* : `W` et l'écart sont
+structurellement apparentés, la corrélation est proche d'une identité algébrique. C'est
+une vérification de cohérence solide, pas une découverte.
+
+**H4 — la correction réduit fortement, sans annuler.** C'est le résultat principal, et il
+**contredit notre propre analyse 03**, qui concluait à une annulation complète sur la
+seule signature SenMayo. Le contrôle de puissance pré-enregistré est satisfait (médiane
+de `D_A` à 4,5 > 2), donc les zéros signifient quelque chose. La réduction est **très
+inégale** : une liste passe de 19 désaccords à 0, une autre de 5 à 4.
+
+**H3 — à lire pour ce qu'elle dit.** Son énoncé honnête n'est pas « les signatures de
+sénescence sont particulières » mais **« les ensembles de gènes annotés ne sont pas des
+tirages uniformes »**, ce qui est beaucoup plus faible. Deux raisons, toutes deux écrites
+dans le rapport : 4 des 13 signatures retenues sont **strictement incluses** dans une
+autre, donc il y a au plus 9 unités indépendantes sur 13 et 8 sur 11 — le p binomial est
+anticonservateur ; et le comparateur qui ferait de H3 un vrai test, des jeux de taille
+appariée **sans rapport avec la sénescence**, n'a pas été collecté. L'ajouter maintenant
+reviendrait à poser une hypothèse après avoir vu le résultat : c'est donc proposé comme
+**travail distinct**, pas rattrapé en silence.
+
+## Ce que ce dépôt ne dit pas
+
+- **Rien sur la biologie du vieillissement ou de la sénescence.** Le sujet est un
+  instrument de mesure. Aucune affirmation sur la sénescence comme phénomène biologique.
+- **Aucune conclusion clinique**, sur quiconque. Ce n'est pas un avis médical.
+- **Aucun jugement sur scanpy comme logiciel.** Le défaut est documenté publiquement par
+  ses propres mainteneurs et une correction est proposée ; ce dépôt la mesure.
+- **Rien sur les listes qu'il n'a pas testées.** Les règles d'inclusion sont écrites, les
+  signatures écartées sont nommées et comptées, jamais complétées ou extrapolées.
+
+## Vérifier un chiffre sans tout rejouer
+
+Tout nombre d'un rapport doit se retrouver dans `results/` :
+
+```powershell
+.\.venv\Scripts\python.exe -I scripts\verifie_rapport04.py
+```
+
+Son contrôle négatif perturbe le dernier chiffre de chaque nombre et exige qu'au moins
+75 % des coquilles soient rejetées — **un vérificateur qui accepte tout ne vérifie rien**.
+Sa limite est écrite plus bas, et elle est importante : il vérifie qu'un nombre *existe*
+dans les résultats, jamais que la phrase l'attache à la *bonne grandeur*.
+
+## État d'avancement
+
+Travail en cours, et le README le dit plutôt que de laisser croire à un résultat clos.
+
+- **H1, H3, H4 : mesurés.** H4 porte sur 12 des 13 signatures ; son verdict est acquis
+  (la clause de rejet se déclenche dès une seule liste), la 13ᵉ n'affinera que l'ampleur.
+- **H2 : pas encore lancée.** C'est elle qui dira si le biais change des conclusions
+  publiées. Tant qu'elle n'a pas tourné, ce dépôt montre qu'un biais existe et de combien,
+  pas ce qu'il invalide.
+- **Relecture extérieure : aucune à ce jour.** C'est la limite la plus sérieuse de ce
+  travail, et elle n'est pas technique.
 ## Analyse 01 — la signature de sénescence SenMayo se réplique-t-elle ?
 
 - **La question, et ses critères de succès et d'échec** : [`QUESTION.md`](QUESTION.md)
@@ -233,6 +340,41 @@ Le score observé ne change presque pas (corrélation des ρ = 0,9824), mais le
 nul, lui, change tout : la discordance entre les deux modèles nuls passe de
 17 tissus sur 49 à **0 sur 49**, et les tissus significatifs après FDR de
 **25 à 2**. L'analyse 02 décrivait l'artefact logiciel.
+
+> **Corrigé par l'analyse 04.** Ce « 0 sur 49 » ne vaut que pour SenMayo. Étendu à
+> 12 autres signatures, il est **faux comme généralité** : 7 listes sur 12 gardent au
+> moins un désaccord après correction. La conclusion d'annulation complète était tirée
+> d'une seule liste. Voir la section suivante.
+
+## Analyse 04 — le biais est-il général, et la correction suffit-elle ?
+
+Pré-enregistrement : [`QUESTION-04.md`](QUESTION-04.md), versionné seul avant tout
+calcul, avec ses quatre hypothèses, leurs seuils et **leurs clauses de falsification**.
+Corrections 1 et 2 en fin de document, additives et datées.
+Cadrage : [`BRIEF-04-multi-signatures.md`](BRIEF-04-multi-signatures.md).
+Rapport : [`rapport-04-structure-artefact.md`](rapport-04-structure-artefact.md),
+assemblé depuis [`rapport-04-source.md`](rapport-04-source.md).
+
+```powershell
+.\.venv\Scripts\python.exe -I scripts\calib_artefact04.py --device cuda          # calibration W/Delta, deux graines
+.\.venv\Scripts\python.exe -I scripts\test_h1_04.py                              # H1
+.\.venv\Scripts\python.exe -I scripts\ic_delta_calib04.py                        # intervalles bootstrap sur Delta
+.\.venv\Scripts\python.exe -I scripts\score_signatures04.py --phase H3           # H3
+.\.venv\Scripts\python.exe -I scripts\score_signatures04.py --phase H4 --device cuda   # H4, ~11 h, reprise par signature
+.\.venv\Scripts\python.exe -I scripts\score_signatures04.py --phase H2 --device cuda   # H2
+.\.venv\Scripts\python.exe -I scripts\tables04.py ; .\.venv\Scripts\python.exe -I scripts\assemble04.py
+.\.venv\Scripts\python.exe -I scripts\verifie_rapport04.py
+```
+
+Les phases longues reprennent là où elles s'arrêtent : chaque signature écrit son point
+de reprise, et l'**empreinte** de ce point couvre les paramètres, la graine, l'univers de
+gènes et la composition de la liste. Changer l'un d'eux invalide la reprise plutôt que de
+mélanger deux calculs — un point de reprise n'est jamais ré-estampillé après coup.
+
+Un **banc d'essai des seuils** ([`scripts/banc_seuils.py`](scripts/banc_seuils.py)) vérifie
+qu'aucune règle pré-enregistrée n'a de branche de verdict inatteignable : une règle qui ne
+peut pas échouer ne teste rien. Il a trouvé un défaut dans nos propres règles, et sa
+propre limite est écrite dans la correction 2.
 
 ## Vérification des rapports
 
