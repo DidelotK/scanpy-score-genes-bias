@@ -68,11 +68,39 @@ N_VIVIER = 400             # moitie uniformes, moitie de structure forcee
 N_NULL = 1000              # moyenne de nul : erreur type ~0,004 par tissu
 
 
-def empreinte(n_null: int, tailles, n_par_taille: int, graine: int) -> str:
-    """Tout ce qui determine les chiffres d'une liste."""
+def signature_de_l_univers(commun: list[str]) -> str:
+    """Empreinte de l'univers de genes lui-meme, composition comprise.
+
+    Deux univers de meme taille mais de composition differente donnent deux
+    empreintes differentes : c'est tout l'interet, un filtrage GTEx modifie
+    pouvant garder le meme compte.
+    """
+    return hashlib.sha256(("\n".join(commun)).encode()).hexdigest()[:16]
+
+
+def empreinte(n_null: int, tailles, n_par_taille: int, graine: int,
+              univers: str) -> str:
+    """Tout ce qui determine les chiffres d'une liste.
+
+    `univers` A ETE AJOUTE LE 21/12, apres une relecture adverse. L'empreinte
+    n'attestait que l'identite des PARAMETRES : ni l'univers de genes, ni la
+    composition des listes (la ligne persistee retire `genes`) n'y entraient. Un
+    filtrage GTEx modifie aurait donc fait reutiliser silencieusement les
+    anciens Delta -- un garde-fou qui atteste ce qu'il peut verifier et se tait
+    sur le reste, au lieu d'echouer.
+
+    CONSEQUENCE ASSUMEE : les points de reprise ecrits avant ce changement
+    portent l'ancienne empreinte et ne seront plus repris. Les resultats deja
+    commites restent valides -- `w_par_grappe_calib04.py` etablit, en regenerant
+    les 51 listes des deux tirages depuis leur graine, que leur W reproduit
+    exactement celui des fichiers commites, ce qui ne serait pas le cas sous un
+    autre univers. Ce qui est perdu est la reprise, pas la preuve. Les points de
+    reprise ne sont pas restampes : on ne reecrit pas la piece a conviction.
+    """
     cle = json.dumps({"n_null": n_null, "tailles": tailles,
                       "n_par_taille": n_par_taille, "n_vivier": N_VIVIER,
                       "seed": graine, "n_bins": N_BINS,
+                      "univers": univers,
                       "ponderations": PONDERATIONS}, sort_keys=True)
     return hashlib.sha256(cle.encode()).hexdigest()[:16]
 
@@ -217,7 +245,6 @@ def main() -> int:
     if len(slugs) != 49:
         die(f"{len(slugs)} tissus au lieu de 49 : le perimetre de l'analyse 02 a change")
 
-    emp = empreinte(args.n_null, TAILLES, N_PAR_TAILLE, args.graine)
     ckpt.mkdir(parents=True, exist_ok=True)
     tissus = charge_tissus(samples, slugs)
 
@@ -228,7 +255,9 @@ def main() -> int:
         for s in slugs])
     grappes = np.array([grappe(noms[s]) for s in slugs])
     cles_grappes = sorted(set(grappes))
-    print(f"\nunivers commun : {len(commun)} genes")
+    sig_univers = signature_de_l_univers(commun)
+    emp = empreinte(args.n_null, TAILLES, N_PAR_TAILLE, args.graine, sig_univers)
+    print(f"\nunivers commun : {len(commun)} genes (empreinte {sig_univers})")
 
     # --- choix des listes : vivier, W, puis strates sur W ---------------
     a_faire = listes_a_calculer(commun, bins_mat, slugs, pos_commun, args.graine)
@@ -306,6 +335,7 @@ def main() -> int:
         "nature": "calibration : AUCUN seuil n'est fixe ici, aucune signature "
                   "publiee hors SenMayo (non aveugle)",
         "n_genes_univers_commun": len(commun),
+        "empreinte_de_l_univers": sig_univers,
         "n_listes_ecartees": sum(1 for f in faits if f.get("ecartee")),
         "regle_d_ecartement": "liste sans nul apparie dans plus de 4 tissus sur 49 ; "
                               "ecartee et comptee, jamais completee",
