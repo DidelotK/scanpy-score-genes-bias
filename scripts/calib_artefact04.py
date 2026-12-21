@@ -264,6 +264,7 @@ def main() -> int:
                  "n_tissus_utilises": len(utilisables),
                  "n_tissus_sans_nul_apparie": len(impossibles),
                  "tissus_sans_nul_apparie": impossibles,
+                 "secondes": round(time.perf_counter() - t1),
                  "erreur_type_mc_mediane": float(np.median(
                      [dec[s]["A_scanpy_bin"]["erreur_type"] for s in utilisables])),
                  "par_tissu": dec}
