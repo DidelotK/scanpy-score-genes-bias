@@ -279,8 +279,19 @@ def main() -> int:
                  "n_tissus_sans_nul_apparie": len(impossibles),
                  "tissus_sans_nul_apparie": impossibles,
                  "secondes": round(time.perf_counter() - t1),
-                 "erreur_type_mc_mediane": float(np.median(
+                 # NOM CORRIGE le 21/12. Ce champ s'appelait
+                 # `erreur_type_mc_mediane`, ce qui annoncait l'incertitude du
+                 # Delta median ; il n'a jamais rien calcule d'autre que la
+                 # mediane des erreurs types par tissu de la ponderation A
+                 # SEULE. L'incertitude de Delta est desormais etablie par
+                 # `ic_delta_calib04.py`, sous la forme d'intervalles
+                 # reechantillonnes aux deux niveaux que la section 7 exigeait.
+                 "mediane_erreur_type_mc_de_A_seule": float(np.median(
                      [dec[s]["A_scanpy_bin"]["erreur_type"] for s in utilisables])),
+                 "mediane_erreur_type_mc_de_l_ecart_par_tissu": float(np.median([
+                     np.hypot(dec[s]["A_scanpy_bin"]["erreur_type"],
+                              dec[s]["B_pr4373_gene"]["erreur_type"])
+                     for s in utilisables])),
                  "par_tissu": dec}
         fich.write_text(json.dumps(ligne, indent=2, ensure_ascii=False),
                         encoding="utf-8")

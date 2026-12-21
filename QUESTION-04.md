@@ -396,3 +396,139 @@ disponible et la garde du défaut 5 interrompt le tissu. C'est la première fois
 qu'elle se déclenche hors test, et elle fait ce qu'on lui demande — échouer, au
 lieu de rétrécir le nul en silence. C'est une limite du dispositif de nul apparié
 lui-même, pas un incident de calcul, et elle sera énoncée comme telle.
+
+---
+
+# Correction 1 — le 2026-12-21, après relecture adverse
+
+**Ajout, pas réécriture.** Les sections précédentes ne sont pas retouchées : ce qui
+suit dit ce qu'elles affirmaient à tort et ce qui le remplace. Deux relectures
+adverses, menées sur des angles séparés et sans connaître les hypothèses, ont
+produit ces reproches ; chacun a été vérifié par recalcul avant d'être accepté.
+
+## C1.1 L'affirmation centrale de A1.1 était invérifiable telle qu'écrite
+
+**Ce que A1.1 disait** : « `Δ` est strictement positif pour les 50 listes, au
+minimum à 2,46 erreurs types de Monte-Carlo (erreur type médiane 0,0026, maximale
+0,0037) ». Deux défauts, et non un.
+
+1. **Le 2,46 est pris sur le `Δ` par tissu**, sous une rubrique qui annonce « par
+   grappe anatomique (le chiffre à citer) ». Recalculé : par grappe, le minimum
+   tombe à **1,03**. Le §10 de ce document interdit de choisir après coup entre
+   les deux niveaux ; c'est ce qui a été fait, dans le sens qui arrangeait.
+2. **Le dénominateur ne mesurait pas ce que son nom annonçait.** Le champ
+   `erreur_type_mc_mediane` valait la médiane des erreurs types par tissu de la
+   pondération **A seule**. Pour `k30_s0` : 0,003622, quand la médiane de celles
+   de B vaut 0,003707 et n'entrait nulle part, et que l'erreur type par tissu de
+   l'écart lui-même vaut 0,005123. Le champ est renommé
+   `mediane_erreur_type_mc_de_A_seule`, et l'erreur type de l'écart est publiée à
+   côté.
+
+**Ce qui remplace l'affirmation, et qui était déjà exigé par le §7.** « Toute
+statistique agrégée sur les 49 tissus sera accompagnée d'un intervalle
+rééchantillonné à deux niveaux. » `Δ` est une telle statistique et n'avait pas cet
+intervalle : l'obligation n'était pas tenue, et l'erreur type en tenait lieu.
+`ic_delta_calib04.py` les produit, 10 000 rééchantillonnages, graine 0, avec le
+dispositif de `ic_grille_cprime.py` repris tel quel, et une garde qui échoue si la
+médiane rééchantillonnée ne reproduit pas celle déjà publiée.
+
+**Résultat : l'affirmation survit, et il faut dire à quel prix.** Les intervalles à
+95 % excluent zéro pour **les 50 listes de la graine 0 et les 49 de la
+réplication, aux deux niveaux**. Mais la borne basse de la liste la plus faible,
+`k30_s0`, vaut **+0,000326** par grappe (médiane +0,0037, intervalle
+[+0,0003 ; +0,0129]) : à un cheveu de zéro. L'énoncé correct est donc que `Δ` est
+positif pour toutes les listes testées, et que pour les listes de 30 gènes cette
+positivité tient de justesse. Repère non aveugle : SenMayo, médiane +0,0327,
+intervalle [+0,0186 ; +0,0660].
+
+## C1.2 `W` était corrélé à un niveau et `Δ` à l'autre
+
+H1 corrélait le `W` **par tissu** avec le `Δ` **par grappe**, et
+`test_h1_04.json` annonçait pourtant « par grappe anatomique ». H2 et H3 étaient
+conformes : trois hypothèses, deux définitions de `W`. Corrigé —
+`w_par_grappe_calib04.py` régénère les listes depuis la graine (leur composition
+n'étant pas persistée) et **échoue si leur `W` par tissu ne reproduit pas celui
+des fichiers commités** ; il le reproduit avec un écart maximal nul.
+
+**Effet sur les conclusions : ρ passe de 0,6565 à 0,6608 (graine 0) et de 0,7304 à
+0,7282 (réplication).** Le verdict de la réplication reste atteint et le statut de
+la graine 0 reste « mesure, pas verdict ». Le défaut était réel ; son effet
+numérique est de l'ordre de 0,003.
+
+`p_permutation` valait `0.0`, un zéro qu'aucun tirage de permutation ne peut
+produire. La convention `(compte+1)/(N+1)` du reste du dépôt est rétablie :
+9,999·10⁻⁵, plancher assumé.
+
+## C1.3 H2 était inéprouvable sur les signatures que H3 désigne
+
+`vivier_apparie` tirait ses listes appariées uniformément. Mesuré : le `W`
+maximal sur les 10 000 listes uniformes de la calibration structurelle est
+**0,2833**, et pour **six** des treize signatures retenues le bord bas de la bande
+exigée est au-dessus de ce maximum — jusqu'à 0,4249 pour FRIDMAN_SENESCENCE_UP.
+Pour ces six, aucune liste appariée n'existait : H2 serait sortie
+« indéterminée », et d'autant plus sûrement que H3 réussit sur la signature. Les
+deux hypothèses s'asphyxiaient mutuellement.
+
+**Aucun seuil n'est déplacé** : A1.3 fixe la bande (`k` ±10 %, `W` ±0,02) et le
+nombre minimal de listes, pas la façon de les tirer. Les candidates sont
+désormais tirées autour d'une classe d'abondance centrale avec une largeur
+variable, comme `vivier_biaise`. Mesuré après correction : **les treize
+signatures trouvent leurs listes appariées**, en 600 à 1 200 candidates. Leur
+structure est choisie et leur contenu aléatoire ; le rapport le dira, comme pour
+le vivier de la calibration.
+
+Trois réglages du même lot : la graine des listes appariées passe de `SEED + 4` à
+**2**, celle que A1.3 nomme ; elle est dérivée par signature, parce qu'un flux
+unique faisait dépendre les listes de l'ordre de reprise ; et 40 listes sont
+tirées pour 30 exigées, « au moins 30 » autorisant cette marge.
+
+## C1.4 Ce que la relecture a trouvé et que ce document doit corriger sans détour
+
+- **A1.1 attribue le défaut de nul apparié à « une liste (k = 250) »** : c'est
+  `k500_s2`, et son `W` de 0,1787 est parmi les **moins** concentrés de sa taille.
+  Le cas cité ne soutient donc pas le mécanisme que A1.4 en tire — « ce sont les
+  listes les plus concentrées qui perdent leur nul apparié » reste vrai de la
+  liste écartée de la réplication (`k500_s9`, `W` = 0,558), pas de celle-ci.
+- **Cinq chiffres de A1.1 ne sont dans aucun fichier** : les 112,7 minutes, le
+  2,46, le p de `k`~`Δ`, les cinq écarts-types à taille fixée, et le
+  p = 2,3·10⁻⁷ — ce dernier étant de surcroît le p **asymptotique** là où §3 et
+  A1.3 exigent un p de permutation. Le §8.1 promettait que chaque chiffre sorte
+  d'un fichier. Les intervalles et les ρ sont désormais dans des fichiers ; les
+  durées ne le sont pas encore, la calibration ne persistant ses temps que depuis
+  `3e879c1`, et `--estimer` échoue en le disant plutôt que d'inventer.
+- **La plage de `W` des listes uniformes annoncée en A1.4 (« 0,19 à 0,23 »)**
+  vient d'un essai à vide non commité. `calib_structure04.json` donne 0,1347 à
+  0,2833 selon la taille. L'erreur allait contre l'auteur : elle faisait paraître
+  le vivier forcé plus artificiel qu'il ne l'est.
+- **A1.4 ne mentionne pas la stratification.** Les dix listes par taille ne sont
+  pas tirées mais **choisies une par décile de `W`** parmi 400. C'est déclaré dans
+  le script commité avant le run, et c'est le choix qui pèse le plus sur ρ. H1
+  reste énoncée au §3 comme portant « sur des listes tirées au hasard » : aucune
+  des cinquante ne l'est, et le rapport devra l'énoncer autrement.
+
+## C1.5 Trois reproches acceptés et non corrigés, parce qu'un seuil ne se déplace pas
+
+- **Les zones de rejet de H3 et H4 sont inatteignables.** Pour H3 avec n = 11, la
+  règle de rejet exige zéro réussite sur onze, et la clause binomiale est
+  impliquée par la clause de majorité, donc ne contraint rien. Pour H4, la
+  tolérance zéro exige aucune discordance sur environ 637 comparaisons dont les p
+  flottent autour de 0,05. **Ces seuils restent tels quels** : ils sont
+  pré-enregistrés, et les déplacer après avoir vu les résultats serait le premier
+  point du §10. Ce qui sera écrit, c'est que ces deux verdicts portent peu
+  d'information, et pourquoi.
+- **Le binomial de H3 suppose les signatures indépendantes.** Elles ne le sont
+  pas : REACTOME_CELLULAR_SENESCENCE contient intégralement quatre des autres jeux
+  Reactome retenus, et cinq des dix réussites viennent d'une seule hiérarchie. Le
+  §7 promettait que la réserve de non-indépendance vaudrait pour toutes les
+  p-values et pas seulement celles qui arrangent ; elle a été reproduite sur l'axe
+  des signatures. Le p de 1,03·10⁻¹² sera rapporté comme anticonservateur, avec le
+  compte brut, et le nombre d'unités réellement indépendantes sera estimé.
+- **H3 compare des listes curées à un tirage uniforme.** N'importe quel jeu MSigDB
+  serait probablement au-dessus du 95ᵉ centile, pour la même raison. Le
+  comparateur qui ferait de H3 un test — des jeux de taille appariée **sans
+  rapport avec la sénescence**, tirés des mêmes collections — n'existe pas dans le
+  dépôt et n'a pas été collecté. Ajouter ce comparateur maintenant serait ajouter
+  une hypothèse après avoir vu le résultat de H3 : il sera donc **proposé comme
+  travail distinct**, et la portée de H3 sera énoncée pour ce qu'elle est — « les
+  signatures publiées ne sont pas des tirages uniformes », ce qui est beaucoup plus
+  faible que ce que §3 laissait entendre.
