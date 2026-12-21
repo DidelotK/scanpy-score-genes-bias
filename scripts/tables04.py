@@ -1,0 +1,472 @@
+"""Tableaux du rapport 04, tous lus depuis results/gtex/ et data/signatures04/.
+
+OBLIGATION DE MÉTHODE 8.1 DU PRÉ-ENREGISTREMENT. « Chaque chiffre du rapport sort
+d'un fichier, écrit par le script qui le produit. Les quantités dérivées affichées
+dans les tableaux sont persistées, pas recalculées à la volée dans la prose. » Ce
+script est la moitié « écrite par un script » de cette obligation : il lit les
+fichiers de résultats, met les chiffres en forme, et persiste dans
+`results/gtex/derives_tables04.json` **toute** quantité qu'il calcule lui-même —
+sommes, écarts, minima sur une collection, mantisses et exposants des p-values
+écrites en notation scientifique. La prose n'en recalcule aucune.
+
+PHASES INCOMPLÈTES. H2 et H4 sont en cours de calcul à la date de ce script. Leurs
+agrégats (`signatures04_H2.json`, `signatures04_H4.json`) n'existent pas encore.
+Les tableaux correspondants sont alors rendus comme **tableaux d'attente** : ils
+disent quel fichier manque et quelles unités sont déjà sur disque, et ils ne
+rendent **aucune** valeur partielle. Rendre les D_A / D_B des trois signatures déjà
+calculées reviendrait à annoncer un verdict H4 sur un sous-ensemble choisi par
+l'ordre de passage, alors que la règle de l'amendement 1 (« rejetée si une seule
+liste a D_B >= 1 ») porte sur les treize. Dès que l'agrégat existe, le même
+marqueur reçoit le vrai tableau, sans que la prose change.
+
+Rejouer :
+    .venv\\Scripts\\python.exe -I scripts/tables04.py
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+OUT = RACINE / "results" / "gtex"
+DATA = RACINE / "data"
+CKPT = OUT / "signatures04_par_unite"
+
+
+def lire(chemin: Path) -> dict | None:
+    """Lit un JSON, ou rend None s'il n'existe pas encore.
+
+    Un fichier absent n'est jamais remplacé par une valeur : il produit un
+    tableau d'attente qui le nomme. Un garde-fou qui ne peut pas vérifier doit
+    échouer ou se taire, jamais compléter (obligation 8.4).
+    """
+    if not chemin.exists():
+        return None
+    return json.loads(chemin.read_text(encoding="utf-8"))
+
+
+STRUCT = lire(OUT / "calib_structure04.json")
+ART = {"0": lire(OUT / "calib_artefact04.json"),
+       "1": lire(OUT / "calib_artefact04_g1.json")}
+H1 = lire(OUT / "test_h1_04.json")
+H2 = lire(OUT / "signatures04_H2.json")
+H3 = lire(OUT / "signatures04_H3.json")
+H4 = lire(OUT / "signatures04_H4.json")
+WG = lire(OUT / "w_par_grappe_calib04.json")
+IC = lire(OUT / "ic_delta_calib04.json")
+PROV = lire(DATA / "signatures04" / "provenance04.json")
+
+for nom, obj in (("calib_structure04.json", STRUCT), ("test_h1_04.json", H1),
+                 ("signatures04_H3.json", H3), ("ic_delta_calib04.json", IC),
+                 ("w_par_grappe_calib04.json", WG),
+                 ("calib_artefact04.json", ART["0"]),
+                 ("calib_artefact04_g1.json", ART["1"]),
+                 ("provenance04.json", PROV)):
+    if obj is None:
+        raise SystemExit(f"ARRÊT : {nom} absent. Ce tableau ne s'invente pas ; "
+                         f"relancer le script qui le produit.")
+
+# Quantités dérivées affichées par les tableaux. Elles n'existent dans aucun
+# fichier de résultats : ce script les écrit, pour que « tout chiffre du rapport
+# sort d'un fichier » reste vrai même des sommes et des minima.
+DERIVES: dict = {}
+
+
+def n(x, d=4) -> str:
+    """Nombre à la française : virgule décimale, espace fine pour les milliers."""
+    return f"{x:,.{d}f}".replace(",", "\u202f").replace(".", ",")
+
+
+def mil(v) -> str:
+    return f"{v:,}".replace(",", "\u202f")
+
+
+def sci(cle: str, v: float, d: int = 4) -> str:
+    """p-value en notation scientifique, mantisse et exposant persistés.
+
+    Écrire « 1,03·10⁻¹² » dans un tableau introduirait deux nombres (1,03 et 12)
+    qu'aucun fichier ne contient : le vérificateur les refuserait, à juste titre,
+    puisque ce sont des quantités dérivées. Ils sont donc persistés comme tels.
+    """
+    exposant = 0
+    m = float(v)
+    while m and abs(m) < 1:
+        m *= 10
+        exposant -= 1
+    DERIVES[f"{cle}__mantisse"] = m
+    DERIVES[f"{cle}__exposant"] = exposant
+    chiffres = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+    exp = "⁻" + "".join(chiffres[int(c)] for c in str(abs(exposant)))
+    return f"{n(m, d)}·10{exp}"
+
+
+def oui(b) -> str:
+    return "**oui**" if b else "non"
+
+
+S: list[tuple[str, list[str]]] = []
+
+# --------------------------------------------------------------------- T1
+# Périmètre : données GTEx, signatures sourcées, et TOUTES les exclusions.
+# Les exclusions sont bouclées, jamais listées en dur : c'est le défaut que la
+# relecture du rapport 06 avait trouvé (une exclusion entière invisible, et le
+# tableau qui ne bouclait même pas arithmétiquement).
+ecart_regle = PROV["n_retenues"] - H3["n_signatures_retenues"]
+DERIVES["n_signatures_ecartees_par_la_regle_d_inclusion"] = ecart_regle
+L = ["| | |", "|---|---|",
+     "| Données | GTEx, celles de l'analyse 02, **rien de retéléchargé** |",
+     f"| Tissus | {STRUCT['n_tissus']} |",
+     f"| Grappes anatomiques | {STRUCT['n_grappes']} |",
+     f"| Gènes de l'univers commun aux tissus | {mil(STRUCT['n_genes_univers_commun'])} |",
+     f"| Classes d'abondance | {STRUCT['n_bins']} |",
+     f"| Noms de signatures candidats | {PROV['n_candidats']} |",
+     f"| Téléchargées avec provenance complète | {PROV['n_retenues']} |",
+     f"| Écartées au téléchargement | {PROV['n_exclues']} |",
+     f"| Écartées par la règle d'inclusion (taille dans l'univers GTEx) | "
+     f"{ecart_regle} |",
+     f"| **Signatures retenues** | **{H3['n_signatures_retenues']}** |",
+     f"| Écartées au total | {H3['n_signatures_ecartees']} |",
+     "", "Le détail des exclusions, dans l'ordre du fichier de provenance :",
+     "", "| Signature écartée | Gènes MSigDB | Gènes dans l'univers GTEx | Motif |",
+     "|---|---:|---:|---|"]
+for e in H3["exclusions"]:
+    L.append(f"| {e['nom']} | {e.get('n_genes_msigdb', '—')} | "
+             f"{e.get('n_genes_univers_gtex', '—')} | {e['motif_exclusion']} |")
+L += ["", f"**La sélection des candidats est un échantillon de convenance, et le "
+          f"pré-enregistrement ne le prévoyait pas ainsi.** Le fichier de provenance "
+          f"l'écrit : « {PROV['limite_de_selection']} » La liste de noms est commitée "
+          f"avant le premier téléchargement, ce qui empêche de la choisir après coup, "
+          f"mais ne la rend pas exhaustive pour autant.",
+      "", f"Le repère non aveugle, {PROV['repere_non_aveugle_exclu_des_candidats']}, "
+          f"est exclu des candidats : ses chiffres étaient connus avant l'analyse 04 "
+          f"et il ne sert jamais de test."]
+S.append(("périmètre, signatures sourcées, et tout ce qui en a été retiré", L))
+
+# --------------------------------------------------------------------- T2
+# Distribution de W sur des listes tirées UNIFORMÉMENT, par taille.
+L = ["| k | W médian par tissu | W médian par grappe | 5ᵉ centile (grappe) "
+     "| 95ᵉ centile (grappe) | min–max par tissu | Classes occupées (médiane) |",
+     "|---:|---:|---:|---:|---:|---|---:|"]
+mins, maxs = [], []
+for k in STRUCT["tailles"]:
+    b = STRUCT["par_taille"][str(k)]
+    pt, pg = b["mediane_par_tissu"], b["mediane_par_grappe"]
+    mins.append(pt["min"])
+    maxs.append(pt["max"])
+    L.append(f"| {k} | {n(pt['moyenne'])} | {n(pg['moyenne'])} "
+             f"| {n(pg['quantiles']['0.05'])} | {n(pg['quantiles']['0.95'])} "
+             f"| {n(pt['min'])} – {n(pt['max'])} "
+             f"| {n(b['n_classes_occupees_mediane'], 1)} |")
+DERIVES["W_uniforme_min_toutes_tailles"] = min(mins)
+DERIVES["W_uniforme_max_toutes_tailles"] = max(maxs)
+L += ["", f"{mil(STRUCT['n_listes_par_taille'])} listes par taille, graine "
+          f"{STRUCT['graine']}. **Aucun score, aucun âge, aucun seuil** : "
+          f"{STRUCT['nature']}.",
+      "", f"Sur l'ensemble des tailles, `W` des listes uniformes va de "
+          f"**{n(DERIVES['W_uniforme_min_toutes_tailles'])} à "
+          f"{n(DERIVES['W_uniforme_max_toutes_tailles'])}**. L'amendement 1 annonçait "
+          f"« 0,19 à 0,23 », chiffre venu d'un essai à vide non commité ; la correction "
+          f"1 le rectifie. L'erreur allait contre son auteur : elle faisait paraître le "
+          f"vivier à structure forcée plus artificiel qu'il ne l'est.",
+      "", f"La colonne « W médian par tissu » et la suivante diffèrent par le niveau "
+          f"d'agrégation, non par la définition. Les trois hypothèses qui lisent `W` "
+          f"utilisent désormais le même niveau — la grappe —, ce qui n'était pas le cas "
+          f"avant la correction 1."]
+S.append(("la structure W des listes tirées uniformément, par taille", L))
+
+# --------------------------------------------------------------------- T3
+# Δ sur les deux tirages de calibration, avec les intervalles rééchantillonnés.
+L = ["| Tirage | Listes retenues | Écartées | k | W | Δ par grappe "
+     "| IC 95 % excluant zéro (tissu / grappe) |", "|---|---:|---:|---|---|---|---|"]
+for g in ("0", "1"):
+    h = H1["graine_0_mesure_non_un_verdict" if g == "0" else "graine_1_replication"]
+    t = IC["tirages"][g]
+    L.append(f"| graine {g} | {h['n_listes_retenues']} | {h['n_listes_ecartees']} "
+             f"| {h['k_min']} – {h['k_max']} | {n(h['W_min'])} – {n(h['W_max'])} "
+             f"| {n(h['delta_min'])} – {n(h['delta_max'])} "
+             f"| {t['n_ic95_excluant_zero_par_tissu']} / "
+             f"{t['n_ic95_excluant_zero_par_grappe']} sur "
+             f"{t['n_listes_testees']} |")
+# Minimum des bornes basses par grappe : la quantité qui porte l'affirmation
+# « Δ est positif pour toutes les listes », et qui dit à quel prix.
+for g in ("0", "1"):
+    cand = [l for l in IC["tirages"][g]["listes"]
+            if not l.get("non_aveugle") and "par_grappe" in l]
+    pire = min(cand, key=lambda l: l["par_grappe"]["ic95"][0])
+    DERIVES[f"borne_basse_minimale_par_grappe_graine{g}"] = pire["par_grappe"]["ic95"][0]
+    DERIVES[f"liste_a_la_borne_basse_minimale_graine{g}"] = pire["id"]
+    DERIVES[f"k_a_la_borne_basse_minimale_graine{g}"] = pire["k"]
+L += ["", f"{mil(ART['0']['n_null'])} réplicats nuls par liste et par tissu, "
+          f"{ART['0']['n_tissus']} tissus. Les intervalles sont rééchantillonnés "
+          f"{mil(IC['n_bootstrap'])} fois, graine {IC['graine']}, aux deux niveaux "
+          f"exigés par la section 7 du pré-enregistrement ; **c'est la grappe qui se "
+          f"cite**.",
+      "", "| Tirage | Liste à la borne basse la plus faible | k | Médiane par grappe "
+          "| IC 95 % par grappe |", "|---|---|---:|---:|---:|"]
+for g in ("0", "1"):
+    pid = DERIVES[f"liste_a_la_borne_basse_minimale_graine{g}"]
+    l = next(x for x in IC["tirages"][g]["listes"] if x["id"] == pid)
+    L.append(f"| graine {g} | `{pid}` | {l['k']} | {n(l['par_grappe']['mediane'])} "
+             f"| [{n(l['par_grappe']['ic95'][0])} ; {n(l['par_grappe']['ic95'][1])}] |")
+sen = next(x for x in IC["tirages"]["0"]["listes"] if x.get("non_aveugle"))
+L.append(f"| **repère non aveugle** | `{sen['id']}` | {sen['k']} "
+         f"| {n(sen['par_grappe']['mediane'])} "
+         f"| [{n(sen['par_grappe']['ic95'][0])} ; "
+         f"{n(sen['par_grappe']['ic95'][1])}] |")
+L += ["", f"**L'affirmation « Δ est strictement positif pour toutes les listes » "
+          f"survit, et il faut dire à quel prix.** Les intervalles à 95 % excluent zéro "
+          f"pour toutes les listes testées des deux tirages, aux deux niveaux. Mais la "
+          f"borne basse de la liste la plus faible vaut "
+          f"{n(DERIVES['borne_basse_minimale_par_grappe_graine0'])} par grappe pour la "
+          f"graine {ART['0']['graine']} : à un cheveu de zéro. L'énoncé correct est que "
+          f"`Δ` est positif pour toutes les listes testées, et que pour les listes de "
+          f"{DERIVES['k_a_la_borne_basse_minimale_graine0']} gènes cette positivité "
+          f"tient de justesse.",
+      "", f"La version précédente de cette affirmation la fondait sur un multiple "
+          f"d'« erreurs types de Monte-Carlo », pris sur le `Δ` **par tissu** sous une "
+          f"rubrique annonçant la grappe, et divisé par un dénominateur qui mesurait "
+          f"l'erreur type de la pondération A seule. Le fichier d'intervalles publie "
+          f"désormais les trois grandeurs sous trois noms distincts : "
+          f"« {IC['remplace']} ».",
+      "", f"Limite du fichier, écrite dans le fichier lui-même : "
+          f"« {IC['limite']} »"]
+# Les listes privées de nul apparié : comptées, nommées, jamais complétées.
+L += ["", "| Tirage | Liste | k | W | Tissus sans nul apparié | Écartée ? |",
+      "|---|---|---:|---:|---:|---|"]
+for g in ("0", "1"):
+    perdantes = [x for x in ART[g]["listes"]
+                 if x.get("n_tissus_sans_nul_apparie", 0) > 0]
+    DERIVES[f"n_listes_sans_nul_apparie_graine{g}"] = len(perdantes)
+    for x in perdantes:
+        L.append(f"| graine {g} | `{x['id']}` | {x['k']} | {n(x['W'])} "
+                 f"| {x['n_tissus_sans_nul_apparie']} | {oui(x.get('ecartee'))} |")
+    if not perdantes:
+        L.append(f"| graine {g} | aucune | — | — | 0 | — |")
+L += ["", f"**Le nul apparié n'existe pas toujours**, et la règle d'écartement est "
+          f"celle qui était déclarée avant le calcul : « {ART['0']['regle_d_ecartement']} ». "
+          f"C'est une limite du dispositif de nul apparié lui-même, pas un incident de "
+          f"calcul : une classe d'abondance qui ne contient que le gène de la liste "
+          f"n'offre aucun contrôle appariable, et la garde interrompt le tissu au lieu "
+          f"de rétrécir le nul en silence.",
+      "", f"**L'amendement 1 attribuait ce défaut à « une liste (k = 250) », ce qui est "
+          f"faux pour le tirage qu'il décrivait.** Les listes concernées sont celles de "
+          f"ce tableau, et leur `W` dit que la perte du nul apparié ne va pas seulement "
+          f"aux listes les plus concentrées."]
+S.append(("l'artefact Δ sur les deux tirages de calibration, avec ses intervalles", L))
+
+# --------------------------------------------------------------------- T4
+# H1 : la corrélation partielle, aux deux tirages, aux deux niveaux de W.
+s = H1["seuils_de_l_amendement_1"]
+g0 = H1["graine_0_mesure_non_un_verdict"]
+g1 = H1["graine_1_replication"]
+L = ["| | graine 0 | graine 1 (réplication) |", "|---|---:|---:|",
+     f"| ρ partiel, W et Δ par grappe | **{n(g0['rho_partiel'])}** "
+     f"| **{n(g1['rho_partiel'])}** |",
+     f"| ρ partiel, W par tissu (niveau non conforme, publié) "
+     f"| {n(g0['rho_partiel_W_par_tissu'])} | {n(g1['rho_partiel_W_par_tissu'])} |",
+     f"| Écart entre les deux niveaux de W | {n(g0['ecart_entre_les_deux_niveaux_de_W'])} "
+     f"| {n(g1['ecart_entre_les_deux_niveaux_de_W'])} |",
+     f"| ρ brut, tailles confondues | {n(g0['rho_brut_tailles_confondues'])} "
+     f"| {n(g1['rho_brut_tailles_confondues'])} |",
+     f"| ρ entre la taille k et Δ | {n(g0['rho_taille_contre_delta'])} "
+     f"| {n(g1['rho_taille_contre_delta'])} |",
+     f"| p de permutation (bilatéral) | {sci('p_permutation_g0', g0['p_permutation'])} "
+     f"| {sci('p_permutation_g1', g1['p_permutation'])} |",
+     f"| Permutations | {mil(g0['n_permutations'])} | {mil(g1['n_permutations'])} |",
+     f"| Listes retenues | {g0['n_listes_retenues']} | {g1['n_listes_retenues']} |",
+     f"| Statut | **mesure, pas verdict** | **{g1['verdict']}** |",
+     "", f"Seuils de l'amendement 1, fixés le {s['fixes_le']} : atteinte si "
+         f"{s['atteinte']}, rejetée si {s['rejetee']}, indéterminée entre les deux.",
+     "", f"**Le chiffre de la graine 0 n'est pas un verdict, et le pré-enregistrement "
+         f"le dit avant le résultat.** {g0['statut']}",
+     "", f"**Et le verdict de la réplication ne confirme pas l'hypothèse.** "
+         f"{g1['portee']} L'écart entre les deux ρ vaut "
+         f"{n(H1['ecart_entre_les_deux_rho'])}.",
+     "", f"Le p de permutation vaut son plancher aux deux tirages : "
+         f"« {g0['convention_p']} ». La version précédente publiait `0.0`, un zéro "
+         f"qu'aucun tirage de permutation ne peut produire.",
+     "", f"La définition exacte de ce qui est corrélé : « {H1['definition']} »",
+     "", f"**La corrélation brute, tailles confondues, est bien plus basse que la "
+         f"corrélation partielle** : sans contrôle de la taille, `W` seul prédit mal. "
+         f"C'est `Δ` qui croît d'abord avec k, et le ρ de la ligne correspondante le "
+         f"chiffre."]
+if WG:
+    L += ["", f"Le `W` par grappe des listes de calibration n'était persisté nulle "
+              f"part : il est régénéré depuis la graine par un script dont la garde "
+              f"« {WG['garde']} », à la tolérance `{WG['tolerance_de_reproduction']}`. "
+              f"Pire écart de reproduction constaté : "
+              f"{WG['tirages']['0']['pire_ecart_de_reproduction']} pour la graine 0, "
+              f"{WG['tirages']['1']['pire_ecart_de_reproduction']} pour la graine 1."]
+S.append(("H1, la corrélation entre la structure W et l'artefact Δ", L))
+
+# --------------------------------------------------------------------- T5
+# H2 : rendu seulement quand l'agrégat existe. Sinon, tableau d'attente.
+if H2 is None:
+    attente = sorted(p.name for p in CKPT.glob("H2_*.json")) if CKPT.exists() else []
+    DERIVES["n_unites_H2_deja_sur_disque"] = len(attente)
+    S.append(("H2, en attente du calcul", [
+        "| | |", "|---|---|",
+        "| Fichier attendu | `results/gtex/signatures04_H2.json` |",
+        "| État | **absent : la phase est en cours de calcul** |",
+        f"| Unités déjà sur disque | {len(attente)} |",
+        "", "**Aucune valeur partielle n'est rendue ici.** Le verdict de H2 est rendu "
+            "signature par signature, mais la phase n'est pas terminée et les unités "
+            "déjà calculées sont celles que l'ordre de passage a servies en premier. "
+            "En publier les Δ reviendrait à choisir un sous-ensemble après l'avoir vu. "
+            "Le tableau se remplira sans que cette section change, dès que l'agrégat "
+            "existera.",
+        "", "Ce que le tableau contiendra, puisque les seuils sont pré-enregistrés : "
+            "pour chaque signature, son Δ, la médiane et l'écart-type des Δ de ses "
+            "listes appariées, la bande 5–95 %, le nombre de listes appariées "
+            "réellement obtenues et de candidates tirées, et le verdict — atteinte si "
+            "le Δ est dans la bande **et** à moins de 1,5 écart-type de la médiane, "
+            "rejetée si les deux échouent, indéterminée sinon.",
+    ]))
+else:
+    s2 = H2["seuils"]
+    L = ["| Signature | k | W | Δ signature | Médiane appariées | Bande 5–95 % "
+         "| Écart-type | Dans la bande ? | Dans la marge ? | Appariées utilisables "
+         "| Candidates tirées | Verdict |",
+         "|---|---:|---:|---:|---:|---|---:|---|---|---:|---:|---|"]
+    for x in H2["signatures"]:
+        if "delta_signature" not in x:
+            L.append(f"| {x['nom']} | {x['k']} | {n(x['W'])} | — | — | — | — | — | — "
+                     f"| {x.get('n_appariees_utilisables', 0)} "
+                     f"| {mil(x.get('n_listes_candidates_tirees', 0))} "
+                     f"| **{x['verdict']}** : {x.get('motif', '')} |")
+            continue
+        bande = (f"[{n(x['q05_appariees'])} ; {n(x['q95_appariees'])}]"
+                 if "q05_appariees" in x else "—")
+        L.append(f"| {x['nom']} | {x['k']} | {n(x['W'])} "
+                 f"| {n(x['delta_signature'])} "
+                 f"| {n(x.get('mediane_appariees', float('nan')))} | {bande} "
+                 f"| {n(x.get('ecart_type_appariees', float('nan')))} "
+                 f"| {oui(x.get('dans_la_bande_5_95'))} "
+                 f"| {oui(x.get('dans_la_marge_1_5_sd'))} "
+                 f"| {x['n_appariees_utilisables']} "
+                 f"| {mil(x['n_listes_candidates_tirees'])} "
+                 f"| **{x['verdict']}** |")
+    L += ["", f"Seuils de l'amendement 1, fixés le {s2['fixes_le']} : au moins "
+              f"{s2['n_appariees_min']} listes appariées, tolérance de ±"
+              f"{s2['tolerance_k']} sur k, bande de W de ±{s2['bande_W']}, marge de "
+              f"{s2['facteur_sd']} écart-type, graine {s2['graine_appariees']}.",
+          "", f"**{H2['avertissement']}.**",
+          "", f"**Les listes appariées ne sont pas « au hasard » au sens du brief** : "
+              f"{H2['nature_des_listes_appariees']}"]
+    S.append(("H2, les signatures publiées comparées à des listes de structure "
+              "appariée", L))
+
+# --------------------------------------------------------------------- T6
+s3 = H3["seuils"]
+L = ["| Signature | k | W par grappe | W par tissu | 95ᵉ centile interpolé "
+     "| Au-dessus ? | Jugeable ? |", "|---|---:|---:|---:|---:|---|---|"]
+for x in H3["signatures"]:
+    seuil = n(x["seuil_q95_interpole"]) if x["seuil_q95_interpole"] else "—"
+    au = "—" if x["au_dessus_du_q95"] is None else oui(x["au_dessus_du_q95"])
+    L.append(f"| {x['nom']} | {x['k']} | {n(x['W_median_par_grappe'])} "
+             f"| {n(x['W_median_par_tissu'])} | {seuil} | {au} "
+             f"| {oui(x['jugeable'])} |")
+for x in H3["repere_non_aveugle"]:
+    L.append(f"| **{x['nom']}** (repère non aveugle, **hors décompte**) | {x['k']} "
+             f"| {n(x['W_median_par_grappe'])} | {n(x['W_median_par_tissu'])} "
+             f"| {n(x['seuil_q95_interpole'])} | {oui(x['au_dessus_du_q95'])} "
+             f"| {oui(x['jugeable'])} |")
+L += ["", f"**Verdict : {H3['verdict']}.** {H3['n_au_dessus_du_q95']} signatures sur "
+          f"{H3['n_signatures_testees']} jugeables dépassent le "
+          f"{int(s3['quantile'] * 100)}ᵉ centile de `W` des listes uniformes de même "
+          f"taille, règle « {s3['regle']} », p binomial "
+          f"{sci('p_binomial_h3', H3['p_binomial'])}. "
+          f"{H3['n_signatures_non_jugeables']} signatures sont **non jugeables** et "
+          f"comptées comme telles.",
+      "", f"**Un défaut de mes propres règles, et il n'est pas rattrapé après coup** : "
+          f"« {H3['defaut_de_mes_propres_regles']} »"]
+for x in H3["signatures_non_jugeables"]:
+    L.append(f"- `{x['nom']}` : {x['motif']}")
+# Non-indépendance des signatures, mesurée plutôt qu'affirmée.
+if PROV:
+    retenues = {x["nom"] for x in H3["signatures"]}
+    juges = {x["nom"] for x in H3["signatures"] if x["jugeable"]}
+    genes = {x["nom"]: set(x["genes"]) for x in PROV["signatures"]
+             if x["nom"] in retenues and x.get("genes")}
+    inclusions = [(a, b) for a in genes for b in genes
+                  if a != b and genes[a] <= genes[b]]
+    maximaux = [a for a in genes
+                if not any(a != b and genes[a] <= genes[b] for b in genes)]
+    max_juges = [a for a in maximaux if a in juges]
+    DERIVES["n_inclusions_strictes_entre_signatures_retenues"] = len(inclusions)
+    DERIVES["n_signatures_maximales_parmi_les_retenues"] = len(maximaux)
+    DERIVES["n_signatures_maximales_parmi_les_jugeables"] = len(max_juges)
+    L += ["", f"**Le test binomial suppose les signatures indépendantes, et elles ne le "
+              f"sont pas.** Sur les compositions MSigDB telles que téléchargées, "
+              f"{len(inclusions)} relations d'inclusion stricte existent entre "
+              f"signatures retenues : "
+              + " ; ".join(f"`{a}` ⊂ `{b}`" for a, b in sorted(inclusions)) + ".",
+          "", f"Le nombre d'unités réellement indépendantes est donc au plus le nombre "
+              f"de jeux qu'aucun autre ne contient : "
+              f"**{len(maximaux)} sur {len(genes)}** parmi les signatures retenues, "
+              f"**{len(max_juges)} sur {len(juges)}** parmi les jugeables. Le p "
+              f"binomial est à lire comme **anticonservateur** ; le compte brut, lui, "
+              f"est publié dans tous les cas. L'inclusion est calculée sur les "
+              f"compositions MSigDB, avant restriction à l'univers GTEx : c'est la "
+              f"borne la plus défavorable à l'argument d'indépendance, donc celle qu'il "
+              f"faut citer."]
+S.append(("H3, les signatures publiées occupent-elles la queue haute de W ?", L))
+
+# --------------------------------------------------------------------- T7
+if H4 is None:
+    attente = sorted(p.name for p in CKPT.glob("H4_*.json")) if CKPT.exists() else []
+    DERIVES["n_unites_H4_deja_sur_disque"] = len(attente)
+    S.append(("H4, en attente du calcul", [
+        "| | |", "|---|---|",
+        "| Fichier attendu | `results/gtex/signatures04_H4.json` |",
+        "| État | **absent : la phase est en cours de calcul** |",
+        f"| Unités déjà sur disque | {len(attente)} |",
+        "", "**Les D_A et D_B des unités déjà calculées existent sur disque et ne sont "
+            "délibérément pas rendus ici.** La règle de l'amendement 1 est « rejetée si "
+            "une seule liste a D_B >= 1 », et elle porte sur l'ensemble des signatures : "
+            "un verdict lu sur les premières servies serait un verdict choisi par "
+            "l'ordre de passage. Le contrôle de puissance a la même portée — si D_A "
+            "médian ne dépasse pas 2, H4 est déclarée indéterminée par manque de "
+            "puissance quoi que vaille D_B, et cette médiane n'a de sens que sur la "
+            "collection entière.",
+        "", "Ce que le tableau contiendra : par signature, D_A sous la pondération de "
+            "scanpy, D_B sous la pondération corrigée, le nombre de tissus privés de "
+            "nul apparié ; puis les médianes et les totaux, le contrôle de puissance, "
+            "et le verdict.",
+    ]))
+else:
+    s4 = H4["seuils"]
+    L = ["| Signature | k | D_A (scanpy) | D_B (corrigée) | Tissus utilisés "
+         "| Tissus sans nul apparié |", "|---|---:|---:|---:|---:|---:|"]
+    for x in H4["signatures"]:
+        L.append(f"| {x['nom']} | {x['k']} | {x['D_A_scanpy_bin']} "
+                 f"| {x['D_B_pr4373_gene']} | {x['n_tissus_utilises']} "
+                 f"| {x['n_tissus_sans_nul_apparie']} |")
+    L += [f"| **médiane** | — | {n(H4['D_A_median'], 1)} | {n(H4['D_B_median'], 1)} "
+          f"| — | — |",
+          f"| **total** | — | {H4['D_A_total']} | {H4['D_B_total']} | — | — |",
+          "", f"**Verdict : {H4['verdict']}.** {H4['motif']}",
+          "", f"Seuils de l'amendement 1, fixés le {s4['fixes_le']} : tolérance "
+              f"{s4['tolerance']}, contrôle de puissance « "
+              f"{s4['controle_de_puissance']} ». D_A est le **contrôle positif** : "
+              f"sans discordance détectée sous la pondération fautive, un D_B nul ne "
+              f"démontrerait rien."]
+    S.append(("H4, le choix du nul sous la pondération corrigée", L))
+
+out = ["<!-- Généré par scripts/tables04.py. Ne pas éditer à la main. -->\n"]
+for i, (titre, lignes) in enumerate(S, 1):
+    out.append(f"### Tableau {i} — {titre}\n")
+    out.extend(lignes)
+    out.append("")
+(OUT / "tables04.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+(OUT / "derives_tables04.json").write_text(
+    json.dumps({"nature": "quantités dérivées affichées par les tableaux du rapport "
+                          "04 ; persistées pour que la prose n'en recalcule aucune",
+                "produit_par": "scripts/tables04.py", **DERIVES},
+               indent=2, ensure_ascii=False), encoding="utf-8")
+manquants = [nom for nom, obj in (("H2", H2), ("H4", H4)) if obj is None]
+print(f"results/gtex/tables04.md ({len(S)} tableaux, "
+      f"{len(DERIVES)} quantités dérivées persistées)")
+if manquants:
+    print(f"ATTENTE : {', '.join(manquants)} rendu(s) en tableau d'attente, "
+          f"agrégat absent. Aucune valeur partielle n'a été écrite.")
