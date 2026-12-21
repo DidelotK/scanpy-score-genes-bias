@@ -1,0 +1,56 @@
+{
+  "seuils_de_l_amendement_1": {
+    "atteinte": "rho >= 0.4 et p < 0.01",
+    "rejetee": "rho < 0.2 ou p >= 0.05",
+    "fixes_le": "2026-12-20, avant que ce calcul existe"
+  },
+  "definition": "Spearman entre W et Delta par grappe anatomique, residus apres regression sur log k, p par permutation",
+  "graine_0_mesure_non_un_verdict": {
+    "fichier": "calib_artefact04.json",
+    "graine_du_tirage": 0,
+    "empreinte": "6582c3b58687a19c",
+    "n_listes_retenues": 50,
+    "n_listes_ecartees": 0,
+    "W_des_listes_ecartees": [],
+    "W_min": 0.14999999999999997,
+    "W_max": 0.5426666666666666,
+    "k_min": 30,
+    "k_max": 500,
+    "delta_min": 0.0037432651752382267,
+    "delta_max": 0.10306992881799255,
+    "delta_tous_positifs": true,
+    "rho_partiel": 0.6564705882352941,
+    "rho_brut_tailles_confondues": 0.34248121213262067,
+    "rho_taille_contre_delta": 0.7859535159102405,
+    "p_permutation": 0.0,
+    "n_permutations": 10000,
+    "graine_permutation": 0,
+    "statut": "MESURE, pas verdict : la calibration a execute le test de H1 avant que son seuil puisse etre fixe (amendement 1, section A1.2). Aucun seuil ne lui est applique."
+  },
+  "graine_1_replication": {
+    "fichier": "calib_artefact04_g1.json",
+    "graine_du_tirage": 1,
+    "empreinte": "aab6a6096414da3e",
+    "n_listes_retenues": 49,
+    "n_listes_ecartees": 1,
+    "W_des_listes_ecartees": [
+      0.558
+    ],
+    "W_min": 0.14833333333333334,
+    "W_max": 0.5346086956521738,
+    "k_min": 30,
+    "k_max": 500,
+    "delta_min": 0.007820547771856269,
+    "delta_max": 0.10681845944312025,
+    "delta_tous_positifs": true,
+    "rho_partiel": 0.7304081632653061,
+    "rho_brut_tailles_confondues": 0.41765306122448975,
+    "rho_taille_contre_delta": 0.7169098620228869,
+    "p_permutation": 0.0,
+    "n_permutations": 10000,
+    "graine_permutation": 1,
+    "verdict": "atteinte",
+    "portee": "ne teste que la reproductibilite du tirage, pas l'hypothese : le seuil a ete fixe en connaissant la mesure de graine 0."
+  },
+  "ecart_entre_les_deux_rho": 0.07393757503001197
+}
