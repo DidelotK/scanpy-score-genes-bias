@@ -21,6 +21,25 @@ d'un fichier, pas d'une regle de trois faite de tete.
 Reprise par unite de travail (une signature, ou une liste appariee), comme la
 calibration : une interruption ne coute que l'unite en cours.
 
+EMPREINTE DE REPRISE, durcie le 2026-12-21 apres la fin de H4
+-------------------------------------------------------------
+Elle ne retenait que le NOM et la TAILLE de la signature : deux listes de meme
+nom et de meme taille mais de composition differente partageaient un point de
+reprise, et un univers GTEx refiltre passait inapercu. Elle couvre desormais la
+composition triee des genes et l'empreinte de l'univers commun, comme
+calib_artefact04.py depuis 4eee71d.
+
+Consequence assumee : les 13 points de reprise de H4 portent l'ancienne
+empreinte et ne seront PAS repris. Ce n'est pas une perte -- l'agregat de H4 est
+deja ecrit dans results/gtex/signatures04_H4.json, et ses D_A/D_B se
+re-derivent independamment depuis les p-values par tissu des points de reprise
+eux-memes, ce qui a ete fait et concorde (87 -> 17, median 4 -> 1, verdict
+rejetee). Les points de reprise ne sont deliberement PAS re-estampilles : on ne
+reecrit pas la piece a conviction pour la faire coller a l'outil.
+
+Le durcissement a ete fait dans la fenetre entre la fin de H4 et le demarrage de
+H2, precisement parce que H2 n'avait alors aucun point de reprise a perdre.
+
 Usage :
   .venv/Scripts/python.exe -I scripts/score_signatures04.py --phase H3
   .venv/Scripts/python.exe -I scripts/score_signatures04.py --phase H2 --estimer
@@ -76,6 +95,16 @@ CKPT = OUT / "signatures04_par_unite"
 def empreinte(*morceaux) -> str:
     cle = json.dumps(morceaux, sort_keys=True, default=str)
     return hashlib.sha256(cle.encode()).hexdigest()[:16]
+
+
+def signature_de_l_univers(commun: list[str]) -> str:
+    """Empreinte de l'univers de genes lui-meme, composition comprise.
+
+    Identique a celle de calib_artefact04.py, volontairement : deux univers de
+    meme taille mais de composition differente doivent donner deux empreintes
+    differentes, un filtrage GTEx modifie pouvant garder le meme compte.
+    """
+    return hashlib.sha256(("\n".join(commun)).encode()).hexdigest()[:16]
 
 
 # --------------------------------------------------------------------- socle
@@ -385,6 +414,7 @@ def verdict_h2(delta_sig: float, deltas: np.ndarray) -> tuple[str, dict]:
 
 def phase_h2(retenues, tissus, slugs, commun, pos, bins_mat, grappes,
              device) -> dict:
+    sig_univers = signature_de_l_univers(commun)
     sorties = []
     for s in retenues:
         rng = np.random.default_rng(
@@ -393,8 +423,9 @@ def phase_h2(retenues, tissus, slugs, commun, pos, bins_mat, grappes,
         nom, genes = s["nom"], s["genes"]
         idx = np.array([pos[g] for g in genes])
         w_cible = mediane_par_grappe(w_d_une_liste(bins_mat, idx), grappes)
-        emp = empreinte("H2", nom, len(genes), N_NULL_DELTA, PONDERATIONS,
-                        H2_TOLERANCE_K, H2_BANDE_W, H2_N_APPARIEES_MIN)
+        emp = empreinte("H2", nom, sorted(genes), len(genes), N_NULL_DELTA,
+                        PONDERATIONS, H2_TOLERANCE_K, H2_BANDE_W,
+                        H2_N_APPARIEES_MIN, sig_univers)
         fich = CKPT / f"H2_{nom}.json"
         if fich.exists():
             deja = json.loads(fich.read_text(encoding="utf-8"))
@@ -519,11 +550,13 @@ def d_d_une_signature(tissus, slugs, genes, device, n_aleatoires) -> dict:
     return out
 
 
-def phase_h4(retenues, tissus, slugs, device, n_aleatoires) -> dict:
+def phase_h4(retenues, tissus, slugs, commun, device, n_aleatoires) -> dict:
+    sig_univers = signature_de_l_univers(commun)
     sorties = []
     for s in retenues:
         nom, genes = s["nom"], s["genes"]
-        emp = empreinte("H4", nom, len(genes), n_aleatoires, PONDERATIONS)
+        emp = empreinte("H4", nom, sorted(genes), len(genes), n_aleatoires,
+                        PONDERATIONS, sig_univers)
         fich = CKPT / f"H4_{nom}.json"
         if fich.exists():
             deja = json.loads(fich.read_text(encoding="utf-8"))
@@ -650,7 +683,7 @@ def main() -> int:
         sortie = phase_h2(retenues, tissus, slugs, commun, pos, bins_mat,
                           grappes, args.device)
     else:
-        sortie = phase_h4(retenues, tissus, slugs, args.device,
+        sortie = phase_h4(retenues, tissus, slugs, commun, args.device,
                           args.n_aleatoires)
 
     sortie["nature"] = (f"analyse 04, phase {args.phase} ; seuils de "
