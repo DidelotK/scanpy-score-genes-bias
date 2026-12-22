@@ -146,8 +146,13 @@ most useful one: it bears on what changes a conclusion, not on the size of a bia
 12. On bulk, analysis 05 measured
 902 → 85 out of
 7,837 comparisons, a ratio of
-0.094. The two intervals overlap: nothing here says the fix helps more
-or less on single cells than on bulk, only that it helps in both. Of the
+0.094, 95% CI
+[0.073, 0.120]. **The two intervals do not
+overlap**: the single-cell lower bound sits above the bulk upper bound. The fix therefore removes a
+smaller share of the disagreements here than on bulk. What produces that gap is not isolated by this
+analysis — the two regimes differ in tissue, technology, gene universe and number of comparisons as
+much as in sparsity — and nothing here lets it be attributed. What is established is that the fix
+helps in both cases. Of the
 12 disagreements left after the fix,
 11 are marginal, meaning the two p-values differ by less than 0.05.
 

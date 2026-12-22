@@ -129,8 +129,13 @@ most useful one: it bears on what changes a conclusion, not on the size of a bia
 {{V.S3.D_B_total|n}}. On bulk, analysis 05 measured
 {{V.S3.bulk_analyse_05.D_A_total|n}} → {{V.S3.bulk_analyse_05.D_B_total|n}} out of
 {{V.S3.bulk_analyse_05.n_comparaisons|n}} comparisons, a ratio of
-{{V.S3.bulk_analyse_05.rapport|3}}. The two intervals overlap: nothing here says the fix helps more
-or less on single cells than on bulk, only that it helps in both. Of the
+{{V.S3.bulk_analyse_05.rapport|3}}, 95% CI
+[{{V.S3.bulk_analyse_05.ic95.0|3}}, {{V.S3.bulk_analyse_05.ic95.1|3}}]. **The two intervals do not
+overlap**: the single-cell lower bound sits above the bulk upper bound. The fix therefore removes a
+smaller share of the disagreements here than on bulk. What produces that gap is not isolated by this
+analysis — the two regimes differ in tissue, technology, gene universe and number of comparisons as
+much as in sparsity — and nothing here lets it be attributed. What is established is that the fix
+helps in both cases. Of the
 {{V.S3.D_B_total|n}} disagreements left after the fix,
 {{V.S3.D_B_marginales|n}} are marginal, meaning the two p-values differ by less than 0.05.
 

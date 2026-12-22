@@ -139,9 +139,13 @@ l'amplitude d'un biais. Sur cellules uniques, {{V.S3.D_A_total|n}} désaccords d
 {{V.S3.D_B_total|n}}. En bulk, l'analyse 05 avait mesuré
 {{V.S3.bulk_analyse_05.D_A_total|n}} → {{V.S3.bulk_analyse_05.D_B_total|n}} sur
 {{V.S3.bulk_analyse_05.n_comparaisons|n}} comparaisons, soit un rapport de
-{{V.S3.bulk_analyse_05.rapport|3}}. Les deux intervalles se recouvrent : rien ici ne permet de
-dire que la correction aide plus ou moins sur cellules uniques qu'en bulk, seulement qu'elle aide
-dans les deux cas. Sur les {{V.S3.D_B_total|n}} désaccords qui subsistent après correction,
+{{V.S3.bulk_analyse_05.rapport|3}}, IC à 95 %
+[{{V.S3.bulk_analyse_05.ic95.0|3}} ; {{V.S3.bulk_analyse_05.ic95.1|3}}]. **Les deux intervalles ne
+se recouvrent pas** : la borne basse des cellules uniques est au-dessus de la borne haute du bulk.
+La correction retire donc une part plus faible des désaccords ici qu'en bulk. Ce qui produit cet
+écart n'est pas isolé par cette analyse — les deux régimes diffèrent par le tissu, la technologie,
+l'univers de gènes et le nombre de comparaisons autant que par la rareté — et rien ici ne permet de
+l'attribuer. Ce qui est établi est que la correction aide dans les deux cas. Sur les {{V.S3.D_B_total|n}} désaccords qui subsistent après correction,
 {{V.S3.D_B_marginales|n}} sont marginaux, c'est-à-dire que les deux p-values s'écartent de moins
 de 0,05.
 
