@@ -169,8 +169,10 @@ disparaît n'est pas non plus un faux positif démontré. Enfin, beaucoup d'anal
 
 **K2** : 4 612 des 5 437 listes, soit
 84,8 %, dépassent le 95ᵉ centile d'un tirage uniforme. La part monte avec la
-taille, de 77 % pour les plus petites listes à
-97 % pour les plus grandes. L'hypothèse H3 de l'analyse
+taille, sur les quatre tranches calculées (calcul fait après coup, aucune tranche n'étant
+pré-enregistrée) : 77,1 % de 30 à 59 gènes,
+87,5 % de 60 à 119, 92,1 %
+de 120 à 249 et 96,6 % de 250 à 500. L'hypothèse H3 de l'analyse
 04, qui trouvait les signatures de sénescence au-dessus de ce seuil, décrivait donc une propriété
 courante des listes publiées.
 

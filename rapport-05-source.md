@@ -169,8 +169,10 @@ disparaît n'est pas non plus un faux positif démontré. Enfin, beaucoup d'anal
 
 **K2** : {{D.K2.n_au_dessus_total|n}} des {{D.K2.n_total|n}} listes, soit
 {{D.K2.proportion_totale|%1}}, dépassent le 95ᵉ centile d'un tirage uniforme. La part monte avec la
-taille, de {{D.apres_relecture.K2_par_taille.30_59|%0}} pour les plus petites listes à
-{{D.apres_relecture.K2_par_taille.250_500|%0}} pour les plus grandes. L'hypothèse H3 de l'analyse
+taille, sur les quatre tranches calculées (calcul fait après coup, aucune tranche n'étant
+pré-enregistrée) : {{D.apres_relecture.K2_par_taille.30_59|%1}} de 30 à 59 gènes,
+{{D.apres_relecture.K2_par_taille.60_119|%1}} de 60 à 119, {{D.apres_relecture.K2_par_taille.120_249|%1}}
+de 120 à 249 et {{D.apres_relecture.K2_par_taille.250_500|%1}} de 250 à 500. L'hypothèse H3 de l'analyse
 04, qui trouvait les signatures de sénescence au-dessus de ce seuil, décrivait donc une propriété
 courante des listes publiées.
 

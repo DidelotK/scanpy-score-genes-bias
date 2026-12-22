@@ -170,8 +170,11 @@ disappears a demonstrated false positive. Finally, many analyses that use
 
 **K2**: {{D.K2.n_au_dessus_total|n}} of the {{D.K2.n_total|n}} gene sets, i.e.
 {{D.K2.proportion_totale|%1}}, exceed the 95th percentile of a uniform draw. The share increases with
-size, from {{D.apres_relecture.K2_par_taille.30_59|%0}} for the smallest gene sets to
-{{D.apres_relecture.K2_par_taille.250_500|%0}} for the largest. Hypothesis H3 of analysis
+size, across the four size bands computed (done after the fact; no band was pre-registered):
+{{D.apres_relecture.K2_par_taille.30_59|%1}} for 30 to 59 genes,
+{{D.apres_relecture.K2_par_taille.60_119|%1}} for 60 to 119,
+{{D.apres_relecture.K2_par_taille.120_249|%1}} for 120 to 249 and
+{{D.apres_relecture.K2_par_taille.250_500|%1}} for 250 to 500. Hypothesis H3 of analysis
 04, which found senescence gene sets above this threshold, was therefore describing a common
 property of published gene sets.
 

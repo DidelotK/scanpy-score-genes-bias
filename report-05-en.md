@@ -170,8 +170,11 @@ disappears a demonstrated false positive. Finally, many analyses that use
 
 **K2**: 4,612 of the 5,437 gene sets, i.e.
 84.8%, exceed the 95th percentile of a uniform draw. The share increases with
-size, from 77% for the smallest gene sets to
-97% for the largest. Hypothesis H3 of analysis
+size, across the four size bands computed (done after the fact; no band was pre-registered):
+77.1% for 30 to 59 genes,
+87.5% for 60 to 119,
+92.1% for 120 to 249 and
+96.6% for 250 to 500. Hypothesis H3 of analysis
 04, which found senescence gene sets above this threshold, was therefore describing a common
 property of published gene sets.
 
