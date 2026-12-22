@@ -611,3 +611,122 @@ aucun des deux ne voit une colonne absente, un dénominateur implicite, un en-t�
 qui recouvre deux grandeurs, ni une limite promise et non écrite. Les neuf
 constats ci-dessus sont tous passés au travers. Le dépôt a donc une classe
 entière de défauts sans garde-fou, et c'est à écrire tel quel.
+
+---
+
+## Amendement 4 — 22 décembre 2026, ce qui a été corrigé, et une erreur à moi
+
+Kévin a demandé de corriger les constats consignés le même soir — ceux de
+l'amendement 3 pour le rapport 06, ceux de
+[`RELECTURE-ADVERSE-2026-12-22.md`](RELECTURE-ADVERSE-2026-12-22.md) pour les
+rapports 01 à 05. Cet amendement dit ce qui a été fait, **un commit par
+constat**, ce qui a été revérifié avant correction, et ce qui n'a pas été fait.
+
+**Règle tenue sur toute la série : aucun chiffre n'a été modifié.** Tous étaient
+justes, et la classe de défaut cherchée ne contient par définition aucun chiffre
+faux. Les corrections ajoutent des grandeurs qui manquaient, nomment celles qui
+portaient un nom ambigu, et remplacent des énoncés faux *sur* des chiffres
+justes. Aucune réserve n'a été resserrée au passage ; là où une réserve reposait
+sur une prémisse fausse (S3), elle a été reposée là où elle tient, pas retirée.
+
+### A. Une erreur à moi, d'abord
+
+L'amendement 3, section B, affirmait : « La grille de tailles est déclarée et
+entière. 30 / 60 / 124 / 250 / 500 est la grille complète de l'analyse 04, codée
+en dur (`scripts/calib_structure04.py:47`) et citée identique par
+`QUESTION-04.md:304`. 124 n'est pas un choix d'après coup. » **C'est trop
+généreux, et dans le sens qui m'arrange.**
+
+Ce qui est vrai : la grille était commitée bien avant `QUESTION-06.md`, donc
+l'analyse 06 n'a sélectionné aucune taille après coup et n'en a omis aucune. Ce
+que je n'avais pas vérifié : elle n'a **pas d'antériorité sur la calibration 04
+elle-même**. `QUESTION-04.md` ne déclare que l'étendue, « de 30 à 500 gènes » ;
+`scripts/calib_structure04.py` est entré au dépôt dans le **même commit** que son
+fichier de résultats (`76653cc`) ; et la ligne 304 que je citais appartient à
+l'**amendement 1**, écrit après la calibration. J'avais donc validé une
+antériorité en citant un texte postérieur, ce qui est exactement la faute que
+l'amendement 3 reprochait au rapport 01. Elle est consignée ici plutôt que
+corrigée dans l'amendement 3, que la règle de la section 9 interdit de modifier
+en place. Le rapport 04 porte désormais la déclaration manquante.
+
+### B. Les corrections, par rapport
+
+**Rapport 06** — les neuf constats de l'amendement 3 sont tous traités :
+
+- l'affirmation fausse de S3 (A1) : les deux IC sont disjoints, et celui du bulk
+  est désormais imprimé depuis `bulk_analyse_05.ic95` ;
+- la moitié bulk de la colonne « classes occupées » (A2), et ce qu'elle oblige à
+  écrire : le nombre de classes est quasi le même dans les deux régimes, ce qui
+  sépare les deux est l'**effectif** des classes ;
+- la colonne A du § 7 nommée « recalculée », avec les écarts constatés, parce
+  qu'elle ne redonne pas le `W` bulk du § 5 (A3) ;
+- « classes occupées » dédoublé en deux grandeurs nommées (A4), et le
+  sous-échantillon de 200 listes sur 2 000 déclaré, sa taille étant désormais
+  **persistée** dans `structure06.json` plutôt que tapée (A5) ;
+- « écartées **sur** … retenues » devenu « écartées, … retenues » (A6) ;
+- les cinq limites promises par la section 8 portées au § 10 (A7) ;
+- l'unilatéralité des cinq exclusions de S5 dite, avec la plage du modèle (A8) ;
+- le détail par unité renvoyé à son fichier, et l'absence d'agrégat par
+  collection écrite comme une promesse non tenue (A9).
+
+**Rapports 01 à 05** — huit constats de la relecture adverse, chacun revérifié
+depuis les fichiers avant correction :
+
+- la chronologie des amendements du rapport 01 : quatre dans la première version,
+  pas cinq, A5 arrivé douze minutes plus tard. Corrigé aussi dans l'encadré de
+  `QUESTION.md`, qui portait la même phrase ;
+- la moyenne de nul du mauvais score, section 4.2 ;
+- la demi-table du nul uniforme, section 4.3 ;
+- « un facteur qui peut dépasser 5 », qui vaut 3 ;
+- l'antériorité du protocole 02, et les 24 lignes d'amendement A1 versionnées
+  avec les résultats ;
+- « le décalage du nul **disparaît** », qui passe sous une tolérance ;
+- le quatrième tissu à faible corrélation du rapport 02, le seul dont le nul soit
+  centré, donc le seul que le mécanisme n'explique pas ;
+- les deux valeurs de puissance et l'IC à 90 % du rapport 05, les quatre tranches
+  de taille de K2, les deux niveaux d'agrégation de `W` du rapport 04, et
+  l'antériorité de sa grille de tailles ;
+- « trois choses » pour quatre réglages, et le compte par tissu 45/49 du
+  rapport 03.
+
+### C. Ce qui a été revérifié et tenait
+
+Les constats de la relecture ont tous été refaits depuis les fichiers avant
+correction, comme demandé — deux relecteurs s'étaient déjà trompés dans le sens
+qui les arrangeait le même soir. Aucun ne s'est révélé faux. Un seul demandait
+une nuance : le commit `11695db` modifie bien `resultats.json` et `analyze.py` en
+même temps qu'il ajoute A5, mais les seuls champs qui y changent sont deux durées
+et un titre de figure. Aucune statistique n'y bouge, et le rapport le précise,
+pour ne pas laisser croire à une retouche de résultat.
+
+### D. Ce qui n'a pas été fait, et pourquoi
+
+- **Aucun agrégat par collection n'a été calculé** pour le rapport 06. La
+  consigne était de corriger des énoncés faux, pas de produire à cette heure une
+  analyse manquante. Le rapport dit que la promesse n'est pas tenue.
+- **L'effet de l'unilatéralité des exclusions de S5 sur le rapport médian n'est
+  pas estimé.** Il demanderait de rejuger les cinq listes hors plage, donc
+  d'extrapoler le modèle hors de sa grille, ce que la règle du dépôt interdit.
+- **Trois doutes de la relecture restent ouverts** et ne sont pas des énoncés
+  faux : deux grandeurs appelées « écart médian » voisinant au § 6 du rapport 03,
+  une médiane de variante qui diffère entre deux fichiers (+0,1198 et +0,1251)
+  sans que la cause ait été cherchée, et le découpage « cytokines / reste » du
+  rapport 01 que le protocole annonce sans définir son critère.
+- **Rien n'est poussé.** Les corrections sont commitées sur `master` ; la
+  publication appartient à Kévin.
+
+### E. Ce que cette série apprend sur le dispositif
+
+Les dix-huit constats sont tous passés à travers `assemble0N.py`, qui refuse un
+chiffre tapé à la main, et à travers les scripts de re-dérivation, qui recalculent
+tout chiffre publié. Aucun des deux ne voit une colonne absente, un dénominateur
+implicite, un en-tête recouvrant deux grandeurs, une limite promise et non écrite,
+ni une affirmation fausse énoncée en prose à partir de chiffres justes. Le dépôt a
+donc une classe entière de défauts sans garde-fou automatique, et la seule chose
+qui l'ait trouvée est une relecture adverse.
+
+Un garde-fou possible, et peu coûteux, reste à écrire : faire échouer
+l'assemblage quand une limite déclarée par la section « limites connues d'avance »
+d'un pré-enregistrement n'a pas de contrepartie dans le rapport assemblé. Il
+aurait attrapé A7 seul parmi les dix-huit, ce qui dit aussi la mesure de ce qu'un
+automate peut espérer voir ici.
