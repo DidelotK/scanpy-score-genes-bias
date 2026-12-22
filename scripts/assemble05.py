@@ -25,7 +25,8 @@ AUTORISES = {"0,05", "0,5", "0,40", "0,20", "0,25", "0,75", "0,90", "95", "90", 
              "100", "40", "160", "400", "5 000", "30", "500", "20", "2026.2", "2026", "21",
              "22", "03", "04", "05", "3845", "4373", "1", "2", "3", "4", "5", "6", "7", "8",
              "9", "13", "49", "25", "50", "01",
-             "0,3", "0,7"}  # coupures descriptives choisies pour la lecture des p et la puissance
+             "0,3", "0,7", "0,8"}  # coupures descriptives : lecture des p, et les deux rangs
+#                                      vrais de l'analyse de puissance, publies tous les deux
 
 
 EN = "--en" in sys.argv

@@ -197,7 +197,12 @@ and similar size. A rank of 0.5 is the middle.
 Only the 9 gene sets that no other one contains count;
 5 are above the middle. **An inconclusive verdict is not
 evidence of absence**: with the observed dispersion, a true mean rank of 0.7 would have been
-detected only about 40% of the time (computed after the fact).
+detected only about 40% of the time. The same computation
+covered a second value, in the same loop: a true mean rank of 0.8 would have been detected
+71% of the time. Both are published because the second bounds
+what the first suggests: the design is blind to a modest gap at the middle, not to a slightly larger
+one. (Computed after the fact; no power analysis was pre-registered, and no written rule singled out
+these two values rather than others.)
 
 ## 7. K3 — `W` and `Δ` on real gene sets
 

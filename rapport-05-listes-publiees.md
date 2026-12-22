@@ -196,7 +196,12 @@ et de taille proche. Un rang de 0,5 est le milieu.
 Seules les 9 signatures qu'aucune autre ne contient comptent ;
 5 sont au-dessus du milieu. **L'indétermination n'est pas
 une preuve d'absence** : avec la dispersion observée, un rang moyen vrai de 0,7 n'aurait été
-détecté qu'environ 40 % du temps (calcul fait après coup).
+détecté qu'environ 40 % du temps. Le même calcul a porté sur
+une seconde valeur, dans la même boucle : un rang moyen vrai de 0,8 aurait été détecté
+71 % du temps. Les deux sont publiées parce que la seconde
+borne ce que la première laisse croire : le dispositif est aveugle à un écart modeste au milieu,
+pas à un écart un peu plus grand. (Calcul fait après coup ; aucune analyse de puissance n'était
+pré-enregistrée, et aucune règle écrite ne désignait ces deux valeurs plutôt que d'autres.)
 
 ## 7. K3 — `W` et `Δ` sur des listes réelles
 
