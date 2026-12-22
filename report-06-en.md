@@ -311,9 +311,13 @@ verdicts stated are those of the pre-registered rules, with no rescue. The two c
 light on these defects were declared by dated amendment, appended at the end of `QUESTION-06.md`,
 before being run.
 
-**135 gene sets discarded out of 265 kept** by the size
+**135 gene sets discarded, 265 kept** by the size
 criterion after reduction to the single-cell universe: a gene set pre-registered by analysis 05 can
-fall below 30 genes here. The criterion was fixed in advance.
+fall below 30 genes here. The criterion was fixed in advance. The starting population is the sum of
+the two, that of analysis 05. *(Wording corrected on 22 December 2026: "discarded **out of** …
+kept" read as "out of a total of", and so made the reader compute an attrition of one half where it
+is one third. The two numbers are the same; the word joining them was wrong. Found by an adversarial
+review.)*
 
 ## 11. Reproduce and check
 

@@ -303,9 +303,13 @@ qu'elle variait. Les deux verdicts énoncés sont ceux des règles pré-enregist
 rattrapage. Les deux contrôles qui éclairent ces défauts ont été déclarés par amendement daté,
 ajouté en fin de `QUESTION-06.md`, avant d'être lancés.
 
-**{{V.n_jeux_ecartes|n}} listes écartées sur {{V.n_jeux_retenus|n}} retenues** par le critère de
+**{{V.n_jeux_ecartes|n}} listes écartées, {{V.n_jeux_retenus|n}} retenues** par le critère de
 taille après réduction à l'univers des cellules uniques : une liste pré-enregistrée par l'analyse
-05 peut tomber sous 30 gènes ici. Le critère était fixé d'avance.
+05 peut tomber sous 30 gènes ici. Le critère était fixé d'avance. La population de départ est la
+somme des deux, soit celle de l'analyse 05. *(Rédaction corrigée le 22 décembre 2026 : « écartées
+**sur** … retenues » se lisait « sur un total de », et faisait donc calculer au lecteur une
+attrition de moitié là où elle vaut un tiers. Les deux nombres sont les mêmes ; c'est le mot qui les
+reliait qui était faux. Constat d'une relecture adverse.)*
 
 ## 11. Refaire et vérifier
 
