@@ -1,0 +1,169 @@
+{
+  "nature": "recalcul independant de verdicts05.json ; `apres_coup` est sans verdict",
+  "K1": {
+    "ic95": [
+      0.3480341499047934,
+      0.8343276209945913
+    ],
+    "ic90": [
+      0.3951088021389782,
+      0.7872529687604065
+    ],
+    "n_unites_au_dessus_de_la_mediane": 5,
+    "rang_min": 0.14047619047619048,
+    "rang_max": 0.9523809523809522,
+    "p_wilcoxon_post_hoc": 0.49609375
+  },
+  "K2": {
+    "n_total": 5437,
+    "n_au_dessus_total": 4612,
+    "proportion_totale": 0.8482619091410705
+  },
+  "K3": {
+    "ecartees": [
+      {
+        "nom": "REACTOME_RESPIRATORY_ELECTRON_TRANSPORT",
+        "collection": "REACTOME",
+        "k": 152,
+        "W": 0.4180161943319838,
+        "n_tissus_sans_nul_apparie": 19
+      },
+      {
+        "nom": "WP_ELECTRON_TRANSPORT_CHAIN_OXPHOS_SYSTEM_IN_MITOCHONDRIA",
+        "collection": "WIKIPATHWAYS",
+        "k": 86,
+        "W": 0.5023255813953489,
+        "n_tissus_sans_nul_apparie": 22
+      },
+      {
+        "nom": "GOBP_NUCLEOTIDE_METABOLIC_PROCESS",
+        "collection": "GOBP",
+        "k": 421,
+        "W": 0.430548383765362,
+        "n_tissus_sans_nul_apparie": 6
+      }
+    ],
+    "rho_partiel_par_collection": {
+      "CGP": 0.5981878187818782,
+      "REACTOME": 0.7552675032148339,
+      "WIKIPATHWAYS": 0.5823332787080365,
+      "GOBP": 0.6012943762996473
+    },
+    "delta_median_par_collection": {
+      "CGP": 0.038743411475085934,
+      "REACTOME": 0.03322181573144908,
+      "WIKIPATHWAYS": 0.02962975014215538,
+      "GOBP": 0.030483065527504176
+    },
+    "rho_taille_delta": 0.8228357918921746,
+    "rho_taille_W": 0.5198397864703291,
+    "part_tissus_decalage_A_positif_min": 0.04081632653061224,
+    "part_tissus_decalage_A_positif_max": 0.8979591836734694,
+    "part_tissus_decalage_A_positif_mediane": 0.2653061224489796
+  },
+  "apres_coup": {
+    "D_A_marginales": 78,
+    "part_D_A_marginales": 0.08647450110864745,
+    "ecart_p_median_desaccords_A": 0.27024595080983804,
+    "ecart_p_median_desaccords_B": 0.011797640471905624,
+    "ecart_p_max_desaccords_B": 0.05118976204759047,
+    "ecart_p_max_desaccords_A": 0.9602079584083183,
+    "ecart_p_quantiles_toutes_A": {
+      "0": 0.0,
+      "0.25": 0.031593681263747286,
+      "0.5": 0.09778044391121775,
+      "0.75": 0.24275144971005796,
+      "0.95": 0.587122575484903,
+      "1": 0.9602079584083183
+    },
+    "ecart_p_quantiles_toutes_B": {
+      "0": 0.0,
+      "0.25": 0.004199160167966398,
+      "0.5": 0.009998000399919937,
+      "0.75": 0.01799640071985603,
+      "0.95": 0.033793241351729675,
+      "1": 0.24235152969406115
+    },
+    "part_toutes_comparaisons_B_ecart_sous_0.05": 0.9903024116371061,
+    "p_min_desaccords_B": 0.016796640671865627,
+    "p_max_desaccords_B": 0.10097980403919216,
+    "desaccords_B_non_marginaux": [
+      {
+        "liste": "GOBP_ANTIGEN_PROCESSING_AND_PRESENTATION_OF_PEPTIDE_OR_POLYSACCHARIDE_ANTIGEN_VIA_MHC_CLASS_II",
+        "tissu": "adipose_subcutaneous",
+        "p_apparie": 0.10097980403919216,
+        "p_uniforme": 0.04979004199160168
+      }
+    ],
+    "D_A_apparie_seul": 862,
+    "D_A_uniforme_seul": 40,
+    "D_B_apparie_seul": 20,
+    "D_B_uniforme_seul": 65,
+    "D_B_attendus_du_seul_hasard_des_nuls": 33.30323447136356,
+    "p_apparie_superieur_a_uniforme_B": 3522,
+    "p_apparie_inferieur_a_uniforme_B": 4262,
+    "significatifs": {
+      "A_apparie": 1124,
+      "A_uniforme": 302,
+      "B_apparie": 504,
+      "B_uniforme": 549
+    },
+    "n_attendu_sous_0.05_si_rien": 391.85,
+    "changements_A_vers_B_nul_apparie": 666,
+    "dont_perdus_nul_apparie": 643,
+    "dont_gagnes_nul_apparie": 23,
+    "changements_A_vers_B_nul_uniforme": 311,
+    "listes_avec_D_A": 132,
+    "listes_avec_D_B": 57,
+    "listes_D_B_superieur_a_D_A": 3,
+    "D_A_max_par_liste": 24,
+    "D_B_max_par_liste": 5,
+    "part_D_A_des_16_listes_les_plus_touchees": 0.32926829268292684,
+    "ic95_K4_par_tissu": [
+      0.07092132422991426,
+      0.13074767904509282
+    ],
+    "ic95_K5_par_tissu": [
+      0.9625,
+      1.0
+    ],
+    "par_collection": {
+      "CGP": {
+        "D_A": 320,
+        "D_B": 24,
+        "n": 1960
+      },
+      "REACTOME": {
+        "D_A": 133,
+        "D_B": 14,
+        "n": 1960
+      },
+      "WIKIPATHWAYS": {
+        "D_A": 184,
+        "D_B": 21,
+        "n": 1957
+      },
+      "GOBP": {
+        "D_A": 265,
+        "D_B": 26,
+        "n": 1960
+      }
+    },
+    "BH_par_liste": {
+      "D_A": 452,
+      "D_B": 5,
+      "significatifs": {
+        "A_apparie": 464,
+        "A_uniforme": 14,
+        "B_apparie": 20,
+        "B_uniforme": 21
+      }
+    },
+    "tissus_absents": [
+      {
+        "liste": "WP_OXIDATIVE_PHOSPHORYLATION",
+        "n_tissus": 46
+      }
+    ]
+  }
+}

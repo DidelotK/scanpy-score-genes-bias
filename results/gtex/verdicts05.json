@@ -1,0 +1,5247 @@
+{
+  "nature": "analyse 05 ; regles de QUESTION-05.md",
+  "K1": {
+    "n_unites": 9,
+    "rang_moyen": 0.5911808854496924,
+    "ecart_type": 0.3163221589670371,
+    "rang_moyen_des_13": 0.5474468860612842,
+    "verdict": "indeterminee",
+    "signatures": [
+      {
+        "nom": "FRIDMAN_SENESCENCE_UP",
+        "collection": "CGP",
+        "k": 74,
+        "W": 0.44490644490644493,
+        "n_comparables": 210,
+        "contenue_dans_une_autre": false,
+        "rang": 0.9523809523809523,
+        "W_median_comparables": 0.30000000000000004
+      },
+      {
+        "nom": "REACTOME_CELLULAR_SENESCENCE",
+        "collection": "REACTOME",
+        "k": 127,
+        "W": 0.35777559055118113,
+        "n_comparables": 35,
+        "contenue_dans_une_autre": false,
+        "rang": 0.4857142857142857,
+        "W_median_comparables": 0.36652017128690556
+      },
+      {
+        "nom": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+        "collection": "REACTOME",
+        "k": 51,
+        "W": 0.30316742081447967,
+        "n_comparables": 99,
+        "contenue_dans_une_autre": true,
+        "rang": 0.46464646464646464,
+        "W_median_comparables": 0.3112128146453089
+      },
+      {
+        "nom": "REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE",
+        "collection": "REACTOME",
+        "k": 28,
+        "W": 0.2698412698412698,
+        "n_comparables": 99,
+        "contenue_dans_une_autre": true,
+        "rang": 0.6717171717171717,
+        "W_median_comparables": 0.25611285266457684
+      },
+      {
+        "nom": "REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE",
+        "collection": "REACTOME",
+        "k": 63,
+        "W": 0.2777777777777778,
+        "n_comparables": 64,
+        "contenue_dans_une_autre": true,
+        "rang": 0.203125,
+        "W_median_comparables": 0.3202434039390561
+      },
+      {
+        "nom": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+        "collection": "REACTOME",
+        "k": 33,
+        "W": 0.25757575757575757,
+        "n_comparables": 127,
+        "contenue_dans_une_autre": true,
+        "rang": 0.4566929133858268,
+        "W_median_comparables": 0.26099706744868034
+      },
+      {
+        "nom": "GOBP_CELLULAR_SENESCENCE",
+        "collection": "GOBP",
+        "k": 78,
+        "W": 0.3252361673414305,
+        "n_comparables": 178,
+        "contenue_dans_une_autre": false,
+        "rang": 0.7640449438202247,
+        "W_median_comparables": 0.28911031827846145
+      },
+      {
+        "nom": "WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 101,
+        "W": 0.390470297029703,
+        "n_comparables": 25,
+        "contenue_dans_une_autre": false,
+        "rang": 0.92,
+        "W_median_comparables": 0.3308080808080808
+      },
+      {
+        "nom": "KAMMINGA_SENESCENCE",
+        "collection": "CGP",
+        "k": 37,
+        "W": 0.23423423423423423,
+        "n_comparables": 210,
+        "contenue_dans_une_autre": false,
+        "rang": 0.14047619047619048,
+        "W_median_comparables": 0.2714285714285714
+      },
+      {
+        "nom": "TANG_SENESCENCE_TP53_TARGETS_UP",
+        "collection": "CGP",
+        "k": 32,
+        "W": 0.26458333333333334,
+        "n_comparables": 218,
+        "contenue_dans_une_autre": false,
+        "rang": 0.5045871559633027,
+        "W_median_comparables": 0.2634792626728111
+      },
+      {
+        "nom": "TANG_SENESCENCE_TP53_TARGETS_DN",
+        "collection": "CGP",
+        "k": 53,
+        "W": 0.25394623258108273,
+        "n_comparables": 206,
+        "contenue_dans_une_autre": false,
+        "rang": 0.18446601941747573,
+        "W_median_comparables": 0.2897727272727273
+      },
+      {
+        "nom": "DEMAGALHAES_AGING_UP",
+        "collection": "CGP",
+        "k": 53,
+        "W": 0.39332365747460085,
+        "n_comparables": 206,
+        "contenue_dans_une_autre": false,
+        "rang": 0.9368932038834952,
+        "W_median_comparables": 0.2897727272727273
+      },
+      {
+        "nom": "LY_AGING_PREMATURE_DN",
+        "collection": "CGP",
+        "k": 29,
+        "W": 0.2440318302387268,
+        "n_comparables": 184,
+        "contenue_dans_une_autre": false,
+        "rang": 0.4320652173913044,
+        "W_median_comparables": 0.25
+      }
+    ]
+  },
+  "K2": {
+    "par_collection": {
+      "CGP": {
+        "n": 2050,
+        "n_au_dessus": 1819,
+        "proportion": 0.8873170731707317
+      },
+      "REACTOME": {
+        "n": 717,
+        "n_au_dessus": 637,
+        "proportion": 0.8884239888423989
+      },
+      "WIKIPATHWAYS": {
+        "n": 387,
+        "n_au_dessus": 343,
+        "proportion": 0.8863049095607235
+      },
+      "GOBP": {
+        "n": 2283,
+        "n_au_dessus": 1813,
+        "proportion": 0.7941305300043802
+      }
+    },
+    "verdict": "atteinte"
+  },
+  "K3": {
+    "n_listes": 397,
+    "n_ecartees": 3,
+    "rho_partiel": 0.6372229426381083,
+    "ic95": [
+      0.5573218407124612,
+      0.7104539350978841
+    ],
+    "rho_brut_sans_controle_de_taille": 0.7831404094548972,
+    "n_delta_positifs": 397,
+    "delta_quantiles": {
+      "0": 0.005552169642701089,
+      "0.05": 0.012130569469548848,
+      "0.25": 0.02098806945642494,
+      "0.5": 0.0316600073523067,
+      "0.75": 0.0469462193686174,
+      "0.95": 0.0666959947440619,
+      "1": 0.09044749350959667
+    },
+    "W_min_max": [
+      0.1681843267108168,
+      0.7613636363636362
+    ],
+    "verdict": "atteinte",
+    "listes": [
+      {
+        "nom": "MONNIER_POSTRADIATION_TUMOR_ESCAPE_UP",
+        "collection": "CGP",
+        "k": 385,
+        "W": 0.4471633629528366,
+        "delta": 0.08114158828828322
+      },
+      {
+        "nom": "ZHAN_MULTIPLE_MYELOMA_CD1_UP",
+        "collection": "CGP",
+        "k": 45,
+        "W": 0.2375,
+        "delta": 0.017899953096722973
+      },
+      {
+        "nom": "TURASHVILI_BREAST_DUCTAL_CARCINOMA_VS_LOBULAR_NORMAL_DN",
+        "collection": "CGP",
+        "k": 65,
+        "W": 0.30341880341880345,
+        "delta": 0.0285354002381229
+      },
+      {
+        "nom": "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+        "collection": "CGP",
+        "k": 130,
+        "W": 0.5432692307692308,
+        "delta": 0.05095373917474289
+      },
+      {
+        "nom": "YAGI_AML_WITH_T_8_21_TRANSLOCATION",
+        "collection": "CGP",
+        "k": 341,
+        "W": 0.44128522249139357,
+        "delta": 0.06575918216208096
+      },
+      {
+        "nom": "GERY_CEBP_TARGETS",
+        "collection": "CGP",
+        "k": 123,
+        "W": 0.36469221835075494,
+        "delta": 0.04561909427319588
+      },
+      {
+        "nom": "KORKOLA_TERATOMA",
+        "collection": "CGP",
+        "k": 38,
+        "W": 0.2461300309597523,
+        "delta": 0.020860530398447458
+      },
+      {
+        "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_TURQUOISE_DN",
+        "collection": "CGP",
+        "k": 56,
+        "W": 0.23634453781512602,
+        "delta": 0.022133273036125122
+      },
+      {
+        "nom": "KRASNOSELSKAYA_ILF3_TARGETS_DN",
+        "collection": "CGP",
+        "k": 44,
+        "W": 0.2406655844155844,
+        "delta": 0.0182133723760769
+      },
+      {
+        "nom": "DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP",
+        "collection": "CGP",
+        "k": 217,
+        "W": 0.2862564380590946,
+        "delta": 0.05272725621981268
+      },
+      {
+        "nom": "NAGASHIMA_NRG1_SIGNALING_DN",
+        "collection": "CGP",
+        "k": 52,
+        "W": 0.2884615384615385,
+        "delta": 0.029794814530128902
+      },
+      {
+        "nom": "KONIGORSKI_INCREASED_SUBCUTANEOUS_ADIPOSE_TISSUE_TOTAL_RATIO_DN",
+        "collection": "CGP",
+        "k": 96,
+        "W": 0.2520833333333333,
+        "delta": 0.022273717511907883
+      },
+      {
+        "nom": "REQUENA_INTRAHEPATIC_CHOLANGIOCARCINOMA_MARKERS_UP",
+        "collection": "CGP",
+        "k": 44,
+        "W": 0.33492822966507174,
+        "delta": 0.029094324111478827
+      },
+      {
+        "nom": "NAKAMURA_ADIPOGENESIS_EARLY_DN",
+        "collection": "CGP",
+        "k": 36,
+        "W": 0.2722222222222222,
+        "delta": 0.02098806945642494
+      },
+      {
+        "nom": "SHIN_B_CELL_LYMPHOMA_CLUSTER_8",
+        "collection": "CGP",
+        "k": 36,
+        "W": 0.22222222222222224,
+        "delta": 0.013609260841294869
+      },
+      {
+        "nom": "ENK_UV_RESPONSE_EPIDERMIS_UP",
+        "collection": "CGP",
+        "k": 279,
+        "W": 0.432347670250896,
+        "delta": 0.07133904827676593
+      },
+      {
+        "nom": "BONOME_OVARIAN_CANCER_SURVIVAL_OPTIMAL_DEBULKING",
+        "collection": "CGP",
+        "k": 221,
+        "W": 0.3782805429864253,
+        "delta": 0.06615482395632354
+      },
+      {
+        "nom": "KIM_ALL_DISORDERS_DURATION_CORR_DN",
+        "collection": "CGP",
+        "k": 140,
+        "W": 0.5285714285714285,
+        "delta": 0.05579755931928958
+      },
+      {
+        "nom": "GAUSSMANN_MLL_AF4_FUSION_TARGETS_E_UP",
+        "collection": "CGP",
+        "k": 94,
+        "W": 0.28842302878598247,
+        "delta": 0.03589590933458174
+      },
+      {
+        "nom": "HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_1_DN",
+        "collection": "CGP",
+        "k": 37,
+        "W": 0.26061776061776065,
+        "delta": 0.017722491965653647
+      },
+      {
+        "nom": "SCHLOSSER_SERUM_RESPONSE_UP",
+        "collection": "CGP",
+        "k": 119,
+        "W": 0.3815126050420168,
+        "delta": 0.05890567603315903
+      },
+      {
+        "nom": "LEIN_MIDBRAIN_MARKERS",
+        "collection": "CGP",
+        "k": 77,
+        "W": 0.2532467532467532,
+        "delta": 0.031567671065329025
+      },
+      {
+        "nom": "THUM_SYSTOLIC_HEART_FAILURE_DN",
+        "collection": "CGP",
+        "k": 237,
+        "W": 0.3981012658227848,
+        "delta": 0.08362238186153516
+      },
+      {
+        "nom": "SMID_BREAST_CANCER_ERBB2_UP",
+        "collection": "CGP",
+        "k": 134,
+        "W": 0.28134328358208954,
+        "delta": 0.05043948527852306
+      },
+      {
+        "nom": "HORIUCHI_WTAP_TARGETS_DN",
+        "collection": "CGP",
+        "k": 299,
+        "W": 0.29325022803283674,
+        "delta": 0.05430910917796176
+      },
+      {
+        "nom": "GROSS_HYPOXIA_VIA_ELK3_ONLY_DN",
+        "collection": "CGP",
+        "k": 44,
+        "W": 0.26136363636363635,
+        "delta": 0.02830834800852021
+      },
+      {
+        "nom": "SOGA_COLORECTAL_CANCER_MYC_UP",
+        "collection": "CGP",
+        "k": 79,
+        "W": 0.2423146473779385,
+        "delta": 0.02459075505895591
+      },
+      {
+        "nom": "EBAUER_MYOGENIC_TARGETS_OF_PAX3_FOXO1_FUSION",
+        "collection": "CGP",
+        "k": 46,
+        "W": 0.2608695652173913,
+        "delta": 0.01602130635245306
+      },
+      {
+        "nom": "BEAUCHAMP_MISS_54_MYRISTOYLATION_INHIBITION_SENSITIVE_SIGNATURE",
+        "collection": "CGP",
+        "k": 54,
+        "W": 0.3569023569023569,
+        "delta": 0.05269882795636223
+      },
+      {
+        "nom": "CHEMNITZ_RESPONSE_TO_PROSTAGLANDIN_E2_DN",
+        "collection": "CGP",
+        "k": 368,
+        "W": 0.33967391304347827,
+        "delta": 0.08292396888937664
+      },
+      {
+        "nom": "SCHAEFFER_PROSTATE_DEVELOPMENT_12HR_DN",
+        "collection": "CGP",
+        "k": 51,
+        "W": 0.25612745098039214,
+        "delta": 0.019759006773739967
+      },
+      {
+        "nom": "KANG_IMMORTALIZED_BY_TERT_DN",
+        "collection": "CGP",
+        "k": 94,
+        "W": 0.2573454913880446,
+        "delta": 0.03144072837876985
+      },
+      {
+        "nom": "BARRIER_CANCER_RELAPSE_NORMAL_SAMPLE_DN",
+        "collection": "CGP",
+        "k": 31,
+        "W": 0.3951612903225806,
+        "delta": 0.03783813309425493
+      },
+      {
+        "nom": "ONDER_CDH1_TARGETS_2_DN",
+        "collection": "CGP",
+        "k": 451,
+        "W": 0.28713968957871394,
+        "delta": 0.06458520762304977
+      },
+      {
+        "nom": "SNIJDERS_AMPLIFIED_IN_HEAD_AND_NECK_TUMORS",
+        "collection": "CGP",
+        "k": 36,
+        "W": 0.2670940170940171,
+        "delta": 0.022888233982229007
+      },
+      {
+        "nom": "LI_STAD_HAZARD_RATIO_LOW",
+        "collection": "CGP",
+        "k": 37,
+        "W": 0.28378378378378377,
+        "delta": 0.024028737554935207
+      },
+      {
+        "nom": "LIM_MAMMARY_LUMINAL_PROGENITOR_UP",
+        "collection": "CGP",
+        "k": 52,
+        "W": 0.2517482517482518,
+        "delta": 0.021713718026399747
+      },
+      {
+        "nom": "BECKER_TAMOXIFEN_RESISTANCE_UP",
+        "collection": "CGP",
+        "k": 50,
+        "W": 0.3433333333333333,
+        "delta": 0.029295822748721705
+      },
+      {
+        "nom": "SCHEIDEREIT_IKK_INTERACTING_PROTEINS",
+        "collection": "CGP",
+        "k": 52,
+        "W": 0.28146853146853146,
+        "delta": 0.026794938391259758
+      },
+      {
+        "nom": "ICHIBA_GRAFT_VERSUS_HOST_DISEASE_35D_DN",
+        "collection": "CGP",
+        "k": 53,
+        "W": 0.25471698113207547,
+        "delta": 0.02559046674515976
+      },
+      {
+        "nom": "VANTVEER_BREAST_CANCER_METASTASIS_DN",
+        "collection": "CGP",
+        "k": 104,
+        "W": 0.26346153846153847,
+        "delta": 0.043805782679989136
+      },
+      {
+        "nom": "KAUFFMANN_MELANOMA_RELAPSE_UP",
+        "collection": "CGP",
+        "k": 60,
+        "W": 0.23333333333333336,
+        "delta": 0.01883981642344236
+      },
+      {
+        "nom": "VANTVEER_BREAST_CANCER_POOR_PROGNOSIS",
+        "collection": "CGP",
+        "k": 46,
+        "W": 0.23641304347826086,
+        "delta": 0.021022204077341185
+      },
+      {
+        "nom": "CREIGHTON_ENDOCRINE_THERAPY_RESISTANCE_2",
+        "collection": "CGP",
+        "k": 391,
+        "W": 0.29688832054560954,
+        "delta": 0.09044749350959667
+      },
+      {
+        "nom": "JINESH_BLEBBISHIELD_TRANSFORMED_STEM_CELL_SPHERES_UP",
+        "collection": "CGP",
+        "k": 159,
+        "W": 0.335130278526505,
+        "delta": 0.056779594945977355
+      },
+      {
+        "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_PINK_DN",
+        "collection": "CGP",
+        "k": 31,
+        "W": 0.22873900293255128,
+        "delta": 0.009516085815521987
+      },
+      {
+        "nom": "WOO_LIVER_CANCER_RECURRENCE_DN",
+        "collection": "CGP",
+        "k": 77,
+        "W": 0.2867965367965368,
+        "delta": 0.04647126311436026
+      },
+      {
+        "nom": "LEE_CALORIE_RESTRICTION_MUSCLE_UP",
+        "collection": "CGP",
+        "k": 36,
+        "W": 0.35555555555555557,
+        "delta": 0.03184453882007853
+      },
+      {
+        "nom": "PLASARI_TGFB1_TARGETS_1HR_UP",
+        "collection": "CGP",
+        "k": 33,
+        "W": 0.2727272727272727,
+        "delta": 0.024460092058615365
+      },
+      {
+        "nom": "HADDAD_T_LYMPHOCYTE_AND_NK_PROGENITOR_DN",
+        "collection": "CGP",
+        "k": 59,
+        "W": 0.2551789077212806,
+        "delta": 0.01790961621640081
+      },
+      {
+        "nom": "FISCHER_DIRECT_P53_TARGETS_META_ANALYSIS",
+        "collection": "CGP",
+        "k": 296,
+        "W": 0.41906580493537016,
+        "delta": 0.0759653645180216
+      },
+      {
+        "nom": "FIGUEROA_AML_METHYLATION_CLUSTER_5_DN",
+        "collection": "CGP",
+        "k": 40,
+        "W": 0.22960526315789473,
+        "delta": 0.011425456625161954
+      },
+      {
+        "nom": "BLANCO_MELO_COVID19_SARS_COV_2_LOW_MOI_INFECTION_A594_ACE2_EXPRESSING_CELLS_UP",
+        "collection": "CGP",
+        "k": 149,
+        "W": 0.2828379674017258,
+        "delta": 0.046080086683136706
+      },
+      {
+        "nom": "GHANDHI_DIRECT_IRRADIATION_DN",
+        "collection": "CGP",
+        "k": 34,
+        "W": 0.22624434389140272,
+        "delta": 0.01378481199882789
+      },
+      {
+        "nom": "NIKOLSKY_BREAST_CANCER_8Q12_Q22_AMPLICON",
+        "collection": "CGP",
+        "k": 122,
+        "W": 0.3054169636493229,
+        "delta": 0.05908309831617323
+      },
+      {
+        "nom": "BENITEZ_GBM_PROTEASOME_INHIBITION_RESPONSE",
+        "collection": "CGP",
+        "k": 45,
+        "W": 0.3162393162393162,
+        "delta": 0.02484707547601058
+      },
+      {
+        "nom": "LEIN_MEDULLA_MARKERS",
+        "collection": "CGP",
+        "k": 76,
+        "W": 0.3026315789473684,
+        "delta": 0.041480958420670906
+      },
+      {
+        "nom": "FLOTHO_PEDIATRIC_ALL_THERAPY_RESPONSE_DN",
+        "collection": "CGP",
+        "k": 30,
+        "W": 0.23333333333333334,
+        "delta": 0.010447678486116822
+      },
+      {
+        "nom": "KHETCHOUMIAN_TRIM24_TARGETS_UP",
+        "collection": "CGP",
+        "k": 46,
+        "W": 0.3304347826086957,
+        "delta": 0.04698612362825673
+      },
+      {
+        "nom": "TORCHIA_TARGETS_OF_EWSR1_FLI1_FUSION_DN",
+        "collection": "CGP",
+        "k": 295,
+        "W": 0.37118644067796613,
+        "delta": 0.059683440093295195
+      },
+      {
+        "nom": "BOYLAN_MULTIPLE_MYELOMA_D_CLUSTER_DN",
+        "collection": "CGP",
+        "k": 36,
+        "W": 0.28846153846153844,
+        "delta": 0.02242562110556083
+      },
+      {
+        "nom": "MEISSNER_NPC_HCP_WITH_H3K4ME2_AND_H3K27ME3",
+        "collection": "CGP",
+        "k": 302,
+        "W": 0.1681843267108168,
+        "delta": 0.05632354906903703
+      },
+      {
+        "nom": "WHITFIELD_CELL_CYCLE_G1_S",
+        "collection": "CGP",
+        "k": 130,
+        "W": 0.30632028789923527,
+        "delta": 0.046491854072621366
+      },
+      {
+        "nom": "WAMUNYOKOLI_OVARIAN_CANCER_LMP_DN",
+        "collection": "CGP",
+        "k": 193,
+        "W": 0.3241580310880829,
+        "delta": 0.04980228573008454
+      },
+      {
+        "nom": "ACOSTA_PROLIFERATION_INDEPENDENT_MYC_TARGETS_DN",
+        "collection": "CGP",
+        "k": 111,
+        "W": 0.34628378378378377,
+        "delta": 0.043412121330623124
+      },
+      {
+        "nom": "JINESH_BLEBBISHIELD_TO_IMMUNE_CELL_FUSION_PBSHMS_UP",
+        "collection": "CGP",
+        "k": 359,
+        "W": 0.4162952646239554,
+        "delta": 0.07975532694173273
+      },
+      {
+        "nom": "STAMBOLSKY_RESPONSE_TO_VITAMIN_D3_UP",
+        "collection": "CGP",
+        "k": 80,
+        "W": 0.27904411764705883,
+        "delta": 0.04077017904357434
+      },
+      {
+        "nom": "TURASHVILI_BREAST_DUCTAL_CARCINOMA_VS_DUCTAL_NORMAL_DN",
+        "collection": "CGP",
+        "k": 188,
+        "W": 0.3116327474560592,
+        "delta": 0.0528288889991393
+      },
+      {
+        "nom": "LEE_DIFFERENTIATING_T_LYMPHOCYTE",
+        "collection": "CGP",
+        "k": 185,
+        "W": 0.2744744744744745,
+        "delta": 0.04052142968285227
+      },
+      {
+        "nom": "KASLER_HDAC7_TARGETS_1_UP",
+        "collection": "CGP",
+        "k": 181,
+        "W": 0.3679558011049724,
+        "delta": 0.06179255790672632
+      },
+      {
+        "nom": "DACOSTA_UV_RESPONSE_VIA_ERCC3_COMMON_DN",
+        "collection": "CGP",
+        "k": 452,
+        "W": 0.48049074818986326,
+        "delta": 0.07190706307709706
+      },
+      {
+        "nom": "KARLSSON_TGFB1_TARGETS_DN",
+        "collection": "CGP",
+        "k": 188,
+        "W": 0.44493116395494364,
+        "delta": 0.053058356998935935
+      },
+      {
+        "nom": "LAU_APOPTOSIS_CDKN2A_UP",
+        "collection": "CGP",
+        "k": 55,
+        "W": 0.2712121212121212,
+        "delta": 0.027238327141388147
+      },
+      {
+        "nom": "YAO_TEMPORAL_RESPONSE_TO_PROGESTERONE_CLUSTER_13",
+        "collection": "CGP",
+        "k": 165,
+        "W": 0.4,
+        "delta": 0.044302192433784304
+      },
+      {
+        "nom": "LI_DCP2_BOUND_MRNA",
+        "collection": "CGP",
+        "k": 86,
+        "W": 0.3790697674418605,
+        "delta": 0.051780892088472634
+      },
+      {
+        "nom": "HOEBEKE_LYMPHOID_STEM_CELL_DN",
+        "collection": "CGP",
+        "k": 86,
+        "W": 0.4003322259136212,
+        "delta": 0.036625072709541365
+      },
+      {
+        "nom": "TAKAO_RESPONSE_TO_UVB_RADIATION_UP",
+        "collection": "CGP",
+        "k": 78,
+        "W": 0.5897435897435898,
+        "delta": 0.06429205815800801
+      },
+      {
+        "nom": "SABATES_COLORECTAL_ADENOMA_UP",
+        "collection": "CGP",
+        "k": 125,
+        "W": 0.2211304347826087,
+        "delta": 0.04055064255774896
+      },
+      {
+        "nom": "MORI_IMMATURE_B_LYMPHOCYTE_DN",
+        "collection": "CGP",
+        "k": 85,
+        "W": 0.2261437908496732,
+        "delta": 0.01910429033820596
+      },
+      {
+        "nom": "ONKEN_UVEAL_MELANOMA_DN",
+        "collection": "CGP",
+        "k": 500,
+        "W": 0.484,
+        "delta": 0.06825723715385092
+      },
+      {
+        "nom": "ZHAN_MULTIPLE_MYELOMA_PR_UP",
+        "collection": "CGP",
+        "k": 42,
+        "W": 0.27922077922077926,
+        "delta": 0.019469448254240962
+      },
+      {
+        "nom": "JIANG_HYPOXIA_NORMAL",
+        "collection": "CGP",
+        "k": 192,
+        "W": 0.46875,
+        "delta": 0.07624651483149
+      },
+      {
+        "nom": "RICKMAN_HEAD_AND_NECK_CANCER_B",
+        "collection": "CGP",
+        "k": 42,
+        "W": 0.23182957393483705,
+        "delta": 0.022258423412759392
+      },
+      {
+        "nom": "ASTON_MAJOR_DEPRESSIVE_DISORDER_UP",
+        "collection": "CGP",
+        "k": 45,
+        "W": 0.2666666666666666,
+        "delta": 0.01917132951817266
+      },
+      {
+        "nom": "MCBRYAN_PUBERTAL_TGFB1_TARGETS_UP",
+        "collection": "CGP",
+        "k": 165,
+        "W": 0.432034632034632,
+        "delta": 0.042777095438242124
+      },
+      {
+        "nom": "PETROVA_ENDOTHELIUM_LYMPHATIC_VS_BLOOD_DN",
+        "collection": "CGP",
+        "k": 160,
+        "W": 0.36458333333333337,
+        "delta": 0.054248912935831194
+      },
+      {
+        "nom": "ZHAN_V2_LATE_DIFFERENTIATION_GENES",
+        "collection": "CGP",
+        "k": 41,
+        "W": 0.3436807095343681,
+        "delta": 0.039648689855916935
+      },
+      {
+        "nom": "SCHAEFFER_PROSTATE_DEVELOPMENT_6HR_UP",
+        "collection": "CGP",
+        "k": 152,
+        "W": 0.3448142414860681,
+        "delta": 0.06040228452817056
+      },
+      {
+        "nom": "HANN_RESISTANCE_TO_BCL2_INHIBITOR_DN",
+        "collection": "CGP",
+        "k": 41,
+        "W": 0.26964769647696474,
+        "delta": 0.026756785788701984
+      },
+      {
+        "nom": "ZHU_CMV_24_HR_DN",
+        "collection": "CGP",
+        "k": 81,
+        "W": 0.3835978835978836,
+        "delta": 0.04068419637258926
+      },
+      {
+        "nom": "BAELDE_DIABETIC_NEPHROPATHY_UP",
+        "collection": "CGP",
+        "k": 83,
+        "W": 0.3821954484605087,
+        "delta": 0.039869091506229415
+      },
+      {
+        "nom": "NATSUME_RESPONSE_TO_INTERFERON_BETA_UP",
+        "collection": "CGP",
+        "k": 67,
+        "W": 0.3233830845771144,
+        "delta": 0.03653387060725785
+      },
+      {
+        "nom": "LI_STAD_HAZARD_RATIO_HIGH",
+        "collection": "CGP",
+        "k": 36,
+        "W": 0.26068376068376065,
+        "delta": 0.01807668941220452
+      },
+      {
+        "nom": "JAATINEN_HEMATOPOIETIC_STEM_CELL_DN",
+        "collection": "CGP",
+        "k": 219,
+        "W": 0.23082191780821915,
+        "delta": 0.03287968896279895
+      },
+      {
+        "nom": "DOANE_BREAST_CANCER_ESR1_DN",
+        "collection": "CGP",
+        "k": 42,
+        "W": 0.21988795518207283,
+        "delta": 0.013900217124577311
+      },
+      {
+        "nom": "NIKOLSKY_BREAST_CANCER_11Q12_Q14_AMPLICON",
+        "collection": "CGP",
+        "k": 142,
+        "W": 0.3390342052313883,
+        "delta": 0.04466229159961338
+      },
+      {
+        "nom": "JIANG_MELANOMA_TRM11_CD8",
+        "collection": "CGP",
+        "k": 47,
+        "W": 0.24620060790273557,
+        "delta": 0.012215176192170647
+      },
+      {
+        "nom": "ODONNELL_METASTASIS_UP",
+        "collection": "CGP",
+        "k": 67,
+        "W": 0.2580518460329929,
+        "delta": 0.03514587798355194
+      },
+      {
+        "nom": "BRUECKNER_TARGETS_OF_MIRLET7A3_DN",
+        "collection": "CGP",
+        "k": 73,
+        "W": 0.37181996086105673,
+        "delta": 0.04229739602340853
+      },
+      {
+        "nom": "LIU_OVARIAN_CANCER_TUMORS_AND_XENOGRAFTS_KINASES_DN",
+        "collection": "CGP",
+        "k": 34,
+        "W": 0.2549019607843137,
+        "delta": 0.014231260716110307
+      },
+      {
+        "nom": "REACTOME_MAP2K_AND_MAPK_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 40,
+        "W": 0.32142857142857145,
+        "delta": 0.0238742270911585
+      },
+      {
+        "nom": "REACTOME_AMINO_ACIDS_REGULATE_MTORC1",
+        "collection": "REACTOME",
+        "k": 49,
+        "W": 0.2912801484230056,
+        "delta": 0.030582838342750742
+      },
+      {
+        "nom": "REACTOME_GLYCOSPHINGOLIPID_METABOLISM",
+        "collection": "REACTOME",
+        "k": 53,
+        "W": 0.26748057713651496,
+        "delta": 0.028969955552974685
+      },
+      {
+        "nom": "REACTOME_DEVELOPMENTAL_CELL_LINEAGES_OF_THE_EXOCRINE_PANCREAS",
+        "collection": "REACTOME",
+        "k": 79,
+        "W": 0.28417721518987343,
+        "delta": 0.027371174620882174
+      },
+      {
+        "nom": "REACTOME_GSK3B_MEDIATED_PROTEASOMAL_DEGRADATION_OF_PD_L1_CD274",
+        "collection": "REACTOME",
+        "k": 44,
+        "W": 0.45454545454545453,
+        "delta": 0.06377957720098991
+      },
+      {
+        "nom": "REACTOME_ARACHIDONATE_METABOLISM",
+        "collection": "REACTOME",
+        "k": 54,
+        "W": 0.23905723905723905,
+        "delta": 0.012129101104594997
+      },
+      {
+        "nom": "REACTOME_PLASMA_LIPOPROTEIN_CLEARANCE",
+        "collection": "REACTOME",
+        "k": 37,
+        "W": 0.3406964656964657,
+        "delta": 0.03431755608941445
+      },
+      {
+        "nom": "REACTOME_EXPRESSION_OF_BMAL_ARNTL_CLOCK_AND_NPAS2",
+        "collection": "REACTOME",
+        "k": 34,
+        "W": 0.2647058823529411,
+        "delta": 0.01897130317630978
+      },
+      {
+        "nom": "REACTOME_RAB_GEFS_EXCHANGE_GTP_FOR_GDP_ON_RABS",
+        "collection": "REACTOME",
+        "k": 89,
+        "W": 0.29775280898876405,
+        "delta": 0.046531244424052084
+      },
+      {
+        "nom": "REACTOME_CYTOCHROME_P450_ARRANGED_BY_SUBSTRATE_TYPE",
+        "collection": "REACTOME",
+        "k": 59,
+        "W": 0.21872477804681198,
+        "delta": 0.021541558795544192
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_PORE_COMPLEX_NPC_DISASSEMBLY",
+        "collection": "REACTOME",
+        "k": 35,
+        "W": 0.2857142857142857,
+        "delta": 0.018306741386792107
+      },
+      {
+        "nom": "REACTOME_FLT3_SIGNALING",
+        "collection": "REACTOME",
+        "k": 38,
+        "W": 0.27192982456140347,
+        "delta": 0.027491408563083814
+      },
+      {
+        "nom": "REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION",
+        "collection": "REACTOME",
+        "k": 97,
+        "W": 0.4455081001472754,
+        "delta": 0.05246480353658251
+      },
+      {
+        "nom": "REACTOME_RSV_HOST_INTERACTIONS",
+        "collection": "REACTOME",
+        "k": 81,
+        "W": 0.3475308641975309,
+        "delta": 0.05121903418668647
+      },
+      {
+        "nom": "REACTOME_TAK1_DEPENDENT_IKK_AND_NF_KAPPA_B_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 44,
+        "W": 0.22727272727272724,
+        "delta": 0.016299735585796477
+      },
+      {
+        "nom": "REACTOME_APOPTOTIC_EXECUTION_PHASE",
+        "collection": "REACTOME",
+        "k": 46,
+        "W": 0.3105590062111801,
+        "delta": 0.035143510171565334
+      },
+      {
+        "nom": "REACTOME_UB_SPECIFIC_PROCESSING_PROTEASES",
+        "collection": "REACTOME",
+        "k": 145,
+        "W": 0.4022988505747126,
+        "delta": 0.056711271291272264
+      },
+      {
+        "nom": "REACTOME_DNA_DOUBLE_STRAND_BREAK_RESPONSE",
+        "collection": "REACTOME",
+        "k": 79,
+        "W": 0.38481012658227853,
+        "delta": 0.041193499247783795
+      },
+      {
+        "nom": "REACTOME_RND1_GTPASE_CYCLE",
+        "collection": "REACTOME",
+        "k": 41,
+        "W": 0.27016885553470915,
+        "delta": 0.018864963790096397
+      },
+      {
+        "nom": "REACTOME_FCERI_MEDIATED_CA_2_MOBILIZATION",
+        "collection": "REACTOME",
+        "k": 68,
+        "W": 0.30409663865546216,
+        "delta": 0.02389573472862209
+      },
+      {
+        "nom": "REACTOME_METABOLISM_OF_AMINO_ACIDS_AND_DERIVATIVES",
+        "collection": "REACTOME",
+        "k": 343,
+        "W": 0.4213461782228419,
+        "delta": 0.06655503886377595
+      },
+      {
+        "nom": "REACTOME_GLUTATHIONE_CONJUGATION",
+        "collection": "REACTOME",
+        "k": 31,
+        "W": 0.24813895781637718,
+        "delta": 0.015222627266216045
+      },
+      {
+        "nom": "REACTOME_RAC2_GTPASE_CYCLE",
+        "collection": "REACTOME",
+        "k": 87,
+        "W": 0.30706075533661736,
+        "delta": 0.04458385658047598
+      },
+      {
+        "nom": "REACTOME_CLEC7A_DECTIN_1_SIGNALING",
+        "collection": "REACTOME",
+        "k": 86,
+        "W": 0.3711985688729875,
+        "delta": 0.04304729927505413
+      },
+      {
+        "nom": "REACTOME_MATERNAL_TO_ZYGOTIC_TRANSITION_MZT",
+        "collection": "REACTOME",
+        "k": 50,
+        "W": 0.3314285714285714,
+        "delta": 0.04140265832252454
+      },
+      {
+        "nom": "REACTOME_GAMMA_CARBOXYLATION_HYPUSINYLATION_HYDROXYLATION_AND_ARYLSULFATASE_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 57,
+        "W": 0.29122807017543856,
+        "delta": 0.02777448192310017
+      },
+      {
+        "nom": "REACTOME_INFLUENZA_INFECTION",
+        "collection": "REACTOME",
+        "k": 156,
+        "W": 0.5192307692307692,
+        "delta": 0.05129351659851937
+      },
+      {
+        "nom": "REACTOME_O_GLYCOSYLATION_OF_TSR_DOMAIN_CONTAINING_PROTEINS",
+        "collection": "REACTOME",
+        "k": 36,
+        "W": 0.2393162393162393,
+        "delta": 0.01214661954608846
+      },
+      {
+        "nom": "REACTOME_AMPK_INDUCED_ERAD_AND_LYSOSOME_MEDIATED_DEGRADATION_OF_PD_L1_CD274",
+        "collection": "REACTOME",
+        "k": 55,
+        "W": 0.4303030303030303,
+        "delta": 0.05062957106171946
+      },
+      {
+        "nom": "REACTOME_RECRUITMENT_AND_ATM_MEDIATED_PHOSPHORYLATION_OF_REPAIR_AND_SIGNALING_PROTEINS_AT_DNA_DOUBLE_STRAND_BREAKS",
+        "collection": "REACTOME",
+        "k": 42,
+        "W": 0.2857142857142857,
+        "delta": 0.03630624783395653
+      },
+      {
+        "nom": "REACTOME_TGF_BETA_RECEPTOR_SIGNALING_ACTIVATES_SMADS",
+        "collection": "REACTOME",
+        "k": 47,
+        "W": 0.3170212765957447,
+        "delta": 0.039228190031254294
+      },
+      {
+        "nom": "REACTOME_SUMOYLATION_OF_UBIQUITINYLATION_PROTEINS",
+        "collection": "REACTOME",
+        "k": 38,
+        "W": 0.2763157894736842,
+        "delta": 0.014030128664350024
+      },
+      {
+        "nom": "REACTOME_TRANSPORT_OF_MATURE_MRNAS_DERIVED_FROM_INTRONLESS_TRANSCRIPTS",
+        "collection": "REACTOME",
+        "k": 42,
+        "W": 0.2698412698412698,
+        "delta": 0.01492872919485501
+      },
+      {
+        "nom": "REACTOME_NCAM_SIGNALING_FOR_NEURITE_OUT_GROWTH",
+        "collection": "REACTOME",
+        "k": 61,
+        "W": 0.28137500980469055,
+        "delta": 0.02507064460900504
+      },
+      {
+        "nom": "REACTOME_SIGNALING_BY_MODERATE_KINASE_ACTIVITY_BRAF_MUTANTS",
+        "collection": "REACTOME",
+        "k": 44,
+        "W": 0.3272144522144522,
+        "delta": 0.03518046424376999
+      },
+      {
+        "nom": "REACTOME_MITOTIC_PROPHASE",
+        "collection": "REACTOME",
+        "k": 81,
+        "W": 0.24382716049382713,
+        "delta": 0.02812990871032534
+      },
+      {
+        "nom": "REACTOME_INTERLEUKIN_3_INTERLEUKIN_5_AND_GM_CSF_SIGNALING",
+        "collection": "REACTOME",
+        "k": 43,
+        "W": 0.25116279069767444,
+        "delta": 0.021826843335334987
+      },
+      {
+        "nom": "REACTOME_SLC_MEDIATED_TRANSPORT_OF_AMINO_ACIDS",
+        "collection": "REACTOME",
+        "k": 36,
+        "W": 0.22368421052631576,
+        "delta": 0.009288317226898296
+      },
+      {
+        "nom": "REACTOME_HCMV_INFECTION",
+        "collection": "REACTOME",
+        "k": 98,
+        "W": 0.42219387755102045,
+        "delta": 0.061347082609923796
+      },
+      {
+        "nom": "REACTOME_HIV_INFECTION",
+        "collection": "REACTOME",
+        "k": 216,
+        "W": 0.4564814814814815,
+        "delta": 0.06905788238648113
+      },
+      {
+        "nom": "REACTOME_HIV_LIFE_CYCLE",
+        "collection": "REACTOME",
+        "k": 147,
+        "W": 0.3775510204081633,
+        "delta": 0.06340652465072459
+      },
+      {
+        "nom": "REACTOME_NOTCH1_INTRACELLULAR_DOMAIN_REGULATES_TRANSCRIPTION",
+        "collection": "REACTOME",
+        "k": 48,
+        "W": 0.2821969696969697,
+        "delta": 0.027394048452474905
+      },
+      {
+        "nom": "REACTOME_GLOBAL_GENOME_NUCLEOTIDE_EXCISION_REPAIR_GG_NER",
+        "collection": "REACTOME",
+        "k": 84,
+        "W": 0.3214285714285714,
+        "delta": 0.053002806800798274
+      },
+      {
+        "nom": "REACTOME_RHO_GTPASES_ACTIVATE_WASPS_AND_WAVES",
+        "collection": "REACTOME",
+        "k": 36,
+        "W": 0.33333333333333337,
+        "delta": 0.027091859223297647
+      },
+      {
+        "nom": "REACTOME_ONCOGENIC_MAPK_SIGNALING",
+        "collection": "REACTOME",
+        "k": 80,
+        "W": 0.3416666666666667,
+        "delta": 0.04653933989523518
+      },
+      {
+        "nom": "REACTOME_COLLAGEN_DEGRADATION",
+        "collection": "REACTOME",
+        "k": 60,
+        "W": 0.31491228070175437,
+        "delta": 0.03488778914234314
+      },
+      {
+        "nom": "REACTOME_REGULATION_OF_ENDOGENOUS_RETROELEMENTS_BY_KRAB_ZFP_PROTEINS",
+        "collection": "REACTOME",
+        "k": 48,
+        "W": 0.2416666666666667,
+        "delta": 0.016037193457153584
+      },
+      {
+        "nom": "REACTOME_ACTIVATION_OF_BH3_ONLY_PROTEINS",
+        "collection": "REACTOME",
+        "k": 30,
+        "W": 0.2692307692307693,
+        "delta": 0.021086176301245603
+      },
+      {
+        "nom": "REACTOME_DEGRADATION_OF_DVL",
+        "collection": "REACTOME",
+        "k": 44,
+        "W": 0.45454545454545453,
+        "delta": 0.052547719493854186
+      },
+      {
+        "nom": "REACTOME_RAF_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 33,
+        "W": 0.29292929292929293,
+        "delta": 0.02233073336895104
+      },
+      {
+        "nom": "REACTOME_LATE_SARS_COV_2_INFECTION_EVENTS",
+        "collection": "REACTOME",
+        "k": 74,
+        "W": 0.3743243243243244,
+        "delta": 0.038311494426942316
+      },
+      {
+        "nom": "REACTOME_INTEGRATION_OF_ENERGY_METABOLISM",
+        "collection": "REACTOME",
+        "k": 103,
+        "W": 0.3353927625772286,
+        "delta": 0.04692036683541555
+      },
+      {
+        "nom": "REACTOME_SIGNALING_BY_FGFR1_IN_DISEASE",
+        "collection": "REACTOME",
+        "k": 32,
+        "W": 0.26704545454545453,
+        "delta": 0.01927100638945803
+      },
+      {
+        "nom": "REACTOME_MTOR_SIGNALLING",
+        "collection": "REACTOME",
+        "k": 51,
+        "W": 0.2976827094474153,
+        "delta": 0.028272148776079736
+      },
+      {
+        "nom": "REACTOME_CDK_MEDIATED_PHOSPHORYLATION_AND_REMOVAL_OF_CDC6",
+        "collection": "REACTOME",
+        "k": 60,
+        "W": 0.40303030303030307,
+        "delta": 0.05129025541690995
+      },
+      {
+        "nom": "REACTOME_DISEASES_OF_MITOTIC_CELL_CYCLE",
+        "collection": "REACTOME",
+        "k": 38,
+        "W": 0.2631578947368421,
+        "delta": 0.022600090467191133
+      },
+      {
+        "nom": "REACTOME_KERATAN_SULFATE_KERATIN_METABOLISM",
+        "collection": "REACTOME",
+        "k": 36,
+        "W": 0.2393162393162393,
+        "delta": 0.019516799069801867
+      },
+      {
+        "nom": "REACTOME_DEGRADATION_OF_AXIN",
+        "collection": "REACTOME",
+        "k": 42,
+        "W": 0.38095238095238104,
+        "delta": 0.044108620164925144
+      },
+      {
+        "nom": "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS",
+        "collection": "REACTOME",
+        "k": 83,
+        "W": 0.30579460699942623,
+        "delta": 0.042170849233183344
+      },
+      {
+        "nom": "REACTOME_RAB_GERANYLGERANYLATION",
+        "collection": "REACTOME",
+        "k": 64,
+        "W": 0.303125,
+        "delta": 0.03640971742406753
+      },
+      {
+        "nom": "REACTOME_PERK_REGULATES_GENE_EXPRESSION",
+        "collection": "REACTOME",
+        "k": 32,
+        "W": 0.2777777777777778,
+        "delta": 0.014963900779553056
+      },
+      {
+        "nom": "REACTOME_CARGO_CONCENTRATION_IN_THE_ER",
+        "collection": "REACTOME",
+        "k": 32,
+        "W": 0.2708333333333333,
+        "delta": 0.018958463366356242
+      },
+      {
+        "nom": "REACTOME_SCF_BETA_TRCP_MEDIATED_DEGRADATION_OF_EMI1",
+        "collection": "REACTOME",
+        "k": 42,
+        "W": 0.4642857142857143,
+        "delta": 0.04972609123465955
+      },
+      {
+        "nom": "REACTOME_DUAL_INCISION_IN_TC_NER",
+        "collection": "REACTOME",
+        "k": 63,
+        "W": 0.30952380952380953,
+        "delta": 0.0392847477640576
+      },
+      {
+        "nom": "REACTOME_INTERLEUKIN_1_FAMILY_SIGNALING",
+        "collection": "REACTOME",
+        "k": 131,
+        "W": 0.38976201167489893,
+        "delta": 0.05219682832394568
+      },
+      {
+        "nom": "REACTOME_TRANSCRIPTIONAL_REGULATION_BY_RUNX2",
+        "collection": "REACTOME",
+        "k": 103,
+        "W": 0.40499306518724,
+        "delta": 0.0527884537003931
+      },
+      {
+        "nom": "REACTOME_CHONDROITIN_SULFATE_DERMATAN_SULFATE_METABOLISM",
+        "collection": "REACTOME",
+        "k": 36,
+        "W": 0.2485294117647059,
+        "delta": 0.0199097346989672
+      },
+      {
+        "nom": "REACTOME_GENE_SILENCING_BY_RNA",
+        "collection": "REACTOME",
+        "k": 48,
+        "W": 0.2847222222222222,
+        "delta": 0.02468091521146581
+      },
+      {
+        "nom": "REACTOME_INTERLEUKIN_1_SIGNALING",
+        "collection": "REACTOME",
+        "k": 100,
+        "W": 0.3325,
+        "delta": 0.04355797553500958
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_ENVELOPE_NE_REASSEMBLY",
+        "collection": "REACTOME",
+        "k": 75,
+        "W": 0.36,
+        "delta": 0.0464449700021097
+      },
+      {
+        "nom": "REACTOME_PKR_MEDIATED_SIGNALING",
+        "collection": "REACTOME",
+        "k": 75,
+        "W": 0.3263157894736842,
+        "delta": 0.04262182352377898
+      },
+      {
+        "nom": "REACTOME_REGULATION_OF_T_CELL_ACTIVATION_BY_CD28_FAMILY",
+        "collection": "REACTOME",
+        "k": 203,
+        "W": 0.45484400656814444,
+        "delta": 0.06087625385332905
+      },
+      {
+        "nom": "REACTOME_PHASE_0_RAPID_DEPOLARISATION",
+        "collection": "REACTOME",
+        "k": 32,
+        "W": 0.21875,
+        "delta": 0.01614640894607302
+      },
+      {
+        "nom": "REACTOME_NEUREXINS_AND_NEUROLIGINS",
+        "collection": "REACTOME",
+        "k": 53,
+        "W": 0.24229994779625627,
+        "delta": 0.025908916964617175
+      },
+      {
+        "nom": "REACTOME_ION_CHANNEL_TRANSPORT",
+        "collection": "REACTOME",
+        "k": 172,
+        "W": 0.25775193798449614,
+        "delta": 0.05573606516068727
+      },
+      {
+        "nom": "REACTOME_RET_SIGNALING",
+        "collection": "REACTOME",
+        "k": 39,
+        "W": 0.2368024132730015,
+        "delta": 0.016690557911595048
+      },
+      {
+        "nom": "REACTOME_METABOLISM_OF_CARBOHYDRATES_AND_CARBOHYDRATE_DERIVATIVES",
+        "collection": "REACTOME",
+        "k": 284,
+        "W": 0.3727801592161666,
+        "delta": 0.06125111756990193
+      },
+      {
+        "nom": "REACTOME_REGULATION_OF_CDH1_GENE_TRANSCRIPTION",
+        "collection": "REACTOME",
+        "k": 44,
+        "W": 0.3236013986013986,
+        "delta": 0.040484200472595086
+      },
+      {
+        "nom": "REACTOME_RMTS_METHYLATE_HISTONE_ARGININES",
+        "collection": "REACTOME",
+        "k": 30,
+        "W": 0.2666666666666667,
+        "delta": 0.018099619470362344
+      },
+      {
+        "nom": "REACTOME_MEIOSIS",
+        "collection": "REACTOME",
+        "k": 56,
+        "W": 0.24369747899159663,
+        "delta": 0.02827897864272868
+      },
+      {
+        "nom": "REACTOME_CHD3_CHD4_CHD5_SUBFAMILY",
+        "collection": "REACTOME",
+        "k": 38,
+        "W": 0.2822966507177033,
+        "delta": 0.02585021229087265
+      },
+      {
+        "nom": "REACTOME_KINESINS",
+        "collection": "REACTOME",
+        "k": 58,
+        "W": 0.2508620689655172,
+        "delta": 0.013099593786695283
+      },
+      {
+        "nom": "REACTOME_DDX58_IFIH1_MEDIATED_INDUCTION_OF_INTERFERON_ALPHA_BETA",
+        "collection": "REACTOME",
+        "k": 67,
+        "W": 0.25373134328358204,
+        "delta": 0.03322181573144908
+      },
+      {
+        "nom": "REACTOME_SIGNAL_AMPLIFICATION",
+        "collection": "REACTOME",
+        "k": 30,
+        "W": 0.23846153846153845,
+        "delta": 0.012767591334487698
+      },
+      {
+        "nom": "REACTOME_SUMOYLATION_OF_TRANSCRIPTION_COFACTORS",
+        "collection": "REACTOME",
+        "k": 42,
+        "W": 0.28354978354978355,
+        "delta": 0.028194472325955715
+      },
+      {
+        "nom": "REACTOME_MAPK_FAMILY_SIGNALING_CASCADES",
+        "collection": "REACTOME",
+        "k": 292,
+        "W": 0.37972187629721876,
+        "delta": 0.0627027149914608
+      },
+      {
+        "nom": "REACTOME_ASSEMBLY_OF_COLLAGEN_FIBRILS_AND_OTHER_MULTIMERIC_STRUCTURES",
+        "collection": "REACTOME",
+        "k": 59,
+        "W": 0.3226812617702448,
+        "delta": 0.040419122592013565
+      },
+      {
+        "nom": "REACTOME_DNA_STRAND_ELONGATION",
+        "collection": "REACTOME",
+        "k": 32,
+        "W": 0.23579545454545453,
+        "delta": 0.006140202818351104
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_RECEPTOR_TRANSCRIPTION_PATHWAY",
+        "collection": "REACTOME",
+        "k": 53,
+        "W": 0.25267295597484274,
+        "delta": 0.026836197593858722
+      },
+      {
+        "nom": "REACTOME_MYD88_INDEPENDENT_TLR4_CASCADE",
+        "collection": "REACTOME",
+        "k": 109,
+        "W": 0.28899082568807344,
+        "delta": 0.043492631615401026
+      },
+      {
+        "nom": "REACTOME_DEADENYLATION_DEPENDENT_MRNA_DECAY",
+        "collection": "REACTOME",
+        "k": 50,
+        "W": 0.1947222222222222,
+        "delta": 0.013422938128455858
+      },
+      {
+        "nom": "REACTOME_OPIOID_SIGNALLING",
+        "collection": "REACTOME",
+        "k": 85,
+        "W": 0.31176470588235294,
+        "delta": 0.036876731571869555
+      },
+      {
+        "nom": "REACTOME_METABOLISM_OF_VITAMINS_AND_COFACTORS",
+        "collection": "REACTOME",
+        "k": 192,
+        "W": 0.34672619047619047,
+        "delta": 0.06725981826520575
+      },
+      {
+        "nom": "REACTOME_NGF_STIMULATED_TRANSCRIPTION",
+        "collection": "REACTOME",
+        "k": 39,
+        "W": 0.3025641025641026,
+        "delta": 0.021110373883855633
+      },
+      {
+        "nom": "REACTOME_DISEASES_OF_IMMUNE_SYSTEM",
+        "collection": "REACTOME",
+        "k": 37,
+        "W": 0.24684684684684682,
+        "delta": 0.014611276967896141
+      },
+      {
+        "nom": "REACTOME_REGULATION_OF_TP53_ACTIVITY",
+        "collection": "REACTOME",
+        "k": 159,
+        "W": 0.4058453570107288,
+        "delta": 0.058619400374487
+      },
+      {
+        "nom": "REACTOME_THE_ROLE_OF_GTSE1_IN_G2_M_PROGRESSION_AFTER_G2_CHECKPOINT",
+        "collection": "REACTOME",
+        "k": 65,
+        "W": 0.4586538461538462,
+        "delta": 0.048694824554625704
+      },
+      {
+        "nom": "REACTOME_IMPAIRED_BRCA2_BINDING_TO_RAD51",
+        "collection": "REACTOME",
+        "k": 35,
+        "W": 0.2813186813186813,
+        "delta": 0.02024482899238721
+      },
+      {
+        "nom": "REACTOME_RHO_GTPASES_ACTIVATE_IQGAPS",
+        "collection": "REACTOME",
+        "k": 31,
+        "W": 0.31878557874762803,
+        "delta": 0.03598456973718253
+      },
+      {
+        "nom": "WP_IL6_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 43,
+        "W": 0.3285412262156448,
+        "delta": 0.03326951548244089
+      },
+      {
+        "nom": "WP_16P11_2_PROXIMAL_DELETION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 71,
+        "W": 0.36785418392709196,
+        "delta": 0.04569784084483623
+      },
+      {
+        "nom": "WP_GLYCEROPHOSPHOLIPID_BIOSYNTHETIC_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 30,
+        "W": 0.2666666666666667,
+        "delta": 0.016673480340452955
+      },
+      {
+        "nom": "WP_PYRIMIDINE_METABOLISM",
+        "collection": "WIKIPATHWAYS",
+        "k": 81,
+        "W": 0.298776455026455,
+        "delta": 0.03204496996712271
+      },
+      {
+        "nom": "WP_CYCLIN_DEPENDENT_KINASE_4_6_INHIBITORS_IN_BREAST_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "W": 0.28482972136222906,
+        "delta": 0.026592444643084114
+      },
+      {
+        "nom": "WP_OXIDATIVE_PHOSPHORYLATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 43,
+        "W": 0.45736434108527124,
+        "delta": 0.0373159970675208
+      },
+      {
+        "nom": "WP_HOST_PATHOGEN_INTERACTION_OF_HUMAN_CORONAVIRUSES_MAPK_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 36,
+        "W": 0.2944444444444444,
+        "delta": 0.031104526593107643
+      },
+      {
+        "nom": "WP_PROTEASOME_DEGRADATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 58,
+        "W": 0.45977011494252873,
+        "delta": 0.05880623928323478
+      },
+      {
+        "nom": "WP_TROP2_REGULATORY_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 44,
+        "W": 0.30594405594405594,
+        "delta": 0.023625392797095197
+      },
+      {
+        "nom": "WP_FAS_LIGAND_PATHWAY_AND_STRESS_INDUCTION_OF_HEAT_SHOCK_PROTEINS",
+        "collection": "WIKIPATHWAYS",
+        "k": 41,
+        "W": 0.2682926829268293,
+        "delta": 0.01792606091754292
+      },
+      {
+        "nom": "WP_BASE_EXCISION_REPAIR",
+        "collection": "WIKIPATHWAYS",
+        "k": 42,
+        "W": 0.30952380952380953,
+        "delta": 0.023347185343522387
+      },
+      {
+        "nom": "WP_APOPTOSIS",
+        "collection": "WIKIPATHWAYS",
+        "k": 85,
+        "W": 0.30980392156862746,
+        "delta": 0.04546356929488003
+      },
+      {
+        "nom": "WP_MIRNA_REGULATION_OF_PROSTATE_CANCER_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 31,
+        "W": 0.26099706744868034,
+        "delta": 0.016213935824254497
+      },
+      {
+        "nom": "WP_HIPPO_MERLIN_SIGNALING_DYSREGULATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 113,
+        "W": 0.3311597578015836,
+        "delta": 0.055185449608868106
+      },
+      {
+        "nom": "WP_CHOLESTEROL_METABOLISM_WITH_BLOCH_AND_KANDUTSCH_RUSSELL_PATHWAYS",
+        "collection": "WIKIPATHWAYS",
+        "k": 47,
+        "W": 0.33738601823708203,
+        "delta": 0.029939693450535623
+      },
+      {
+        "nom": "WP_IL2_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 36,
+        "W": 0.3308080808080808,
+        "delta": 0.031140679028854493
+      },
+      {
+        "nom": "WP_OVERVIEW_OF_PROINFLAMMATORY_AND_PROFIBROTIC_MEDIATORS",
+        "collection": "WIKIPATHWAYS",
+        "k": 76,
+        "W": 0.2525062656641604,
+        "delta": 0.025729075434434867
+      },
+      {
+        "nom": "WP_REGULATION_OF_ACTIN_CYTOSKELETON",
+        "collection": "WIKIPATHWAYS",
+        "k": 140,
+        "W": 0.3714285714285714,
+        "delta": 0.037039361341844004
+      },
+      {
+        "nom": "WP_MARKERS_OF_KIDNEY_CELL_LINEAGE",
+        "collection": "WIKIPATHWAYS",
+        "k": 56,
+        "W": 0.23809523809523808,
+        "delta": 0.016430988904981587
+      },
+      {
+        "nom": "WP_HISTONE_MODIFICATIONS",
+        "collection": "WIKIPATHWAYS",
+        "k": 39,
+        "W": 0.29914529914529914,
+        "delta": 0.01930403400527077
+      },
+      {
+        "nom": "WP_DISORDERS_OF_MITOCHONDRIAL_HOMEOSTATIS_DYNAMICS_PROTEIN_IMPORT_AND_QUALITY_CONTROL",
+        "collection": "WIKIPATHWAYS",
+        "k": 57,
+        "W": 0.3157894736842105,
+        "delta": 0.034693493486314515
+      },
+      {
+        "nom": "WP_PANCREATIC_ADENOCARCINOMA_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 87,
+        "W": 0.35862068965517246,
+        "delta": 0.0469462193686174
+      },
+      {
+        "nom": "WP_CALCIUM_REGULATION_IN_CARDIAC_CELLS",
+        "collection": "WIKIPATHWAYS",
+        "k": 147,
+        "W": 0.2789115646258503,
+        "delta": 0.03740133931375326
+      },
+      {
+        "nom": "WP_FOLATE_METABOLISM",
+        "collection": "WIKIPATHWAYS",
+        "k": 64,
+        "W": 0.2755208333333333,
+        "delta": 0.023086958624570462
+      },
+      {
+        "nom": "WP_PERTURBATIONS_TO_HOST_CELL_AUTOPHAGY_INDUCED_BY_SARS_COV_2_PROTEINS",
+        "collection": "WIKIPATHWAYS",
+        "k": 44,
+        "W": 0.3181818181818182,
+        "delta": 0.02713992889448292
+      },
+      {
+        "nom": "WP_PRION_DISEASE_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 33,
+        "W": 0.29836829836829837,
+        "delta": 0.01801038155380066
+      },
+      {
+        "nom": "WP_CAFFEINE_IN_BLOOD_VESSELS",
+        "collection": "WIKIPATHWAYS",
+        "k": 32,
+        "W": 0.23333333333333334,
+        "delta": 0.009236562774446339
+      },
+      {
+        "nom": "WP_RESISTIN_AS_A_REGULATOR_OF_INFLAMMATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 31,
+        "W": 0.24183209263854424,
+        "delta": 0.005552169642701089
+      },
+      {
+        "nom": "WP_APOPTOSIS_MODULATION_AND_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 88,
+        "W": 0.3421717171717171,
+        "delta": 0.05553941537646218
+      },
+      {
+        "nom": "WP_NUCLEAR_RECEPTORS",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "W": 0.24561403508771928,
+        "delta": 0.019130109923001085
+      },
+      {
+        "nom": "WP_OXIDATIVE_DAMAGE_RESPONSE",
+        "collection": "WIKIPATHWAYS",
+        "k": 40,
+        "W": 0.2583333333333333,
+        "delta": 0.018899734112680762
+      },
+      {
+        "nom": "WP_NEURAL_CREST_CELL_MIGRATION_IN_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 42,
+        "W": 0.2539390756302521,
+        "delta": 0.01826229200123359
+      },
+      {
+        "nom": "WP_EXERCISE_INDUCED_CIRCADIAN_REGULATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 46,
+        "W": 0.3840579710144928,
+        "delta": 0.04224337335613241
+      },
+      {
+        "nom": "WP_EICOSANOID_METABOLISM_VIA_CYCLOOXYGENASES_COX",
+        "collection": "WIKIPATHWAYS",
+        "k": 30,
+        "W": 0.23333333333333334,
+        "delta": 0.010976314597223404
+      },
+      {
+        "nom": "WP_MIR_TARGETED_GENES_IN_LYMPHOCYTES",
+        "collection": "WIKIPATHWAYS",
+        "k": 397,
+        "W": 0.4639798488664987,
+        "delta": 0.06066964779755156
+      },
+      {
+        "nom": "WP_INHIBITORS_OF_METABOLISM_IN_MELANOMA_THERAPY",
+        "collection": "WIKIPATHWAYS",
+        "k": 36,
+        "W": 0.3055555555555556,
+        "delta": 0.02225891022932349
+      },
+      {
+        "nom": "WP_CARDIAC_HYPERTROPHIC_RESPONSE",
+        "collection": "WIKIPATHWAYS",
+        "k": 54,
+        "W": 0.28703703703703703,
+        "delta": 0.029424444890802814
+      },
+      {
+        "nom": "WP_CHEMOKINE_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 151,
+        "W": 0.29834437086092713,
+        "delta": 0.04585117535708252
+      },
+      {
+        "nom": "WP_SHANK3_PATHWAY_INVOLVED_IN_PHELAN_MCDERMID_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 33,
+        "W": 0.2727272727272727,
+        "delta": 0.02624221185390728
+      },
+      {
+        "nom": "WP_ECTODERM_DIFFERENTIATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 132,
+        "W": 0.303030303030303,
+        "delta": 0.042738254227216624
+      },
+      {
+        "nom": "WP_CARDIOMYOCYTE_SIGNALING_CONVERGING_ON_TITIN",
+        "collection": "WIKIPATHWAYS",
+        "k": 30,
+        "W": 0.23809523809523814,
+        "delta": 0.01239861861275299
+      },
+      {
+        "nom": "WP_FACTORS_AND_PATHWAYS_AFFECTING_INSULIN_LIKE_GROWTH_FACTOR_IGF1_AKT_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 36,
+        "W": 0.23931623931623933,
+        "delta": 0.02523258844736176
+      },
+      {
+        "nom": "WP_CYTOPLASMIC_RIBOSOMAL_PROTEINS",
+        "collection": "WIKIPATHWAYS",
+        "k": 88,
+        "W": 0.7613636363636362,
+        "delta": 0.06844972297639947
+      },
+      {
+        "nom": "WP_TRANSLATION_INHIBITORS_IN_CHRONICALLY_ACTIVATED_PDGFRA_CELLS",
+        "collection": "WIKIPATHWAYS",
+        "k": 46,
+        "W": 0.30434782608695654,
+        "delta": 0.0334068777913772
+      },
+      {
+        "nom": "WP_MICRORNAS_IN_CARDIOMYOCYTE_HYPERTROPHY",
+        "collection": "WIKIPATHWAYS",
+        "k": 83,
+        "W": 0.33358433734939763,
+        "delta": 0.04636910131857622
+      },
+      {
+        "nom": "WP_PANCREATIC_CANCER_SUBTYPES",
+        "collection": "WIKIPATHWAYS",
+        "k": 42,
+        "W": 0.25297619047619047,
+        "delta": 0.019513792902885414
+      },
+      {
+        "nom": "WP_CHOLESTEROL_METABOLISM",
+        "collection": "WIKIPATHWAYS",
+        "k": 71,
+        "W": 0.3480885311871227,
+        "delta": 0.03737146317268948
+      },
+      {
+        "nom": "WP_IL26_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "W": 0.28289473684210525,
+        "delta": 0.02235060093710714
+      },
+      {
+        "nom": "WP_BRAIN_DERIVED_NEUROTROPHIC_FACTOR_BDNF_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 137,
+        "W": 0.3556366585563666,
+        "delta": 0.05271556563977135
+      },
+      {
+        "nom": "WP_CYTOSOLIC_DNA_SENSING_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 56,
+        "W": 0.25824175824175827,
+        "delta": 0.02795608913338812
+      },
+      {
+        "nom": "WP_22Q11_2_COPY_NUMBER_VARIATION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 106,
+        "W": 0.3415367787804211,
+        "delta": 0.05570983035068928
+      },
+      {
+        "nom": "WP_POLYCYSTIC_KIDNEY_DISEASE_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 82,
+        "W": 0.2963414634146342,
+        "delta": 0.04444072843349378
+      },
+      {
+        "nom": "WP_FIBRIN_COMPLEMENT_RECEPTOR_3_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 42,
+        "W": 0.242296918767507,
+        "delta": 0.016092675680938872
+      },
+      {
+        "nom": "WP_MRNA_PROCESSING",
+        "collection": "WIKIPATHWAYS",
+        "k": 124,
+        "W": 0.4266862170087976,
+        "delta": 0.0495325907028804
+      },
+      {
+        "nom": "WP_10Q11_21Q11_23_COPY_NUMBER_VARIATION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 52,
+        "W": 0.2967032967032967,
+        "delta": 0.036225851501808216
+      },
+      {
+        "nom": "WP_GASTRIC_CANCER_NETWORK_2",
+        "collection": "WIKIPATHWAYS",
+        "k": 31,
+        "W": 0.228287841191067,
+        "delta": 0.01607217816575325
+      },
+      {
+        "nom": "WP_GENES_CONTROLLING_NEPHROGENESIS",
+        "collection": "WIKIPATHWAYS",
+        "k": 43,
+        "W": 0.24806201550387597,
+        "delta": 0.02397214013310806
+      },
+      {
+        "nom": "WP_RETT_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 47,
+        "W": 0.27895981087470445,
+        "delta": 0.026825720024032676
+      },
+      {
+        "nom": "WP_SODIUM_CHANNEL_IN_EPILEPSY",
+        "collection": "WIKIPATHWAYS",
+        "k": 37,
+        "W": 0.22342011128775835,
+        "delta": 0.011326719278660236
+      },
+      {
+        "nom": "WP_G1_TO_S_CELL_CYCLE_CONTROL",
+        "collection": "WIKIPATHWAYS",
+        "k": 64,
+        "W": 0.2743055555555555,
+        "delta": 0.031854242110387655
+      },
+      {
+        "nom": "WP_WNT_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 111,
+        "W": 0.29774774774774776,
+        "delta": 0.05082753863612499
+      },
+      {
+        "nom": "WP_NUCLEOTIDE_EXCISION_REPAIR",
+        "collection": "WIKIPATHWAYS",
+        "k": 44,
+        "W": 0.25786713286713286,
+        "delta": 0.02962975014215538
+      },
+      {
+        "nom": "WP_TRANS_SULFURATION_ONE_CARBON_METABOLISM_AND_RELATED_PATHWAYS",
+        "collection": "WIKIPATHWAYS",
+        "k": 63,
+        "W": 0.30158730158730157,
+        "delta": 0.029093128337144825
+      },
+      {
+        "nom": "WP_VITAMIN_B12_METABOLISM",
+        "collection": "WIKIPATHWAYS",
+        "k": 50,
+        "W": 0.25555555555555554,
+        "delta": 0.01213093656078731
+      },
+      {
+        "nom": "WP_GPCRS_OTHER",
+        "collection": "WIKIPATHWAYS",
+        "k": 63,
+        "W": 0.2373015873015873,
+        "delta": 0.022826367016686815
+      },
+      {
+        "nom": "WP_MALE_INFERTILITY",
+        "collection": "WIKIPATHWAYS",
+        "k": 121,
+        "W": 0.262987012987013,
+        "delta": 0.04681157257900008
+      },
+      {
+        "nom": "WP_HEPATITIS_B_INFECTION",
+        "collection": "WIKIPATHWAYS",
+        "k": 137,
+        "W": 0.3508515815085158,
+        "delta": 0.05687833959502043
+      },
+      {
+        "nom": "WP_OPIOID_RECEPTOR_PATHWAYS",
+        "collection": "WIKIPATHWAYS",
+        "k": 32,
+        "W": 0.28125,
+        "delta": 0.024263749430953798
+      },
+      {
+        "nom": "WP_HEART_DEVELOPMENT",
+        "collection": "WIKIPATHWAYS",
+        "k": 41,
+        "W": 0.23672883787661403,
+        "delta": 0.01144670949587391
+      },
+      {
+        "nom": "WP_8P23_1_COPY_NUMBER_VARIATION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 46,
+        "W": 0.26854219948849106,
+        "delta": 0.01961366544254499
+      },
+      {
+        "nom": "WP_METAPATHWAY_BIOTRANSFORMATION_PHASE_I_AND_II",
+        "collection": "WIKIPATHWAYS",
+        "k": 145,
+        "W": 0.2113943028485757,
+        "delta": 0.05243897672350214
+      },
+      {
+        "nom": "WP_ENVELOPE_PROTEINS_AND_THEIR_POTENTIAL_ROLES_IN_EDMD_PHYSIOPATHOLOGY",
+        "collection": "WIKIPATHWAYS",
+        "k": 45,
+        "W": 0.323015873015873,
+        "delta": 0.026382958019810925
+      },
+      {
+        "nom": "WP_T_CELL_MODULATION_AND_DESMOPLASIA_IN_PANCREATIC_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 51,
+        "W": 0.24800637958532695,
+        "delta": 0.02303523057795195
+      },
+      {
+        "nom": "WP_FRAGILE_X_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 120,
+        "W": 0.3416666666666667,
+        "delta": 0.052162499948620336
+      },
+      {
+        "nom": "WP_NUCLEOTIDE_EXCISION_REPAIR_IN_XERODERMA_PIGMENTOSUM",
+        "collection": "WIKIPATHWAYS",
+        "k": 58,
+        "W": 0.25172413793103454,
+        "delta": 0.027704530390599075
+      },
+      {
+        "nom": "WP_ERBB_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 89,
+        "W": 0.37045604758757433,
+        "delta": 0.06218583146732251
+      },
+      {
+        "nom": "WP_TYPE_I_COLLAGEN_SYNTHESIS_IN_THE_CONTEXT_OF_OSTEOGENESIS_IMPERFECTA",
+        "collection": "WIKIPATHWAYS",
+        "k": 32,
+        "W": 0.28983516483516486,
+        "delta": 0.021508414009353383
+      },
+      {
+        "nom": "WP_COMPLEMENT_SYSTEM_IN_NEURONAL_DEVELOPMENT_AND_PLASTICITY",
+        "collection": "WIKIPATHWAYS",
+        "k": 99,
+        "W": 0.297979797979798,
+        "delta": 0.03651127208727668
+      },
+      {
+        "nom": "WP_KIT_RECEPTOR_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 53,
+        "W": 0.28301886792452835,
+        "delta": 0.040022097518870654
+      },
+      {
+        "nom": "WP_NRP1_TRIGGERED_SIGNALING_IN_PANCREATIC_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 52,
+        "W": 0.29670329670329665,
+        "delta": 0.03139636464125035
+      },
+      {
+        "nom": "WP_TARGETED_AGENTS_IN_TRIPLE_NEGATIVE_BREAST_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "W": 0.2684210526315789,
+        "delta": 0.034633605723450214
+      },
+      {
+        "nom": "WP_PRE_IMPLANTATION_EMBRYO",
+        "collection": "WIKIPATHWAYS",
+        "k": 44,
+        "W": 0.2523923444976076,
+        "delta": 0.02127434749289766
+      },
+      {
+        "nom": "WP_TOLL_LIKE_RECEPTOR_SIGNALING_RELATED_TO_MYD88",
+        "collection": "WIKIPATHWAYS",
+        "k": 31,
+        "W": 0.24069478908188585,
+        "delta": 0.010047121247821773
+      },
+      {
+        "nom": "WP_NUCLEOTIDE_BINDING_OLIGOMERIZATION_DOMAIN_NOD_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 40,
+        "W": 0.2714285714285714,
+        "delta": 0.019534703422837443
+      },
+      {
+        "nom": "WP_ALZHEIMERS_DISEASE",
+        "collection": "WIKIPATHWAYS",
+        "k": 256,
+        "W": 0.4049479166666667,
+        "delta": 0.06297946708540067
+      },
+      {
+        "nom": "WP_PHOSPHODIESTERASES_IN_NEURONAL_FUNCTION",
+        "collection": "WIKIPATHWAYS",
+        "k": 52,
+        "W": 0.24606227106227108,
+        "delta": 0.023370591765489928
+      },
+      {
+        "nom": "WP_VEGFA_VEGFR2_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 423,
+        "W": 0.4626616604088444,
+        "delta": 0.06261529360270028
+      },
+      {
+        "nom": "WP_MECP2_AND_ASSOCIATED_RETT_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 68,
+        "W": 0.2990196078431372,
+        "delta": 0.0331564297474294
+      },
+      {
+        "nom": "WP_PATHOGENIC_ESCHERICHIA_COLI_INFECTION",
+        "collection": "WIKIPATHWAYS",
+        "k": 54,
+        "W": 0.3888888888888889,
+        "delta": 0.0427339372461251
+      },
+      {
+        "nom": "WP_CHRONIC_HYPERGLYCEMIA_IMPAIRMENT_OF_NEURON_FUNCTION",
+        "collection": "WIKIPATHWAYS",
+        "k": 41,
+        "W": 0.22764227642276422,
+        "delta": 0.013347294660776289
+      },
+      {
+        "nom": "WP_PHOTODYNAMIC_THERAPY_INDUCED_HIF_1_SURVIVAL_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "W": 0.3021978021978022,
+        "delta": 0.03351359744039974
+      },
+      {
+        "nom": "WP_2Q37_COPY_NUMBER_VARIATION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 111,
+        "W": 0.3505679592636114,
+        "delta": 0.03745637051321641
+      },
+      {
+        "nom": "WP_FAMILIAL_PARTIAL_LIPODYSTROPHY",
+        "collection": "WIKIPATHWAYS",
+        "k": 30,
+        "W": 0.2476190476190476,
+        "delta": 0.014812704185965694
+      },
+      {
+        "nom": "WP_CELL_CYCLE",
+        "collection": "WIKIPATHWAYS",
+        "k": 119,
+        "W": 0.3081232492997199,
+        "delta": 0.04473184440705261
+      },
+      {
+        "nom": "WP_16P11_2_DISTAL_DELETION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 32,
+        "W": 0.2863095238095238,
+        "delta": 0.02158796947064216
+      },
+      {
+        "nom": "WP_ANGIOGENESIS_OVERVIEW",
+        "collection": "WIKIPATHWAYS",
+        "k": 64,
+        "W": 0.30528846153846156,
+        "delta": 0.030728120078851402
+      },
+      {
+        "nom": "WP_GENES_RELATED_TO_PRIMARY_CILIUM_DEVELOPMENT_BASED_ON_CRISPR",
+        "collection": "WIKIPATHWAYS",
+        "k": 88,
+        "W": 0.3087121212121212,
+        "delta": 0.019705864151338792
+      },
+      {
+        "nom": "WP_INTERFERON_TYPE_I_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 54,
+        "W": 0.28205128205128205,
+        "delta": 0.042104291104001663
+      },
+      {
+        "nom": "WP_CANCER_PATHWAYS",
+        "collection": "WIKIPATHWAYS",
+        "k": 480,
+        "W": 0.3816123188405797,
+        "delta": 0.05697917958616738
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_PROTEIN_CONTAINING_COMPLEX_DISASSEMBLY",
+        "collection": "GOBP",
+        "k": 35,
+        "W": 0.24761904761904763,
+        "delta": 0.01470811897116461
+      },
+      {
+        "nom": "GOBP_DETOXIFICATION",
+        "collection": "GOBP",
+        "k": 144,
+        "W": 0.34785353535353536,
+        "delta": 0.05722439371672802
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_SMAD_PROTEIN_SIGNAL_TRANSDUCTION",
+        "collection": "GOBP",
+        "k": 40,
+        "W": 0.25,
+        "delta": 0.023564908519447522
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DENDRITE_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 85,
+        "W": 0.2727272727272727,
+        "delta": 0.03678518604094645
+      },
+      {
+        "nom": "GOBP_ESTABLISHMENT_OF_PROTEIN_LOCALIZATION_TO_MEMBRANE",
+        "collection": "GOBP",
+        "k": 241,
+        "W": 0.42817624975301327,
+        "delta": 0.07609590664587229
+      },
+      {
+        "nom": "GOBP_SCHWANN_CELL_DIFFERENTIATION",
+        "collection": "GOBP",
+        "k": 30,
+        "W": 0.30000000000000004,
+        "delta": 0.01890405274739284
+      },
+      {
+        "nom": "GOBP_SPHINGOLIPID_BIOSYNTHETIC_PROCESS",
+        "collection": "GOBP",
+        "k": 104,
+        "W": 0.2954545454545454,
+        "delta": 0.04469350319266158
+      },
+      {
+        "nom": "GOBP_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE",
+        "collection": "GOBP",
+        "k": 315,
+        "W": 0.38212197159565586,
+        "delta": 0.06321063427030175
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_RNA_SPLICING",
+        "collection": "GOBP",
+        "k": 30,
+        "W": 0.32222222222222224,
+        "delta": 0.02964710905214558
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_CYCLE_G1_S_PHASE_TRANSITION",
+        "collection": "GOBP",
+        "k": 167,
+        "W": 0.4224550898203593,
+        "delta": 0.054712196292071434
+      },
+      {
+        "nom": "GOBP_RENAL_ABSORPTION",
+        "collection": "GOBP",
+        "k": 35,
+        "W": 0.2406015037593985,
+        "delta": 0.016168589458070346
+      },
+      {
+        "nom": "GOBP_FATTY_ACID_METABOLIC_PROCESS",
+        "collection": "GOBP",
+        "k": 332,
+        "W": 0.3423694779116466,
+        "delta": 0.07964869619370926
+      },
+      {
+        "nom": "GOBP_INFLAMMATORY_RESPONSE_TO_ANTIGENIC_STIMULUS",
+        "collection": "GOBP",
+        "k": 53,
+        "W": 0.2606132075471698,
+        "delta": 0.023045912514267557
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_PLATELET_AGGREGATION",
+        "collection": "GOBP",
+        "k": 30,
+        "W": 0.23333333333333334,
+        "delta": 0.010856883160321995
+      },
+      {
+        "nom": "GOBP_ANTIGEN_PROCESSING_AND_PRESENTATION_OF_PEPTIDE_OR_POLYSACCHARIDE_ANTIGEN_VIA_MHC_CLASS_II",
+        "collection": "GOBP",
+        "k": 30,
+        "W": 0.3333333333333333,
+        "delta": 0.020549703088398964
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_DIVISION",
+        "collection": "GOBP",
+        "k": 128,
+        "W": 0.3064236111111111,
+        "delta": 0.047681212084634515
+      },
+      {
+        "nom": "GOBP_RESPIRATORY_TUBE_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 69,
+        "W": 0.27009222661396576,
+        "delta": 0.028272023844545847
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_ORGAN_GROWTH",
+        "collection": "GOBP",
+        "k": 55,
+        "W": 0.26565656565656565,
+        "delta": 0.03353297989806006
+      },
+      {
+        "nom": "GOBP_MICROTUBULE_ORGANIZING_CENTER_ORGANIZATION",
+        "collection": "GOBP",
+        "k": 148,
+        "W": 0.3278635778635779,
+        "delta": 0.0540391769346031
+      },
+      {
+        "nom": "GOBP_SYNAPTIC_TRANSMISSION_GABAERGIC",
+        "collection": "GOBP",
+        "k": 49,
+        "W": 0.2352309344790548,
+        "delta": 0.012290417711509431
+      },
+      {
+        "nom": "GOBP_RESPONSE_TO_FATTY_ACID",
+        "collection": "GOBP",
+        "k": 54,
+        "W": 0.2699805068226121,
+        "delta": 0.020818312167030863
+      },
+      {
+        "nom": "GOBP_VESICLE_LOCALIZATION",
+        "collection": "GOBP",
+        "k": 145,
+        "W": 0.3248357963875205,
+        "delta": 0.05692515225500816
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_CELL_SUBSTRATE_JUNCTION_ORGANIZATION",
+        "collection": "GOBP",
+        "k": 32,
+        "W": 0.29545454545454547,
+        "delta": 0.024075282687633235
+      },
+      {
+        "nom": "GOBP_CELL_CELL_JUNCTION_ASSEMBLY",
+        "collection": "GOBP",
+        "k": 129,
+        "W": 0.292358803986711,
+        "delta": 0.04170292129522843
+      },
+      {
+        "nom": "GOBP_RESPONSE_TO_STEROID_HORMONE",
+        "collection": "GOBP",
+        "k": 281,
+        "W": 0.390221259477023,
+        "delta": 0.06449108574438871
+      },
+      {
+        "nom": "GOBP_NEUTROPHIL_CHEMOTAXIS",
+        "collection": "GOBP",
+        "k": 73,
+        "W": 0.24080749819754865,
+        "delta": 0.01878352480152435
+      },
+      {
+        "nom": "GOBP_DIGESTIVE_SYSTEM_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 76,
+        "W": 0.24412315373413768,
+        "delta": 0.03525088855593069
+      },
+      {
+        "nom": "GOBP_SINGLE_FERTILIZATION",
+        "collection": "GOBP",
+        "k": 77,
+        "W": 0.1991341991341991,
+        "delta": 0.016913054235541312
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_PRODUCTION_OF_MOLECULAR_MEDIATOR_OF_IMMUNE_RESPONSE",
+        "collection": "GOBP",
+        "k": 30,
+        "W": 0.20303030303030306,
+        "delta": 0.007952268357460301
+      },
+      {
+        "nom": "GOBP_DOUBLE_STRAND_BREAK_REPAIR_VIA_NONHOMOLOGOUS_END_JOINING",
+        "collection": "GOBP",
+        "k": 65,
+        "W": 0.28461538461538466,
+        "delta": 0.03547385571992419
+      },
+      {
+        "nom": "GOBP_DEFENSE_RESPONSE_TO_GRAM_POSITIVE_BACTERIUM",
+        "collection": "GOBP",
+        "k": 71,
+        "W": 0.27336747759282976,
+        "delta": 0.02779835805551347
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DEVELOPMENTAL_GROWTH",
+        "collection": "GOBP",
+        "k": 205,
+        "W": 0.3,
+        "delta": 0.06362268260491993
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_D_GLUCOSE_TRANSMEMBRANE_TRANSPORT",
+        "collection": "GOBP",
+        "k": 35,
+        "W": 0.28214285714285714,
+        "delta": 0.027121653987401104
+      },
+      {
+        "nom": "GOBP_GLYCOPROTEIN_BIOSYNTHETIC_PROCESS",
+        "collection": "GOBP",
+        "k": 281,
+        "W": 0.3530545670225385,
+        "delta": 0.06620151575749855
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_PROTEIN_CONTAINING_COMPLEX_ASSEMBLY",
+        "collection": "GOBP",
+        "k": 181,
+        "W": 0.3624309392265193,
+        "delta": 0.052462175244683856
+      },
+      {
+        "nom": "GOBP_RESPONSE_TO_FIBROBLAST_GROWTH_FACTOR",
+        "collection": "GOBP",
+        "k": 85,
+        "W": 0.2705882352941177,
+        "delta": 0.035032190295505715
+      },
+      {
+        "nom": "GOBP_PROTEIN_LOCALIZATION_TO_PLASMA_MEMBRANE",
+        "collection": "GOBP",
+        "k": 254,
+        "W": 0.40825059910989386,
+        "delta": 0.06433620860043462
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_ENDOPLASMIC_RETICULUM_UNFOLDED_PROTEIN_RESPONSE",
+        "collection": "GOBP",
+        "k": 36,
+        "W": 0.27777777777777773,
+        "delta": 0.021386432709409296
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_CALCIUM_MEDIATED_SIGNALING",
+        "collection": "GOBP",
+        "k": 45,
+        "W": 0.27017543859649124,
+        "delta": 0.022119736315588338
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_LIPID_METABOLIC_PROCESS",
+        "collection": "GOBP",
+        "k": 288,
+        "W": 0.3506944444444444,
+        "delta": 0.0774452739831909
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_PH",
+        "collection": "GOBP",
+        "k": 85,
+        "W": 0.3014005602240896,
+        "delta": 0.04653097042213207
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_MICROTUBULE_CYTOSKELETON_ORGANIZATION",
+        "collection": "GOBP",
+        "k": 153,
+        "W": 0.33333333333333337,
+        "delta": 0.060269022765133025
+      },
+      {
+        "nom": "GOBP_BONE_MORPHOGENESIS",
+        "collection": "GOBP",
+        "k": 45,
+        "W": 0.25380116959064325,
+        "delta": 0.01843438555694064
+      },
+      {
+        "nom": "GOBP_MACROPHAGE_MIGRATION",
+        "collection": "GOBP",
+        "k": 48,
+        "W": 0.2613795518207283,
+        "delta": 0.022026511816766445
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_HYDROLASE_ACTIVITY",
+        "collection": "GOBP",
+        "k": 32,
+        "W": 0.25625,
+        "delta": 0.02109446254270029
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_NERVOUS_SYSTEM_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 192,
+        "W": 0.296875,
+        "delta": 0.07215824875546824
+      },
+      {
+        "nom": "GOBP_EMBRYO_DEVELOPMENT_ENDING_IN_BIRTH_OR_EGG_HATCHING",
+        "collection": "GOBP",
+        "k": 229,
+        "W": 0.28875545851528384,
+        "delta": 0.0610156807430191
+      },
+      {
+        "nom": "GOBP_EXOCYTIC_PROCESS",
+        "collection": "GOBP",
+        "k": 59,
+        "W": 0.2504708097928437,
+        "delta": 0.02245483232053358
+      },
+      {
+        "nom": "GOBP_DORSAL_VENTRAL_PATTERN_FORMATION",
+        "collection": "GOBP",
+        "k": 39,
+        "W": 0.22649572649572647,
+        "delta": 0.0169511772979724
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_B_CELL_MEDIATED_IMMUNITY",
+        "collection": "GOBP",
+        "k": 33,
+        "W": 0.2186147186147186,
+        "delta": 0.012914162680657412
+      },
+      {
+        "nom": "GOBP_PHOTORECEPTOR_CELL_DIFFERENTIATION",
+        "collection": "GOBP",
+        "k": 34,
+        "W": 0.2254901960784314,
+        "delta": 0.023199325443839767
+      },
+      {
+        "nom": "GOBP_MYELOID_CELL_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 51,
+        "W": 0.2518059855521156,
+        "delta": 0.022671813641325415
+      },
+      {
+        "nom": "GOBP_LEUKOCYTE_CELL_CELL_ADHESION",
+        "collection": "GOBP",
+        "k": 359,
+        "W": 0.31337047353760444,
+        "delta": 0.04669924806632836
+      },
+      {
+        "nom": "GOBP_DEVELOPMENTAL_MATURATION",
+        "collection": "GOBP",
+        "k": 219,
+        "W": 0.24537370824321075,
+        "delta": 0.04920147341397106
+      },
+      {
+        "nom": "GOBP_LIPOPOLYSACCHARIDE_MEDIATED_SIGNALING_PATHWAY",
+        "collection": "GOBP",
+        "k": 57,
+        "W": 0.27192982456140347,
+        "delta": 0.022757553973019717
+      },
+      {
+        "nom": "GOBP_EXOCYTOSIS",
+        "collection": "GOBP",
+        "k": 302,
+        "W": 0.3065073423553124,
+        "delta": 0.0622446441385662
+      },
+      {
+        "nom": "GOBP_OLEFINIC_COMPOUND_METABOLIC_PROCESS",
+        "collection": "GOBP",
+        "k": 150,
+        "W": 0.24,
+        "delta": 0.04896090300624839
+      },
+      {
+        "nom": "GOBP_GPI_ANCHORED_PROTEIN_BIOSYNTHESIS",
+        "collection": "GOBP",
+        "k": 30,
+        "W": 0.2545454545454545,
+        "delta": 0.013623291786917771
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_MAPK_CASCADE",
+        "collection": "GOBP",
+        "k": 137,
+        "W": 0.3248175182481752,
+        "delta": 0.048770609502060205
+      },
+      {
+        "nom": "GOBP_PROTEIN_TRANSMEMBRANE_IMPORT_INTO_INTRACELLULAR_ORGANELLE",
+        "collection": "GOBP",
+        "k": 41,
+        "W": 0.2527716186252772,
+        "delta": 0.026818615914865507
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_HYDROLASE_ACTIVITY",
+        "collection": "GOBP",
+        "k": 146,
+        "W": 0.36420488385944016,
+        "delta": 0.061092533981209785
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CALCINEURIN_MEDIATED_SIGNALING",
+        "collection": "GOBP",
+        "k": 34,
+        "W": 0.24547511312217193,
+        "delta": 0.02140293944511263
+      },
+      {
+        "nom": "GOBP_ESTABLISHMENT_OF_SPINDLE_ORIENTATION",
+        "collection": "GOBP",
+        "k": 40,
+        "W": 0.27532051282051284,
+        "delta": 0.02598972088816233
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_VASCULAR_PERMEABILITY",
+        "collection": "GOBP",
+        "k": 50,
+        "W": 0.24285714285714285,
+        "delta": 0.016320643877090805
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_MICROTUBULE_POLYMERIZATION",
+        "collection": "GOBP",
+        "k": 61,
+        "W": 0.2822014051522248,
+        "delta": 0.037571294401357286
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_LEUKOCYTE_MIGRATION",
+        "collection": "GOBP",
+        "k": 39,
+        "W": 0.2358974358974359,
+        "delta": 0.0076796060412720754
+      },
+      {
+        "nom": "GOBP_EPITHELIAL_CELL_APOPTOTIC_PROCESS",
+        "collection": "GOBP",
+        "k": 41,
+        "W": 0.2983114446529081,
+        "delta": 0.024318692248376
+      },
+      {
+        "nom": "GOBP_ANTIMICROBIAL_HUMORAL_RESPONSE",
+        "collection": "GOBP",
+        "k": 126,
+        "W": 0.2756132756132756,
+        "delta": 0.0406308782224674
+      },
+      {
+        "nom": "GOBP_OVARIAN_FOLLICLE_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 36,
+        "W": 0.27083333333333337,
+        "delta": 0.016690176820197616
+      },
+      {
+        "nom": "GOBP_SIGNALING_RECEPTOR_LIGAND_PRECURSOR_PROCESSING",
+        "collection": "GOBP",
+        "k": 40,
+        "W": 0.26249999999999996,
+        "delta": 0.015097999009001396
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_MYOBLAST_DIFFERENTIATION",
+        "collection": "GOBP",
+        "k": 41,
+        "W": 0.3174216027874564,
+        "delta": 0.03394443974530145
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_TRANSFORMING_GROWTH_FACTOR_BETA_RECEPTOR_SIGNALING_PATHWAY",
+        "collection": "GOBP",
+        "k": 82,
+        "W": 0.3427471116816431,
+        "delta": 0.037380823453507975
+      },
+      {
+        "nom": "GOBP_RIBOSOMAL_SMALL_SUBUNIT_BIOGENESIS",
+        "collection": "GOBP",
+        "k": 107,
+        "W": 0.3211554800339847,
+        "delta": 0.0411231490272832
+      },
+      {
+        "nom": "GOBP_CELL_SURFACE_RECEPTOR_PROTEIN_SERINE_THREONINE_KINASE_SIGNALING_PATHWAY",
+        "collection": "GOBP",
+        "k": 305,
+        "W": 0.35623663578047043,
+        "delta": 0.06800317670408755
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_SMOOTH_MUSCLE_CELL_MIGRATION",
+        "collection": "GOBP",
+        "k": 32,
+        "W": 0.23333333333333334,
+        "delta": 0.012642825697006208
+      },
+      {
+        "nom": "GOBP_PEPTIDYL_TYROSINE_PHOSPHORYLATION",
+        "collection": "GOBP",
+        "k": 115,
+        "W": 0.28260869565217395,
+        "delta": 0.042134948033659386
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_LIPID_TRANSPORT",
+        "collection": "GOBP",
+        "k": 75,
+        "W": 0.24969696969696972,
+        "delta": 0.030483065527504176
+      },
+      {
+        "nom": "GOBP_COLLAGEN_FIBRIL_ORGANIZATION",
+        "collection": "GOBP",
+        "k": 62,
+        "W": 0.29749103942652333,
+        "delta": 0.03300865849565879
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_VIRAL_PROCESS",
+        "collection": "GOBP",
+        "k": 57,
+        "W": 0.2982456140350877,
+        "delta": 0.030609692830025462
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_RESPONSE_TO_BIOTIC_STIMULUS",
+        "collection": "GOBP",
+        "k": 399,
+        "W": 0.3639533616650321,
+        "delta": 0.0673706090047387
+      },
+      {
+        "nom": "GOBP_MATURATION_OF_5_8S_RRNA",
+        "collection": "GOBP",
+        "k": 44,
+        "W": 0.21969696969696967,
+        "delta": 0.019699594600945773
+      },
+      {
+        "nom": "GOBP_CHLORIDE_TRANSPORT",
+        "collection": "GOBP",
+        "k": 111,
+        "W": 0.20833333333333331,
+        "delta": 0.017457519760777057
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_CELL_CYCLE_PHASE_TRANSITION",
+        "collection": "GOBP",
+        "k": 94,
+        "W": 0.2634543178973717,
+        "delta": 0.0316600073523067
+      },
+      {
+        "nom": "GOBP_PROTEIN_CONTAINING_COMPLEX_REMODELING",
+        "collection": "GOBP",
+        "k": 39,
+        "W": 0.22222222222222224,
+        "delta": 0.011531860724197852
+      },
+      {
+        "nom": "GOBP_EPITHELIAL_STRUCTURE_MAINTENANCE",
+        "collection": "GOBP",
+        "k": 33,
+        "W": 0.20202020202020204,
+        "delta": 0.006624444675153984
+      },
+      {
+        "nom": "GOBP_ADENYLATE_CYCLASE_ACTIVATING_G_PROTEIN_COUPLED_RECEPTOR_SIGNALING_PATHWAY",
+        "collection": "GOBP",
+        "k": 150,
+        "W": 0.21826086956521737,
+        "delta": 0.04472690037270114
+      },
+      {
+        "nom": "GOBP_ENDOLYSOSOMAL_TOLL_LIKE_RECEPTOR_SIGNALING_PATHWAY",
+        "collection": "GOBP",
+        "k": 52,
+        "W": 0.26214574898785425,
+        "delta": 0.026846273567050116
+      },
+      {
+        "nom": "GOBP_MULTICELLULAR_ORGANISM_GROWTH",
+        "collection": "GOBP",
+        "k": 30,
+        "W": 0.2692307692307693,
+        "delta": 0.010223306142532085
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_NEURON_APOPTOTIC_PROCESS",
+        "collection": "GOBP",
+        "k": 110,
+        "W": 0.3090909090909091,
+        "delta": 0.04672853306392867
+      },
+      {
+        "nom": "GOBP_SARCOMERE_ORGANIZATION",
+        "collection": "GOBP",
+        "k": 45,
+        "W": 0.2496732026143791,
+        "delta": 0.014118351641474444
+      },
+      {
+        "nom": "GOBP_CARBOXYLIC_ACID_TRANSMEMBRANE_TRANSPORT",
+        "collection": "GOBP",
+        "k": 139,
+        "W": 0.2846418517360025,
+        "delta": 0.05429392467541803
+      },
+      {
+        "nom": "GOBP_DENDRITE_MORPHOGENESIS",
+        "collection": "GOBP",
+        "k": 115,
+        "W": 0.2826086956521739,
+        "delta": 0.05283834726236605
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_CELL_CYCLE",
+        "collection": "GOBP",
+        "k": 334,
+        "W": 0.3538377789874796,
+        "delta": 0.0777385876085844
+      },
+      {
+        "nom": "GOBP_MULTICELLULAR_ORGANISMAL_RESPONSE_TO_STRESS",
+        "collection": "GOBP",
+        "k": 53,
+        "W": 0.2368972746331237,
+        "delta": 0.011011293445325476
+      },
+      {
+        "nom": "GOBP_LEUKOCYTE_PROLIFERATION",
+        "collection": "GOBP",
+        "k": 232,
+        "W": 0.2586206896551724,
+        "delta": 0.033731370720121986
+      },
+      {
+        "nom": "GOBP_ACYLGLYCEROL_HOMEOSTASIS",
+        "collection": "GOBP",
+        "k": 44,
+        "W": 0.26794258373205737,
+        "delta": 0.01812666488521532
+      },
+      {
+        "nom": "GOBP_TYPE_2_IMMUNE_RESPONSE",
+        "collection": "GOBP",
+        "k": 31,
+        "W": 0.2125237191650854,
+        "delta": 0.011503804573530802
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_FAT_CELL_DIFFERENTIATION",
+        "collection": "GOBP",
+        "k": 103,
+        "W": 0.3296116504854369,
+        "delta": 0.03956413625324103
+      },
+      {
+        "nom": "GOBP_MESENCHYME_MORPHOGENESIS",
+        "collection": "GOBP",
+        "k": 41,
+        "W": 0.26572528883183566,
+        "delta": 0.016771657659212312
+      }
+    ]
+  },
+  "K4": {
+    "n_listes": 160,
+    "D_A_total": 902,
+    "D_B_total": 85,
+    "n_comparaisons": 7837,
+    "rapport": 0.0942350332594235,
+    "ic95": [
+      0.0727470141150923,
+      0.11973894176931688
+    ],
+    "verdict": "atteinte"
+  },
+  "K5": {
+    "D_B_total": 85,
+    "D_B_marginales": 84,
+    "part": 0.9882352941176471,
+    "ic95": [
+      0.9634146341463414,
+      1.0
+    ],
+    "verdict": "atteinte"
+  },
+  "descriptif_sans_verdict": {
+    "n_listes_avec_D_A": 132,
+    "n_listes_avec_D_B": 57,
+    "D_A_marginales": 78,
+    "D_A_uniforme_seul": 40,
+    "D_B_uniforme_seul": 65,
+    "n_changements_scanpy_vs_corrige_nul_apparie": 666,
+    "n_changements_scanpy_vs_corrige_nul_uniforme": 311,
+    "n_listes_dont_un_tissu_change_nul_apparie": 120,
+    "listes": [
+      {
+        "nom": "MONNIER_POSTRADIATION_TUMOR_ESCAPE_UP",
+        "collection": "CGP",
+        "k": 385,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "ZHAN_MULTIPLE_MYELOMA_CD1_UP",
+        "collection": "CGP",
+        "k": 45,
+        "n_tissus": 49,
+        "D_A": 10,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 9
+      },
+      {
+        "nom": "TURASHVILI_BREAST_DUCTAL_CARCINOMA_VS_LOBULAR_NORMAL_DN",
+        "collection": "CGP",
+        "k": 65,
+        "n_tissus": 49,
+        "D_A": 10,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 10,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+        "collection": "CGP",
+        "k": 130,
+        "n_tissus": 49,
+        "D_A": 15,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 15,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "YAGI_AML_WITH_T_8_21_TRANSLOCATION",
+        "collection": "CGP",
+        "k": 341,
+        "n_tissus": 49,
+        "D_A": 24,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 17,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 8
+      },
+      {
+        "nom": "GERY_CEBP_TARGETS",
+        "collection": "CGP",
+        "k": 123,
+        "n_tissus": 49,
+        "D_A": 21,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 15,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 7
+      },
+      {
+        "nom": "KORKOLA_TERATOMA",
+        "collection": "CGP",
+        "k": 38,
+        "n_tissus": 49,
+        "D_A": 6,
+        "D_B": 1,
+        "D_A_marginales": 3,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_TURQUOISE_DN",
+        "collection": "CGP",
+        "k": 56,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 5
+      },
+      {
+        "nom": "KRASNOSELSKAYA_ILF3_TARGETS_DN",
+        "collection": "CGP",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP",
+        "collection": "CGP",
+        "k": 217,
+        "n_tissus": 49,
+        "D_A": 10,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 10,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "NAGASHIMA_NRG1_SIGNALING_DN",
+        "collection": "CGP",
+        "k": 52,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "KONIGORSKI_INCREASED_SUBCUTANEOUS_ADIPOSE_TISSUE_TOTAL_RATIO_DN",
+        "collection": "CGP",
+        "k": 96,
+        "n_tissus": 49,
+        "D_A": 12,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 10,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "REQUENA_INTRAHEPATIC_CHOLANGIOCARCINOMA_MARKERS_UP",
+        "collection": "CGP",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 11,
+        "D_B": 2,
+        "D_A_marginales": 0,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 2,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 9,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "NAKAMURA_ADIPOGENESIS_EARLY_DN",
+        "collection": "CGP",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 2,
+        "D_A_marginales": 2,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 2,
+        "D_A_uniforme_seul": 2,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "SHIN_B_CELL_LYMPHOMA_CLUSTER_8",
+        "collection": "CGP",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "ENK_UV_RESPONSE_EPIDERMIS_UP",
+        "collection": "CGP",
+        "k": 279,
+        "n_tissus": 49,
+        "D_A": 17,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 13,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "BONOME_OVARIAN_CANCER_SURVIVAL_OPTIMAL_DEBULKING",
+        "collection": "CGP",
+        "k": 221,
+        "n_tissus": 49,
+        "D_A": 6,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "KIM_ALL_DISORDERS_DURATION_CORR_DN",
+        "collection": "CGP",
+        "k": 140,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GAUSSMANN_MLL_AF4_FUSION_TARGETS_E_UP",
+        "collection": "CGP",
+        "k": 94,
+        "n_tissus": 49,
+        "D_A": 12,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 12,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_1_DN",
+        "collection": "CGP",
+        "k": 37,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "SCHLOSSER_SERUM_RESPONSE_UP",
+        "collection": "CGP",
+        "k": 119,
+        "n_tissus": 49,
+        "D_A": 13,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 11,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "LEIN_MIDBRAIN_MARKERS",
+        "collection": "CGP",
+        "k": 77,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "THUM_SYSTOLIC_HEART_FAILURE_DN",
+        "collection": "CGP",
+        "k": 237,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "SMID_BREAST_CANCER_ERBB2_UP",
+        "collection": "CGP",
+        "k": 134,
+        "n_tissus": 49,
+        "D_A": 15,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 11,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 5
+      },
+      {
+        "nom": "HORIUCHI_WTAP_TARGETS_DN",
+        "collection": "CGP",
+        "k": 299,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GROSS_HYPOXIA_VIA_ELK3_ONLY_DN",
+        "collection": "CGP",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "SOGA_COLORECTAL_CANCER_MYC_UP",
+        "collection": "CGP",
+        "k": 79,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "EBAUER_MYOGENIC_TARGETS_OF_PAX3_FOXO1_FUSION",
+        "collection": "CGP",
+        "k": 46,
+        "n_tissus": 49,
+        "D_A": 6,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "BEAUCHAMP_MISS_54_MYRISTOYLATION_INHIBITION_SENSITIVE_SIGNATURE",
+        "collection": "CGP",
+        "k": 54,
+        "n_tissus": 49,
+        "D_A": 11,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "CHEMNITZ_RESPONSE_TO_PROSTAGLANDIN_E2_DN",
+        "collection": "CGP",
+        "k": 368,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "SCHAEFFER_PROSTATE_DEVELOPMENT_12HR_DN",
+        "collection": "CGP",
+        "k": 51,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 1,
+        "D_A_marginales": 3,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "KANG_IMMORTALIZED_BY_TERT_DN",
+        "collection": "CGP",
+        "k": 94,
+        "n_tissus": 49,
+        "D_A": 7,
+        "D_B": 0,
+        "D_A_marginales": 2,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "BARRIER_CANCER_RELAPSE_NORMAL_SAMPLE_DN",
+        "collection": "CGP",
+        "k": 31,
+        "n_tissus": 49,
+        "D_A": 19,
+        "D_B": 4,
+        "D_A_marginales": 2,
+        "D_B_marginales": 4,
+        "D_B_uniforme_seul": 4,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 13,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 14
+      },
+      {
+        "nom": "ONDER_CDH1_TARGETS_2_DN",
+        "collection": "CGP",
+        "k": 451,
+        "n_tissus": 49,
+        "D_A": 16,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 14,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "SNIJDERS_AMPLIFIED_IN_HEAD_AND_NECK_TUMORS",
+        "collection": "CGP",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "LI_STAD_HAZARD_RATIO_LOW",
+        "collection": "CGP",
+        "k": 37,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "LIM_MAMMARY_LUMINAL_PROGENITOR_UP",
+        "collection": "CGP",
+        "k": 52,
+        "n_tissus": 49,
+        "D_A": 11,
+        "D_B": 2,
+        "D_A_marginales": 1,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 2,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 9,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "BECKER_TAMOXIFEN_RESISTANCE_UP",
+        "collection": "CGP",
+        "k": 50,
+        "n_tissus": 49,
+        "D_A": 9,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 10,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "SCHEIDEREIT_IKK_INTERACTING_PROTEINS",
+        "collection": "CGP",
+        "k": 52,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "ICHIBA_GRAFT_VERSUS_HOST_DISEASE_35D_DN",
+        "collection": "CGP",
+        "k": 53,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "REACTOME_MAP2K_AND_MAPK_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 40,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_AMINO_ACIDS_REGULATE_MTORC1",
+        "collection": "REACTOME",
+        "k": 49,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_GLYCOSPHINGOLIPID_METABOLISM",
+        "collection": "REACTOME",
+        "k": 53,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_DEVELOPMENTAL_CELL_LINEAGES_OF_THE_EXOCRINE_PANCREAS",
+        "collection": "REACTOME",
+        "k": 79,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_GSK3B_MEDIATED_PROTEASOMAL_DEGRADATION_OF_PD_L1_CD274",
+        "collection": "REACTOME",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_ARACHIDONATE_METABOLISM",
+        "collection": "REACTOME",
+        "k": 54,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "REACTOME_PLASMA_LIPOPROTEIN_CLEARANCE",
+        "collection": "REACTOME",
+        "k": 37,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "REACTOME_EXPRESSION_OF_BMAL_ARNTL_CLOCK_AND_NPAS2",
+        "collection": "REACTOME",
+        "k": 34,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_RAB_GEFS_EXCHANGE_GTP_FOR_GDP_ON_RABS",
+        "collection": "REACTOME",
+        "k": 89,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_CYTOCHROME_P450_ARRANGED_BY_SUBSTRATE_TYPE",
+        "collection": "REACTOME",
+        "k": 59,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_PORE_COMPLEX_NPC_DISASSEMBLY",
+        "collection": "REACTOME",
+        "k": 35,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_FLT3_SIGNALING",
+        "collection": "REACTOME",
+        "k": 38,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION",
+        "collection": "REACTOME",
+        "k": 97,
+        "n_tissus": 49,
+        "D_A": 16,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 9,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 7
+      },
+      {
+        "nom": "REACTOME_RSV_HOST_INTERACTIONS",
+        "collection": "REACTOME",
+        "k": 81,
+        "n_tissus": 49,
+        "D_A": 10,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "REACTOME_TAK1_DEPENDENT_IKK_AND_NF_KAPPA_B_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "REACTOME_APOPTOTIC_EXECUTION_PHASE",
+        "collection": "REACTOME",
+        "k": 46,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_UB_SPECIFIC_PROCESSING_PROTEASES",
+        "collection": "REACTOME",
+        "k": 145,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_DNA_DOUBLE_STRAND_BREAK_RESPONSE",
+        "collection": "REACTOME",
+        "k": 79,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_RND1_GTPASE_CYCLE",
+        "collection": "REACTOME",
+        "k": 41,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_FCERI_MEDIATED_CA_2_MOBILIZATION",
+        "collection": "REACTOME",
+        "k": 68,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "REACTOME_METABOLISM_OF_AMINO_ACIDS_AND_DERIVATIVES",
+        "collection": "REACTOME",
+        "k": 343,
+        "n_tissus": 49,
+        "D_A": 17,
+        "D_B": 3,
+        "D_A_marginales": 0,
+        "D_B_marginales": 3,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 12,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "REACTOME_GLUTATHIONE_CONJUGATION",
+        "collection": "REACTOME",
+        "k": 31,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "REACTOME_RAC2_GTPASE_CYCLE",
+        "collection": "REACTOME",
+        "k": 87,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "REACTOME_CLEC7A_DECTIN_1_SIGNALING",
+        "collection": "REACTOME",
+        "k": 86,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_MATERNAL_TO_ZYGOTIC_TRANSITION_MZT",
+        "collection": "REACTOME",
+        "k": 50,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_GAMMA_CARBOXYLATION_HYPUSINYLATION_HYDROXYLATION_AND_ARYLSULFATASE_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 57,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_INFLUENZA_INFECTION",
+        "collection": "REACTOME",
+        "k": 156,
+        "n_tissus": 49,
+        "D_A": 23,
+        "D_B": 3,
+        "D_A_marginales": 0,
+        "D_B_marginales": 3,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 15,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 5
+      },
+      {
+        "nom": "REACTOME_O_GLYCOSYLATION_OF_TSR_DOMAIN_CONTAINING_PROTEINS",
+        "collection": "REACTOME",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 2,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 2,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "REACTOME_AMPK_INDUCED_ERAD_AND_LYSOSOME_MEDIATED_DEGRADATION_OF_PD_L1_CD274",
+        "collection": "REACTOME",
+        "k": 55,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_RECRUITMENT_AND_ATM_MEDIATED_PHOSPHORYLATION_OF_REPAIR_AND_SIGNALING_PROTEINS_AT_DNA_DOUBLE_STRAND_BREAKS",
+        "collection": "REACTOME",
+        "k": 42,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "REACTOME_TGF_BETA_RECEPTOR_SIGNALING_ACTIVATES_SMADS",
+        "collection": "REACTOME",
+        "k": 47,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_SUMOYLATION_OF_UBIQUITINYLATION_PROTEINS",
+        "collection": "REACTOME",
+        "k": 38,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_TRANSPORT_OF_MATURE_MRNAS_DERIVED_FROM_INTRONLESS_TRANSCRIPTS",
+        "collection": "REACTOME",
+        "k": 42,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_NCAM_SIGNALING_FOR_NEURITE_OUT_GROWTH",
+        "collection": "REACTOME",
+        "k": 61,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_SIGNALING_BY_MODERATE_KINASE_ACTIVITY_BRAF_MUTANTS",
+        "collection": "REACTOME",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_MITOTIC_PROPHASE",
+        "collection": "REACTOME",
+        "k": 81,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_INTERLEUKIN_3_INTERLEUKIN_5_AND_GM_CSF_SIGNALING",
+        "collection": "REACTOME",
+        "k": 43,
+        "n_tissus": 49,
+        "D_A": 9,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "REACTOME_SLC_MEDIATED_TRANSPORT_OF_AMINO_ACIDS",
+        "collection": "REACTOME",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "REACTOME_HCMV_INFECTION",
+        "collection": "REACTOME",
+        "k": 98,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "REACTOME_HIV_INFECTION",
+        "collection": "REACTOME",
+        "k": 216,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_IL6_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 43,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "WP_16P11_2_PROXIMAL_DELETION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 71,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_GLYCEROPHOSPHOLIPID_BIOSYNTHETIC_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 30,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_PYRIMIDINE_METABOLISM",
+        "collection": "WIKIPATHWAYS",
+        "k": 81,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_CYCLIN_DEPENDENT_KINASE_4_6_INHIBITORS_IN_BREAST_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 2,
+        "D_A_marginales": 0,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_OXIDATIVE_PHOSPHORYLATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 43,
+        "n_tissus": 46,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_HOST_PATHOGEN_INTERACTION_OF_HUMAN_CORONAVIRUSES_MAPK_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 6,
+        "D_B": 4,
+        "D_A_marginales": 0,
+        "D_B_marginales": 4,
+        "D_B_uniforme_seul": 4,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 5
+      },
+      {
+        "nom": "WP_PROTEASOME_DEGRADATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 58,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "WP_TROP2_REGULATORY_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 10,
+        "D_B": 1,
+        "D_A_marginales": 3,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "WP_FAS_LIGAND_PATHWAY_AND_STRESS_INDUCTION_OF_HEAT_SHOCK_PROTEINS",
+        "collection": "WIKIPATHWAYS",
+        "k": 41,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "WP_BASE_EXCISION_REPAIR",
+        "collection": "WIKIPATHWAYS",
+        "k": 42,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_APOPTOSIS",
+        "collection": "WIKIPATHWAYS",
+        "k": 85,
+        "n_tissus": 49,
+        "D_A": 15,
+        "D_B": 3,
+        "D_A_marginales": 3,
+        "D_B_marginales": 3,
+        "D_B_uniforme_seul": 3,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 12,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 8
+      },
+      {
+        "nom": "WP_MIRNA_REGULATION_OF_PROSTATE_CANCER_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 31,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "WP_HIPPO_MERLIN_SIGNALING_DYSREGULATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 113,
+        "n_tissus": 49,
+        "D_A": 9,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 9,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_CHOLESTEROL_METABOLISM_WITH_BLOCH_AND_KANDUTSCH_RUSSELL_PATHWAYS",
+        "collection": "WIKIPATHWAYS",
+        "k": 47,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_IL2_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "WP_OVERVIEW_OF_PROINFLAMMATORY_AND_PROFIBROTIC_MEDIATORS",
+        "collection": "WIKIPATHWAYS",
+        "k": 76,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 2,
+        "D_A_marginales": 4,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 4,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "WP_REGULATION_OF_ACTIN_CYTOSKELETON",
+        "collection": "WIKIPATHWAYS",
+        "k": 140,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_MARKERS_OF_KIDNEY_CELL_LINEAGE",
+        "collection": "WIKIPATHWAYS",
+        "k": 56,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_HISTONE_MODIFICATIONS",
+        "collection": "WIKIPATHWAYS",
+        "k": 39,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_DISORDERS_OF_MITOCHONDRIAL_HOMEOSTATIS_DYNAMICS_PROTEIN_IMPORT_AND_QUALITY_CONTROL",
+        "collection": "WIKIPATHWAYS",
+        "k": 57,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_PANCREATIC_ADENOCARCINOMA_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 87,
+        "n_tissus": 49,
+        "D_A": 9,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "WP_CALCIUM_REGULATION_IN_CARDIAC_CELLS",
+        "collection": "WIKIPATHWAYS",
+        "k": 147,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_FOLATE_METABOLISM",
+        "collection": "WIKIPATHWAYS",
+        "k": 64,
+        "n_tissus": 49,
+        "D_A": 13,
+        "D_B": 2,
+        "D_A_marginales": 1,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 2,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 8,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 7
+      },
+      {
+        "nom": "WP_PERTURBATIONS_TO_HOST_CELL_AUTOPHAGY_INDUCED_BY_SARS_COV_2_PROTEINS",
+        "collection": "WIKIPATHWAYS",
+        "k": 44,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_PRION_DISEASE_PATHWAY",
+        "collection": "WIKIPATHWAYS",
+        "k": 33,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_CAFFEINE_IN_BLOOD_VESSELS",
+        "collection": "WIKIPATHWAYS",
+        "k": 32,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_RESISTIN_AS_A_REGULATOR_OF_INFLAMMATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 31,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_APOPTOSIS_MODULATION_AND_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 88,
+        "n_tissus": 49,
+        "D_A": 13,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 8,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 6
+      },
+      {
+        "nom": "WP_NUCLEAR_RECEPTORS",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 2,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "WP_OXIDATIVE_DAMAGE_RESPONSE",
+        "collection": "WIKIPATHWAYS",
+        "k": 40,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "WP_NEURAL_CREST_CELL_MIGRATION_IN_CANCER",
+        "collection": "WIKIPATHWAYS",
+        "k": 42,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 3,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 2,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "WP_EXERCISE_INDUCED_CIRCADIAN_REGULATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 46,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_EICOSANOID_METABOLISM_VIA_CYCLOOXYGENASES_COX",
+        "collection": "WIKIPATHWAYS",
+        "k": 30,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_MIR_TARGETED_GENES_IN_LYMPHOCYTES",
+        "collection": "WIKIPATHWAYS",
+        "k": 397,
+        "n_tissus": 49,
+        "D_A": 14,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 13,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_INHIBITORS_OF_METABOLISM_IN_MELANOMA_THERAPY",
+        "collection": "WIKIPATHWAYS",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_CARDIAC_HYPERTROPHIC_RESPONSE",
+        "collection": "WIKIPATHWAYS",
+        "k": 54,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "WP_CHEMOKINE_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 151,
+        "n_tissus": 49,
+        "D_A": 11,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 9,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "WP_SHANK3_PATHWAY_INVOLVED_IN_PHELAN_MCDERMID_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 33,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "WP_ECTODERM_DIFFERENTIATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 132,
+        "n_tissus": 49,
+        "D_A": 11,
+        "D_B": 1,
+        "D_A_marginales": 2,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 6
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_PROTEIN_CONTAINING_COMPLEX_DISASSEMBLY",
+        "collection": "GOBP",
+        "k": 35,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_DETOXIFICATION",
+        "collection": "GOBP",
+        "k": 144,
+        "n_tissus": 49,
+        "D_A": 21,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 12,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 8
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_SMAD_PROTEIN_SIGNAL_TRANSDUCTION",
+        "collection": "GOBP",
+        "k": 40,
+        "n_tissus": 49,
+        "D_A": 6,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DENDRITE_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 85,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_ESTABLISHMENT_OF_PROTEIN_LOCALIZATION_TO_MEMBRANE",
+        "collection": "GOBP",
+        "k": 241,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_SCHWANN_CELL_DIFFERENTIATION",
+        "collection": "GOBP",
+        "k": 30,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "GOBP_SPHINGOLIPID_BIOSYNTHETIC_PROCESS",
+        "collection": "GOBP",
+        "k": 104,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE",
+        "collection": "GOBP",
+        "k": 315,
+        "n_tissus": 49,
+        "D_A": 19,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 12,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 7
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_RNA_SPLICING",
+        "collection": "GOBP",
+        "k": 30,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_CYCLE_G1_S_PHASE_TRANSITION",
+        "collection": "GOBP",
+        "k": 167,
+        "n_tissus": 49,
+        "D_A": 14,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 10,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "GOBP_RENAL_ABSORPTION",
+        "collection": "GOBP",
+        "k": 35,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 0,
+        "D_A_marginales": 2,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "GOBP_FATTY_ACID_METABOLIC_PROCESS",
+        "collection": "GOBP",
+        "k": 332,
+        "n_tissus": 49,
+        "D_A": 17,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 16,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "GOBP_INFLAMMATORY_RESPONSE_TO_ANTIGENIC_STIMULUS",
+        "collection": "GOBP",
+        "k": 53,
+        "n_tissus": 49,
+        "D_A": 10,
+        "D_B": 2,
+        "D_A_marginales": 2,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 2,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 5,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 7
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_PLATELET_AGGREGATION",
+        "collection": "GOBP",
+        "k": 30,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "GOBP_ANTIGEN_PROCESSING_AND_PRESENTATION_OF_PEPTIDE_OR_POLYSACCHARIDE_ANTIGEN_VIA_MHC_CLASS_II",
+        "collection": "GOBP",
+        "k": 30,
+        "n_tissus": 49,
+        "D_A": 7,
+        "D_B": 5,
+        "D_A_marginales": 2,
+        "D_B_marginales": 4,
+        "D_B_uniforme_seul": 5,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_DIVISION",
+        "collection": "GOBP",
+        "k": 128,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_RESPIRATORY_TUBE_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 69,
+        "n_tissus": 49,
+        "D_A": 13,
+        "D_B": 3,
+        "D_A_marginales": 1,
+        "D_B_marginales": 3,
+        "D_B_uniforme_seul": 3,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 8,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 8
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_ORGAN_GROWTH",
+        "collection": "GOBP",
+        "k": 55,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 3,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "GOBP_MICROTUBULE_ORGANIZING_CENTER_ORGANIZATION",
+        "collection": "GOBP",
+        "k": 148,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "GOBP_SYNAPTIC_TRANSMISSION_GABAERGIC",
+        "collection": "GOBP",
+        "k": 49,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_RESPONSE_TO_FATTY_ACID",
+        "collection": "GOBP",
+        "k": 54,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "GOBP_VESICLE_LOCALIZATION",
+        "collection": "GOBP",
+        "k": 145,
+        "n_tissus": 49,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_CELL_SUBSTRATE_JUNCTION_ORGANIZATION",
+        "collection": "GOBP",
+        "k": 32,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_CELL_CELL_JUNCTION_ASSEMBLY",
+        "collection": "GOBP",
+        "k": 129,
+        "n_tissus": 49,
+        "D_A": 9,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "GOBP_RESPONSE_TO_STEROID_HORMONE",
+        "collection": "GOBP",
+        "k": 281,
+        "n_tissus": 49,
+        "D_A": 24,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 14,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 10
+      },
+      {
+        "nom": "GOBP_NEUTROPHIL_CHEMOTAXIS",
+        "collection": "GOBP",
+        "k": 73,
+        "n_tissus": 49,
+        "D_A": 10,
+        "D_B": 1,
+        "D_A_marginales": 2,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 8,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "GOBP_DIGESTIVE_SYSTEM_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 76,
+        "n_tissus": 49,
+        "D_A": 7,
+        "D_B": 1,
+        "D_A_marginales": 2,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 2,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 7,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "GOBP_SINGLE_FERTILIZATION",
+        "collection": "GOBP",
+        "k": 77,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_NEGATIVE_REGULATION_OF_PRODUCTION_OF_MOLECULAR_MEDIATOR_OF_IMMUNE_RESPONSE",
+        "collection": "GOBP",
+        "k": 30,
+        "n_tissus": 49,
+        "D_A": 5,
+        "D_B": 0,
+        "D_A_marginales": 3,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 5
+      },
+      {
+        "nom": "GOBP_DOUBLE_STRAND_BREAK_REPAIR_VIA_NONHOMOLOGOUS_END_JOINING",
+        "collection": "GOBP",
+        "k": 65,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_DEFENSE_RESPONSE_TO_GRAM_POSITIVE_BACTERIUM",
+        "collection": "GOBP",
+        "k": 71,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 2,
+        "D_A_marginales": 1,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 2,
+        "D_A_uniforme_seul": 1,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DEVELOPMENTAL_GROWTH",
+        "collection": "GOBP",
+        "k": 205,
+        "n_tissus": 49,
+        "D_A": 8,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 6,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_D_GLUCOSE_TRANSMEMBRANE_TRANSPORT",
+        "collection": "GOBP",
+        "k": 35,
+        "n_tissus": 49,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_GLYCOPROTEIN_BIOSYNTHETIC_PROCESS",
+        "collection": "GOBP",
+        "k": 281,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 2,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 1
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_PROTEIN_CONTAINING_COMPLEX_ASSEMBLY",
+        "collection": "GOBP",
+        "k": 181,
+        "n_tissus": 49,
+        "D_A": 12,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 9,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "GOBP_RESPONSE_TO_FIBROBLAST_GROWTH_FACTOR",
+        "collection": "GOBP",
+        "k": 85,
+        "n_tissus": 49,
+        "D_A": 12,
+        "D_B": 2,
+        "D_A_marginales": 1,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 2,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 12,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 4
+      },
+      {
+        "nom": "GOBP_PROTEIN_LOCALIZATION_TO_PLASMA_MEMBRANE",
+        "collection": "GOBP",
+        "k": 254,
+        "n_tissus": 49,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 4,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 0
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_ENDOPLASMIC_RETICULUM_UNFOLDED_PROTEIN_RESPONSE",
+        "collection": "GOBP",
+        "k": 36,
+        "n_tissus": 49,
+        "D_A": 0,
+        "D_B": 2,
+        "D_A_marginales": 0,
+        "D_B_marginales": 2,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 0,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 2
+      },
+      {
+        "nom": "GOBP_POSITIVE_REGULATION_OF_CALCIUM_MEDIATED_SIGNALING",
+        "collection": "GOBP",
+        "k": 45,
+        "n_tissus": 49,
+        "D_A": 3,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1,
+        "D_B_uniforme_seul": 1,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 1,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 3
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_LIPID_METABOLIC_PROCESS",
+        "collection": "GOBP",
+        "k": 288,
+        "n_tissus": 49,
+        "D_A": 18,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0,
+        "D_B_uniforme_seul": 0,
+        "D_A_uniforme_seul": 0,
+        "n_changements_scanpy_vs_corrige_nul_apparie": 11,
+        "n_changements_scanpy_vs_corrige_nul_uniforme": 7
+      }
+    ]
+  }
+}
