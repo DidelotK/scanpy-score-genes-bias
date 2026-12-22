@@ -48,7 +48,7 @@ p-values on either side of 0.05, but 3 of the 10 on random lists oppose clearly 
 
 | | Report | Pre-registration (French) |
 |---|---|---|
-| **Analysis 06**, single-cell matrices | [French](rapport-06-cellules-uniques.md) | [`QUESTION-06.md`](QUESTION-06.md) |
+| **Analysis 06**, single-cell matrices | [English](report-06-en.md) · [French](rapport-06-cellules-uniques.md) | [`QUESTION-06.md`](QUESTION-06.md) |
 | **Analysis 05**, randomly drawn published gene sets | [English](report-05-en.md) · [French](rapport-05-listes-publiees.md) | [`QUESTION-05.md`](QUESTION-05.md) |
 | **Analysis 04**, list structure, 13 gene sets, random lists | [English](report-04-en.md) · [French](rapport-04-structure-artefact.md) | [`QUESTION-04.md`](QUESTION-04.md), [brief](BRIEF-04-multi-signatures.md) |
 | Analysis 03, three ways of drawing controls | [French](rapport-03-variantes.md) | [`QUESTION-03.md`](QUESTION-03.md) |
@@ -280,7 +280,7 @@ The commands are in section 9 of the [report](report-05-en.md).
 
 ### Analysis 06
 
-The commands are in section 11 of the [report](rapport-06-cellules-uniques.md). The single-cell
+The commands are in section 11 of the [report](report-06-en.md). The single-cell
 matrices (`.h5ad`) are downloaded by `scripts/download_iha06.py`, which verifies that the seven
 lineage files partition the atlas exactly rather than assuming it, and records each file's SHA-256
 and its citation string. The per-unit matrices are not versioned: they regenerate from the `.h5ad`

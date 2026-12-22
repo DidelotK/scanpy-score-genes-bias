@@ -128,8 +128,9 @@ aléatoires. Le § 7 le décompose.
 **S2 — le biais `Δ` est-il plus grand sur cellules uniques, à jeu de gènes égal ? Rejetée,
 franchement, et dans l'autre sens.** Différence médiane {{V.S2.difference_mediane|5}}, IC à 95 %
 [{{V.S2.ic95.0|5}} ; {{V.S2.ic95.1|5}}] ; le rapport médian est de
-{{V.S2.rapport_median|3}}. Aucune liste sur {{V.S2.n_paires|n}} n'a un `Δ` plus grand sur cellules
-uniques. Aucune n'a été écartée faute de nul apparié
+{{V.S2.rapport_median|3}}. Sur {{V.S2.n_paires|n}} listes appariées,
+{{V.S2.n_sc_superieur|n}} ont un `Δ` plus grand sur cellules uniques. Aucune n'a été écartée faute
+de nul apparié
 ({{V.S2.n_ecartes_faute_de_nul_apparie|n}}).
 
 **S3 — la correction divise-t-elle au moins par deux les désaccords ? Atteinte.** C'est le seul
