@@ -1,4 +1,6 @@
-# horloges-vieillissement
+# scanpy-score-genes-bias
+
+*Anciennement `horloges-vieillissement` : les anciens liens sont redirigés.*
 
 **Ce dépôt mesure un défaut de `scanpy.tl.score_genes`, et l'effet de la correction
 proposée en amont.** Il ne porte aucune conclusion biologique sur le vieillissement :
