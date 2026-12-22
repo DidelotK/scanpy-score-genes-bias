@@ -133,12 +133,18 @@ sampling, 11,225 genes, and the gene sets already drawn by analysis 05.
 
 - **S3 is the useful one.** It bears on what changes a conclusion rather than on the size of a bias.
   A smaller bias with still-frequent disagreements is not a contradiction: what flips a conclusion is
-  the bias relative to the spread of the null, not its absolute size.
+  the bias relative to the spread of the null, not its absolute size. Its interval, [0.133, 0.472],
+  does **not** overlap the bulk one, [0.073, 0.120]: the fix removes a smaller share of the
+  disagreements on single cells than on bulk, and nothing here attributes that difference, the two
+  regimes differing in far more than the weighting.
 - **S1 was badly posed, and the first amendment's control says so.** It assumed sparsity would crush
   genes into fewer abundance bins. The opposite holds: scanpy cuts its bins **by rank**, so on single
-  cells, where the drawing universe is also the universe the bins are cut on, occupancy is almost
-  perfectly even and a random list is close to uniform by construction. Decomposing the gap shows it
-  comes almost entirely from that binning convention, not from the data regime.
+  cells, where the drawing universe is also the universe the bins are cut on, the bins come out almost
+  equal **in size** (468 genes each against 3 to 1,440 on bulk) and a random list is close to uniform
+  by construction. The *number* of occupied bins is nearly the same in both regimes — 17/21/23/24/24
+  on bulk against 17/22/24/24/24 on single cells — so it is bin size, not bin count, that separates
+  them. Decomposing the gap shows it comes almost entirely from that binning convention, not from the
+  data regime.
 - **`W` is not a property of a gene list alone.** It depends on how the gene universe and the bins were
   built. Within one study the convention is constant, so analyses 04 and 05 stand; but a published `W`
   is not transferable unless its convention is stated. The second amendment's control shows the S5
