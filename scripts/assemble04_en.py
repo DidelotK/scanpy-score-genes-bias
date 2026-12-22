@@ -56,6 +56,8 @@ IC 95 % par grappe => 95% CI per cluster
 IC 95 % par tissu => 95% CI per tissue
 **repère non aveugle** => **unblinded reference**
 Liste => List
+W par grappe => W per cluster
+W par tissu => W per tissue
 Tissus sans nul apparié => Tissues without a matched null
 Écartée ? => Excluded?
 non => no
@@ -154,6 +156,7 @@ PHRASES = [
 ("Le repère non aveugle,", "The unblinded reference, SAUL_SEN_MAYO, is excluded from the candidates: its figures were known before analysis {0} and it is never used as a test."),
 ("2\u202f000 listes par taille", "{0} lists per size, seed {1}. **No score, no age, no threshold**: this calibration is purely structural."),
 ("Sur l'ensemble des tailles", "Across all sizes, `W` of uniform lists ranges from **{0} to {1}**. Amendment {2} announced \"{3} to {4}\", a figure from an uncommitted dry run; correction {5} rectifies it. The error worked against its author: it made the forced-structure pool look more artificial than it is."),
+("*(Correction du 2026-12-22 : les deux colonnes", "*(Correction of {0}-{1}-{2}: the two `W` columns of this section carried the same header although they are not at the same aggregation level \u2014 per cluster in the first table, per tissue in this one, the median gap between the two levels being {3}. The level is now named in each header, as it is everywhere else in this report. No conclusion flips. Found by an adversarial review.)*"),
 ("La colonne « W médian par tissu »", "The column \"Median W per tissue\" and the next one differ by aggregation level, not by definition. The three hypotheses that read `W` now use the same level, the cluster, which was not the case before correction {0}."),
 ("1\u202f000 réplicats nuls", "{0} null replicates per list and per tissue, {1} tissues. Intervals are resampled {2} times, seed {3}, at the two levels required by section {4} of the pre-registration; **the cluster level is the one to cite**."),
 ("**L'affirmation « Δ est", "**The claim \"Δ is strictly positive for all lists\" survives, and the price must be stated.** The {0}% intervals exclude zero for all lists tested in both draws, at both levels. But the lower bound of the weakest list is {1} per cluster for seed {2}: a hair's breadth from zero. The correct statement is that `Δ` is positive for all lists tested, and that for lists of {3} genes this is only just the case."),

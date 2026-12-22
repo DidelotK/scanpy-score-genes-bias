@@ -179,7 +179,7 @@ S.append(("la structure W des listes tirées uniformément, par taille", L))
 
 # --------------------------------------------------------------------- T3
 # Δ sur les deux tirages de calibration, avec les intervalles rééchantillonnés.
-L = ["| Tirage | Listes retenues | Écartées | k | W | Δ par grappe "
+L = ["| Tirage | Listes retenues | Écartées | k | W par grappe | Δ par grappe "
      "| IC 95 % excluant zéro (tissu / grappe) |", "|---|---:|---:|---|---|---|---|"]
 for g in ("0", "1"):
     h = H1["graine_0_mesure_non_un_verdict" if g == "0" else "graine_1_replication"]
@@ -239,7 +239,7 @@ L += ["", f"**L'affirmation « Δ est strictement positif pour toutes les listes
       "", f"Limite du fichier, écrite dans le fichier lui-même : "
           f"« {IC['limite']} »"]
 # Les listes privées de nul apparié : comptées, nommées, jamais complétées.
-L += ["", "| Tirage | Liste | k | W | Tissus sans nul apparié | Écartée ? |",
+L += ["", "| Tirage | Liste | k | W par tissu | Tissus sans nul apparié | Écartée ? |",
       "|---|---|---:|---:|---:|---|"]
 for g in ("0", "1"):
     perdantes = [x for x in ART[g]["listes"]
@@ -259,7 +259,14 @@ L += ["", f"**Le nul apparié n'existe pas toujours**, et la règle d'écartemen
       "", f"**L'amendement 1 attribuait ce défaut à « une liste (k = 250) », ce qui est "
           f"faux pour le tirage qu'il décrivait.** Les listes concernées sont celles de "
           f"ce tableau, et leur `W` dit que la perte du nul apparié ne va pas seulement "
-          f"aux listes les plus concentrées."]
+          f"aux listes les plus concentrées.",
+      "", f"*(Correction du 2026-12-22 : les deux colonnes `W` de cette section portaient "
+          f"le même en-tête alors qu'elles ne sont pas au même niveau d'agrégation — par "
+          f"grappe dans le premier tableau, par tissu dans celui-ci, l'écart médian entre "
+          f"les deux niveaux valant {n(H1['graine_0_mesure_non_un_verdict']['ecart_entre_les_deux_niveaux_de_W'], 4)}. "
+          f"Le niveau est désormais nommé dans chaque en-tête, comme il l'est partout "
+          f"ailleurs dans ce rapport. Aucune conclusion ne bascule. Constat d'une "
+          f"relecture adverse.)*"]
 S.append(("l'artefact Δ sur les deux tirages de calibration, avec ses intervalles", L))
 
 # --------------------------------------------------------------------- T4

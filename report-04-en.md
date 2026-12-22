@@ -158,7 +158,7 @@ age; the structure, however, is chosen.
 
 ### Table 3 — the artefact Δ on the two calibration draws, with its intervals
 
-| Draw | Lists retained | Excluded | k | W | Δ per cluster | 95% CI excluding zero (tissue / cluster) |
+| Draw | Lists retained | Excluded | k | W per cluster | Δ per cluster | 95% CI excluding zero (tissue / cluster) |
 |---|---:|---:|---|---|---|---|
 | seed 0 | 50 | 0 | 30 – 500 | 0.1607 – 0.5403 | 0.0037 – 0.1031 | 50 / 50 out of 50 |
 | seed 1 | 49 | 1 | 30 – 500 | 0.1500 – 0.5738 | 0.0078 – 0.1068 | 49 / 49 out of 49 |
@@ -177,7 +177,7 @@ The previous version of this claim rested on a multiple of "Monte Carlo standard
 
 Limitation of the file, written in the file itself: "the per-tissue Deltas live only in the checkpoints, which are gitignored: the figures below are committed, their inputs are not, but they can be regenerated".
 
-| Draw | List | k | W | Tissues without a matched null | Excluded? |
+| Draw | List | k | W per tissue | Tissues without a matched null | Excluded? |
 |---|---|---:|---:|---:|---|
 | seed 0 | `k500_s2` | 500 | 0.1787 | 2 | no |
 | seed 1 | `k250_s2` | 250 | 0.1927 | 1 | no |
@@ -186,6 +186,8 @@ Limitation of the file, written in the file itself: "the per-tissue Deltas live 
 **The matched null does not always exist**, and the exclusion rule is the one declared before the computation: "list without a matched null in more than 4 tissues out of 49; excluded and counted, never filled in". This is a limitation of the matched-null design itself, not a computing incident: when an abundance bin offers fewer controls than the list has genes in it, matching is impossible, and the guard stops the tissue instead of silently shrinking the null.
 
 **Amendment 1 attributed this defect to "one list (k = 250)", which is wrong for the draw it described.** The lists concerned are those in this table, and their `W` shows that losing the matched null does not only affect the most concentrated lists.
+
+*(Correction of 2026-12-22: the two `W` columns of this section carried the same header although they are not at the same aggregation level — per cluster in the first table, per tissue in this one, the median gap between the two levels being 0.0043. The level is now named in each header, as it is everywhere else in this report. No conclusion flips. Found by an adversarial review.)*
 
 **What this section establishes.** The scanpy weighting shifts the matched null
 more than the corrected weighting does, in median over tissues, for *all* structures

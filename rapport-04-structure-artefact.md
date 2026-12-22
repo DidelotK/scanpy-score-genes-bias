@@ -155,7 +155,7 @@ l'âge ; la structure, elle, est choisie.
 
 ### Tableau 3 — l'artefact Δ sur les deux tirages de calibration, avec ses intervalles
 
-| Tirage | Listes retenues | Écartées | k | W | Δ par grappe | IC 95 % excluant zéro (tissu / grappe) |
+| Tirage | Listes retenues | Écartées | k | W par grappe | Δ par grappe | IC 95 % excluant zéro (tissu / grappe) |
 |---|---:|---:|---|---|---|---|
 | graine 0 | 50 | 0 | 30 – 500 | 0,1607 – 0,5403 | 0,0037 – 0,1031 | 50 / 50 sur 50 |
 | graine 1 | 49 | 1 | 30 – 500 | 0,1500 – 0,5738 | 0,0078 – 0,1068 | 49 / 49 sur 49 |
@@ -174,7 +174,7 @@ La version précédente de cette affirmation la fondait sur un multiple d'« err
 
 Limite du fichier, écrite dans le fichier lui-même : « les Delta par tissu ne vivent que dans les points de reprise, gitignores : les chiffres ci-dessous sont commites, leurs entrees non, mais elles sont regenerables »
 
-| Tirage | Liste | k | W | Tissus sans nul apparié | Écartée ? |
+| Tirage | Liste | k | W par tissu | Tissus sans nul apparié | Écartée ? |
 |---|---|---:|---:|---:|---|
 | graine 0 | `k500_s2` | 500 | 0,1787 | 2 | non |
 | graine 1 | `k250_s2` | 250 | 0,1927 | 1 | non |
@@ -183,6 +183,8 @@ Limite du fichier, écrite dans le fichier lui-même : « les Delta par tissu ne
 **Le nul apparié n'existe pas toujours**, et la règle d'écartement est celle qui était déclarée avant le calcul : « liste sans nul apparie dans plus de 4 tissus sur 49 ; ecartee et comptee, jamais completee ». C'est une limite du dispositif de nul apparié lui-même, pas un incident de calcul : quand une classe d'abondance offre moins de contrôles que la liste n'y a de gènes, l'appariement est impossible, et la garde interrompt le tissu au lieu de rétrécir le nul en silence.
 
 **L'amendement 1 attribuait ce défaut à « une liste (k = 250) », ce qui est faux pour le tirage qu'il décrivait.** Les listes concernées sont celles de ce tableau, et leur `W` dit que la perte du nul apparié ne va pas seulement aux listes les plus concentrées.
+
+*(Correction du 2026-12-22 : les deux colonnes `W` de cette section portaient le même en-tête alors qu'elles ne sont pas au même niveau d'agrégation — par grappe dans le premier tableau, par tissu dans celui-ci, l'écart médian entre les deux niveaux valant 0,0043. Le niveau est désormais nommé dans chaque en-tête, comme il l'est partout ailleurs dans ce rapport. Aucune conclusion ne bascule. Constat d'une relecture adverse.)*
 
 **Ce que cette section établit.** La pondération de scanpy décale le nul apparié
 davantage que la pondération corrigée, en médiane sur les tissus, pour *toutes* les
