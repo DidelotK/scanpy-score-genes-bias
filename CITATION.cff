@@ -11,8 +11,6 @@ abstract: >-
   alone. On 160 randomly drawn gene sets, the fix proposed upstream reduces disagreements
   between the matched and uniform nulls from 902 to 85 out of 7,837 comparisons. No biological
   or clinical conclusion is drawn: the subject is a measuring instrument.
-# ORCID to be completed by Kevin before any preprint submission.
-#
 # ABOUT THE SECOND ENTRY. Claude is an AI assistant, not a person. It is listed because it
 # wrote the code and ran the analyses, and leaving it out would be inaccurate. But most
 # journals and preprint servers (ICMJE, bioRxiv) DO NOT ACCEPT an AI as an author, because it
@@ -21,6 +19,7 @@ abstract: >-
 authors:
   - family-names: "Didelot"
     given-names: "Kévin"
+    orcid: "https://orcid.org/0009-0002-2559-0767"
   - name: "Claude (Anthropic) — AI assistant, see CONTRIBUTORS.md"
 license: MIT
 keywords:
