@@ -1,5 +1,7 @@
 # scanpy-score-genes-bias
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25533564.svg)](https://doi.org/10.5281/zenodo.25533564)
+
 **This repository measures a defect of `scanpy.tl.score_genes`, and the effect of the fix proposed
 upstream.** It evaluates a **measuring instrument**: it draws no biological or clinical conclusion
 about ageing.
