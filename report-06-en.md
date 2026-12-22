@@ -367,6 +367,16 @@ left off thanks to a fingerprint covering the parameters, the composition of the
 that of the gene set. The per-unit matrices are not committed: they regenerate from the `h5ad`
 files and the seed.
 
+
+**Where to find the detail this report does not print, and what is missing.** Section 5 of
+`QUESTION-06.md` announces as published without verdict "the results by collection and by unit". The
+**per-unit** detail is in `results/sc06/verdicts06.json`, key `unites`, and in
+`results/sc06/structure06.json`; the discarded gene sets and the out-of-range ones are named there
+with their reason. The **per-collection** detail, by contrast, exists only as a label on each gene
+set: **no per-collection aggregate was computed**, and this report therefore publishes none. That is
+a promise of the pre-registration that is not kept, and it is better written down than left to be
+hunted for. *(Found on 22 December 2026 by an adversarial review; the per-unit detail pointed to no
+file either.)*
 **A reported figure is not a result until it has been re-derived from the files.**
 `scripts/rederive06.py` imports neither `sc06.py` nor `verdicts06.py`: it reimplements
 `W` naively, recounts `D_A` and `D_B` from the per-unit p-values instead of reading the stored

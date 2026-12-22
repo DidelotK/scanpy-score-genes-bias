@@ -383,6 +383,16 @@ où elles en étaient grâce à une empreinte qui couvre les paramètres, la com
 de gènes et celle de la liste. Les matrices par unité ne sont pas commitées : elles se
 régénèrent depuis les `h5ad` et la graine.
 
+**Où trouver le détail que ce rapport n'imprime pas, et ce qui manque.** La section 5 de
+`QUESTION-06.md` annonce comme publiés sans verdict « les résultats par collection et par unité ».
+Le détail **par unité** est dans `results/sc06/verdicts06.json`, clé `unites`, et dans
+`results/sc06/structure06.json` ; les jeux de gènes écartés et ceux hors plage y sont nommés avec
+leur motif. Le détail **par collection**, en revanche, n'existe que sous forme d'étiquette jeu par
+jeu : **aucun agrégat par collection n'a été calculé**, et ce rapport n'en publie donc aucun. C'est
+une promesse du pré-enregistrement qui n'est pas tenue, et il vaut mieux l'écrire que la laisser
+chercher. *(Constaté le 22 décembre 2026 par une relecture adverse ; le détail par unité n'était
+renvoyé à aucun fichier non plus.)*
+
 **Un chiffre rapporté n'est pas un résultat tant qu'il n'a pas été re-dérivé depuis les
 fichiers.** `scripts/rederive06.py` n'importe ni `sc06.py` ni `verdicts06.py` : il réimplémente
 `W` naïvement, recompte `D_A` et `D_B` depuis les p-values par unité au lieu de lire le champ
