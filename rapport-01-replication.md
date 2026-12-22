@@ -300,9 +300,15 @@ C'est faux :
 
 La conclusion correcte n'est donc pas « le nul de markeR est trop permissif »,
 mais la version plus faible et plus défendable : **le choix du nul change la
-réponse, d'un facteur qui peut dépasser 5, et dans les deux sens.** Un nul non
-apparié n'est pas « optimiste », il est simplement **non interprétable** : il
-mesure l'abondance autant que la biologie.
+réponse, d'un facteur qui atteint 3 dans ces trois jeux, et dans les deux
+sens.** Un nul non apparié n'est pas « optimiste », il est simplement **non
+interprétable** : il mesure l'abondance autant que la biologie.
+
+*(Correction du 2026-12-22 : cette phrase disait « un facteur qui peut dépasser
+5 ». Aucun chiffre affiché ne l'atteint — les trois rapports énumérés juste
+au-dessus valent 2,85, 3,09 et 1,13. Le facteur d'environ 1 500 cité en
+section 4.3 porte sur une autre comparaison, le p nominal contre le p apparié,
+explicitement distincte. Constat d'une relecture adverse.)*
 
 ### 4.5 Contrôle descriptif : inflammation ou sénescence ?
 
