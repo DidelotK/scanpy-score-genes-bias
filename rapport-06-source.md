@@ -125,6 +125,17 @@ les classes sur tous les gènes du tissu puis tirent les listes dans l'intersect
 l'occupation des classes y est inégale dans l'univers de tirage, ce qui gonfle le `W` des listes
 aléatoires. Le § 7 le décompose.
 
+**« Inégale » veut dire inégale en effectif, pas en nombre de classes** — et c'est une précision
+ajoutée le 22 décembre 2026, parce que la colonne du bulk manquait au tableau ci-dessus. Les deux régimes
+occupent à peu près le même nombre de classes à chaque taille ; ce qui les sépare est la taille des
+classes dans l'univers de tirage. En bulk, la plus petite classe compte
+{{X.variantes.A_convention_du_depot.500.effectif_classe_min_max.0|n}} gènes et la plus grande
+{{X.variantes.A_convention_du_depot.500.effectif_classe_min_max.1|n}} ; sur cellules uniques, la
+plus grande en compte {{T.unites.Be cell.plus_grande_classe|n}} pour
+{{T.unites.Be cell.n_classes_non_vides|n}} classes non vides, soit un partage presque exactement
+égal. *(La demi-colonne manquante était celle du comparateur, et le mécanisme énoncé juste au-dessus
+s'appuyait sur elle sans la montrer. Constat d'une relecture adverse.)*
+
 **S2 — le biais `Δ` est-il plus grand sur cellules uniques, à jeu de gènes égal ? Rejetée,
 franchement, et dans l'autre sens.** Différence médiane {{V.S2.difference_mediane|5}}, IC à 95 %
 [{{V.S2.ic95.0|5}} ; {{V.S2.ic95.1|5}}] ; le rapport médian est de

@@ -85,9 +85,13 @@ def _trad(t, paires):
 
 def table_s1():
     """W des listes aleatoires, cellules uniques contre bulk, par taille."""
+    # Les deux moities de la colonne "classes occupees". Celle du bulk vit dans
+    # le controle de l'amendement 1 ; elle manquait, et son absence laissait
+    # croire que le bulk occupe moins de classes, ce qui est faux.
     lig = ["| Taille de liste | `W` médian bulk | `W` médian cellules uniques "
-           "| Écart | IC à 95 % de l'écart | Classes occupées (c. u.) |",
-           "|---:|---:|---:|---:|---:|---:|"]
+           "| Écart | IC à 95 % de l'écart | Classes occupées (bulk) "
+           "| Classes occupées (c. u.) |",
+           "|---:|---:|---:|---:|---:|---:|---:|"]
     for k in ("30", "60", "124", "250", "500"):
         s = F["V"]["S1"]["par_taille"][k]
         lig.append(
@@ -95,11 +99,13 @@ def table_s1():
             f"{fr(s['W_median_sc_median_des_unites'], '4')} | "
             f"{fr(s['ecart_median'], '4')} | "
             f"[{fr(s['ic95'][0], '4')} ; {fr(s['ic95'][1], '4')}] | "
+            f"{fr(F['X']['variantes']['A_convention_du_depot'][k]['classes_occupees_mediane'], '1')} | "
             f"{fr(s['classes_occupees_mediane_sc'], '1')} |")
     return _trad("\n".join(lig), [
         ("Taille de liste", "List size"), ("`W` médian bulk", "Median bulk `W`"),
         ("`W` médian cellules uniques", "Median single-cell `W`"),
         ("IC à 95 % de l'écart", "95% CI of the gap"), ("Écart", "Gap"),
+        ("Classes occupées (bulk)", "Occupied bins (bulk)"),
         ("Classes occupées (c. u.)", "Occupied bins (s. c.)")])
 
 

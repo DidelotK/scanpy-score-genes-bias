@@ -116,6 +116,16 @@ by construction, and its `W` is small. On bulk, analyses 02 to 05 cut the bins o
 the tissue and then draw gene sets from the intersection of the 49 tissues: bin occupancy is uneven
 in the drawing universe, which inflates the `W` of random gene sets. § 7 decomposes this.
 
+**"Uneven" means uneven in bin size, not in number of bins** — a clarification added on 22 December 2026,
+because the bulk column was missing from the table above. The two regimes occupy roughly the same
+number of bins at every size; what separates them is bin size in the drawing universe. On bulk the
+smallest bin holds {{X.variantes.A_convention_du_depot.500.effectif_classe_min_max.0|n}} genes and
+the largest {{X.variantes.A_convention_du_depot.500.effectif_classe_min_max.1|n}}; on single cells
+the largest holds {{T.unites.Be cell.plus_grande_classe|n}} for
+{{T.unites.Be cell.n_classes_non_vides|n}} non-empty bins, an almost exactly even split. *(The
+missing half-column was the comparator's, and the mechanism stated just above leaned on it without
+showing it. Found by an adversarial review.)*
+
 **S2 — is the bias `Δ` larger on single cells, for the same gene sets? Rejected, plainly, and in the
 other direction.** Median difference {{V.S2.difference_mediane|5}}, 95% CI
 [{{V.S2.ic95.0|5}}, {{V.S2.ic95.1|5}}]; the median ratio is

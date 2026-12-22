@@ -117,13 +117,13 @@ universe. `Δ` is therefore a **paired** bulk / single-cell comparison, gene set
 `W` of random gene sets is **smaller** on single cells at each of the five sizes, and the gap widens
 with size:
 
-| List size | Median bulk `W` | Median single-cell `W` | Gap | 95% CI of the gap | Occupied bins (s. c.) |
-|---:|---:|---:|---:|---:|---:|
-| 30 | 0.2095 | 0.2042 | −0.0054 | [−0.0054 ; −0.0054] | 17.0 |
-| 60 | 0.2262 | 0.2111 | −0.0151 | [−0.0167 ; −0.0146] | 22.0 |
-| 124 | 0.2139 | 0.1667 | −0.0472 | [−0.0472 ; −0.0470] | 24.0 |
-| 250 | 0.1986 | 0.1200 | −0.0786 | [−0.0793 ; −0.0786] | 24.0 |
-| 500 | 0.1867 | 0.0833 | −0.1033 | [−0.1037 ; −0.1027] | 24.0 |
+| List size | Median bulk `W` | Median single-cell `W` | Gap | 95% CI of the gap | Occupied bins (bulk) | Occupied bins (s. c.) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 0.2095 | 0.2042 | −0.0054 | [−0.0054 ; −0.0054] | 17.0 | 17.0 |
+| 60 | 0.2262 | 0.2111 | −0.0151 | [−0.0167 ; −0.0146] | 21.0 | 22.0 |
+| 124 | 0.2139 | 0.1667 | −0.0472 | [−0.0472 ; −0.0470] | 23.0 | 24.0 |
+| 250 | 0.1986 | 0.1200 | −0.0786 | [−0.0793 ; −0.0786] | 24.0 | 24.0 |
+| 500 | 0.1867 | 0.0833 | −0.1033 | [−0.1037 ; −0.1027] | 24.0 | 24.0 |
 
 The mechanism is now clear, and it has nothing to do with sparsity. `scanpy` cuts its abundance bins
 **by rank**: on single cells, where the drawing universe is also the universe the bins are cut on,
@@ -132,6 +132,16 @@ genes spread into bins of almost equal size. A randomly drawn gene set is theref
 by construction, and its `W` is small. On bulk, analyses 02 to 05 cut the bins on all the genes of
 the tissue and then draw gene sets from the intersection of the 49 tissues: bin occupancy is uneven
 in the drawing universe, which inflates the `W` of random gene sets. § 7 decomposes this.
+
+**"Uneven" means uneven in bin size, not in number of bins** — a clarification added on 22 December 2026,
+because the bulk column was missing from the table above. The two regimes occupy roughly the same
+number of bins at every size; what separates them is bin size in the drawing universe. On bulk the
+smallest bin holds 3 genes and
+the largest 1,440; on single cells
+the largest holds 468 for
+24 non-empty bins, an almost exactly even split. *(The
+missing half-column was the comparator's, and the mechanism stated just above leaned on it without
+showing it. Found by an adversarial review.)*
 
 **S2 — is the bias `Δ` larger on single cells, for the same gene sets? Rejected, plainly, and in the
 other direction.** Median difference −0.03238, 95% CI

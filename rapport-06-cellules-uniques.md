@@ -125,13 +125,13 @@ liste.
 était mal posée.** `W` de listes aléatoires est **plus petit** sur cellules uniques à chacune des
 cinq tailles, et l'écart se creuse avec la taille :
 
-| Taille de liste | `W` médian bulk | `W` médian cellules uniques | Écart | IC à 95 % de l'écart | Classes occupées (c. u.) |
-|---:|---:|---:|---:|---:|---:|
-| 30 | 0,2095 | 0,2042 | −0,0054 | [−0,0054 ; −0,0054] | 17,0 |
-| 60 | 0,2262 | 0,2111 | −0,0151 | [−0,0167 ; −0,0146] | 22,0 |
-| 124 | 0,2139 | 0,1667 | −0,0472 | [−0,0472 ; −0,0470] | 24,0 |
-| 250 | 0,1986 | 0,1200 | −0,0786 | [−0,0793 ; −0,0786] | 24,0 |
-| 500 | 0,1867 | 0,0833 | −0,1033 | [−0,1037 ; −0,1027] | 24,0 |
+| Taille de liste | `W` médian bulk | `W` médian cellules uniques | Écart | IC à 95 % de l'écart | Classes occupées (bulk) | Classes occupées (c. u.) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 0,2095 | 0,2042 | −0,0054 | [−0,0054 ; −0,0054] | 17,0 | 17,0 |
+| 60 | 0,2262 | 0,2111 | −0,0151 | [−0,0167 ; −0,0146] | 21,0 | 22,0 |
+| 124 | 0,2139 | 0,1667 | −0,0472 | [−0,0472 ; −0,0470] | 23,0 | 24,0 |
+| 250 | 0,1986 | 0,1200 | −0,0786 | [−0,0793 ; −0,0786] | 24,0 | 24,0 |
+| 500 | 0,1867 | 0,0833 | −0,1033 | [−0,1037 ; −0,1027] | 24,0 | 24,0 |
 
 Le mécanisme est maintenant clair, et il n'a rien à voir avec la rareté. `scanpy` découpe ses
 classes d'abondance **par les rangs** : sur cellules uniques, où l'univers de tirage est aussi
@@ -141,6 +141,17 @@ proche de l'uniforme par construction, et son `W` est petit. En bulk, les analys
 les classes sur tous les gènes du tissu puis tirent les listes dans l'intersection des 49 tissus :
 l'occupation des classes y est inégale dans l'univers de tirage, ce qui gonfle le `W` des listes
 aléatoires. Le § 7 le décompose.
+
+**« Inégale » veut dire inégale en effectif, pas en nombre de classes** — et c'est une précision
+ajoutée le 22 décembre 2026, parce que la colonne du bulk manquait au tableau ci-dessus. Les deux régimes
+occupent à peu près le même nombre de classes à chaque taille ; ce qui les sépare est la taille des
+classes dans l'univers de tirage. En bulk, la plus petite classe compte
+3 gènes et la plus grande
+1 440 ; sur cellules uniques, la
+plus grande en compte 468 pour
+24 classes non vides, soit un partage presque exactement
+égal. *(La demi-colonne manquante était celle du comparateur, et le mécanisme énoncé juste au-dessus
+s'appuyait sur elle sans la montrer. Constat d'une relecture adverse.)*
 
 **S2 — le biais `Δ` est-il plus grand sur cellules uniques, à jeu de gènes égal ? Rejetée,
 franchement, et dans l'autre sens.** Différence médiane −0,03238, IC à 95 %
