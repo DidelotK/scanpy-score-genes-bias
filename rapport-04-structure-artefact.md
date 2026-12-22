@@ -123,6 +123,18 @@ L'étape 1 de la calibration est purement structurelle : caractériser la distri
 `W` sur des listes tirées uniformément, pour une grille de tailles. Aucun score, aucun
 âge, aucun seuil n'intervient ici.
 
+**Les cinq tailles de cette grille n'ont pas d'antériorité vérifiable, et il faut le
+dire.** Le pré-enregistrement ne déclare que l'étendue — « une grille de tailles `k`
+allant de 30 à 500 gènes » (section 5) — jamais les cinq valeurs retenues. Celles-ci
+n'apparaissent au dépôt que dans `scripts/calib_structure04.py`, entré dans le même
+commit que son fichier de résultats (`76653cc`), et ne sont citées dans
+`QUESTION-04.md` que par son amendement 1, écrit après la calibration. Cela compte,
+parce que le seuil de H3 est **interpolé sur cette grille** et que deux signatures sont
+déclarées non jugeables au motif qu'elles tombent hors de ses bords. Ce dépôt sait faire
+cette déclaration ailleurs — trois scripts y sont explicitement commités avant leur
+lancement — et l'exception n'était pas déclarée. *(Ajouté le 2026-12-22, constat d'une
+relecture adverse.)*
+
 ### Tableau 2 — la structure W des listes tirées uniformément, par taille
 
 | k | W médian par tissu | W médian par grappe | 5ᵉ centile (grappe) | 95ᵉ centile (grappe) | min–max par tissu | Classes occupées (médiane) |

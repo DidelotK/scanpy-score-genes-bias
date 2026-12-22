@@ -96,6 +96,17 @@ Step 1 of the calibration is purely structural: characterising the distribution 
 `W` on uniformly drawn lists, for a grid of sizes. No score, no
 age, no threshold is involved here.
 
+**The five sizes of that grid have no verifiable priority, and this has to be said.**
+The pre-registration declares only the range — "a grid of sizes `k` running from 30 to
+500 genes" (section 5) — never the five values retained. Those appear in the repository
+only in `scripts/calib_structure04.py`, committed in the same commit as its results file
+(`76653cc`), and are quoted in `QUESTION-04.md` only by its amendment 1, written after
+the calibration. This matters, because the H3 threshold is **interpolated on that grid**
+and two gene sets are declared unjudgeable on the grounds that they fall outside its
+edges. This repository knows how to make that declaration elsewhere — three scripts are
+explicitly committed before being run — and the exception was not declared. *(Added
+2026-12-22, found by an adversarial review.)*
+
 <!--T2-->
 
 **This table alone justifies the forced-structure pool of the next section.**
