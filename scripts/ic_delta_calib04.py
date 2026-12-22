@@ -88,8 +88,18 @@ def une_liste(par_tissu: dict, noms_grappes: dict) -> dict:
     }
     for libelle, groupage in (("par_tissu", None), ("par_grappe", groupes)):
         rng = np.random.default_rng(GRAINE)
-        tirs = np.array([np.median(ecarts[tire(len(slugs), groupage, rng)])
-                         for _ in range(N_BOOT)])
+        if groupage is None:
+            tirs = np.array([np.median(ecarts[tire(len(slugs), None, rng)])
+                             for _ in range(N_BOOT)])
+        else:
+            # La statistique affichee est la mediane des medianes de grappe : c'est
+            # elle qu'on reechantillonne. Jusqu'au 2026-12-22 on tirait des grappes
+            # puis on prenait la mediane de leurs TISSUS mis en commun, soit un
+            # intervalle qui ne portait pas sur le chiffre qu'il accompagnait.
+            meds = np.array([np.median(ecarts[np.array(groupes) == c])
+                             for c in sorted(set(groupes))])
+            tirs = np.median(meds[rng.integers(0, len(meds), (N_BOOT, len(meds)))],
+                             axis=1)
         bas, haut = ic(tirs)
         out[libelle] = {
             "mediane": float(np.median(ecarts)) if groupage is None else float(

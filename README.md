@@ -7,16 +7,21 @@ il évalue un **instrument de mesure**, pas un phénomène.
 > **English summary.** `scanpy.tl.score_genes` builds its control set by sampling one
 > control group **per occupied expression bin** instead of one **per signature gene**
 > ([scverse/scanpy#3845](https://github.com/scverse/scanpy/issues/3845)). This biases the
-> matched null. We measure that bias across 49 GTEx tissues and ~100 gene lists, under
-> pre-registered hypotheses written before any computation. Main results: the bias is
-> present for **every** list structure tested; its magnitude is predictable from a purely
-> structural property of the list, computable from the expression matrix alone; and the
-> correction proposed in [PR #4373](https://github.com/scverse/scanpy/pull/4373) cuts the
-> number of tissues where the choice of null flips the significance call **from 87 to 17**
-> out of 637; what remains is marginal (both p-values between 0.039 and 0.076, straddling
-> 0.05), not opposite conclusions. All figures are reproducible from scratch;
-> no patient-level or controlled-access data is used. Reports and pre-registrations are in
-> French, code and data provenance are language-independent.
+> matched null. We measure that bias across 49 GTEx tissues and ~100 synthetic gene lists,
+> under hypotheses committed before any computation (thresholds were set after a calibration
+> on random lists and before any published gene set was scored). Main results: the matched
+> null moves further from zero under the current weighting for **every** list structure
+> tested; the size of the shift correlates with a structural property of the list,
+> computable from the expression matrix, **once list size is controlled** (partial Spearman
+> 0.66 and 0.73, on lists built to spread that property; the link is partly expected by
+> construction, and it does not predict the shift of one given list); on 13 published
+> senescence/ageing gene sets, the correction proposed in
+> [PR #4373](https://github.com/scverse/scanpy/pull/4373) cuts the number of gene set ×
+> tissue pairs where the choice of null flips the significance call **from 87 to 17** out
+> of 637. In the remaining 17 the two p-values are close (all between 0.039 and 0.076), with
+> a small systematic shift left. p-values are uncorrected and tissues share donors. Only
+> open-access, de-identified data is used. No human outside the project has reviewed this
+> yet. Reports and pre-registrations are in French.
 
 Sous-projet de [`recherche-bio`](../README.md), dont les principes s'appliquent ici :
 données publiques uniquement, reproductibilité d'abord, honnêteté des résultats,
@@ -46,40 +51,44 @@ est bien le comportement du logiciel, pas une réimplémentation approximative.
 
 ## Ce que ce dépôt établit
 
-Quatre hypothèses, **pré-enregistrées le 20 décembre 2026 avec leurs seuils, avant que
-les calculs existent** ([`QUESTION-04.md`](QUESTION-04.md)). Aucun seuil n'a été déplacé
-après coup ; les amendements sont additifs et datés.
+Quatre hypothèses, **commitées le 20 décembre 2026 avant tout calcul**
+([`QUESTION-04.md`](QUESTION-04.md)). Leurs seuils ont été fixés le même soir, après une
+calibration sur des listes synthétiques et **avant de scorer la moindre signature publiée**.
+Une exception, qui compte : le seuil de H1 a été fixé en connaissant sa première mesure.
+Aucun seuil n'a bougé ensuite ; les amendements sont additifs et datés.
 
 | | question | verdict | chiffre principal |
 |---|---|---|---|
-| **H1** | le biais est-il prédictible depuis la seule structure de la liste ? | **atteinte**, répliquée | ρ partiel 0,661 puis **0,728** sur une seconde graine (seuil 0,40) |
-| **H2** | à structure égale, une signature publiée subit-elle le même biais qu'une liste aléatoire ? | **atteinte**, preuve faible | 13 signatures sur 13 ; seul un écart du simple au double aurait été vu |
+| **H1** | le biais est-il prédictible depuis la seule structure de la liste ? | **atteinte** sur la réplication seule | ρ partiel 0,661 (mesure sans verdict), puis **0,728** sur un second tirage (seuil 0,40, fixé après la première mesure) |
+| **H2** | à structure voisine, une signature publiée subit-elle le même biais qu'une liste aléatoire ? | **atteinte**, preuve faible | 13 signatures sur 13 ; seul un grand écart aurait été vu, et le test était presque acquis par construction |
 | **H3** | les signatures de sénescence ont-elles cette structure ? | atteinte, **réserve sérieuse** | 10 jeux sur 11 jugeables au-dessus du 95ᵉ centile |
 | **H4** | la correction supprime-t-elle **tout** désaccord entre les deux nuls ? | **rejetée**, mais les restes sont marginaux | 87 désaccords → **17** sur 637 ; 7 listes sur 13 en gardent |
 
-**H1 — le biais est structurel, et il a un signe.** L'écart entre le nul de `scanpy` et
-le nul corrigé est **positif pour les 99 listes des deux graines**, sans exception, et son
-ampleur corrèle avec une quantité `W` qui se calcule depuis la seule matrice d'expression,
-sans jamais regarder l'âge. *Réserve que nous énonçons nous-mêmes* : `W` et l'écart sont
-structurellement apparentés, la corrélation est proche d'une identité algébrique. C'est
-une vérification de cohérence solide, pas une découverte.
+**H1 — l'ampleur du biais suit la structure de la liste.** Pour les 99 listes des deux
+tirages, le nul de `scanpy` s'éloigne de zéro **davantage** que le nul corrigé, en médiane
+sur les tissus. Il n'a pas de sens constant : selon la liste et le tissu, il décale vers le
+haut ou vers le bas. À taille contrôlée, son ampleur corrèle avec une quantité `W` qui se
+calcule depuis la seule matrice d'expression, sans jamais regarder l'âge. *Réserve que nous
+énonçons nous-mêmes* : `W` mesure la distance entre les deux pondérations comparées, donc
+une relation était attendue par construction. C'est une vérification de cohérence, pas une
+découverte.
 
-**H2 — à structure égale, une signature publiée n'a rien de spécial.** Les 13 signatures
-tombent dans la plage de listes aléatoires de même taille et de même `W`, sans penchant
-d'ensemble (6 sous la médiane, 7 au-dessus). La marge est large : le test n'écarte qu'un
-écart de l'ordre du simple au double. Il montre aussi, après coup, que `W` et la taille ne
-suffisent pas à prévoir le biais d'une liste *particulière* : entre listes de même
-structure, il varie encore d'un facteur 2 à 4,9.
+**H2 — à structure voisine, le biais des 13 signatures est dans la plage de celui de listes
+aléatoires.** Deux limites sérieuses. La marge est large : un biais doublé aurait été rejeté
+pour 8 signatures sur 13, un biais divisé par deux pour 3 seulement. Et la mesure ne dépend
+que de la répartition des gènes entre classes d'abondance, donc elle ne pouvait pas voir une
+particularité biologique. Après coup, on constate aussi que `W` et la taille ne suffisent pas
+à prévoir le biais d'une liste *particulière* : entre listes de structure voisine, il varie
+encore d'un facteur 2 à 4,9.
 
-**H4 — la correction fait l'essentiel du travail.** Le verdict « rejetée » dit seulement
-« pas exactement zéro », et notre règle ne pouvait guère en rendre un autre (correction 2
-du pré-enregistrement). L'information est dans l'ampleur : 87 désaccords deviennent 17, et
-ceux qui restent sont d'une autre nature. Sous scanpy, l'écart médian entre les deux p
-d'un désaccord est de 0,2214 ; sous la correction il est de **0,0144**, de part et d'autre
-de 0,05. Ce sont des franchissements de seuil, pas des conclusions opposées. Cette lecture
-a été faite **après coup**. L'annulation complète que l'analyse 03 tirait de la seule
-SenMayo ne se généralise donc pas à la lettre, mais son sens pratique tient. Le contrôle
-de puissance pré-enregistré est satisfait (médiane de `D_A` à 4 > 2).
+**H4 — la correction fait l'essentiel du travail, sans tout supprimer.** Nous avions prédit
+zéro désaccord ; il en reste, l'hypothèse est donc rejetée. 87 désaccords deviennent 17, de
+façon très inégale selon les listes. Sous scanpy, l'écart médian entre les deux p d'un
+désaccord est de 0,2214 ; sous la correction il est de **0,0144**, de part et d'autre de
+0,05. Ce ne sont pas des conclusions opposées, mais ce n'est pas non plus du pur hasard : le
+nul apparié garde un p le plus souvent un peu plus grand. Cette lecture a été faite **après
+coup**, sur 13 signatures et des p non corrigés. Le contrôle de puissance pré-enregistré est
+satisfait (médiane de `D_A` à 4 > 2).
 
 **H3 — à lire pour ce qu'elle dit.** Son énoncé honnête n'est pas « les signatures de
 sénescence sont particulières » mais **« les ensembles de gènes annotés ne sont pas des
@@ -125,7 +134,10 @@ Travail en cours, et le README le dit plutôt que de laisser croire à un résul
   ([`QUESTION-05.md`](QUESTION-05.md)).
 - **Portée.** Aucune des quatre hypothèses ne dit quelles
   conclusions publiées seraient à revoir : ce dépôt mesure un biais, pas ce qu'il invalide.
-- **Relecture extérieure : aucune à ce jour.** C'est la limite la plus sérieuse de ce
+- **Compléments de l'analyse 04 : en cours de calcul.** Deux relectures adverses ont trouvé
+  des obligations de notre propre pré-enregistrement non tenues (H4 sur listes aléatoires,
+  FDR, intervalles). Le plan est dans l'amendement 2 de [`QUESTION-04.md`](QUESTION-04.md).
+- **Relecture humaine extérieure : aucune à ce jour.** C'est la limite la plus sérieuse de ce
   travail, et elle n'est pas technique.
 
 ## Analyse 01 — la signature de sénescence SenMayo se réplique-t-elle ?
@@ -359,20 +371,25 @@ nul, lui, change tout : la discordance entre les deux modèles nuls passe de
 
 > **Corrigé par l'analyse 04.** Ce « 0 sur 49 » ne vaut que pour SenMayo. Étendu à
 > 13 autres signatures, il est **faux comme généralité** : 7 listes sur 13 gardent au
-> moins un désaccord après correction, tous marginaux. La conclusion d'annulation complète
+> moins un désaccord après correction, tous entre p-values voisines. La conclusion d'annulation complète
 > était tirée d'une seule liste. Voir la section suivante.
 
 ## Analyse 04 — le biais est-il général, et la correction suffit-elle ?
 
 Pré-enregistrement : [`QUESTION-04.md`](QUESTION-04.md), versionné seul avant tout
-calcul, avec ses quatre hypothèses, leurs seuils et **leurs clauses de falsification**.
-Corrections 1 et 2 en fin de document, additives et datées.
+calcul, avec ses quatre hypothèses et **leurs clauses de falsification** ; les seuils sont
+venus après la calibration (amendement 1). Amendements et corrections en fin de document,
+additifs et datés.
 Cadrage : [`BRIEF-04-multi-signatures.md`](BRIEF-04-multi-signatures.md).
 Rapport : [`rapport-04-structure-artefact.md`](rapport-04-structure-artefact.md),
 assemblé depuis [`rapport-04-source.md`](rapport-04-source.md).
 
 ```powershell
-.\.venv\Scripts\python.exe -I scripts\calib_artefact04.py --device cuda          # calibration W/Delta, deux graines
+.\.venv\Scripts\python.exe -I scripts\calib_structure04.py                       # distribution de W
+.\.venv\Scripts\python.exe -I scripts\calib_artefact04.py --device cuda          # calibration W/Delta, graine 0
+.\.venv\Scripts\python.exe -I scripts\calib_artefact04.py --device cuda --graine 1   # second tirage
+.\.venv\Scripts\python.exe -I scripts\w_par_grappe_calib04.py                    # W par grappe
+.\.venv\Scripts\python.exe -I scripts\download_signatures04.py                   # signatures
 .\.venv\Scripts\python.exe -I scripts\test_h1_04.py                              # H1
 .\.venv\Scripts\python.exe -I scripts\ic_delta_calib04.py                        # intervalles bootstrap sur Delta
 .\.venv\Scripts\python.exe -I scripts\score_signatures04.py --phase H3           # H3
@@ -383,13 +400,15 @@ assemblé depuis [`rapport-04-source.md`](rapport-04-source.md).
 ```
 
 Les phases longues reprennent là où elles s'arrêtent : chaque signature écrit son point
-de reprise, et l'**empreinte** de ce point couvre les paramètres, la graine, l'univers de
-gènes et la composition de la liste. Changer l'un d'eux invalide la reprise plutôt que de
+de reprise, et l'**empreinte** de ce point couvre les paramètres, l'univers de
+gènes et la composition de la liste (et la graine, pour la calibration et les compléments ;
+pour H2 et H4 elle est fixée dans le code et n'est pas couverte). Changer l'un d'eux invalide la reprise plutôt que de
 mélanger deux calculs — un point de reprise n'est jamais ré-estampillé après coup.
 
-Un **banc d'essai des seuils** ([`scripts/banc_seuils.py`](scripts/banc_seuils.py)) vérifie
-qu'aucune règle pré-enregistrée n'a de branche de verdict inatteignable : une règle qui ne
-peut pas échouer ne teste rien. Il a trouvé un défaut dans nos propres règles, et sa
+Un **banc d'essai des seuils** ([`scripts/banc_seuils.py`](scripts/banc_seuils.py)) cherche
+les règles pré-enregistrées qui auraient une branche de verdict inatteignable : une règle qui ne
+peut pas échouer ne teste rien. Pour l'analyse 04 il a tourné **après coup**, et il a trouvé un
+défaut dans nos propres règles (H4) ; il est obligatoire avant commit depuis. Sa
 propre limite est écrite dans la correction 2.
 
 ## Vérification des rapports

@@ -36,11 +36,11 @@ Le repère non aveugle, SAUL_SEN_MAYO, est exclu des candidats : ses chiffres é
 
 | k | W médian par tissu | W médian par grappe | 5ᵉ centile (grappe) | 95ᵉ centile (grappe) | min–max par tissu | Classes occupées (médiane) |
 |---:|---:|---:|---:|---:|---|---:|
-| 30 | 0,2132 | 0,2134 | 0,2000 | 0,2333 | 0,1784 – 0,2667 | 17,0 |
-| 60 | 0,2266 | 0,2266 | 0,2076 | 0,2500 | 0,1944 – 0,2833 | 21,0 |
-| 124 | 0,2144 | 0,2151 | 0,1909 | 0,2419 | 0,1653 – 0,2703 | 23,0 |
-| 250 | 0,1963 | 0,1992 | 0,1737 | 0,2268 | 0,1497 – 0,2657 | 24,0 |
-| 500 | 0,1815 | 0,1868 | 0,1643 | 0,2100 | 0,1347 – 0,2383 | 24,0 |
+| 30 | 0,2095 | 0,2095 | 0,2000 | 0,2333 | 0,1784 – 0,2667 | 17,0 |
+| 60 | 0,2262 | 0,2262 | 0,2076 | 0,2500 | 0,1944 – 0,2833 | 21,0 |
+| 124 | 0,2135 | 0,2139 | 0,1909 | 0,2419 | 0,1653 – 0,2703 | 23,0 |
+| 250 | 0,1960 | 0,1986 | 0,1737 | 0,2268 | 0,1497 – 0,2657 | 24,0 |
+| 500 | 0,1807 | 0,1867 | 0,1643 | 0,2100 | 0,1347 – 0,2383 | 24,0 |
 
 2 000 listes par taille, graine 0. **Aucun score, aucun âge, aucun seuil** : calibration STRUCTURELLE : aucun score, aucun age, aucun seuil.
 
@@ -59,9 +59,9 @@ La colonne « W médian par tissu » et la suivante diffèrent par le niveau d'a
 
 | Tirage | Liste à la borne basse la plus faible | k | Médiane par grappe | IC 95 % par grappe |
 |---|---|---:|---:|---:|
-| graine 0 | `k30_s0` | 30 | 0,0037 | [0,0003 ; 0,0129] |
-| graine 1 | `k30_s0` | 30 | 0,0080 | [0,0029 ; 0,0189] |
-| **repère non aveugle** | `senmayo_non_aveugle` | 111 | 0,0327 | [0,0186 ; 0,0660] |
+| graine 0 | `k30_s0` | 30 | 0,0037 | [0,0003 ; 0,0102] |
+| graine 1 | `k30_s1` | 30 | 0,0080 | [0,0026 ; 0,0134] |
+| **repère non aveugle** | `senmayo_non_aveugle` | 111 | 0,0327 | [0,0142 ; 0,0598] |
 
 **L'affirmation « Δ est strictement positif pour toutes les listes » survit, et il faut dire à quel prix.** Les intervalles à 95 % excluent zéro pour toutes les listes testées des deux tirages, aux deux niveaux. Mais la borne basse de la liste la plus faible vaut 0,0003 par grappe pour la graine 0 : à un cheveu de zéro. L'énoncé correct est que `Δ` est positif pour toutes les listes testées, et que pour les listes de 30 gènes cette positivité tient de justesse.
 
@@ -75,7 +75,7 @@ Limite du fichier, écrite dans le fichier lui-même : « les Delta par tissu ne
 | graine 1 | `k250_s2` | 250 | 0,1927 | 1 | non |
 | graine 1 | `k500_s9` | 500 | 0,5580 | 6 | **oui** |
 
-**Le nul apparié n'existe pas toujours**, et la règle d'écartement est celle qui était déclarée avant le calcul : « liste sans nul apparie dans plus de 4 tissus sur 49 ; ecartee et comptee, jamais completee ». C'est une limite du dispositif de nul apparié lui-même, pas un incident de calcul : une classe d'abondance qui ne contient que le gène de la liste n'offre aucun contrôle appariable, et la garde interrompt le tissu au lieu de rétrécir le nul en silence.
+**Le nul apparié n'existe pas toujours**, et la règle d'écartement est celle qui était déclarée avant le calcul : « liste sans nul apparie dans plus de 4 tissus sur 49 ; ecartee et comptee, jamais completee ». C'est une limite du dispositif de nul apparié lui-même, pas un incident de calcul : quand une classe d'abondance offre moins de contrôles que la liste n'y a de gènes, l'appariement est impossible, et la garde interrompt le tissu au lieu de rétrécir le nul en silence.
 
 **L'amendement 1 attribuait ce défaut à « une liste (k = 250) », ce qui est faux pour le tirage qu'il décrivait.** Les listes concernées sont celles de ce tableau, et leur `W` dit que la perte du nul apparié ne va pas seulement aux listes les plus concentrées.
 
@@ -93,7 +93,7 @@ Limite du fichier, écrite dans le fichier lui-même : « les Delta par tissu ne
 | Listes retenues | 50 | 49 |
 | Statut | **mesure, pas verdict** | **atteinte** |
 
-Seuils de l'amendement 1, fixés le 2026-12-20, avant que ce calcul existe : atteinte si rho >= 0.4 et p < 0.01, rejetée si rho < 0.2 ou p >= 0.05, indéterminée entre les deux.
+Seuils de l'amendement 1, fixés le 2026-12-20, avant que ce calcul existe (vrai du second tirage ; le premier était déjà mesuré) : atteinte si rho >= 0.4 et p < 0.01, rejetée si rho < 0.2 ou p >= 0.05, indéterminée entre les deux.
 
 **Le chiffre de la graine 0 n'est pas un verdict, et le pré-enregistrement le dit avant le résultat.** MESURE, pas verdict : la calibration a execute le test de H1 avant que son seuil puisse etre fixe (amendement 1, section A1.2). Aucun seuil ne lui est applique.
 
@@ -130,6 +130,8 @@ Seuils de l'amendement 1, fixés le 2026-12-20 (amendement 1) : au moins 30 list
 **la marge est large : l'atteindre est une preuve faible, la seule reference disponible etant la dispersion des listes aleatoires elles-memes.**
 
 **Les listes appariées ne sont pas « au hasard » au sens du brief** : structure CHOISIE, contenu ALEATOIRE. Un tirage uniforme ne depasse pas W = 0,2833 et ne pouvait apparier six des treize signatures ; les candidates sont donc tirees autour d'une classe d'abondance centrale avec une largeur variable. Le contenu reste sans rapport avec l'age, ce qui est la seule propriete dont H2 a besoin d'elles. Ce ne sont pas des listes « au hasard » au sens du brief, et le rapport le dira.
+
+**Ce texte, écrit par le script de calcul, est inexact sur deux points** relevés en relecture. Les candidates sont moitié uniformes, moitié à structure forcée. Et la valeur citée est un maximum par tissu, comparé à des bandes par grappe : à cette aune, cinq signatures sont hors d'atteinte d'un tirage uniforme, une sixième est à la limite.
 
 **Ce que la règle pouvait rejeter — vérification exigée par la correction 2 (C2.2), hors verdict.** Un Δ n'est rejeté qu'en dehors de l'intervalle des deux dernières colonnes.
 

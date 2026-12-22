@@ -63,5 +63,11 @@ if inutilises:
 
 for num, bloc in tableaux.items():
     prose = prose.replace(f"<!--T{num}-->", bloc)
+# L'encart « Fichier source » n'est vrai que du fichier source.
+encart = re.search(r"(?m)^> \*\*Fichier source\.\*\*.*\n(?:>.*\n)*\n", prose)
+if not encart:
+    sys.exit("ARRÊT : encart « Fichier source » introuvable dans la prose.")
+prose = prose.replace(encart.group(), "> Assemblé par `scripts/assemble04.py` depuis "
+                      "`rapport-04-source.md` : ne pas modifier ici.\n\n")
 SORTIE.write_text(prose, encoding="utf-8")
 print(f"{SORTIE.name} : {len(tableaux)} tableaux insérés")

@@ -1,8 +1,6 @@
 # Analyse 04 — L'ampleur de l'artefact de pondération est-elle prévisible à partir de la seule structure d'une liste de gènes ?
 
-> **Fichier source.** Ce fichier contient la prose ; les tableaux y sont insérés par
-> `scripts/assemble04.py`, qui produit `rapport-04-structure-artefact.md`. C'est ce
-> dernier qui se lit et se cite. Ne pas recopier un tableau ici à la main.
+> Assemblé par `scripts/assemble04.py` depuis `rapport-04-source.md` : ne pas modifier ici.
 
 Les quatre hypothèses sont rendues : H1, la corrélation entre structure et artefact ; H2,
 l'équivalence entre une signature publiée et des listes aléatoires de même structure ; H3,
@@ -12,19 +10,23 @@ sections 9 et 10 disent ce que chacun vaut.
 
 **Réponse courte.** L'ampleur de l'artefact est liée à la
 structure de la liste, mais **seulement à taille contrôlée** : sans ce contrôle, `W`
-prédit mal, et c'est la taille de la liste qui porte l'essentiel de la relation. Les
-signatures publiées se trouvent presque toutes dans la queue haute de `W` — mais ce
+prédit mal, et c'est la taille de la liste qui porte l'essentiel de la relation. Dix
+des onze signatures jugeables se trouvent dans la queue haute de `W` — mais ce
 constat compare des listes curées à un tirage uniforme, ce qui est beaucoup plus faible
 que ce que le pré-enregistrement laissait entendre. Enfin, la relation H1 est mesurée
 sur une plage de `W` **construite, pas rencontrée**, et sur des listes **choisies par
-décile**, pas tirées au hasard. À structure égale, aucune signature publiée ne se distingue
-des listes aléatoires, mais le test n'aurait vu qu'un écart de l'ordre du simple au double.
-La correction proposée réduit fortement les désaccords entre les deux nuls sans les annuler,
-et ceux qui restent sont des franchissements de seuil.
+décile**, pas tirées au hasard. À structure voisine, aucune des treize signatures ne se
+distingue des listes aléatoires, mais le test est grossier et il était presque acquis par
+construction.
+La correction proposée réduit fortement les désaccords entre les deux nuls sans les annuler ;
+ceux qui restent opposent des p-values voisines, avec un petit décalage systématique.
 
-Pré-enregistrement : [`QUESTION-04.md`](QUESTION-04.md), avec **un amendement et une
-correction**. L'amendement fixe les seuils ; la correction, écrite après deux relectures
-adverses, dit ce que l'amendement affirmait à tort. Les trois reproches qu'elle accepte
+Pré-enregistrement : [`QUESTION-04.md`](QUESTION-04.md), avec **deux amendements et deux
+corrections**. Le premier amendement fixe les seuils, après la calibration et avant toute
+signature publiée ; la correction 1, écrite après deux relectures adverses, dit ce qu'il
+affirmait à tort ; la correction 2 suit le banc d'essai des seuils ; l'amendement 2, écrit
+après les résultats et deux nouvelles relectures, liste les obligations restées sans
+exécution. Les trois reproches que la correction 1 accepte
 **sans les corriger** — parce qu'un seuil pré-enregistré ne se déplace pas après coup —
 sont en section 10.
 
@@ -122,11 +124,11 @@ L'étape 1 de la calibration est purement structurelle : caractériser la distri
 
 | k | W médian par tissu | W médian par grappe | 5ᵉ centile (grappe) | 95ᵉ centile (grappe) | min–max par tissu | Classes occupées (médiane) |
 |---:|---:|---:|---:|---:|---|---:|
-| 30 | 0,2132 | 0,2134 | 0,2000 | 0,2333 | 0,1784 – 0,2667 | 17,0 |
-| 60 | 0,2266 | 0,2266 | 0,2076 | 0,2500 | 0,1944 – 0,2833 | 21,0 |
-| 124 | 0,2144 | 0,2151 | 0,1909 | 0,2419 | 0,1653 – 0,2703 | 23,0 |
-| 250 | 0,1963 | 0,1992 | 0,1737 | 0,2268 | 0,1497 – 0,2657 | 24,0 |
-| 500 | 0,1815 | 0,1868 | 0,1643 | 0,2100 | 0,1347 – 0,2383 | 24,0 |
+| 30 | 0,2095 | 0,2095 | 0,2000 | 0,2333 | 0,1784 – 0,2667 | 17,0 |
+| 60 | 0,2262 | 0,2262 | 0,2076 | 0,2500 | 0,1944 – 0,2833 | 21,0 |
+| 124 | 0,2135 | 0,2139 | 0,1909 | 0,2419 | 0,1653 – 0,2703 | 23,0 |
+| 250 | 0,1960 | 0,1986 | 0,1737 | 0,2268 | 0,1497 – 0,2657 | 24,0 |
+| 500 | 0,1807 | 0,1867 | 0,1643 | 0,2100 | 0,1347 – 0,2383 | 24,0 |
 
 2 000 listes par taille, graine 0. **Aucun score, aucun âge, aucun seuil** : calibration STRUCTURELLE : aucun score, aucun age, aucun seuil.
 
@@ -159,9 +161,9 @@ l'âge ; la structure, elle, est choisie.
 
 | Tirage | Liste à la borne basse la plus faible | k | Médiane par grappe | IC 95 % par grappe |
 |---|---|---:|---:|---:|
-| graine 0 | `k30_s0` | 30 | 0,0037 | [0,0003 ; 0,0129] |
-| graine 1 | `k30_s0` | 30 | 0,0080 | [0,0029 ; 0,0189] |
-| **repère non aveugle** | `senmayo_non_aveugle` | 111 | 0,0327 | [0,0186 ; 0,0660] |
+| graine 0 | `k30_s0` | 30 | 0,0037 | [0,0003 ; 0,0102] |
+| graine 1 | `k30_s1` | 30 | 0,0080 | [0,0026 ; 0,0134] |
+| **repère non aveugle** | `senmayo_non_aveugle` | 111 | 0,0327 | [0,0142 ; 0,0598] |
 
 **L'affirmation « Δ est strictement positif pour toutes les listes » survit, et il faut dire à quel prix.** Les intervalles à 95 % excluent zéro pour toutes les listes testées des deux tirages, aux deux niveaux. Mais la borne basse de la liste la plus faible vaut 0,0003 par grappe pour la graine 0 : à un cheveu de zéro. L'énoncé correct est que `Δ` est positif pour toutes les listes testées, et que pour les listes de 30 gènes cette positivité tient de justesse.
 
@@ -175,20 +177,24 @@ Limite du fichier, écrite dans le fichier lui-même : « les Delta par tissu ne
 | graine 1 | `k250_s2` | 250 | 0,1927 | 1 | non |
 | graine 1 | `k500_s9` | 500 | 0,5580 | 6 | **oui** |
 
-**Le nul apparié n'existe pas toujours**, et la règle d'écartement est celle qui était déclarée avant le calcul : « liste sans nul apparie dans plus de 4 tissus sur 49 ; ecartee et comptee, jamais completee ». C'est une limite du dispositif de nul apparié lui-même, pas un incident de calcul : une classe d'abondance qui ne contient que le gène de la liste n'offre aucun contrôle appariable, et la garde interrompt le tissu au lieu de rétrécir le nul en silence.
+**Le nul apparié n'existe pas toujours**, et la règle d'écartement est celle qui était déclarée avant le calcul : « liste sans nul apparie dans plus de 4 tissus sur 49 ; ecartee et comptee, jamais completee ». C'est une limite du dispositif de nul apparié lui-même, pas un incident de calcul : quand une classe d'abondance offre moins de contrôles que la liste n'y a de gènes, l'appariement est impossible, et la garde interrompt le tissu au lieu de rétrécir le nul en silence.
 
 **L'amendement 1 attribuait ce défaut à « une liste (k = 250) », ce qui est faux pour le tirage qu'il décrivait.** Les listes concernées sont celles de ce tableau, et leur `W` dit que la perte du nul apparié ne va pas seulement aux listes les plus concentrées.
 
 **Ce que cette section établit.** La pondération de scanpy décale le nul apparié
-davantage que la pondération corrigée pour *toutes* les structures testées, pas seulement
-pour SenMayo. L'artefact n'est donc pas une particularité d'une liste.
+davantage que la pondération corrigée, en médiane sur les tissus, pour *toutes* les
+structures testées, pas seulement pour SenMayo. `Δ` est une différence de valeurs absolues :
+il dit que le nul s'éloigne **davantage** de zéro, **pas dans quel sens**. Selon la liste et
+le tissu, le décalage va dans un sens ou dans l'autre. Et comme le nul corrigé est presque
+centré, un `Δ` positif est ce qu'on attend dès que le nul de scanpy est décalé. L'artefact n'est donc pas une particularité d'une liste.
 
 **Ce qu'elle n'établit pas, et qui a dû être corrigé.** La version précédente de cette
 affirmation reposait sur un multiple d'erreurs types pris au mauvais niveau d'agrégation
 et divisé par un dénominateur qui ne mesurait pas ce que son nom annonçait. L'obligation
 de la section 7 du pré-enregistrement — un intervalle rééchantillonné à deux niveaux pour
 toute statistique agrégée sur les tissus — n'était pas tenue pour `Δ`, et l'erreur type en
-tenait lieu. L'affirmation survit à sa mise à l'épreuve correcte, mais de justesse pour
+tenait lieu. L'intervalle par grappe portait en outre, jusqu'au 22 décembre, sur la médiane
+des tissus mis en commun et non sur la médiane des grappes affichée ; il est recalculé. L'affirmation survit à sa mise à l'épreuve correcte, mais de justesse pour
 les plus petites listes, et le tableau le dit ligne par ligne.
 
 ## 5. H1 — la structure prédit-elle l'ampleur de l'artefact ?
@@ -207,7 +213,7 @@ les plus petites listes, et le tableau le dit ligne par ligne.
 | Listes retenues | 50 | 49 |
 | Statut | **mesure, pas verdict** | **atteinte** |
 
-Seuils de l'amendement 1, fixés le 2026-12-20, avant que ce calcul existe : atteinte si rho >= 0.4 et p < 0.01, rejetée si rho < 0.2 ou p >= 0.05, indéterminée entre les deux.
+Seuils de l'amendement 1, fixés le 2026-12-20, avant que ce calcul existe (vrai du second tirage ; le premier était déjà mesuré) : atteinte si rho >= 0.4 et p < 0.01, rejetée si rho < 0.2 ou p >= 0.05, indéterminée entre les deux.
 
 **Le chiffre de la graine 0 n'est pas un verdict, et le pré-enregistrement le dit avant le résultat.** MESURE, pas verdict : la calibration a execute le test de H1 avant que son seuil puisse etre fixe (amendement 1, section A1.2). Aucun seuil ne lui est applique.
 
@@ -231,18 +237,24 @@ est donc rapporté **comme mesure, pas comme verdict**, et la réplication de gr
 teste que la reproductibilité du tirage — son seuil, lui, a été fixé en connaissant la
 mesure de la graine 0.
 
+**La relation était attendue par construction.** `W` est la distance entre les deux jeux de
+poids dont `Δ` mesure l'effet : à `W` nul, les deux pondérations coïncident. H1 vérifie que
+cette distance se traduit bien en décalage mesuré ; ce n'est pas la découverte d'un lien
+inattendu.
+
 **Trois réserves portent sur ce que H1 mesure, et aucune ne vient d'un résultat
 décevant.**
 
-1. **La relation dépend entièrement du contrôle de la taille.** Tailles confondues, la
-   corrélation brute est faible : `W` seul ne prédit pas grand-chose. C'est la taille de
+1. **La relation dépend beaucoup du contrôle de la taille.** Tailles confondues, la
+   corrélation est nettement plus faible, sans disparaître. C'est la taille de
    la liste qui porte l'essentiel du lien avec `Δ`. Un auteur qui voudrait un diagnostic
    *a priori* a donc besoin des deux quantités, pas de `W` seule.
 2. **La plage de `W` est construite, pas rencontrée.** La moitié du vivier a une structure
    choisie. L'extrapolation hors de la plage couverte n'est pas couverte par ce résultat.
 3. **Les listes ne sont pas « tirées au hasard » au sens où H1 est énoncée.** Les dix
    listes par taille ne sont pas tirées mais **choisies une par décile de `W`** parmi
-   quatre cents. C'est déclaré dans le script commité avant le run, et c'est le choix qui
+   quatre cents. C'est déclaré dans le script, commité dans les
+   minutes qui ont suivi le lancement du run et non avant, et c'est le choix qui
    pèse le plus sur la corrélation : il étale délibérément la variable explicative. H1
    est énoncée à la section 3 du pré-enregistrement comme portant « sur des listes tirées
    au hasard » ; aucune des cinquante ne l'est, et il faut l'énoncer autrement — la
@@ -252,7 +264,7 @@ décevant.**
 ## 6. H2 — les signatures publiées sont-elles ordinaires, à structure égale ?
 
 H2 demande si une signature publiée, à `W` et `k` donnés, subit le même artefact qu'une
-liste aléatoire de mêmes `W` et `k`.
+liste aléatoire de `W` et `k` voisins : `k` à ±10 %, `W` à ±0,02.
 
 ### Tableau 5 — H2, les signatures publiées comparées à des listes de structure appariée
 
@@ -277,6 +289,8 @@ Seuils de l'amendement 1, fixés le 2026-12-20 (amendement 1) : au moins 30 list
 **la marge est large : l'atteindre est une preuve faible, la seule reference disponible etant la dispersion des listes aleatoires elles-memes.**
 
 **Les listes appariées ne sont pas « au hasard » au sens du brief** : structure CHOISIE, contenu ALEATOIRE. Un tirage uniforme ne depasse pas W = 0,2833 et ne pouvait apparier six des treize signatures ; les candidates sont donc tirees autour d'une classe d'abondance centrale avec une largeur variable. Le contenu reste sans rapport avec l'age, ce qui est la seule propriete dont H2 a besoin d'elles. Ce ne sont pas des listes « au hasard » au sens du brief, et le rapport le dira.
+
+**Ce texte, écrit par le script de calcul, est inexact sur deux points** relevés en relecture. Les candidates sont moitié uniformes, moitié à structure forcée. Et la valeur citée est un maximum par tissu, comparé à des bandes par grappe : à cette aune, cinq signatures sont hors d'atteinte d'un tirage uniforme, une sixième est à la limite.
 
 **Ce que la règle pouvait rejeter — vérification exigée par la correction 2 (C2.2), hors verdict.** Un Δ n'est rejeté qu'en dehors de l'intervalle des deux dernières colonnes.
 
@@ -321,13 +335,21 @@ pré-enregistrement l'annonçait : la marge est auto-échelonnée sur la dispers
 appariées, faute d'autre référence. La dernière table du tableau 5 dit combien elle est
 large. Pour être rejetée, une signature aurait dû subir, selon le cas, un artefact inférieur
 à une fraction comprise entre 0,16 et 0,64 de la médiane de ses appariées, ou supérieur à
-1,36 à 2,40 fois cette médiane. **H2 écarte donc une différence de l'ordre du simple au
-double, pas une différence de quelques dizaines de pour cent.**
+1,36 à 2,40 fois cette médiane. **H2 n'écarte donc que de grands écarts** : un
+artefact doublé aurait été rejeté pour huit signatures sur treize, un artefact divisé par
+deux pour trois sur treize seulement.
 
-**Aucun penchant d'ensemble n'apparaît**, et cette lecture-là est faite après coup : les
-signatures se répartissent de part et d'autre de la médiane de leurs appariées, avec un rang
-moyen voisin du milieu. Treize signatures dont plusieurs s'incluent ne permettent pas d'en
-dire davantage.
+**Le verdict était presque acquis par construction**, ce que le pré-enregistrement n'avait
+pas vu. Le nul apparié d'une liste ne dépend d'elle que par la répartition de ses gènes entre
+classes d'abondance, et par l'exclusion de ses propres gènes. `Δ` est donc aveugle à la
+co-expression des gènes et à leur lien avec l'âge. H2 pouvait seulement détecter une
+répartition atypique à `W` et `k` voisins, pas une particularité biologique.
+
+**Les signatures se répartissent de part et d'autre de la médiane de leurs appariées**, avec
+un rang moyen voisin du milieu, mais cette lecture faite après coup n'est pas propre. Les
+candidates sont tirées par lots d'une seule taille, et pour dix signatures les quarante
+appariées ont toutes la même taille, qui n'est celle de la signature que dans un cas. Or `Δ` croît avec
+la taille. L'amendement 2 prévoit le même calcul à taille exacte.
 
 **La vérification exigée par la correction 2 donne tort à son soupçon, dans un sens
 seulement.** C2.2 craignait que la clause de marge ne contraigne rien. C'est à peu près vrai
@@ -336,11 +358,11 @@ C'est faux du côté bas : les `Δ` appariés sont dissymétriques, le bord bas 
 moins de 1,5 écart-type pour onze signatures sur treize, et c'est la marge qui y décide. Elle
 y rend le rejet plus difficile encore.
 
-**À `W` et `k` fixés, l'artefact varie encore beaucoup.** Entre listes appariées à une même
+**À `W` et `k` voisins, l'artefact varie encore beaucoup.** Entre listes appariées à une même
 signature, le 95ᵉ centile de `Δ` vaut de 2,0 à 4,9 fois le 5ᵉ. `W` et `k` ne suffisent donc
-pas à prévoir l'artefact d'une liste *particulière* : ils décrivent une tendance. Cette
-observation est faite après coup, sa cause n'a pas été cherchée, et la part due au bruit de
-mesure de `Δ` n'a pas été séparée du reste.
+pas à prévoir l'artefact d'une liste *particulière* : ils décrivent une tendance. C'est
+attendu : `W` dit de combien la liste est déséquilibrée, pas *quelles* classes elle surcharge.
+La part due au bruit de mesure de `Δ` n'a pas été séparée du reste.
 
 **Les listes appariées sont tirées avec une structure choisie, et il a fallu les changer
 pour que H2 soit éprouvable.** Elles étaient d'abord tirées uniformément ; or pour
@@ -348,7 +370,9 @@ plusieurs des signatures retenues, le bord bas de la bande de `W` exigée est au
 maximum qu'un tirage uniforme atteint. Pour celles-là, aucune liste appariée n'existait et
 H2 serait sortie « indéterminée » — d'autant plus sûrement que H3 réussit sur la
 signature. Les deux hypothèses s'asphyxiaient mutuellement. Les candidates sont désormais
-tirées autour d'une classe d'abondance centrale, comme le vivier forcé de la calibration.
+moitié uniformes, moitié tirées autour d'une classe d'abondance centrale, comme le vivier de
+la calibration. La part d'uniformes parmi les appariées varie donc de toutes à aucune selon
+la signature, et avec elle la largeur de la marge.
 **Aucun seuil n'a été déplacé** : l'amendement fixe la bande et le nombre minimal de
 listes, pas la façon de les tirer.
 
@@ -397,7 +421,10 @@ comme la règle l'exigeait.
 
 H4 demande si `D_B`, le nombre de tissus où la conclusion diffère entre nul apparié et nul
 uniforme, vaut zéro pour toutes les listes sous la pondération corrigée. L'analyse 03
-l'avait établi pour SenMayo seule.
+l'avait établi pour SenMayo seule. **Le pré-enregistrement disait « publiées comme
+aléatoires » ; seules les treize signatures publiées ont été scorées ici.** Le verdict n'en
+dépend pas, puisqu'une seule liste suffit à le rejeter, mais l'ampleur ne vaut que pour elles.
+L'amendement 2 prévoit les listes aléatoires manquantes.
 
 ### Tableau 7 — H4, le choix du nul sous la pondération corrigée
 
@@ -457,32 +484,37 @@ Les discordances qui subsistent sous la pondération corrigée, une par une :
 | TANG_SENESCENCE_TP53_TARGETS_UP | `esophagus_mucosa` | 0,0556 | 0,0463 |
 | TANG_SENESCENCE_TP53_TARGETS_UP | `small_intestine_terminal_ileum` | 0,0491 | 0,0502 |
 
-**Le verdict est « rejetée », et il faut dire tout de suite ce qu'il vaut : il était acquis
-d'avance.** La règle exige zéro discordance sur l'ensemble des comparaisons signature ×
-tissu, à un seuil de 0,05 que des p-values franchissent pour un rien. La correction 2 du
-pré-enregistrement (C2.1) l'a établi avant la rédaction de ce rapport : la branche
-« atteinte » était morte en pratique, la règle ne pouvait guère rendre que ce verdict. Le
-contrôle de puissance est passé, donc le dispositif sait détecter une discordance ; mais
-« rejetée » veut seulement dire « pas exactement zéro ».
+**Le verdict est « rejetée ».** H4 affirmait qu'aucune discordance ne subsisterait, et il en
+subsiste. L'hypothèse était exigeante : zéro discordance sur l'ensemble des comparaisons
+signature × tissu, à un seuil de 0,05 que des p-values franchissent pour un rien. La
+correction 2 du pré-enregistrement (C2.1) juge sa branche « atteinte » morte en pratique ;
+**il faut savoir qu'elle a été écrite alors que des résultats partiels de H4 rendaient déjà
+ce rejet certain**, ce qu'elle ne dit pas. Le contrôle de puissance, pris sur la médiane, est
+passé.
 
-**L'information est dans l'ampleur, et elle est favorable à la correction.** Deux constats,
-tous deux descriptifs et le second examiné après coup :
+**L'ampleur est favorable à la correction.** Deux constats, tous deux descriptifs et le
+second examiné après coup :
 
-- le nombre de discordances est divisé par cinq environ ;
+- le nombre de discordances est divisé par cinq environ, **très inégalement** : deux
+  signatures portent près de la moitié des discordances de départ, et d'autres ne passent que
+  de 5 à 4 ou de 4 à 3 ;
 - **celles qui restent ne sont pas de même nature.** Sous la pondération de scanpy, les
   deux p d'une comparaison discordante sont franchement différents, et la discordance va
   toujours dans le même sens : le nul apparié déclare significatif ce que le nul uniforme
   ne retient pas. C'est la signature d'un décalage systématique. Sous la pondération
   corrigée, les deux p sont voisins et tombent de part et d'autre de 0,05, et la plupart
-  des discordances vont en sens inverse. Ce sont des franchissements de seuil, pas des
-  conclusions opposées.
+  des discordances vont en sens inverse. Ce sont des p-values voisines séparées par le
+  seuil, pas des conclusions opposées.
 
 Deux nuls construits différemment n'ont aucune raison de donner exactement la même
 p-value, et un écart résiduel de cette taille **n'est pas la preuve que la correction soit
-insuffisante**. Ce rapport ne dit pas non plus qu'il est nul : le sens majoritaire des
-discordances résiduelles suggère un petit écart systématique, dont la cause n'a pas été
-cherchée. L'énoncé de l'analyse 03, « zéro discordance », était vrai de SenMayo et ne se
-généralise pas à la lettre ; son sens pratique, lui, tient.
+insuffisante**. Mais ces franchissements **ne sont pas du pur hasard** : sous la pondération
+corrigée, le nul apparié rend le plus souvent un p un peu plus grand que le nul uniforme. Il
+reste donc un petit décalage systématique, dont la cause n'a pas été cherchée. L'énoncé de
+l'analyse 03, « zéro discordance », était vrai de SenMayo et ne se généralise pas.
+
+**Les p de cette section sont bruts, comme la définition de `D` le voulait.** Le FDR par
+famille promis à la section 7 du pré-enregistrement n'avait pas été calculé.
 
 ## 9. Ce que ce rapport établit
 
@@ -492,15 +524,15 @@ généralise pas à la lettre ; son sens pratique, lui, tient.
    petites listes, cette positivité tient de justesse.
 2. **L'ampleur de l'artefact est liée à la structure, à taille contrôlée.** La
    corrélation partielle est du même ordre aux deux tirages. Sans contrôle de la taille,
-   la relation s'effondre.
-3. **Les signatures publiées retenues sont presque toutes au-dessus du 95ᵉ centile de `W`
+   la relation s'affaiblit nettement.
+3. **Dix des onze signatures jugeables sont au-dessus du 95ᵉ centile de `W`
    des listes uniformes de même taille.** Dit autrement, et c'est la seule formulation que
    ce dispositif autorise : ce ne sont pas des tirages uniformes.
-4. **À structure égale, aucune des treize signatures publiées ne se distingue des listes
-   aléatoires**, à la précision du test près, qui est grossière : il n'exclut qu'un écart de
-   l'ordre du simple au double.
-5. **La correction réduit d'un facteur cinq environ les tissus où le choix du nul change la
-   conclusion, sans les annuler.** Les désaccords restants opposent des p-values voisines, de
+4. **À structure voisine, l'artefact des treize signatures est dans la plage de celui de
+   listes aléatoires.** Le test est grossier, et `Δ` ne pouvait pas voir autre chose que la
+   répartition des gènes entre classes d'abondance.
+5. **Sur ces treize signatures, la correction réduit d'un facteur cinq environ les couples
+   signature × tissu où le choix du nul change la conclusion, sans les annuler.** Les désaccords restants opposent des p-values voisines, de
    part et d'autre du seuil. Ce second point a été examiné après coup.
 
 ## 10. Ce que ce rapport n'établit pas
@@ -540,14 +572,15 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
 5. **La plage de `W` est construite.** L'extrapolation hors de la plage couverte par le
    vivier n'est pas couverte par ces résultats.
 6. **Le nul apparié n'existe pas toujours.** Pour certaines listes, une classe d'abondance
-   ne contient que le gène de la liste, et la garde interrompt le tissu. C'est une limite
+   offre moins de contrôles que la liste n'y a de gènes, et la garde interrompt le tissu. C'est une limite
    du dispositif de nul apparié lui-même, pas un incident de calcul.
 7. **Les tissus ne sont pas indépendants** — régions cérébrales, sites de peau, artères,
-   et les mêmes sujets partout. Le FDR les traite pourtant comme indépendants, donc les q
-   sont optimistes. Cette réserve vaut pour **toutes** les p-values de ce rapport, pas
+   et les mêmes sujets partout. Un FDR les traiterait comme indépendants et serait
+   optimiste. Cette réserve vaut pour **toutes** les p-values de ce rapport, pas
    seulement pour celles qui arrangent.
-8. **Les comparaisons entre signatures et les intervalles post hoc ne sont pas couverts
-   par le FDR par famille**, et ne reçoivent aucune correction de multiplicité.
+8. **Aucune p-value de ce rapport n'est corrigée pour la multiplicité.** H4 en compte une par
+   signature, par tissu, par nul et par pondération. C'est un manquement à la section 7 du
+   pré-enregistrement, réparé à titre descriptif par l'amendement 2.
 9. **L'échantillon de signatures est un échantillon de convenance**, et deux signatures
    candidates n'ont pas pu être téléchargées. Un biais de sélection des noms candidats
    n'est pas exclu, même si la liste a été commitée avant le premier téléchargement.
@@ -558,7 +591,13 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
     a réellement calculé demanderait de lire son code, ce qui n'est pas le périmètre.
 12. **H2 n'est pas un test puissant**, et son « atteinte » n'est pas une preuve d'identité :
     la section 6 chiffre l'écart qu'elle aurait laissé passer.
-13. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
+13. **Trois obligations du pré-enregistrement n'étaient pas tenues quand les verdicts ont été
+    rendus** : H4 sur des listes aléatoires, le FDR par famille, et l'intervalle à deux
+    niveaux sur les `Δ` des signatures et sur `D`. Deux relectures adverses les ont trouvées.
+14. **H2 a été calculée sur deux machines, en plusieurs processus**, puis assemblée. Dix
+    signatures sur treize viennent de la seconde. L'équivalence a été contrôlée avant, par
+    l'identité des données et le rejeu de valeurs connues, sans écart.
+15. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
     persiste ses temps par liste que depuis un commit postérieur à son premier tirage ;
     l'estimateur de coût échoue en le disant plutôt que d'inventer une durée. Aucune durée
     n'est donc citée dans ce rapport.
@@ -575,7 +614,8 @@ trois, et il n'est pas présenté comme une garantie.
 
 ```powershell
 .venv\Scripts\python.exe -I scripts/calib_structure04.py      # distribution de W, sans score
-.venv\Scripts\python.exe -I scripts/calib_artefact04.py       # distribution de Delta
+.venv\Scripts\python.exe -I scripts/calib_artefact04.py       # distribution de Delta, graine 0
+.venv\Scripts\python.exe -I scripts/calib_artefact04.py --graine 1   # second tirage
 .venv\Scripts\python.exe -I scripts/w_par_grappe_calib04.py   # W au niveau de la grappe
 .venv\Scripts\python.exe -I scripts/ic_delta_calib04.py       # intervalles de Delta
 .venv\Scripts\python.exe -I scripts/test_h1_04.py             # H1, aux deux tirages
@@ -588,6 +628,9 @@ trois, et il n'est pas présenté comme une garantie.
 .venv\Scripts\python.exe -I scripts/verifie_rapport04.py   # contrôle des chiffres
 ```
 
-**Relecture adverse obligatoire avant de déclarer ce rapport fini** (obligation 8.5), par
-un agent à qui l'on ne dit ni les conclusions espérées ni les hypothèses, avec
-l'historique git comme outil d'attaque. Elle n'a pas encore eu lieu sur cette version.
+**Relecture adverse** (obligation 8.5). Elle a eu lieu le 22 décembre sur la version
+complète, par deux agents travaillant séparément, à qui ni les conclusions espérées ni les
+hypothèses n'avaient été annoncées. Aucun tableau de résultats n'a été trouvé faux, mais les
+deux ont relevé les mêmes défauts de lecture et les mêmes obligations manquées, corrigés ici
+ou reportés à l'amendement 2. **Ces relecteurs sont des modèles d'IA, comme l'un des auteurs :
+aucun relecteur humain extérieur n'a encore lu ce travail.**

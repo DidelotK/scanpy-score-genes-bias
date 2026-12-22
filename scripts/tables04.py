@@ -156,7 +156,7 @@ for k in STRUCT["tailles"]:
     pt, pg = b["mediane_par_tissu"], b["mediane_par_grappe"]
     mins.append(pt["min"])
     maxs.append(pt["max"])
-    L.append(f"| {k} | {n(pt['moyenne'])} | {n(pg['moyenne'])} "
+    L.append(f"| {k} | {n(pt['quantiles']['0.5'])} | {n(pg['quantiles']['0.5'])} "
              f"| {n(pg['quantiles']['0.05'])} | {n(pg['quantiles']['0.95'])} "
              f"| {n(pt['min'])} – {n(pt['max'])} "
              f"| {n(b['n_classes_occupees_mediane'], 1)} |")
@@ -248,8 +248,8 @@ for g in ("0", "1"):
 L += ["", f"**Le nul apparié n'existe pas toujours**, et la règle d'écartement est "
           f"celle qui était déclarée avant le calcul : « {ART['0']['regle_d_ecartement']} ». "
           f"C'est une limite du dispositif de nul apparié lui-même, pas un incident de "
-          f"calcul : une classe d'abondance qui ne contient que le gène de la liste "
-          f"n'offre aucun contrôle appariable, et la garde interrompt le tissu au lieu "
+          f"calcul : quand une classe d'abondance offre moins de contrôles que la "
+          f"liste n'y a de gènes, l'appariement est impossible, et la garde interrompt le tissu au lieu "
           f"de rétrécir le nul en silence.",
       "", f"**L'amendement 1 attribuait ce défaut à « une liste (k = 250) », ce qui est "
           f"faux pour le tirage qu'il décrivait.** Les listes concernées sont celles de "
@@ -278,7 +278,8 @@ L = ["| | graine 0 | graine 1 (réplication) |", "|---|---:|---:|",
      f"| Permutations | {mil(g0['n_permutations'])} | {mil(g1['n_permutations'])} |",
      f"| Listes retenues | {g0['n_listes_retenues']} | {g1['n_listes_retenues']} |",
      f"| Statut | **mesure, pas verdict** | **{g1['verdict']}** |",
-     "", f"Seuils de l'amendement 1, fixés le {s['fixes_le']} : atteinte si "
+     "", f"Seuils de l'amendement 1, fixés le {s['fixes_le']} (vrai du second "
+             f"tirage ; le premier était déjà mesuré) : atteinte si "
          f"{s['atteinte']}, rejetée si {s['rejetee']}, indéterminée entre les deux.",
      "", f"**Le chiffre de la graine 0 n'est pas un verdict, et le pré-enregistrement "
          f"le dit avant le résultat.** {g0['statut']}",
@@ -355,7 +356,12 @@ else:
               f"{s2['facteur_sd']} écart-type, graine {s2['graine_appariees']}.",
           "", f"**{H2['avertissement']}.**",
           "", f"**Les listes appariées ne sont pas « au hasard » au sens du brief** : "
-              f"{H2['nature_des_listes_appariees']}"]
+              f"{H2['nature_des_listes_appariees']}",
+          "", "**Ce texte, écrit par le script de calcul, est inexact sur deux points** "
+              "relevés en relecture. Les candidates sont moitié uniformes, moitié à "
+              "structure forcée. Et la valeur citée est un maximum par tissu, comparé à "
+              "des bandes par grappe : à cette aune, cinq signatures sont hors "
+              "d'atteinte d'un tirage uniforme, une sixième est à la limite."]
 
     # Obligation C2.2 : la clause de marge est-elle inerte dans la branche de rejet ?
     # Elle l'est du côté où la bande empirique s'étend au-delà de 1,5 écart-type.

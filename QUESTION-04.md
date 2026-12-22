@@ -661,3 +661,9 @@ aveu, trouvées indépendamment par deux relectures.
 propres gènes du nul. Il est aveugle à la co-expression et au lien de la liste avec l'âge.
 **H2 ne pouvait donc détecter qu'un profil atypique, pas « quelque chose dans la construction »
 d'une signature au sens large de la section 3.** Aucun calcul supplémentaire ne change cela.
+
+## A2.4 Rectification, le même jour, avant réception des calculs
+
+A2.1 (point 4) dit que la taille des appariées diffère de celle de la signature pour dix
+signatures. C'est neuf : pour REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE, les quarante
+appariées ont la taille exacte. Rien d'autre ne change.
