@@ -212,6 +212,11 @@ for g in ("0", "1"):
     L.append(f"| graine {g} | `{pid}` | {l['k']} | {n(l['par_grappe']['mediane'])} "
              f"| [{n(l['par_grappe']['ic95'][0])} ; {n(l['par_grappe']['ic95'][1])}] |")
 sen = next(x for x in IC["tirages"]["0"]["listes"] if x.get("non_aveugle"))
+# Les seuls intervalles de calibration que le rapport cite, un par ligne du tableau.
+DERIVES["intervalles_cites_t3"] = [
+    next(x for x in IC["tirages"][g]["listes"]
+         if x["id"] == DERIVES[f"liste_a_la_borne_basse_minimale_graine{g}"])["par_grappe"]
+    for g in ("0", "1")] + [sen["par_grappe"]]
 L.append(f"| **repère non aveugle** | `{sen['id']}` | {sen['k']} "
          f"| {n(sen['par_grappe']['mediane'])} "
          f"| [{n(sen['par_grappe']['ic95'][0])} ; "
@@ -581,6 +586,95 @@ else:
           "|---|---|---:|---:|"]
     L += [f"| {a} | `{b}` | {n(pa)} | {n(pu)} |" for a, b, pa, pu in disc_b]
     S.append(("H4, le choix du nul sous la pondération corrigée", L))
+
+# --------------------------------------------------------------------- T8, T9
+# Complements de l'amendement 2 : descriptifs, sans verdict.
+CP = lire(OUT / "complements04.json")
+if CP is None or any("incomplet" in v for v in CP.values() if isinstance(v, dict)):
+    raise SystemExit("ARRÊT : complements04.json absent ou incomplet.")
+ex = {x["nom"]: x for x in CP["h2_taille_exacte"]["signatures"]}
+L = ["| Signature | k | Δ par grappe | IC 95 % par grappe | IC 95 % par tissu "
+     "| Tissus où le nul de scanpy est décalé vers le haut | Δ / médiane à taille exacte "
+     "| Règle de H2 à taille exacte |", "|---|---:|---:|---|---|---:|---:|---|"]
+for x in CP["delta_signatures"]:
+    e = ex[x["nom"]]
+    b = [f"[{n(x[c][0])} ; {n(x[c][1])}]" for c in ("ic95_par_grappe", "ic95_par_tissu")]
+    L.append(f"| {x['nom']} | {e['k']} | {n(x['delta_par_grappe'])} | {b[0]} | {b[1]} "
+             f"| {x['n_tissus_decalage_A_positif']} sur {x['n_tissus']} "
+             f"| {n(e['rapport_a_la_mediane'])} | {e['resultat_de_la_regle']} |")
+c2 = DERIVES["complements"] = {
+    "n_h2_exact_atteinte": sum(e["resultat_de_la_regle"] == "atteinte" for e in ex.values()),
+    "min_rapport_exact": min(e["rapport_a_la_mediane"] for e in ex.values()),
+    "max_rapport_exact": max(e["rapport_a_la_mediane"] for e in ex.values()),
+    "n_ic_grappe_excluant_zero": sum(x["ic95_par_grappe"][0] > 0
+                                     for x in CP["delta_signatures"]),
+    "n_signatures_decalees_vers_le_bas": sum(
+        2 * x["n_tissus_decalage_A_positif"] < x["n_tissus"] for x in CP["delta_signatures"])}
+rk = CP["rho_decalage_de_k_contre_rapport"]
+L += ["", f"Quarante appariées par signature, toutes à la taille exacte. Signatures sous la "
+          f"médiane de leurs appariées : {CP['h2_taille_exacte']['n_sous_la_mediane']} sur "
+          f"{len(ex)}. Dans le calcul d'origine, l'écart de taille des appariées et la position "
+          f"de la signature étaient liés : ρ = {n(rk['rho'], 2)} sur {rk['n']} signatures."]
+S.append(("complément à H2 : intervalles des Δ, et appariées de taille exacte", L))
+
+blocs = (("13 signatures publiées", CP["h4_publiees"]),
+         ("13 listes uniformes", CP["h4_uniforme"]),
+         ("13 listes de structure voisine", CP["h4_appariee"]))
+L = ["| | " + " | ".join(b[0] for b in blocs) + " |", "|---|---:|---:|---:|"]
+def ligne(lib, f):
+    L.append(f"| {lib} | " + " | ".join(f(b) for _, b in blocs) + " |")
+ligne("Comparaisons", lambda b: str(b["n_comparaisons"]))
+ligne("Désaccords, scanpy → corrigée",
+      lambda b: f"{b['A']['D_total']} → **{b['B']['D_total']}**")
+ligne("Listes avec au moins un désaccord, scanpy → corrigée",
+      lambda b: f"{b['A']['n_listes_avec_discordance']} → {b['B']['n_listes_avec_discordance']}")
+for b_ in blocs:
+    b_[1]["_r"] = b_[1]["B"]["D_total"] / b_[1]["A"]["D_total"]
+ligne("Rapport", lambda b: n(b["_r"]))
+for lib, c in (("tissu", "ic95_par_tissu"), ("grappe", "ic95_par_grappe"),
+               ("liste", "ic95_par_liste")):
+    ligne(f"IC 95 % du rapport, par {lib}",
+          lambda b: f"[{n(b[c]['rapport_B_sur_A'][0])} ; {n(b[c]['rapport_B_sur_A'][1])}]")
+ligne("Désaccords **après FDR**, scanpy → corrigée",
+      lambda b: f"{b['A']['D_total_sur_q']} → **{b['B']['D_total_sur_q']}**")
+ligne("Écart médian entre les deux p d'un désaccord, corrigée",
+      lambda b: n(b["B"]["ecart_median_des_discordances"]))
+ligne("Écart maximal, corrigée", lambda b: n(b["B"]["ecart_max_des_discordances"]))
+ligne("p apparié plus grand / plus petit que p uniforme, corrigée",
+      lambda b: f"{b['B']['n_p_apparie_plus_grand']} / {b['B']['n_p_apparie_plus_petit']}")
+UN = OUT / "complements04_par_unite"
+if UN.exists() and len(list(UN.glob("h4_*.json"))) == 26:
+    res_ = []
+    for f in sorted(UN.glob("h4_*.json")):
+        u = lire(f)
+        res_ += [{"sorte": u["sorte"], "liste": u["nom"], "tissu": t["slug"],
+                  "p_apparie": t["B_pr4373_gene__p_apparie"],
+                  "p_uniforme": t["B_pr4373_gene__p_uniforme"]} for t in u["par_tissu"]
+                 if (t["B_pr4373_gene__p_apparie"] < .05) != (t["B_pr4373_gene__p_uniforme"] < .05)]
+    (OUT / "complements04_residus.json").write_text(
+        json.dumps(res_, indent=1, ensure_ascii=False), encoding="utf-8")
+res_ = lire(OUT / "complements04_residus.json")
+al = [CP["h4_uniforme"], CP["h4_appariee"]]
+if res_ is None or len(res_) != sum(b["B"]["D_total"] for b in al):
+    raise SystemExit("ARRÊT : désaccords résiduels des listes aléatoires absents ou incomplets.")
+c2.update({"D_A_aleatoires": sum(b["A"]["D_total"] for b in al),
+           "D_B_aleatoires": len(res_),
+           "n_comparaisons_aleatoires": sum(b["n_comparaisons"] for b in al),
+           "n_listes_aleatoires": sum(b["n_listes"] for b in al),
+           "n_listes_aleatoires_avec_D_B": sum(b["B"]["n_listes_avec_discordance"] for b in al),
+           "rapports": [b["_r"] for _, b in blocs]})
+for _, b in blocs:
+    del b["_r"]
+L += ["", f"Au total, sur les listes aléatoires : {c2['D_A_aleatoires']} désaccords sous "
+          f"scanpy, {c2['D_B_aleatoires']} sous la pondération corrigée, pour "
+          f"{mil(c2['n_comparaisons_aleatoires'])} comparaisons. Les "
+          f"{c2['D_B_aleatoires']} qui restent, chaque liste étant nommée d'après la "
+          f"signature dont elle a la taille :", "",
+      "| Sorte | Liste | Tissu | p apparié | p uniforme |", "|---|---|---|---:|---:|"]
+L += [f"| {x['sorte']} | {x['liste']} | `{x['tissu']}` | {n(x['p_apparie'])} "
+      f"| {n(x['p_uniforme'])} |" for x in sorted(
+          res_, key=lambda x: (x["sorte"] != "uniforme", x["liste"], x["tissu"]))]
+S.append(("complément à H4 : listes aléatoires, intervalles et FDR", L))
 
 out = ["<!-- Généré par scripts/tables04.py. Ne pas éditer à la main. -->\n"]
 for i, (titre, lignes) in enumerate(S, 1):

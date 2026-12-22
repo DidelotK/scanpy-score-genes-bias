@@ -53,7 +53,8 @@ FICHIERS = ["calib_structure04.json", "calib_artefact04.json",
             "calib_artefact04_g1.json", "test_h1_04.json",
             "w_par_grappe_calib04.json", "ic_delta_calib04.json",
             "signatures04_H2.json", "signatures04_H3.json",
-            "signatures04_H4.json", "derives_tables04.json"]
+            "signatures04_H4.json", "derives_tables04.json",
+            "complements04.json", "complements04_residus.json"]
 
 # Nombres qui ne viennent pas des résultats : seuils pré-enregistrés, dates, renvois de
 # sections, paramètres déclarés dans QUESTION-04.md, et deux chiffres cités comme des
@@ -87,7 +88,21 @@ BRUTES_NON_CITEES = {"par_tissu", "deltas_appariees", "W_min_max_des_candidates"
                      "erreur_type_bootstrap", "erreur_type_mc_mediane",
                      "mediane_erreur_type_mc_de_A_seule",
                      "mediane_erreur_type_mc_de_B_seule",
-                     "mediane_erreur_type_mc_de_l_ecart_par_tissu"}
+                     "mediane_erreur_type_mc_de_l_ecart_par_tissu",
+                     # complements : detail que le rapport ne cite pas
+                     "composition_h2", "part_A", "part_B", "delta_par_tissu",
+                     "ecart_a_la_mediane", "D_par_liste"}
+# Dans complements04.json seulement : cles citees ailleurs depuis signatures04_H2.json, mais
+# dont la version a taille exacte n'est pas dans le rapport.
+NON_CITEES_DES_COMPLEMENTS = {"W", "delta_signature", "n_candidates", "mediane_appariees",
+                              "ecart_type_appariees", "q05_appariees", "q95_appariees",
+                              "n_uniformes", "n_utilisables", "n_significatif_apparie",
+                              "n_significatif_uniforme", "n_p_uniforme_sous_0_1",
+                              "n_p_apparie_plus_grand_si_p_uniforme_sous_0_1"}
+# Les intervalles d'une centaine de listes de calibration : le rapport en cite trois, que
+# tables04.py persiste a part dans derives_tables04.json.
+NON_CITEES_PAR_FICHIER = {"complements04.json": NON_CITEES_DES_COMPLEMENTS,
+                          "ic_delta_calib04.json": {"ic95", "mediane"}}
 
 
 def valeurs_des_fichiers() -> tuple[set, set, list]:
@@ -95,14 +110,14 @@ def valeurs_des_fichiers() -> tuple[set, set, list]:
     vus: set[float] = set()
     absents: list[str] = []
 
-    def visite(o):
+    def visite(o, exclues=frozenset()):
         if isinstance(o, dict):
             for cle, v in o.items():
-                if cle not in BRUTES_NON_CITEES:
-                    visite(v)
+                if cle not in BRUTES_NON_CITEES and cle not in exclues:
+                    visite(v, exclues)
         elif isinstance(o, list):
             for v in o:
-                visite(v)
+                visite(v, exclues)
         elif isinstance(o, bool):
             pass
         elif isinstance(o, (int, float)):
@@ -117,7 +132,8 @@ def valeurs_des_fichiers() -> tuple[set, set, list]:
         if not f.exists():
             absents.append(nom)
             continue
-        visite(json.loads(f.read_text(encoding="utf-8")))
+        visite(json.loads(f.read_text(encoding="utf-8")),
+               NON_CITEES_PAR_FICHIER.get(nom, frozenset()))
     # Controles bilateral et cerveau de H4, calcules par rederive05.py : ce bloc-la, pas le
     # reste du fichier, qui appartient a l'analyse 05.
     f = OUT / "derives05.json"

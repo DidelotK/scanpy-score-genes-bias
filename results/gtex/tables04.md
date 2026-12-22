@@ -258,3 +258,54 @@ Les discordances qui subsistent sous la pondération corrigée, une par une :
 | TANG_SENESCENCE_TP53_TARGETS_UP | `esophagus_mucosa` | 0,0556 | 0,0463 |
 | TANG_SENESCENCE_TP53_TARGETS_UP | `small_intestine_terminal_ileum` | 0,0491 | 0,0502 |
 
+### Tableau 8 — complément à H2 : intervalles des Δ, et appariées de taille exacte
+
+| Signature | k | Δ par grappe | IC 95 % par grappe | IC 95 % par tissu | Tissus où le nul de scanpy est décalé vers le haut | Δ / médiane à taille exacte | Règle de H2 à taille exacte |
+|---|---:|---:|---|---|---:|---:|---|
+| FRIDMAN_SENESCENCE_UP | 74 | 0,0404 | [0,0326 ; 0,0862] | [0,0381 ; 0,1134] | 10 sur 49 | 0,8605 | atteinte |
+| REACTOME_CELLULAR_SENESCENCE | 127 | 0,0639 | [0,0155 ; 0,0766] | [0,0485 ; 0,1116] | 10 sur 49 | 1,0349 | atteinte |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 51 | 0,0278 | [0,0166 ; 0,0570] | [0,0213 ; 0,0861] | 9 sur 49 | 0,8178 | atteinte |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 28 | 0,0190 | [0,0117 ; 0,0286] | [0,0147 ; 0,0349] | 10 sur 49 | 1,1956 | atteinte |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 63 | 0,0287 | [0,0164 ; 0,0498] | [0,0287 ; 0,0935] | 8 sur 49 | 0,9329 | atteinte |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 33 | 0,0148 | [0,0082 ; 0,0184] | [0,0146 ; 0,0446] | 9 sur 49 | 0,8717 | atteinte |
+| GOBP_CELLULAR_SENESCENCE | 78 | 0,0423 | [0,0177 ; 0,0570] | [0,0301 ; 0,0809] | 11 sur 49 | 0,8595 | atteinte |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 101 | 0,0459 | [0,0312 ; 0,1045] | [0,0359 ; 0,1186] | 10 sur 49 | 0,9440 | atteinte |
+| KAMMINGA_SENESCENCE | 37 | 0,0161 | [0,0070 ; 0,0262] | [0,0157 ; 0,0511] | 10 sur 49 | 0,9912 | atteinte |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 32 | 0,0186 | [0,0156 ; 0,0281] | [0,0165 ; 0,0446] | 10 sur 49 | 1,0472 | atteinte |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 53 | 0,0229 | [0,0173 ; 0,0341] | [0,0173 ; 0,0341] | 43 sur 49 | 0,9700 | atteinte |
+| DEMAGALHAES_AGING_UP | 53 | 0,0452 | [0,0278 ; 0,0652] | [0,0348 ; 0,0899] | 11 sur 49 | 1,4342 | atteinte |
+| LY_AGING_PREMATURE_DN | 29 | 0,0155 | [0,0130 ; 0,0207] | [0,0141 ; 0,0368] | 12 sur 49 | 1,1580 | atteinte |
+
+Quarante appariées par signature, toutes à la taille exacte. Signatures sous la médiane de leurs appariées : 8 sur 13. Dans le calcul d'origine, l'écart de taille des appariées et la position de la signature étaient liés : ρ = -0,69 sur 13 signatures.
+
+### Tableau 9 — complément à H4 : listes aléatoires, intervalles et FDR
+
+| | 13 signatures publiées | 13 listes uniformes | 13 listes de structure voisine |
+|---|---:|---:|---:|
+| Comparaisons | 637 | 637 | 637 |
+| Désaccords, scanpy → corrigée | 87 → **17** | 16 → **3** | 45 → **7** |
+| Listes avec au moins un désaccord, scanpy → corrigée | 10 → 7 | 11 → 3 | 10 → 4 |
+| Rapport | 0,1954 | 0,1875 | 0,1556 |
+| IC 95 % du rapport, par tissu | [0,1226 ; 0,2911] | [0,0000 ; 0,5457] | [0,0556 ; 0,3000] |
+| IC 95 % du rapport, par grappe | [0,1250 ; 0,5152] | [0,0000 ; 0,5000] | [0,0625 ; 0,5000] |
+| IC 95 % du rapport, par liste | [0,0806 ; 0,4098] | [0,0000 ; 0,4545] | [0,0385 ; 0,3333] |
+| Désaccords **après FDR**, scanpy → corrigée | 70 → **3** | 0 → **0** | 17 → **0** |
+| Écart médian entre les deux p d'un désaccord, corrigée | 0,0144 | 0,0033 | 0,0279 |
+| Écart maximal, corrigée | 0,0276 | 0,0042 | 0,1456 |
+| p apparié plus grand / plus petit que p uniforme, corrigée | 401 / 232 | 307 / 326 | 419 / 218 |
+
+Au total, sur les listes aléatoires : 61 désaccords sous scanpy, 10 sous la pondération corrigée, pour 1 274 comparaisons. Les 10 qui restent, chaque liste étant nommée d'après la signature dont elle a la taille :
+
+| Sorte | Liste | Tissu | p apparié | p uniforme |
+|---|---|---|---:|---:|
+| uniforme | FRIDMAN_SENESCENCE_UP | `small_intestine_terminal_ileum` | 0,0490 | 0,0509 |
+| uniforme | GOBP_CELLULAR_SENESCENCE | `brain_nucleus_accumbens_basal_ganglia` | 0,0531 | 0,0489 |
+| uniforme | REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | `brain_spinal_cord_cervical_c_1` | 0,0475 | 0,0508 |
+| appariee | DEMAGALHAES_AGING_UP | `brain_nucleus_accumbens_basal_ganglia` | 0,0584 | 0,0493 |
+| appariee | FRIDMAN_SENESCENCE_UP | `cells_cultured_fibroblasts` | 0,0292 | 0,0531 |
+| appariee | FRIDMAN_SENESCENCE_UP | `muscle_skeletal` | 0,0392 | 0,0671 |
+| appariee | FRIDMAN_SENESCENCE_UP | `nerve_tibial` | 0,0242 | 0,1289 |
+| appariee | REACTOME_ONCOGENE_INDUCED_SENESCENCE | `ovary` | 0,0502 | 0,0415 |
+| appariee | REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | `adipose_subcutaneous` | 0,0263 | 0,1720 |
+| appariee | REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | `artery_aorta` | 0,0329 | 0,1159 |
+

@@ -1,0 +1,72 @@
+[
+ {
+  "sorte": "appariee",
+  "liste": "DEMAGALHAES_AGING_UP",
+  "tissu": "brain_nucleus_accumbens_basal_ganglia",
+  "p_apparie": 0.0583970801459927,
+  "p_uniforme": 0.04934753262336883
+ },
+ {
+  "sorte": "appariee",
+  "liste": "FRIDMAN_SENESCENCE_UP",
+  "tissu": "cells_cultured_fibroblasts",
+  "p_apparie": 0.02919854007299635,
+  "p_uniforme": 0.05309734513274336
+ },
+ {
+  "sorte": "appariee",
+  "liste": "FRIDMAN_SENESCENCE_UP",
+  "tissu": "muscle_skeletal",
+  "p_apparie": 0.0391980400979951,
+  "p_uniforme": 0.0671466426678666
+ },
+ {
+  "sorte": "appariee",
+  "liste": "FRIDMAN_SENESCENCE_UP",
+  "tissu": "nerve_tibial",
+  "p_apparie": 0.02424878756062197,
+  "p_uniforme": 0.1289435528223589
+ },
+ {
+  "sorte": "appariee",
+  "liste": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+  "tissu": "ovary",
+  "p_apparie": 0.05024748762561872,
+  "p_uniforme": 0.04149792510374481
+ },
+ {
+  "sorte": "appariee",
+  "liste": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+  "tissu": "adipose_subcutaneous",
+  "p_apparie": 0.026348682565871705,
+  "p_uniforme": 0.1719914004299785
+ },
+ {
+  "sorte": "appariee",
+  "liste": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+  "tissu": "artery_aorta",
+  "p_apparie": 0.03294835258237088,
+  "p_uniforme": 0.1159442027898605
+ },
+ {
+  "sorte": "uniforme",
+  "liste": "FRIDMAN_SENESCENCE_UP",
+  "tissu": "small_intestine_terminal_ileum",
+  "p_apparie": 0.04904754762261887,
+  "p_uniforme": 0.05094745262736863
+ },
+ {
+  "sorte": "uniforme",
+  "liste": "GOBP_CELLULAR_SENESCENCE",
+  "tissu": "brain_nucleus_accumbens_basal_ganglia",
+  "p_apparie": 0.053147342632868355,
+  "p_uniforme": 0.04889755512224389
+ },
+ {
+  "sorte": "uniforme",
+  "liste": "REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE",
+  "tissu": "brain_spinal_cord_cervical_c_1",
+  "p_apparie": 0.047497625118744065,
+  "p_uniforme": 0.05084745762711865
+ }
+]

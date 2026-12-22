@@ -19,7 +19,8 @@ il évalue un **instrument de mesure**, pas un phénomène.
 > [PR #4373](https://github.com/scverse/scanpy/pull/4373) cuts the number of gene set ×
 > tissue pairs where the choice of null flips the significance call **from 87 to 17** out
 > of 637. In the remaining 17 the two p-values are close (all between 0.039 and 0.076), with
-> a small systematic shift left. On 160 gene sets **drawn at random from MSigDB**, the same count
+> a small systematic shift left. On 26 random lists of the same sizes the count goes from 61 to 10 out
+> of 1,274, but 3 of those 10 oppose clearly different p-values. On 160 gene sets **drawn at random from MSigDB**, the same count
 > goes **from 902 to 85** out of 7,837 (ratio 0.094; 0.149 outside brain, which carries 59 % of the
 > disagreements). Tests are one-sided (score increasing with age), p-values are uncorrected,
 > tissues share donors, and the nulls ignore co-expression, so these counts are not counts of
@@ -91,7 +92,9 @@ façon très inégale selon les listes. Sous scanpy, l'écart médian entre les 
 désaccord est de 0,2214 ; sous la correction il est de **0,0144**, de part et d'autre de
 0,05. Ce ne sont pas des conclusions opposées, mais ce n'est pas non plus du pur hasard : le
 nul apparié garde un p le plus souvent un peu plus grand. Cette lecture a été faite **après
-coup**, sur 13 signatures et des p non corrigés. Le contrôle de puissance pré-enregistré est
+coup**, sur 13 signatures et des p non corrigés. Avec un FDR par liste, 70 désaccords deviennent 3.
+Sur 26 listes aléatoires de mêmes tailles, calculées ensuite, 61 désaccords deviennent 10, mais
+**3 de ces 10 opposent des p franchement différentes** : la correction peut laisser de vrais écarts. Le contrôle de puissance pré-enregistré est
 satisfait (médiane de `D_A` à 4 > 2).
 
 **H3 — à lire pour ce qu'elle dit.** Son énoncé honnête n'est pas « les signatures de
@@ -154,9 +157,10 @@ Travail en cours, et le README le dit plutôt que de laisser croire à un résul
   ([rapport](rapport-05-listes-publiees.md)).
 - **Portée.** Aucune des quatre hypothèses ne dit quelles
   conclusions publiées seraient à revoir : ce dépôt mesure un biais, pas ce qu'il invalide.
-- **Compléments de l'analyse 04 : en cours de calcul.** Deux relectures adverses ont trouvé
-  des obligations de notre propre pré-enregistrement non tenues (H4 sur listes aléatoires,
-  FDR, intervalles). Le plan est dans l'amendement 2 de [`QUESTION-04.md`](QUESTION-04.md).
+- **Compléments de l'analyse 04 : terminés.** Deux relectures adverses avaient trouvé des
+  obligations de notre propre pré-enregistrement non tenues (H4 sur listes aléatoires, FDR,
+  intervalles). Elles le sont depuis (amendement 2 de [`QUESTION-04.md`](QUESTION-04.md),
+  tableaux 8 et 9 du rapport). Aucun verdict ne change ; H2 donne le même résultat à taille exacte.
 - **Relecture humaine extérieure : aucune à ce jour.** C'est la limite la plus sérieuse de ce
   travail, et elle n'est pas technique.
 
@@ -415,6 +419,8 @@ assemblé depuis [`rapport-04-source.md`](rapport-04-source.md).
 .\.venv\Scripts\python.exe -I scripts\score_signatures04.py --phase H3           # H3
 .\.venv\Scripts\python.exe -I scripts\score_signatures04.py --phase H4 --device cuda   # H4, ~11 h, reprise par signature
 .\.venv\Scripts\python.exe -I scripts\score_signatures04.py --phase H2 --device cuda   # H2
+.\.venv\Scripts\python.exe -I scripts\complements04.py --phase h4alea --device cuda   # amendement 2 ; aussi composition, signatures, h2exact, synthese
+.\.venv\Scripts\python.exe -I scripts\rederive04c.py                            # recalcul séparé des compléments
 .\.venv\Scripts\python.exe -I scripts\tables04.py ; .\.venv\Scripts\python.exe -I scripts\assemble04.py
 .\.venv\Scripts\python.exe -I scripts\verifie_rapport04.py
 ```

@@ -10,6 +10,35 @@
   "borne_basse_minimale_par_grappe_graine1": 0.002625172138448501,
   "liste_a_la_borne_basse_minimale_graine1": "k30_s1",
   "k_a_la_borne_basse_minimale_graine1": 30,
+  "intervalles_cites_t3": [
+    {
+      "mediane": 0.0037432651752382267,
+      "ic95": [
+        0.0003168512594441059,
+        0.010240680319281159
+      ],
+      "exclut_zero": true,
+      "erreur_type_bootstrap": 0.0034445848680065
+    },
+    {
+      "mediane": 0.00800657910528357,
+      "ic95": [
+        0.002625172138448501,
+        0.01339002249824833
+      ],
+      "exclut_zero": true,
+      "erreur_type_bootstrap": 0.0028970345697183863
+    },
+    {
+      "mediane": 0.03271460325504347,
+      "ic95": [
+        0.014167455095606261,
+        0.059779721834773404
+      ],
+      "exclut_zero": true,
+      "erreur_type_bootstrap": 0.013011541111635053
+    }
+  ],
   "n_listes_sans_nul_apparie_graine0": 1,
   "n_listes_sans_nul_apparie_graine1": 2,
   "p_permutation_g0__mantisse": 9.999000099989999,
@@ -377,5 +406,22 @@
       "p_apparie": 0.049147542622868856,
       "p_uniforme": 0.05024748762561872
     }
-  ]
+  ],
+  "complements": {
+    "n_h2_exact_atteinte": 13,
+    "min_rapport_exact": 0.8177781737174302,
+    "max_rapport_exact": 1.4342266619685538,
+    "n_ic_grappe_excluant_zero": 13,
+    "n_signatures_decalees_vers_le_bas": 12,
+    "D_A_aleatoires": 61,
+    "D_B_aleatoires": 10,
+    "n_comparaisons_aleatoires": 1274,
+    "n_listes_aleatoires": 26,
+    "n_listes_aleatoires_avec_D_B": 7,
+    "rapports": [
+      0.19540229885057472,
+      0.1875,
+      0.15555555555555556
+    ]
+  }
 }

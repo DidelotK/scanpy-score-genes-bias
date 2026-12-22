@@ -21,14 +21,17 @@ décile**, pas tirées au hasard. À structure voisine, aucune des treize signat
 distingue des listes aléatoires, mais le test est grossier et il était presque acquis par
 construction.
 La correction proposée réduit fortement les désaccords entre les deux nuls sans les annuler ;
-ceux qui restent opposent des p-values voisines, avec un petit décalage systématique.
+sur les signatures publiées, ceux qui restent opposent des p-values voisines, avec un petit
+décalage systématique. Sur vingt-six listes aléatoires, la réduction est du même ordre, mais
+trois des dix désaccords restants opposent des p franchement différents.
 
 Pré-enregistrement : [`QUESTION-04.md`](QUESTION-04.md), avec **deux amendements et deux
 corrections**. Le premier amendement fixe les seuils, après la calibration et avant toute
 signature publiée ; la correction 1, écrite après deux relectures adverses, dit ce qu'il
 affirmait à tort ; la correction 2 suit le banc d'essai des seuils ; l'amendement 2, écrit
 après les résultats et deux nouvelles relectures, liste les obligations restées sans
-exécution. Les trois reproches que la correction 1 accepte
+exécution ; elles ont été exécutées depuis, et leurs résultats, descriptifs, sont aux tableaux 8
+et 9. Les trois reproches que la correction 1 accepte
 **sans les corriger** — parce qu'un seuil pré-enregistré ne se déplace pas après coup —
 sont en section 10.
 
@@ -190,7 +193,20 @@ répartition atypique à `W` et `k` voisins, pas une particularité biologique.
 un rang moyen voisin du milieu, mais cette lecture faite après coup n'est pas propre. Les
 candidates sont tirées par lots d'une seule taille, et pour dix signatures les quarante
 appariées ont toutes la même taille, qui n'est celle de la signature que dans un cas. Or `Δ` croît avec
-la taille. L'amendement 2 prévoit le même calcul à taille exacte.
+la taille. Le tableau 8 refait donc le calcul à taille exacte.
+
+<!--T8-->
+
+**À taille exacte, la règle donne le même résultat pour les treize signatures** : aucun
+désaccord avec le calcul d'origine n'est à publier. Le reproche était pourtant fondé : dans le
+calcul d'origine, plus les appariées étaient grandes par rapport à la signature, plus celle-ci
+paraissait basse. La règle reste aussi peu exigeante qu'avant, donc cet accord ne rend pas H2
+plus probante.
+
+**L'artefact des treize signatures est positif, intervalle compris**, aux deux niveaux. Pour
+douze d'entre elles, le nul de scanpy est décalé vers le *bas* dans la grande majorité des
+tissus. Avec un test qui ne cherche que les hausses, un nul trop bas fabrique des résultats
+significatifs. La treizième, TANG_SENESCENCE_TP53_TARGETS_DN, est décalée vers le haut.
 
 **La vérification exigée par la correction 2 donne tort à son soupçon, dans un sens
 seulement.** C2.2 craignait que la clause de marge ne contraigne rien. C'est à peu près vrai
@@ -236,9 +252,9 @@ comme la règle l'exigeait.
 H4 demande si `D_B`, le nombre de tissus où la conclusion diffère entre nul apparié et nul
 uniforme, vaut zéro pour toutes les listes sous la pondération corrigée. L'analyse 03
 l'avait établi pour SenMayo seule. **Le pré-enregistrement disait « publiées comme
-aléatoires » ; seules les treize signatures publiées ont été scorées ici.** Le verdict n'en
-dépend pas, puisqu'une seule liste suffit à le rejeter, mais l'ampleur ne vaut que pour elles.
-L'amendement 2 prévoit les listes aléatoires manquantes.
+aléatoires » ; le verdict a été rendu sur les treize signatures publiées seules.** Il n'en
+dépend pas, puisqu'une seule liste suffit à le rejeter. Les listes aléatoires manquantes ont été
+scorées ensuite (tableau 9).
 
 <!--T7-->
 
@@ -277,14 +293,35 @@ bilatéral, calculé après coup, les désaccords passent de 91 à 10 au lieu de
 reste « rejetée ». Les régions cérébrales portent 51 des 87 désaccords de scanpy, pour 169 des 637
 comparaisons.
 
-**Les p de cette section sont bruts, comme la définition de `D` le voulait.** Le FDR par
-famille promis à la section 7 du pré-enregistrement n'avait pas été calculé.
+<!--T9-->
+
+**Les listes aléatoires disent la même chose sur l'ampleur, et corrigent une de nos phrases.**
+Pour chaque signature, deux listes de même taille ont été tirées : l'une uniformément, l'autre
+avec un `W` voisin de celui de la signature.
+
+- **La réduction n'est pas propre aux signatures publiées.** Le rapport est du même ordre pour
+  les trois sortes de listes. Les intervalles sont larges, surtout par grappe : le facteur exact
+  n'est pas connu avec précision.
+- **Le verdict de H4 aurait été « rejetée » avec elles aussi** : sept listes aléatoires sur
+  vingt-six gardent au moins un désaccord.
+- **« Les désaccords restants opposent des p voisins » n'est pas une règle générale.** C'est
+  vrai des signatures publiées et des listes uniformes. Parmi les listes de structure voisine,
+  trois désaccords sur sept ne le sont pas : celui du nerf tibial, celui du tissu adipeux
+  sous-cutané et celui de l'aorte. La correction peut donc laisser de vrais écarts entre les
+  deux nuls.
+- **Le petit décalage qui reste accompagne la structure de la liste.** Le p apparié est plus
+  souvent le plus grand pour les listes concentrées, publiées ou non. Pour les listes uniformes,
+  il ne l'est pas. Lecture faite après coup ; les comparaisons partagent gènes et donneurs.
+
+**Avec le FDR par famille promis à la section 7 du pré-enregistrement**, appliqué par liste et
+par nul, les désaccords des signatures publiées passent de 70 à 3. La conclusion est la même que
+sur les p bruts, qui restent la définition de `D`.
 
 ## 9. Ce que ce rapport établit
 
 1. **L'artefact existe pour toutes les structures testées**, pas seulement pour la liste
    sur laquelle il avait été mesuré : les intervalles rééchantillonnés excluent zéro pour
-   toutes les listes des deux tirages, aux deux niveaux d'agrégation. Pour les plus
+   toutes les listes des deux tirages et pour les treize signatures, aux deux niveaux d'agrégation. Pour les plus
    petites listes, cette positivité tient de justesse.
 2. **L'ampleur de l'artefact est liée à la structure, à taille contrôlée.** La
    corrélation partielle est du même ordre aux deux tirages. Sans contrôle de la taille,
@@ -296,8 +333,11 @@ famille promis à la section 7 du pré-enregistrement n'avait pas été calculé
    listes aléatoires.** Le test est grossier, et `Δ` ne pouvait pas voir autre chose que la
    répartition des gènes entre classes d'abondance.
 5. **Sur ces treize signatures, la correction réduit d'un facteur cinq environ les couples
-   signature × tissu où le choix du nul change la conclusion, sans les annuler.** Les désaccords restants opposent des p-values voisines, de
-   part et d'autre du seuil. Ce second point a été examiné après coup.
+   signature × tissu où le choix du nul change la conclusion, sans les annuler.** Les désaccords
+   restants opposent des p-values voisines, de part et d'autre du seuil. Ce second point a été
+   examiné après coup.
+6. **Sur vingt-six listes aléatoires, la réduction est du même ordre**, mais trois des dix
+   désaccords restants opposent des p franchement différents.
 
 ## 10. Ce que ce rapport n'établit pas
 
@@ -343,9 +383,9 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
    et les mêmes sujets partout. Un FDR les traiterait comme indépendants et serait
    optimiste. Cette réserve vaut pour **toutes** les p-values de ce rapport, pas
    seulement pour celles qui arrangent.
-8. **Aucune p-value de ce rapport n'est corrigée pour la multiplicité.** H4 en compte une par
-   signature, par tissu, par nul et par pondération. C'est un manquement à la section 7 du
-   pré-enregistrement, réparé à titre descriptif par l'amendement 2.
+8. **Les verdicts reposent sur des p non corrigés pour la multiplicité.** H4 en compte un par
+   signature, par tissu, par nul et par pondération. Le FDR promis à la section 7 du
+   pré-enregistrement n'est venu qu'après coup, à titre descriptif (tableau 9).
 9. **L'échantillon de signatures est un échantillon de convenance**, et deux signatures
    candidates n'ont pas pu être téléchargées. Un biais de sélection des noms candidats
    n'est pas exclu, même si la liste a été commitée avant le premier téléchargement.
@@ -361,7 +401,8 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
     la section 6 chiffre l'écart qu'elle aurait laissé passer.
 14. **Trois obligations du pré-enregistrement n'étaient pas tenues quand les verdicts ont été
     rendus** : H4 sur des listes aléatoires, le FDR par famille, et l'intervalle à deux
-    niveaux sur les `Δ` des signatures et sur `D`. Deux relectures adverses les ont trouvées.
+    niveaux sur les `Δ` des signatures et sur `D`. Deux relectures adverses les ont trouvées. Les
+    calculs ont été faits ensuite ; ils sont descriptifs et ne changent aucun verdict.
 15. **H2 a été calculée sur deux machines, en plusieurs processus**, puis assemblée. Dix
     signatures sur treize viennent de la seconde. L'équivalence a été contrôlée avant, par
     l'identité des données et le rejeu de valeurs connues, sans écart.
@@ -391,6 +432,12 @@ trois, et il n'est pas présenté comme une garantie.
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H3
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H2
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H4
+.venv\Scripts\python.exe -I scripts/complements04.py --phase composition   # amendement 2
+.venv\Scripts\python.exe -I scripts/complements04.py --phase signatures
+.venv\Scripts\python.exe -I scripts/complements04.py --phase h4alea
+.venv\Scripts\python.exe -I scripts/complements04.py --phase h2exact
+.venv\Scripts\python.exe -I scripts/complements04.py --phase synthese
+.venv\Scripts\python.exe -I scripts/rederive04c.py         # recalcul séparé des compléments
 .venv\Scripts\python.exe -I scripts/tables04.py            # tableaux de ce rapport
 .venv\Scripts\python.exe -I scripts/assemble04.py          # insertion des tableaux
 .venv\Scripts\python.exe -I scripts/verifie_rapport04.py   # contrôle des chiffres
@@ -400,5 +447,6 @@ trois, et il n'est pas présenté comme une garantie.
 complète, par deux agents travaillant séparément, à qui ni les conclusions espérées ni les
 hypothèses n'avaient été annoncées. Aucun tableau de résultats n'a été trouvé faux, mais les
 deux ont relevé les mêmes défauts de lecture et les mêmes obligations manquées, corrigés ici
-ou reportés à l'amendement 2. **Ces relecteurs sont des modèles d'IA, comme l'un des auteurs :
+ou exécutées par l'amendement 2. Les compléments (tableaux 8 et 9) sont venus après cette
+relecture : ils ont été recalculés par un code séparé, mais aucun relecteur ne les a lus. **Ces relecteurs sont des modèles d'IA, comme l'un des auteurs :
 aucun relecteur humain extérieur n'a encore lu ce travail.**
