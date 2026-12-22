@@ -7,6 +7,8 @@ cle ecrite dans la source dit laquelle c'est, et se relit.
 Fichiers : V verdicts05, D derives05, E echantillon05.
 Formats  : n entier, 1..5 decimales, %0..%2 pourcentage.
 Un nombre tape a la main hors AUTORISES fait echouer, comme une cle absente.
+`--en` : version anglaise, report-05-en-source.md vers report-05-en.md. Elle doit appeler
+exactement les memes cles que la source francaise, sinon arret.
 `--test` : introduit des fautes et exige qu'elles soient toutes refusees.
 """
 import json
@@ -26,7 +28,18 @@ AUTORISES = {"0,05", "0,5", "0,40", "0,20", "0,25", "0,75", "0,90", "95", "90", 
              "0,3", "0,7"}  # coupures descriptives choisies pour la lecture des p et la puissance
 
 
+EN = "--en" in sys.argv
+
+
 def fr(x, f):
+    if EN:
+        if f == "n":
+            if x != int(x):
+                raise ValueError(f"{x} n'est pas entier")
+            return f"{int(x):,}"
+        if f[0] == "%":
+            return f"{100 * x:.{int(f[1:])}f}%"
+        return f"{x:.{int(f)}f}".replace("-", "−")
     if f == "n":
         if x != int(x):
             raise ValueError(f"{x} n'est pas entier")
@@ -43,14 +56,25 @@ def table_k1():
         lig.append(f"| {s['nom']} | {s['k']} | {fr(s['W'], '3')} | {s['n_comparables']} | "
                    f"{fr(s['W_median_comparables'], '3')} | {fr(s['rang'], '3')} | "
                    f"{'oui' if s['contenue_dans_une_autre'] else 'non'} |")
-    return "\n".join(lig)
+    t = "\n".join(lig)
+    if EN:
+        for a, b in (("Gènes", "Genes"), ("Signature", "Gene set"),
+                     ("Listes comparables", "Comparable gene sets"),
+                     ("`W` médian des comparables", "Median `W` of comparables"),
+                     ("Rang", "Rank"), ("Incluse dans une autre", "Contained in another"),
+                     ("| oui |", "| yes |"), ("| non |", "| no |")):
+            if a not in t:
+                raise ValueError(f"libelle absent du tableau K1 : {a}")
+            t = t.replace(a, b)
+    return t
 
 
 def rend(src):
     nu = re.sub(r"```.*?```|`[^`]*`|\]\([^)]*\)|\{\{.*?\}\}", " ", src, flags=re.S)
     libres = [m.group().strip() for m in re.finditer(
         r"(?<![\wÀ-ÿ])\d(?:[\d., ]*\d)?ᵉ?(?![\wÀ-ÿ])", nu)]
-    intrus = sorted({x for x in libres if x not in AUTORISES})
+    ok = {re.sub(r"[ ](?=\d{3})", ",", a.replace(",", ".")) for a in AUTORISES} if EN else AUTORISES
+    intrus = sorted({x for x in libres if x not in ok})
     if intrus:
         raise ValueError(f"nombres tapes a la main : {intrus}")
 
@@ -66,6 +90,12 @@ def rend(src):
 
 
 src = (R / "rapport-05-source.md").read_text(encoding="utf-8")
+if EN:
+    francais = src
+    src = (R / "report-05-en-source.md").read_text(encoding="utf-8")
+    a, b = (sorted(re.findall(r"\{\{.+?\}\}", s)) for s in (francais, src))
+    if a != b:
+        sys.exit("ARRET : les versions francaise et anglaise n'appellent pas les memes chiffres")
 out = rend(src)   # avant l'autotest : sinon une source deja refusee le fait reussir a vide
 if "--test" in sys.argv:
     cas = [src + "\nIl reste 87 listes.", src + "\nUn rapport de 0,094.",
@@ -77,5 +107,5 @@ if "--test" in sys.argv:
             continue
         sys.exit(f"ECHEC : faute acceptee : {c.splitlines()[-1]}")
     print(f"{len(cas)} fautes sur {len(cas)} refusees")
-(R / "rapport-05-listes-publiees.md").write_text(out, encoding="utf-8", newline="\n")
+(R / ("report-05-en.md" if EN else "rapport-05-listes-publiees.md")).write_text(out, encoding="utf-8", newline="\n")
 print("ecrit :", len(re.findall(r"\{\{", src)), "valeurs inserees depuis les resultats")

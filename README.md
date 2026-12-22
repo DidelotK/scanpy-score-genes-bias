@@ -26,7 +26,8 @@ il évalue un **instrument de mesure**, pas un phénomène.
 > tissues share donors, and the nulls ignore co-expression, so these counts are not counts of
 > true associations. Only
 > open-access, de-identified data is used. No human outside the project has reviewed this
-> yet. Reports and pre-registrations are in French.
+> yet. Full reports in English: [analysis 04](report-04-en.md) and [analysis 05](report-05-en.md);
+> the French versions are the reference, and the pre-registrations are in French only.
 
 Sous-projet de [`recherche-bio`](../README.md), dont les principes s'appliquent ici :
 données publiques uniquement, reproductibilité d'abord, honnêteté des résultats,
@@ -152,9 +153,9 @@ dans les résultats, jamais que la phrase l'attache à la *bonne grandeur*.
 Travail en cours, et le README le dit plutôt que de laisser croire à un résultat clos.
 
 - **Analyse 04 : les quatre hypothèses sont mesurées**, sur 13 signatures
-  ([rapport](rapport-04-structure-artefact.md)).
+  ([rapport](rapport-04-structure-artefact.md), [en anglais](report-04-en.md)).
 - **Analyse 05 : terminée**, sur 400 listes publiées tirées au sort
-  ([rapport](rapport-05-listes-publiees.md)).
+  ([rapport](rapport-05-listes-publiees.md), [en anglais](report-05-en.md)).
 - **Portée.** Aucune des quatre hypothèses ne dit quelles
   conclusions publiées seraient à revoir : ce dépôt mesure un biais, pas ce qu'il invalide.
 - **Compléments de l'analyse 04 : terminés.** Deux relectures adverses avaient trouvé des
@@ -423,6 +424,7 @@ assemblé depuis [`rapport-04-source.md`](rapport-04-source.md).
 .\.venv\Scripts\python.exe -I scripts\rederive04c.py                            # recalcul séparé des compléments
 .\.venv\Scripts\python.exe -I scripts\tables04.py ; .\.venv\Scripts\python.exe -I scripts\assemble04.py
 .\.venv\Scripts\python.exe -I scripts\verifie_rapport04.py
+.\.venv\Scripts\python.exe -I scripts\assemble04_en.py                         # version anglaise, mêmes chiffres ou arrêt
 ```
 
 Les phases longues reprennent là où elles s'arrêtent : chaque signature écrit son point
