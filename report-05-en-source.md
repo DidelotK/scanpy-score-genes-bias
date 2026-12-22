@@ -181,7 +181,15 @@ and similar size. A rank of 0.5 is the middle.
 {{TABLE_K1}}
 
 Only the {{V.K1.n_unites|n}} gene sets that no other one contains count;
-{{D.K1.n_unites_au_dessus_de_la_mediane|n}} are above the middle. **An inconclusive verdict is not
+{{D.K1.n_unites_au_dessus_de_la_mediane|n}} are above the middle.
+
+**The rejection branch was evaluated, and it was missed narrowly.** The pre-registered rule rejects
+K1 if the 95% CI is below 0.5, **or if the 90% CI lies inside the band running from 0.25 to 0.75**. That 90% CI is
+[{{D.K1.ic90.0|4}}, {{D.K1.ic90.1|4}}]: its upper bound passes above 0.75, so the second condition
+is not met — only just. That overshoot is what separates "inconclusive" from "rejected" here, and it
+was printed nowhere in the earlier versions of this report.
+
+**An inconclusive verdict is not
 evidence of absence**: with the observed dispersion, a true mean rank of 0.7 would have been
 detected only about {{D.apres_relecture.K1_puissance.0,7|%0}} of the time. The same computation
 covered a second value, in the same loop: a true mean rank of 0.8 would have been detected

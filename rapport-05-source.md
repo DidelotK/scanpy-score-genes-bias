@@ -180,7 +180,16 @@ et de taille proche. Un rang de 0,5 est le milieu.
 {{TABLE_K1}}
 
 Seules les {{V.K1.n_unites|n}} signatures qu'aucune autre ne contient comptent ;
-{{D.K1.n_unites_au_dessus_de_la_mediane|n}} sont au-dessus du milieu. **L'indétermination n'est pas
+{{D.K1.n_unites_au_dessus_de_la_mediane|n}} sont au-dessus du milieu.
+
+**La branche de rejet a bien été évaluée, et elle a été manquée de peu.** La règle pré-enregistrée
+rejette K1 si l'IC à 95 % est sous 0,5, **ou si l'IC à 90 % tient dans [0,25 ; 0,75]**. Cet IC à
+90 % vaut [{{D.K1.ic90.0|4}} ; {{D.K1.ic90.1|4}}] : sa borne haute passe au-dessus de 0,75, donc la
+seconde condition n'est pas remplie — de justesse. C'est ce dépassement qui sépare ici
+« indéterminée » de « rejetée », et il n'était imprimé nulle part dans les versions précédentes de
+ce rapport.
+
+**L'indétermination n'est pas
 une preuve d'absence** : avec la dispersion observée, un rang moyen vrai de 0,7 n'aurait été
 détecté qu'environ {{D.apres_relecture.K1_puissance.0,7|%0}} du temps. Le même calcul a porté sur
 une seconde valeur, dans la même boucle : un rang moyen vrai de 0,8 aurait été détecté

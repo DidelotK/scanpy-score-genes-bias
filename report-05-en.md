@@ -195,7 +195,15 @@ and similar size. A rank of 0.5 is the middle.
 | KAMMINGA_SENESCENCE | 37 | 0.234 | 210 | 0.271 | 0.140 | no |
 
 Only the 9 gene sets that no other one contains count;
-5 are above the middle. **An inconclusive verdict is not
+5 are above the middle.
+
+**The rejection branch was evaluated, and it was missed narrowly.** The pre-registered rule rejects
+K1 if the 95% CI is below 0.5, **or if the 90% CI lies inside the band running from 0.25 to 0.75**. That 90% CI is
+[0.3951, 0.7873]: its upper bound passes above 0.75, so the second condition
+is not met — only just. That overshoot is what separates "inconclusive" from "rejected" here, and it
+was printed nowhere in the earlier versions of this report.
+
+**An inconclusive verdict is not
 evidence of absence**: with the observed dispersion, a true mean rank of 0.7 would have been
 detected only about 40% of the time. The same computation
 covered a second value, in the same loop: a true mean rank of 0.8 would have been detected
