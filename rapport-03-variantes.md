@@ -154,9 +154,20 @@ le même sens et se composent.
 L'étroitesse n'est pas une tendance moyenne, c'est une **régularité sans
 exception** : le nul de A est plus étroit que celui de B dans **49 tissus sur
 49**, de rapport médian **0,7535**, et le plus défavorable des 49 vaut encore
-**0,9725**. Aucun tissu n'échappe à l'un des deux défauts non plus : le
-décalage absolu médian vaut **0,0530** sous A contre **0,0053** sous B — un
-ordre de grandeur.
+**0,9725**.
+
+Aucun tissu n'échappe à l'un des deux défauts non plus — mais cette phrase-là est
+garantie par la ligne précédente, puisque les 49 tissus ont déjà le nul plus
+étroit. Le chiffre informatif est l'autre : le nul de A est plus **décalé** que
+celui de B dans **45 tissus sur 49**, et non dans les 49. Le décalage absolu
+médian vaut **0,0530** sous A contre **0,0053** sous B, soit un facteur médian de
+**9,99** — un ordre de grandeur.
+
+*(Correction du 2026-12-22 : cette universalité n'était étayée que par les deux
+médianes, et le compte par tissu — `n_tissus_plus_decale_que_B` = 45, dans
+`results/gtex/accord_variantes.json` — n'était affiché nulle part. Sans lui,
+l'affirmation pouvait se lire comme trivialement vraie. Constat d'une relecture
+adverse.)*
 
 Cette universalité compte au-delà de l'élégance. Une médiane peut tenir à
 l'échantillon de tissus retenus ; une régularité qui ne souffre aucune exception
