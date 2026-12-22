@@ -8,8 +8,23 @@
 > `QUESTION.md`, `rapport-01-replication.md`, `results/resultats.json` et tous
 > les scripts ont été versionnés **dans le même commit**, `f0cdaef` à 17:44.
 > `git log --follow -- QUESTION.md` ne montre aucun commit antérieur à ses
-> propres résultats, et les amendements A1 à A5 figuraient déjà dans cette
-> première version.
+> propres résultats.
+>
+> **Quatre des cinq amendements** figuraient dans cette première version, pas
+> cinq : `git show f0cdaef:QUESTION.md` contient A1 à A4 et **pas A5**. A5 est
+> arrivé douze minutes plus tard, dans `11695db` à 17:56, donc **après la lecture
+> des premiers résultats** — et c'est précisément la règle de décision
+> conservatrice qui conduit le verdict de ce rapport à INDÉCIDABLE. Ce même
+> commit a régénéré les résultats et la figure 2 ; les seuls champs qui y
+> changent dans `results/resultats.json` sont deux durées
+> (`seconds_matched_null`, `seconds_uniform_null`) et la seule modification de
+> `scripts/analyze.py` est un titre de figure : aucune statistique, aucun
+> verdict n'y bouge.
+>
+> *(Correction du 2026-12-22 : cet encadré annonçait « les amendements A1 à A5 ».
+> C'était faux, et faux dans le sens qui arrange, puisque l'argument de probité
+> de ce dépôt est chronologique. Constat relevé par une relecture adverse et
+> vérifié dans l'historique.)*
 >
 > J'ai bien écrit le protocole avant de charger la moindre matrice
 > d'expression, mais **le dépôt ne permet pas de le corroborer**, et c'est le
