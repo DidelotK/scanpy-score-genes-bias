@@ -161,14 +161,26 @@ Le nul apparié rend **beaucoup plus de choses significatives** :
 
 On pourrait y lire un triomphe pour SenMayo. **Ce serait une erreur de lecture.**
 
-Parmi les 25 tissus significatifs sous nul apparié, **3 ont une corrélation
-pratiquement nulle** :
+Parmi les 25 tissus significatifs sous nul apparié, voici les **quatre plus
+faibles corrélations observées** :
 
-| Tissu | ρ observé | moyenne du nul | q (FDR) |
-|---|---|---|---|
-| Estomac | **+0,024** | −0,127 | 0,0023 |
-| Cerveau — substance noire | **+0,060** | −0,142 | 0,0052 |
-| Cerveau — moelle cervicale | **+0,080** | −0,029 | 0,0215 |
+| Tissu | ρ observé | moyenne du nul | écart-type du nul | q (FDR) |
+|---|---|---|---|---|
+| Estomac | **+0,024** | −0,127 | 0,046 | 0,0023 |
+| Cerveau — substance noire | **+0,060** | −0,142 | 0,054 | 0,0052 |
+| Cerveau — moelle cervicale | **+0,080** | −0,029 | 0,049 | 0,0215 |
+| Rein — cortex | **+0,108** | +0,001 | 0,034 | 0,0023 |
+
+*(Correction du 2026-12-22 : ce tableau n'en montrait que trois, sous le libellé
+« 3 ont une corrélation pratiquement nulle » — une expression non définie, sans
+règle de sélection écrite, et dont la coupure implicite tombait exactement là où
+le quatrième était exclu. Or le cortex rénal est le seul des quatre dont la
+**moyenne du nul soit centrée** (+0,001) : il est déclaré significatif parce que
+son nul est le plus **étroit** des quatre (0,034), pas parce qu'il est décalé.
+C'est donc le seul que le mécanisme exposé juste après n'explique pas, et la
+colonne d'écart-type est ajoutée pour qu'on puisse le voir. Le compte repris
+plus loin, « au moins 3 tissus sur 49 », reste vrai et prudent par excès.
+Constat d'une relecture adverse.)*
 
 Dans l'estomac, le score SenMayo n'explique **rien** du tout de l'âge
 (ρ = +0,024, soit 0,06 % de variance partagée). Le test le déclare pourtant
