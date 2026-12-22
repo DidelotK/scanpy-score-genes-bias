@@ -197,9 +197,16 @@ def phase_verdicts(noms, unites, retenus, ecartes) -> None:
     r2 = float(1 - np.var(np.log(db) - pred_bulk) / np.var(np.log(db)))
 
     w_lo, w_hi = float(wb.min()), float(wb.max())
+    # Les points de reprise ne stockent pas la composition des listes, seulement
+    # son empreinte : les genes se relisent dans `retenus`, d'ou ils viennent.
+    genes_par_nom = {x["nom"]: x["genes"] for x in retenus}
     rapports, hors, detail = [], [], []
     for x in gardes:
-        w_sc = float(np.median(_w_par_unite(noms, unites, x["genes"])))
+        if x["nom"] not in genes_par_nom:
+            die(f"{x['nom']} : point de reprise sans liste correspondante dans "
+                f"les jeux retenus ; W ne peut pas etre recalcule")
+        w_sc = float(np.median(_w_par_unite(noms, unites,
+                                            genes_par_nom[x["nom"]])))
         if not (w_lo <= w_sc <= w_hi):
             # On publie aussi k et Delta des jeux hors plage : la regle ne les
             # juge pas, mais `controle_s5_06.py` en a besoin et les taire

@@ -1,0 +1,200 @@
+{
+  "nature": "controle POST HOC et DESCRIPTIF ; aucun verdict, S1 reste tranchee par la regle pre-enregistree",
+  "declare_par": "amendement 1 de QUESTION-06.md",
+  "n_genes": {
+    "gtex_par_tissu_median": 34591,
+    "gtex_commun": 25474,
+    "cellules_uniques": 11225
+  },
+  "variantes": {
+    "A_convention_du_depot": {
+      "30": {
+        "W_median_par_grappe": 0.20952380952380953,
+        "classes_occupees_mediane": 17.0,
+        "effectif_classe_min_max": [
+          3,
+          1440
+        ]
+      },
+      "60": {
+        "W_median_par_grappe": 0.22619047619047616,
+        "classes_occupees_mediane": 21.0,
+        "effectif_classe_min_max": [
+          3,
+          1440
+        ]
+      },
+      "124": {
+        "W_median_par_grappe": 0.2150537634408602,
+        "classes_occupees_mediane": 23.0,
+        "effectif_classe_min_max": [
+          3,
+          1440
+        ]
+      },
+      "250": {
+        "W_median_par_grappe": 0.199,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          3,
+          1440
+        ]
+      },
+      "500": {
+        "W_median_par_grappe": 0.18666666666666668,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          3,
+          1440
+        ]
+      }
+    },
+    "B_classes_sur_univers_de_tirage": {
+      "30": {
+        "W_median_par_grappe": 0.20416666666666666,
+        "classes_occupees_mediane": 17.0,
+        "effectif_classe_min_max": [
+          11,
+          1061
+        ]
+      },
+      "60": {
+        "W_median_par_grappe": 0.20952380952380956,
+        "classes_occupees_mediane": 22.0,
+        "effectif_classe_min_max": [
+          11,
+          1061
+        ]
+      },
+      "124": {
+        "W_median_par_grappe": 0.16801075268817203,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          11,
+          1061
+        ]
+      },
+      "250": {
+        "W_median_par_grappe": 0.12075,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          11,
+          1061
+        ]
+      },
+      "500": {
+        "W_median_par_grappe": 0.086,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          11,
+          1061
+        ]
+      }
+    },
+    "C_meme_convention_meme_taille": {
+      "30": {
+        "W_median_par_grappe": 0.20416666666666666,
+        "classes_occupees_mediane": 17.0,
+        "effectif_classe_min_max": [
+          462,
+          468
+        ]
+      },
+      "60": {
+        "W_median_par_grappe": 0.20952380952380953,
+        "classes_occupees_mediane": 22.0,
+        "effectif_classe_min_max": [
+          462,
+          468
+        ]
+      },
+      "124": {
+        "W_median_par_grappe": 0.1653225806451613,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          462,
+          468
+        ]
+      },
+      "250": {
+        "W_median_par_grappe": 0.11933333333333332,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          462,
+          468
+        ]
+      },
+      "500": {
+        "W_median_par_grappe": 0.08266666666666667,
+        "classes_occupees_mediane": 24.0,
+        "effectif_classe_min_max": [
+          462,
+          468
+        ]
+      }
+    }
+  },
+  "garde_reproduction_de_A": {
+    "tolerance": 0.005,
+    "ecarts": {
+      "30": 2.7755575615628914e-17,
+      "60": 2.7755575615628914e-17,
+      "124": 0.0011687704534829035,
+      "250": 0.0004166666666666763,
+      "500": 0.0
+    },
+    "lecture": "A est recalculee ici avec un autre tirage de listes que calib_structure04 ; on exige qu'elle retombe sur le meme W a 0,005 pres, pas a l'identique"
+  },
+  "decomposition": {
+    "30": {
+      "A_bulk_convention_du_depot": 0.20952380952380953,
+      "B_convention_alignee": 0.20416666666666666,
+      "C_convention_et_taille_alignees": 0.20416666666666666,
+      "cellules_uniques": 0.20416666666666666,
+      "part_convention_A_vers_B": -0.005357142857142866,
+      "part_taille_B_vers_C": 0.0,
+      "reste_attribuable_au_regime_C_vers_sc": 0.0,
+      "ecart_total_A_vers_sc": -0.005357142857142866
+    },
+    "60": {
+      "A_bulk_convention_du_depot": 0.22619047619047616,
+      "B_convention_alignee": 0.20952380952380956,
+      "C_convention_et_taille_alignees": 0.20952380952380953,
+      "cellules_uniques": 0.21110793287566743,
+      "part_convention_A_vers_B": -0.016666666666666607,
+      "part_taille_B_vers_C": -2.7755575615628914e-17,
+      "reste_attribuable_au_regime_C_vers_sc": 0.0015841233518578968,
+      "ecart_total_A_vers_sc": -0.015082543314808738
+    },
+    "124": {
+      "A_bulk_convention_du_depot": 0.2150537634408602,
+      "B_convention_alignee": 0.16801075268817203,
+      "C_convention_et_taille_alignees": 0.1653225806451613,
+      "cellules_uniques": 0.16666666666666669,
+      "part_convention_A_vers_B": -0.04704301075268816,
+      "part_taille_B_vers_C": -0.0026881720430107225,
+      "reste_attribuable_au_regime_C_vers_sc": 0.0013440860215053752,
+      "ecart_total_A_vers_sc": -0.048387096774193505
+    },
+    "250": {
+      "A_bulk_convention_du_depot": 0.199,
+      "B_convention_alignee": 0.12075,
+      "C_convention_et_taille_alignees": 0.11933333333333332,
+      "cellules_uniques": 0.12,
+      "part_convention_A_vers_B": -0.07825000000000001,
+      "part_taille_B_vers_C": -0.0014166666666666772,
+      "reste_attribuable_au_regime_C_vers_sc": 0.0006666666666666765,
+      "ecart_total_A_vers_sc": -0.07900000000000001
+    },
+    "500": {
+      "A_bulk_convention_du_depot": 0.18666666666666668,
+      "B_convention_alignee": 0.086,
+      "C_convention_et_taille_alignees": 0.08266666666666667,
+      "cellules_uniques": 0.08333333333333334,
+      "part_convention_A_vers_B": -0.10066666666666668,
+      "part_taille_B_vers_C": -0.003333333333333327,
+      "reste_attribuable_au_regime_C_vers_sc": 0.0006666666666666765,
+      "ecart_total_A_vers_sc": -0.10333333333333333
+    }
+  }
+}

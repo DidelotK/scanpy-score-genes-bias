@@ -1,0 +1,2644 @@
+{
+  "nature": "analyse 06 ; regles de QUESTION-06.md",
+  "n_unites": 24,
+  "unites": [
+    "Be cell",
+    "CD14-low, CD16-positive monocyte",
+    "CD14-positive, CD16-negative classical monocyte",
+    "CD16-negative, CD56-bright natural killer cell, human",
+    "CD16-positive, CD56-dim natural killer cell, human",
+    "CD1c-positive myeloid dendritic cell",
+    "CD4-positive, alpha-beta memory T cell",
+    "CD8aa(I) thymocyte",
+    "central memory CD4-positive, alpha-beta T cell",
+    "central memory CD8-positive, alpha-beta T cell",
+    "effector memory CD4-positive, alpha-beta T cell",
+    "effector memory CD8-positive, alpha-beta T cell",
+    "intermediate monocyte",
+    "mature gamma-delta T cell",
+    "memory B cell",
+    "memory regulatory T cell",
+    "mucosal-associated invariant T cell",
+    "naive B cell",
+    "naive regulatory T cell",
+    "naive thymus-derived CD4-positive, alpha-beta T cell",
+    "naive thymus-derived CD8-positive, alpha-beta T cell",
+    "plasmacytoid dendritic cell",
+    "platelet",
+    "transitional stage B cell"
+  ],
+  "n_jeux_retenus": 265,
+  "n_jeux_ecartes": 135,
+  "jeux_ecartes": [
+    {
+      "nom": "GOBP_POSITIVE_REGULATION_OF_PROTEIN_CONTAINING_COMPLEX_DISASSEMBLY",
+      "collection": "GOBP",
+      "k_bulk": 35,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "ZHAN_MULTIPLE_MYELOMA_CD1_UP",
+      "collection": "CGP",
+      "k_bulk": 45,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "TURASHVILI_BREAST_DUCTAL_CARCINOMA_VS_LOBULAR_NORMAL_DN",
+      "collection": "CGP",
+      "k_bulk": 65,
+      "k": 25,
+      "motif_exclusion": "25 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_POSITIVE_REGULATION_OF_SMAD_PROTEIN_SIGNAL_TRANSDUCTION",
+      "collection": "GOBP",
+      "k_bulk": 40,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_GLYCEROPHOSPHOLIPID_BIOSYNTHETIC_PATHWAY",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 30,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_DEVELOPMENTAL_CELL_LINEAGES_OF_THE_EXOCRINE_PANCREAS",
+      "collection": "REACTOME",
+      "k_bulk": 79,
+      "k": 7,
+      "motif_exclusion": "7 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_CYCLIN_DEPENDENT_KINASE_4_6_INHIBITORS_IN_BREAST_CANCER",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 38,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_SCHWANN_CELL_DIFFERENTIATION",
+      "collection": "GOBP",
+      "k_bulk": 30,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_ARACHIDONATE_METABOLISM",
+      "collection": "REACTOME",
+      "k_bulk": 54,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "KORKOLA_TERATOMA",
+      "collection": "CGP",
+      "k_bulk": 38,
+      "k": 12,
+      "motif_exclusion": "12 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_PLASMA_LIPOPROTEIN_CLEARANCE",
+      "collection": "REACTOME",
+      "k_bulk": 37,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "KRASNOSELSKAYA_ILF3_TARGETS_DN",
+      "collection": "CGP",
+      "k_bulk": 44,
+      "k": 18,
+      "motif_exclusion": "18 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_POSITIVE_REGULATION_OF_RNA_SPLICING",
+      "collection": "GOBP",
+      "k_bulk": 30,
+      "k": 27,
+      "motif_exclusion": "27 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_CYTOCHROME_P450_ARRANGED_BY_SUBSTRATE_TYPE",
+      "collection": "REACTOME",
+      "k_bulk": 59,
+      "k": 18,
+      "motif_exclusion": "18 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_RENAL_ABSORPTION",
+      "collection": "GOBP",
+      "k_bulk": 35,
+      "k": 15,
+      "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REQUENA_INTRAHEPATIC_CHOLANGIOCARCINOMA_MARKERS_UP",
+      "collection": "CGP",
+      "k_bulk": 44,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_MIRNA_REGULATION_OF_PROSTATE_CANCER_SIGNALING",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 31,
+      "k": 25,
+      "motif_exclusion": "25 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "NAKAMURA_ADIPOGENESIS_EARLY_DN",
+      "collection": "CGP",
+      "k_bulk": 36,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_REGULATION_OF_PLATELET_AGGREGATION",
+      "collection": "GOBP",
+      "k_bulk": 30,
+      "k": 16,
+      "motif_exclusion": "16 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "SHIN_B_CELL_LYMPHOMA_CLUSTER_8",
+      "collection": "CGP",
+      "k_bulk": 36,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_ANTIGEN_PROCESSING_AND_PRESENTATION_OF_PEPTIDE_OR_POLYSACCHARIDE_ANTIGEN_VIA_MHC_CLASS_II",
+      "collection": "GOBP",
+      "k_bulk": 30,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_RESPIRATORY_TUBE_DEVELOPMENT",
+      "collection": "GOBP",
+      "k_bulk": 69,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_OVERVIEW_OF_PROINFLAMMATORY_AND_PROFIBROTIC_MEDIATORS",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 76,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_RND1_GTPASE_CYCLE",
+      "collection": "REACTOME",
+      "k_bulk": 41,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_MARKERS_OF_KIDNEY_CELL_LINEAGE",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 56,
+      "k": 12,
+      "motif_exclusion": "12 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "HERNANDEZ_MITOTIC_ARREST_BY_DOCETAXEL_1_DN",
+      "collection": "CGP",
+      "k_bulk": 37,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_SYNAPTIC_TRANSMISSION_GABAERGIC",
+      "collection": "GOBP",
+      "k_bulk": 49,
+      "k": 14,
+      "motif_exclusion": "14 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_RESPONSE_TO_FATTY_ACID",
+      "collection": "GOBP",
+      "k_bulk": 54,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_GLUTATHIONE_CONJUGATION",
+      "collection": "REACTOME",
+      "k_bulk": 31,
+      "k": 19,
+      "motif_exclusion": "19 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_POSITIVE_REGULATION_OF_CELL_SUBSTRATE_JUNCTION_ORGANIZATION",
+      "collection": "GOBP",
+      "k_bulk": 32,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_DIGESTIVE_SYSTEM_DEVELOPMENT",
+      "collection": "GOBP",
+      "k_bulk": 76,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_CAFFEINE_IN_BLOOD_VESSELS",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 32,
+      "k": 13,
+      "motif_exclusion": "13 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "EBAUER_MYOGENIC_TARGETS_OF_PAX3_FOXO1_FUSION",
+      "collection": "CGP",
+      "k_bulk": 46,
+      "k": 16,
+      "motif_exclusion": "16 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_SINGLE_FERTILIZATION",
+      "collection": "GOBP",
+      "k_bulk": 77,
+      "k": 23,
+      "motif_exclusion": "23 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_O_GLYCOSYLATION_OF_TSR_DOMAIN_CONTAINING_PROTEINS",
+      "collection": "REACTOME",
+      "k_bulk": 36,
+      "k": 9,
+      "motif_exclusion": "9 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_RESISTIN_AS_A_REGULATOR_OF_INFLAMMATION",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 31,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_NEGATIVE_REGULATION_OF_PRODUCTION_OF_MOLECULAR_MEDIATOR_OF_IMMUNE_RESPONSE",
+      "collection": "GOBP",
+      "k_bulk": 30,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_NUCLEAR_RECEPTORS",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 38,
+      "k": 19,
+      "motif_exclusion": "19 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "SCHAEFFER_PROSTATE_DEVELOPMENT_12HR_DN",
+      "collection": "CGP",
+      "k_bulk": 51,
+      "k": 19,
+      "motif_exclusion": "19 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_NEURAL_CREST_CELL_MIGRATION_IN_CANCER",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 42,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "BARRIER_CANCER_RELAPSE_NORMAL_SAMPLE_DN",
+      "collection": "CGP",
+      "k_bulk": 31,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_POSITIVE_REGULATION_OF_D_GLUCOSE_TRANSMEMBRANE_TRANSPORT",
+      "collection": "GOBP",
+      "k_bulk": 35,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_NCAM_SIGNALING_FOR_NEURITE_OUT_GROWTH",
+      "collection": "REACTOME",
+      "k_bulk": 61,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_EICOSANOID_METABOLISM_VIA_CYCLOOXYGENASES_COX",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 30,
+      "k": 15,
+      "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "SNIJDERS_AMPLIFIED_IN_HEAD_AND_NECK_TUMORS",
+      "collection": "CGP",
+      "k_bulk": 36,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "LIM_MAMMARY_LUMINAL_PROGENITOR_UP",
+      "collection": "CGP",
+      "k_bulk": 52,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_SLC_MEDIATED_TRANSPORT_OF_AMINO_ACIDS",
+      "collection": "REACTOME",
+      "k_bulk": 36,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_POSITIVE_REGULATION_OF_CALCIUM_MEDIATED_SIGNALING",
+      "collection": "GOBP",
+      "k_bulk": 45,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_SHANK3_PATHWAY_INVOLVED_IN_PHELAN_MCDERMID_SYNDROME",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 33,
+      "k": 19,
+      "motif_exclusion": "19 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "ICHIBA_GRAFT_VERSUS_HOST_DISEASE_35D_DN",
+      "collection": "CGP",
+      "k_bulk": 53,
+      "k": 23,
+      "motif_exclusion": "23 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_CARDIOMYOCYTE_SIGNALING_CONVERGING_ON_TITIN",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 30,
+      "k": 16,
+      "motif_exclusion": "16 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_FACTORS_AND_PATHWAYS_AFFECTING_INSULIN_LIKE_GROWTH_FACTOR_IGF1_AKT_SIGNALING",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 36,
+      "k": 27,
+      "motif_exclusion": "27 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "VANTVEER_BREAST_CANCER_POOR_PROGNOSIS",
+      "collection": "CGP",
+      "k_bulk": 46,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_BONE_MORPHOGENESIS",
+      "collection": "GOBP",
+      "k_bulk": 45,
+      "k": 11,
+      "motif_exclusion": "11 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_MACROPHAGE_MIGRATION",
+      "collection": "GOBP",
+      "k_bulk": 48,
+      "k": 27,
+      "motif_exclusion": "27 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_NEGATIVE_REGULATION_OF_HYDROLASE_ACTIVITY",
+      "collection": "GOBP",
+      "k_bulk": 32,
+      "k": 20,
+      "motif_exclusion": "20 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_PINK_DN",
+      "collection": "CGP",
+      "k_bulk": 31,
+      "k": 13,
+      "motif_exclusion": "13 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_COLLAGEN_DEGRADATION",
+      "collection": "REACTOME",
+      "k_bulk": 60,
+      "k": 12,
+      "motif_exclusion": "12 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_PANCREATIC_CANCER_SUBTYPES",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 42,
+      "k": 5,
+      "motif_exclusion": "5 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "LEE_CALORIE_RESTRICTION_MUSCLE_UP",
+      "collection": "CGP",
+      "k_bulk": 36,
+      "k": 23,
+      "motif_exclusion": "23 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_EXOCYTIC_PROCESS",
+      "collection": "GOBP",
+      "k_bulk": 59,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_ACTIVATION_OF_BH3_ONLY_PROTEINS",
+      "collection": "REACTOME",
+      "k_bulk": 30,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "PLASARI_TGFB1_TARGETS_1HR_UP",
+      "collection": "CGP",
+      "k_bulk": 33,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_DORSAL_VENTRAL_PATTERN_FORMATION",
+      "collection": "GOBP",
+      "k_bulk": 39,
+      "k": 12,
+      "motif_exclusion": "12 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_IL26_SIGNALING",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 38,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_REGULATION_OF_B_CELL_MEDIATED_IMMUNITY",
+      "collection": "GOBP",
+      "k_bulk": 33,
+      "k": 25,
+      "motif_exclusion": "25 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_PHOTORECEPTOR_CELL_DIFFERENTIATION",
+      "collection": "GOBP",
+      "k_bulk": 34,
+      "k": 14,
+      "motif_exclusion": "14 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "FIGUEROA_AML_METHYLATION_CLUSTER_5_DN",
+      "collection": "CGP",
+      "k_bulk": 40,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_SIGNALING_BY_FGFR1_IN_DISEASE",
+      "collection": "REACTOME",
+      "k_bulk": 32,
+      "k": 27,
+      "motif_exclusion": "27 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GHANDHI_DIRECT_IRRADIATION_DN",
+      "collection": "CGP",
+      "k_bulk": 34,
+      "k": 18,
+      "motif_exclusion": "18 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_FIBRIN_COMPLEMENT_RECEPTOR_3_SIGNALING",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 42,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_KERATAN_SULFATE_KERATIN_METABOLISM",
+      "collection": "REACTOME",
+      "k_bulk": 36,
+      "k": 18,
+      "motif_exclusion": "18 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_GASTRIC_CANCER_NETWORK_2",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 31,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "FLOTHO_PEDIATRIC_ALL_THERAPY_RESPONSE_DN",
+      "collection": "CGP",
+      "k_bulk": 30,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_GPI_ANCHORED_PROTEIN_BIOSYNTHESIS",
+      "collection": "GOBP",
+      "k_bulk": 30,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_GENES_CONTROLLING_NEPHROGENESIS",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 43,
+      "k": 11,
+      "motif_exclusion": "11 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "KHETCHOUMIAN_TRIM24_TARGETS_UP",
+      "collection": "CGP",
+      "k_bulk": 46,
+      "k": 25,
+      "motif_exclusion": "25 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS",
+      "collection": "REACTOME",
+      "k_bulk": 83,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_RETT_SYNDROME",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 47,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_SODIUM_CHANNEL_IN_EPILEPSY",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 37,
+      "k": 15,
+      "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "BOYLAN_MULTIPLE_MYELOMA_D_CLUSTER_DN",
+      "collection": "CGP",
+      "k_bulk": 36,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_REGULATION_OF_CALCINEURIN_MEDIATED_SIGNALING",
+      "collection": "GOBP",
+      "k_bulk": 34,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_CARGO_CONCENTRATION_IN_THE_ER",
+      "collection": "REACTOME",
+      "k_bulk": 32,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_ESTABLISHMENT_OF_SPINDLE_ORIENTATION",
+      "collection": "GOBP",
+      "k_bulk": 40,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_REGULATION_OF_VASCULAR_PERMEABILITY",
+      "collection": "GOBP",
+      "k_bulk": 50,
+      "k": 15,
+      "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_VITAMIN_B12_METABOLISM",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 50,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_NEGATIVE_REGULATION_OF_LEUKOCYTE_MIGRATION",
+      "collection": "GOBP",
+      "k_bulk": 39,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_GPCRS_OTHER",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 63,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_EPITHELIAL_CELL_APOPTOTIC_PROCESS",
+      "collection": "GOBP",
+      "k_bulk": 41,
+      "k": 23,
+      "motif_exclusion": "23 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_CHONDROITIN_SULFATE_DERMATAN_SULFATE_METABOLISM",
+      "collection": "REACTOME",
+      "k_bulk": 36,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_OVARIAN_FOLLICLE_DEVELOPMENT",
+      "collection": "GOBP",
+      "k_bulk": 36,
+      "k": 15,
+      "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_OPIOID_RECEPTOR_PATHWAYS",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 32,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_SIGNALING_RECEPTOR_LIGAND_PRECURSOR_PROCESSING",
+      "collection": "GOBP",
+      "k_bulk": 40,
+      "k": 22,
+      "motif_exclusion": "22 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_HEART_DEVELOPMENT",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 41,
+      "k": 16,
+      "motif_exclusion": "16 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_PHASE_0_RAPID_DEPOLARISATION",
+      "collection": "REACTOME",
+      "k_bulk": 32,
+      "k": 5,
+      "motif_exclusion": "5 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_NEUREXINS_AND_NEUROLIGINS",
+      "collection": "REACTOME",
+      "k_bulk": 53,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_T_CELL_MODULATION_AND_DESMOPLASIA_IN_PANCREATIC_CANCER",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 51,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_POSITIVE_REGULATION_OF_SMOOTH_MUSCLE_CELL_MIGRATION",
+      "collection": "GOBP",
+      "k_bulk": 32,
+      "k": 13,
+      "motif_exclusion": "13 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_RET_SIGNALING",
+      "collection": "REACTOME",
+      "k_bulk": 39,
+      "k": 21,
+      "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "SABATES_COLORECTAL_ADENOMA_UP",
+      "collection": "CGP",
+      "k_bulk": 125,
+      "k": 27,
+      "motif_exclusion": "27 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_TYPE_I_COLLAGEN_SYNTHESIS_IN_THE_CONTEXT_OF_OSTEOGENESIS_IMPERFECTA",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 32,
+      "k": 14,
+      "motif_exclusion": "14 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_COLLAGEN_FIBRIL_ORGANIZATION",
+      "collection": "GOBP",
+      "k_bulk": 62,
+      "k": 12,
+      "motif_exclusion": "12 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_RMTS_METHYLATE_HISTONE_ARGININES",
+      "collection": "REACTOME",
+      "k_bulk": 30,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "ZHAN_MULTIPLE_MYELOMA_PR_UP",
+      "collection": "CGP",
+      "k_bulk": 42,
+      "k": 15,
+      "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_KINESINS",
+      "collection": "REACTOME",
+      "k_bulk": 58,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "RICKMAN_HEAD_AND_NECK_CANCER_B",
+      "collection": "CGP",
+      "k_bulk": 42,
+      "k": 12,
+      "motif_exclusion": "12 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_PRE_IMPLANTATION_EMBRYO",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 44,
+      "k": 23,
+      "motif_exclusion": "23 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "ASTON_MAJOR_DEPRESSIVE_DISORDER_UP",
+      "collection": "CGP",
+      "k_bulk": 45,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_SIGNAL_AMPLIFICATION",
+      "collection": "REACTOME",
+      "k_bulk": 30,
+      "k": 19,
+      "motif_exclusion": "19 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_TOLL_LIKE_RECEPTOR_SIGNALING_RELATED_TO_MYD88",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 31,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_PROTEIN_CONTAINING_COMPLEX_REMODELING",
+      "collection": "GOBP",
+      "k_bulk": 39,
+      "k": 8,
+      "motif_exclusion": "8 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_EPITHELIAL_STRUCTURE_MAINTENANCE",
+      "collection": "GOBP",
+      "k_bulk": 33,
+      "k": 10,
+      "motif_exclusion": "10 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_ASSEMBLY_OF_COLLAGEN_FIBRILS_AND_OTHER_MULTIMERIC_STRUCTURES",
+      "collection": "REACTOME",
+      "k_bulk": 59,
+      "k": 11,
+      "motif_exclusion": "11 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_PHOSPHODIESTERASES_IN_NEURONAL_FUNCTION",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 52,
+      "k": 16,
+      "motif_exclusion": "16 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_DNA_STRAND_ELONGATION",
+      "collection": "REACTOME",
+      "k_bulk": 32,
+      "k": 26,
+      "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "HANN_RESISTANCE_TO_BCL2_INHIBITOR_DN",
+      "collection": "CGP",
+      "k_bulk": 41,
+      "k": 16,
+      "motif_exclusion": "16 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_MULTICELLULAR_ORGANISM_GROWTH",
+      "collection": "GOBP",
+      "k_bulk": 30,
+      "k": 18,
+      "motif_exclusion": "18 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_NUCLEAR_RECEPTOR_TRANSCRIPTION_PATHWAY",
+      "collection": "REACTOME",
+      "k_bulk": 53,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_SARCOMERE_ORGANIZATION",
+      "collection": "GOBP",
+      "k_bulk": 45,
+      "k": 10,
+      "motif_exclusion": "10 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_CHRONIC_HYPERGLYCEMIA_IMPAIRMENT_OF_NEURON_FUNCTION",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 41,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_PHOTODYNAMIC_THERAPY_INDUCED_HIF_1_SURVIVAL_SIGNALING",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 38,
+      "k": 27,
+      "motif_exclusion": "27 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "LI_STAD_HAZARD_RATIO_HIGH",
+      "collection": "CGP",
+      "k_bulk": 36,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_FAMILIAL_PARTIAL_LIPODYSTROPHY",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 30,
+      "k": 20,
+      "motif_exclusion": "20 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "DOANE_BREAST_CANCER_ESR1_DN",
+      "collection": "CGP",
+      "k_bulk": 42,
+      "k": 7,
+      "motif_exclusion": "7 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_MULTICELLULAR_ORGANISMAL_RESPONSE_TO_STRESS",
+      "collection": "GOBP",
+      "k_bulk": 53,
+      "k": 19,
+      "motif_exclusion": "19 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_NGF_STIMULATED_TRANSCRIPTION",
+      "collection": "REACTOME",
+      "k_bulk": 39,
+      "k": 24,
+      "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_DISEASES_OF_IMMUNE_SYSTEM",
+      "collection": "REACTOME",
+      "k_bulk": 37,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "WP_16P11_2_DISTAL_DELETION_SYNDROME",
+      "collection": "WIKIPATHWAYS",
+      "k_bulk": 32,
+      "k": 23,
+      "motif_exclusion": "23 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_ACYLGLYCEROL_HOMEOSTASIS",
+      "collection": "GOBP",
+      "k_bulk": 44,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "ODONNELL_METASTASIS_UP",
+      "collection": "CGP",
+      "k_bulk": 67,
+      "k": 28,
+      "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_TYPE_2_IMMUNE_RESPONSE",
+      "collection": "GOBP",
+      "k_bulk": 31,
+      "k": 25,
+      "motif_exclusion": "25 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_IMPAIRED_BRCA2_BINDING_TO_RAD51",
+      "collection": "REACTOME",
+      "k_bulk": 35,
+      "k": 29,
+      "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "LIU_OVARIAN_CANCER_TUMORS_AND_XENOGRAFTS_KINASES_DN",
+      "collection": "CGP",
+      "k_bulk": 34,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "GOBP_MESENCHYME_MORPHOGENESIS",
+      "collection": "GOBP",
+      "k_bulk": 41,
+      "k": 15,
+      "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    },
+    {
+      "nom": "REACTOME_RHO_GTPASES_ACTIVATE_IQGAPS",
+      "collection": "REACTOME",
+      "k_bulk": 31,
+      "k": 17,
+      "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+    }
+  ],
+  "S1": {
+    "par_taille": {
+      "30": {
+        "W_median_bulk": 0.20952380952380956,
+        "W_median_sc_median_des_unites": 0.20416666666666666,
+        "ecart_median": -0.005357142857142894,
+        "ic95": [
+          -0.005357142857142894,
+          -0.005357142857142894
+        ],
+        "classes_occupees_mediane_sc": 17.0
+      },
+      "60": {
+        "W_median_bulk": 0.2261904761904762,
+        "W_median_sc_median_des_unites": 0.21110793287566743,
+        "ecart_median": -0.015082543314808766,
+        "ic95": [
+          -0.016666666666666663,
+          -0.014596273291925449
+        ],
+        "classes_occupees_mediane_sc": 22.0
+      },
+      "124": {
+        "W_median_bulk": 0.2138849929873773,
+        "W_median_sc_median_des_unites": 0.16666666666666669,
+        "ecart_median": -0.0472183263207106,
+        "ic95": [
+          -0.04721832632071063,
+          -0.04698457223001401
+        ],
+        "classes_occupees_mediane_sc": 24.0
+      },
+      "250": {
+        "W_median_bulk": 0.19858333333333333,
+        "W_median_sc_median_des_unites": 0.12,
+        "ecart_median": -0.07858333333333334,
+        "ic95": [
+          -0.07925,
+          -0.07858333333333334
+        ],
+        "classes_occupees_mediane_sc": 24.0
+      },
+      "500": {
+        "W_median_bulk": 0.18666666666666668,
+        "W_median_sc_median_des_unites": 0.08333333333333334,
+        "ecart_median": -0.10333333333333333,
+        "ic95": [
+          -0.10366666666666668,
+          -0.10266666666666668
+        ],
+        "classes_occupees_mediane_sc": 24.0
+      }
+    },
+    "verdict": "rejetee"
+  },
+  "S2": {
+    "n_paires": 80,
+    "n_ecartes_faute_de_nul_apparie": 0,
+    "delta_median_sc": 0.005088548245179088,
+    "delta_median_bulk": 0.04237511028514128,
+    "difference_mediane": -0.032376934798772836,
+    "ic95": [
+      -0.03869378085964399,
+      -0.02868037783345349
+    ],
+    "rapport_median": 0.1295730566461777,
+    "n_sc_superieur": 0,
+    "verdict": "rejetee"
+  },
+  "S3": {
+    "n_jeux": 40,
+    "D_A_total": 44,
+    "D_B_total": 12,
+    "n_comparaisons": 960,
+    "rapport": 0.2727272727272727,
+    "ic95": [
+      0.13333333333333333,
+      0.4722222222222222
+    ],
+    "bulk_analyse_05": {
+      "D_A_total": 902,
+      "D_B_total": 85,
+      "n_comparaisons": 7837,
+      "rapport": 0.0942350332594235,
+      "ic95": [
+        0.0727470141150923,
+        0.11973894176931688
+      ]
+    },
+    "D_B_marginales": 11,
+    "verdict": "atteinte",
+    "jeux": [
+      {
+        "nom": "MONNIER_POSTRADIATION_TUMOR_ESCAPE_UP",
+        "collection": "CGP",
+        "k": 322,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "REACTOME_MAP2K_AND_MAPK_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 30,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_IL6_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "n_unites": 24,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GOBP_DETOXIFICATION",
+        "collection": "GOBP",
+        "k": 86,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "REACTOME_AMINO_ACIDS_REGULATE_MTORC1",
+        "collection": "REACTOME",
+        "k": 45,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_16P11_2_PROXIMAL_DELETION_SYNDROME",
+        "collection": "WIKIPATHWAYS",
+        "k": 58,
+        "n_unites": 24,
+        "D_A": 4,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "REACTOME_GLYCOSPHINGOLIPID_METABOLISM",
+        "collection": "REACTOME",
+        "k": 34,
+        "n_unites": 24,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+        "collection": "CGP",
+        "k": 96,
+        "n_unites": 24,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DENDRITE_DEVELOPMENT",
+        "collection": "GOBP",
+        "k": 48,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_PYRIMIDINE_METABOLISM",
+        "collection": "WIKIPATHWAYS",
+        "k": 69,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "YAGI_AML_WITH_T_8_21_TRANSLOCATION",
+        "collection": "CGP",
+        "k": 270,
+        "n_unites": 24,
+        "D_A": 6,
+        "D_B": 0,
+        "D_A_marginales": 2,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GOBP_ESTABLISHMENT_OF_PROTEIN_LOCALIZATION_TO_MEMBRANE",
+        "collection": "GOBP",
+        "k": 201,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "REACTOME_GSK3B_MEDIATED_PROTEASOMAL_DEGRADATION_OF_PD_L1_CD274",
+        "collection": "REACTOME",
+        "k": 42,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GERY_CEBP_TARGETS",
+        "collection": "CGP",
+        "k": 82,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_OXIDATIVE_PHOSPHORYLATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 43,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 2,
+        "D_A_marginales": 1,
+        "D_B_marginales": 2
+      },
+      {
+        "nom": "GOBP_SPHINGOLIPID_BIOSYNTHETIC_PROCESS",
+        "collection": "GOBP",
+        "k": 65,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_HOST_PATHOGEN_INTERACTION_OF_HUMAN_CORONAVIRUSES_MAPK_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 30,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_TURQUOISE_DN",
+        "collection": "CGP",
+        "k": 40,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GOBP_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE",
+        "collection": "GOBP",
+        "k": 263,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "REACTOME_EXPRESSION_OF_BMAL_ARNTL_CLOCK_AND_NPAS2",
+        "collection": "REACTOME",
+        "k": 30,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "WP_PROTEASOME_DEGRADATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 57,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "REACTOME_RAB_GEFS_EXCHANGE_GTP_FOR_GDP_ON_RABS",
+        "collection": "REACTOME",
+        "k": 80,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_TROP2_REGULATORY_SIGNALING",
+        "collection": "WIKIPATHWAYS",
+        "k": 31,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP",
+        "collection": "CGP",
+        "k": 137,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_CYCLE_G1_S_PHASE_TRANSITION",
+        "collection": "GOBP",
+        "k": 129,
+        "n_unites": 24,
+        "D_A": 3,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_FAS_LIGAND_PATHWAY_AND_STRESS_INDUCTION_OF_HEAT_SHOCK_PROTEINS",
+        "collection": "WIKIPATHWAYS",
+        "k": 40,
+        "n_unites": 24,
+        "D_A": 3,
+        "D_B": 1,
+        "D_A_marginales": 3,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "NAGASHIMA_NRG1_SIGNALING_DN",
+        "collection": "CGP",
+        "k": 39,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_PORE_COMPLEX_NPC_DISASSEMBLY",
+        "collection": "REACTOME",
+        "k": 33,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "WP_BASE_EXCISION_REPAIR",
+        "collection": "WIKIPATHWAYS",
+        "k": 40,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "KONIGORSKI_INCREASED_SUBCUTANEOUS_ADIPOSE_TISSUE_TOTAL_RATIO_DN",
+        "collection": "CGP",
+        "k": 49,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "GOBP_FATTY_ACID_METABOLIC_PROCESS",
+        "collection": "GOBP",
+        "k": 200,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "REACTOME_FLT3_SIGNALING",
+        "collection": "REACTOME",
+        "k": 37,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_APOPTOSIS",
+        "collection": "WIKIPATHWAYS",
+        "k": 73,
+        "n_unites": 24,
+        "D_A": 2,
+        "D_B": 0,
+        "D_A_marginales": 2,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "GOBP_INFLAMMATORY_RESPONSE_TO_ANTIGENIC_STIMULUS",
+        "collection": "GOBP",
+        "k": 43,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION",
+        "collection": "REACTOME",
+        "k": 88,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 0,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "REACTOME_RSV_HOST_INTERACTIONS",
+        "collection": "REACTOME",
+        "k": 67,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_HIPPO_MERLIN_SIGNALING_DYSREGULATION",
+        "collection": "WIKIPATHWAYS",
+        "k": 48,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 1,
+        "D_A_marginales": 1,
+        "D_B_marginales": 1
+      },
+      {
+        "nom": "REACTOME_TAK1_DEPENDENT_IKK_AND_NF_KAPPA_B_ACTIVATION",
+        "collection": "REACTOME",
+        "k": 43,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "WP_CHOLESTEROL_METABOLISM_WITH_BLOCH_AND_KANDUTSCH_RUSSELL_PATHWAYS",
+        "collection": "WIKIPATHWAYS",
+        "k": 38,
+        "n_unites": 24,
+        "D_A": 0,
+        "D_B": 0,
+        "D_A_marginales": 0,
+        "D_B_marginales": 0
+      },
+      {
+        "nom": "ENK_UV_RESPONSE_EPIDERMIS_UP",
+        "collection": "CGP",
+        "k": 206,
+        "n_unites": 24,
+        "D_A": 1,
+        "D_B": 0,
+        "D_A_marginales": 1,
+        "D_B_marginales": 0
+      }
+    ]
+  },
+  "bras_par_donneur_sans_verdict": {
+    "lecture": "nombre d'unites ou la conclusion a 0,05 differe entre l'agregation par cellule et par donneur, nul apparie",
+    "total_par_ponderation": {
+      "A_scanpy_bin": 91,
+      "B_pr4373_gene": 73
+    },
+    "n_comparaisons": 960,
+    "detail": [
+      {
+        "nom": "MONNIER_POSTRADIATION_TUMOR_ESCAPE_UP",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 4
+      },
+      {
+        "nom": "MONNIER_POSTRADIATION_TUMOR_ESCAPE_UP",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 5
+      },
+      {
+        "nom": "REACTOME_MAP2K_AND_MAPK_ACTIVATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_MAP2K_AND_MAPK_ACTIVATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_IL6_SIGNALING",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "WP_IL6_SIGNALING",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "GOBP_DETOXIFICATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "GOBP_DETOXIFICATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "REACTOME_AMINO_ACIDS_REGULATE_MTORC1",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_AMINO_ACIDS_REGULATE_MTORC1",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_16P11_2_PROXIMAL_DELETION_SYNDROME",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_16P11_2_PROXIMAL_DELETION_SYNDROME",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "REACTOME_GLYCOSPHINGOLIPID_METABOLISM",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 4
+      },
+      {
+        "nom": "REACTOME_GLYCOSPHINGOLIPID_METABOLISM",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DENDRITE_DEVELOPMENT",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 5
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DENDRITE_DEVELOPMENT",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "WP_PYRIMIDINE_METABOLISM",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_PYRIMIDINE_METABOLISM",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "YAGI_AML_WITH_T_8_21_TRANSLOCATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 5
+      },
+      {
+        "nom": "YAGI_AML_WITH_T_8_21_TRANSLOCATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "GOBP_ESTABLISHMENT_OF_PROTEIN_LOCALIZATION_TO_MEMBRANE",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "GOBP_ESTABLISHMENT_OF_PROTEIN_LOCALIZATION_TO_MEMBRANE",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_GSK3B_MEDIATED_PROTEASOMAL_DEGRADATION_OF_PD_L1_CD274",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_GSK3B_MEDIATED_PROTEASOMAL_DEGRADATION_OF_PD_L1_CD274",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "GERY_CEBP_TARGETS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 7
+      },
+      {
+        "nom": "GERY_CEBP_TARGETS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 7
+      },
+      {
+        "nom": "WP_OXIDATIVE_PHOSPHORYLATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "WP_OXIDATIVE_PHOSPHORYLATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "GOBP_SPHINGOLIPID_BIOSYNTHETIC_PROCESS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "GOBP_SPHINGOLIPID_BIOSYNTHETIC_PROCESS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "WP_HOST_PATHOGEN_INTERACTION_OF_HUMAN_CORONAVIRUSES_MAPK_SIGNALING",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 8
+      },
+      {
+        "nom": "WP_HOST_PATHOGEN_INTERACTION_OF_HUMAN_CORONAVIRUSES_MAPK_SIGNALING",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 8
+      },
+      {
+        "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_TURQUOISE_DN",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_TURQUOISE_DN",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "GOBP_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 5
+      },
+      {
+        "nom": "GOBP_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "REACTOME_EXPRESSION_OF_BMAL_ARNTL_CLOCK_AND_NPAS2",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 4
+      },
+      {
+        "nom": "REACTOME_EXPRESSION_OF_BMAL_ARNTL_CLOCK_AND_NPAS2",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 5
+      },
+      {
+        "nom": "WP_PROTEASOME_DEGRADATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "WP_PROTEASOME_DEGRADATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "REACTOME_RAB_GEFS_EXCHANGE_GTP_FOR_GDP_ON_RABS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_RAB_GEFS_EXCHANGE_GTP_FOR_GDP_ON_RABS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_TROP2_REGULATORY_SIGNALING",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 6
+      },
+      {
+        "nom": "WP_TROP2_REGULATORY_SIGNALING",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 4
+      },
+      {
+        "nom": "DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_CYCLE_G1_S_PHASE_TRANSITION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_CYCLE_G1_S_PHASE_TRANSITION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_FAS_LIGAND_PATHWAY_AND_STRESS_INDUCTION_OF_HEAT_SHOCK_PROTEINS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 5
+      },
+      {
+        "nom": "WP_FAS_LIGAND_PATHWAY_AND_STRESS_INDUCTION_OF_HEAT_SHOCK_PROTEINS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 6
+      },
+      {
+        "nom": "NAGASHIMA_NRG1_SIGNALING_DN",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "NAGASHIMA_NRG1_SIGNALING_DN",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_PORE_COMPLEX_NPC_DISASSEMBLY",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_PORE_COMPLEX_NPC_DISASSEMBLY",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "WP_BASE_EXCISION_REPAIR",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_BASE_EXCISION_REPAIR",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "KONIGORSKI_INCREASED_SUBCUTANEOUS_ADIPOSE_TISSUE_TOTAL_RATIO_DN",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "KONIGORSKI_INCREASED_SUBCUTANEOUS_ADIPOSE_TISSUE_TOTAL_RATIO_DN",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "GOBP_FATTY_ACID_METABOLIC_PROCESS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "GOBP_FATTY_ACID_METABOLIC_PROCESS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_FLT3_SIGNALING",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 4
+      },
+      {
+        "nom": "REACTOME_FLT3_SIGNALING",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "WP_APOPTOSIS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 5
+      },
+      {
+        "nom": "WP_APOPTOSIS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "GOBP_INFLAMMATORY_RESPONSE_TO_ANTIGENIC_STIMULUS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 4
+      },
+      {
+        "nom": "GOBP_INFLAMMATORY_RESPONSE_TO_ANTIGENIC_STIMULUS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 3
+      },
+      {
+        "nom": "REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "REACTOME_RSV_HOST_INTERACTIONS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_RSV_HOST_INTERACTIONS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_HIPPO_MERLIN_SIGNALING_DYSREGULATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 2
+      },
+      {
+        "nom": "WP_HIPPO_MERLIN_SIGNALING_DYSREGULATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "REACTOME_TAK1_DEPENDENT_IKK_AND_NF_KAPPA_B_ACTIVATION",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "REACTOME_TAK1_DEPENDENT_IKK_AND_NF_KAPPA_B_ACTIVATION",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_CHOLESTEROL_METABOLISM_WITH_BLOCH_AND_KANDUTSCH_RUSSELL_PATHWAYS",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 0
+      },
+      {
+        "nom": "WP_CHOLESTEROL_METABOLISM_WITH_BLOCH_AND_KANDUTSCH_RUSSELL_PATHWAYS",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "ENK_UV_RESPONSE_EPIDERMIS_UP",
+        "ponderation": "A_scanpy_bin",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      },
+      {
+        "nom": "ENK_UV_RESPONSE_EPIDERMIS_UP",
+        "ponderation": "B_pr4373_gene",
+        "n_unites": 24,
+        "n_conclusions_differentes": 1
+      }
+    ]
+  },
+  "S4": {
+    "n_unites": 24,
+    "rho_classes_occupees_delta": 0.5072604685767482,
+    "p_permutation": 0.012998700129987,
+    "ic95": [
+      0.16509853573820485,
+      0.7535372705807771
+    ],
+    "rho_taux_de_zeros_delta_sans_verdict": 0.1469565217391304,
+    "classes_occupees_min_max": [
+      20.0,
+      21.0
+    ],
+    "taux_de_zeros_min_max": [
+      0.7224360504825538,
+      0.9609787082405346
+    ],
+    "verdict": "rejetee"
+  },
+  "S5": {
+    "ajustement_bulk": {
+      "source": "les 397 listes publiees de l'analyse 05, deja commitees",
+      "modele": "log(Delta) ~ 1 + W + log(k), moindres carres",
+      "coefficients": {
+        "constante": -6.4067463276685634,
+        "W": 3.1798358288427035,
+        "log_k": 0.4590645930504468
+      },
+      "r2": 0.7455157731298763,
+      "W_min_max": [
+        0.1681843267108168,
+        0.7613636363636362
+      ]
+    },
+    "n_jugeables": 75,
+    "n_hors_plage_de_W": 5,
+    "jeux_hors_plage": [
+      {
+        "nom": "MONNIER_POSTRADIATION_TUMOR_ESCAPE_UP",
+        "W_sc": 0.1543737060041408,
+        "k": 322,
+        "delta_sc": 0.009821501258683793
+      },
+      {
+        "nom": "GOBP_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE",
+        "W_sc": 0.15399239543726234,
+        "k": 263,
+        "delta_sc": 0.00683025637045128
+      },
+      {
+        "nom": "GOBP_FATTY_ACID_METABOLIC_PROCESS",
+        "W_sc": 0.14916666666666667,
+        "k": 200,
+        "delta_sc": 0.0038701239430658846
+      },
+      {
+        "nom": "ENK_UV_RESPONSE_EPIDERMIS_UP",
+        "W_sc": 0.13733818770226536,
+        "k": 206,
+        "delta_sc": 0.006004589203878553
+      },
+      {
+        "nom": "CHEMNITZ_RESPONSE_TO_PROSTAGLANDIN_E2_DN",
+        "W_sc": 0.1427238805970149,
+        "k": 201,
+        "delta_sc": 0.005235871881515038
+      }
+    ],
+    "rapport_median": 0.21907079684316533,
+    "ic95": [
+      0.19924046273010437,
+      0.2639686967270047
+    ],
+    "bande": [
+      0.75,
+      1.3333333333333333
+    ],
+    "verdict": "rejetee",
+    "jeux": [
+      {
+        "nom": "REACTOME_MAP2K_AND_MAPK_ACTIVATION",
+        "k": 30,
+        "W_sc": 0.26666666666666666,
+        "delta_sc": 0.004507219690051988,
+        "delta_predit": 0.018362939286481056,
+        "rapport": 0.24545197365926266
+      },
+      {
+        "nom": "WP_IL6_SIGNALING",
+        "k": 38,
+        "W_sc": 0.21655701754385964,
+        "delta_sc": 0.0046070464524487955,
+        "delta_predit": 0.01745300298699199,
+        "rapport": 0.2639686967270047
+      },
+      {
+        "nom": "GOBP_DETOXIFICATION",
+        "k": 86,
+        "W_sc": 0.22952477249747222,
+        "delta_sc": 0.006068191286720482,
+        "delta_predit": 0.02646156162746437,
+        "rapport": 0.2293209815864505
+      },
+      {
+        "nom": "REACTOME_AMINO_ACIDS_REGULATE_MTORC1",
+        "k": 45,
+        "W_sc": 0.21760461760461758,
+        "delta_sc": 0.0006835552984672368,
+        "delta_predit": 0.018924547287576417,
+        "rapport": 0.03612003437017365
+      },
+      {
+        "nom": "WP_16P11_2_PROXIMAL_DELETION_SYNDROME",
+        "k": 58,
+        "W_sc": 0.29411764705882354,
+        "delta_sc": 0.014894361671283666,
+        "delta_predit": 0.027119700013642525,
+        "rapport": 0.5492082015579479
+      },
+      {
+        "nom": "REACTOME_GLYCOSPHINGOLIPID_METABOLISM",
+        "k": 34,
+        "W_sc": 0.20588235294117646,
+        "delta_sc": 0.003193972579013825,
+        "delta_predit": 0.016030742627517646,
+        "rapport": 0.19924046273010437
+      },
+      {
+        "nom": "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+        "k": 96,
+        "W_sc": 0.396577380952381,
+        "delta_sc": 0.013813646865677084,
+        "delta_predit": 0.04734165490019044,
+        "rapport": 0.2917863115431885
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_DENDRITE_DEVELOPMENT",
+        "k": 48,
+        "W_sc": 0.2520833333333333,
+        "delta_sc": 0.008704350707527439,
+        "delta_predit": 0.021752395364894206,
+        "rapport": 0.40015596266585113
+      },
+      {
+        "nom": "WP_PYRIMIDINE_METABOLISM",
+        "k": 69,
+        "W_sc": 0.21310935441370227,
+        "delta_sc": 0.0051051558134740955,
+        "delta_predit": 0.022700571296219187,
+        "rapport": 0.22489107198479918
+      },
+      {
+        "nom": "YAGI_AML_WITH_T_8_21_TRANSLOCATION",
+        "k": 270,
+        "W_sc": 0.18009259259259258,
+        "delta_sc": 0.01596669439486806,
+        "delta_predit": 0.038233463044484974,
+        "rapport": 0.41761046798953755
+      },
+      {
+        "nom": "GOBP_ESTABLISHMENT_OF_PROTEIN_LOCALIZATION_TO_MEMBRANE",
+        "k": 201,
+        "W_sc": 0.18003731343283583,
+        "delta_sc": 0.01601216876527231,
+        "delta_predit": 0.033383359609123225,
+        "rapport": 0.47964521704089963
+      },
+      {
+        "nom": "REACTOME_GSK3B_MEDIATED_PROTEASOMAL_DEGRADATION_OF_PD_L1_CD274",
+        "k": 42,
+        "W_sc": 0.30606060606060603,
+        "delta_sc": 0.0052316106483410165,
+        "delta_predit": 0.02428996287331216,
+        "rapport": 0.21538158273963792
+      },
+      {
+        "nom": "GERY_CEBP_TARGETS",
+        "k": 82,
+        "W_sc": 0.2027439024390244,
+        "delta_sc": 0.0043137333735365595,
+        "delta_predit": 0.02377584274049628,
+        "rapport": 0.18143345834758484
+      },
+      {
+        "nom": "WP_OXIDATIVE_PHOSPHORYLATION",
+        "k": 43,
+        "W_sc": 0.37441860465116283,
+        "delta_sc": 0.006629027496399978,
+        "delta_predit": 0.03051542965008481,
+        "rapport": 0.21723526663114032
+      },
+      {
+        "nom": "GOBP_SPHINGOLIPID_BIOSYNTHETIC_PROCESS",
+        "k": 65,
+        "W_sc": 0.20366300366300366,
+        "delta_sc": 0.0012820546909927187,
+        "delta_predit": 0.021433117245379024,
+        "rapport": 0.05981652954700882
+      },
+      {
+        "nom": "WP_HOST_PATHOGEN_INTERACTION_OF_HUMAN_CORONAVIRUSES_MAPK_SIGNALING",
+        "k": 30,
+        "W_sc": 0.23809523809523808,
+        "delta_sc": 0.0031393894739917957,
+        "delta_predit": 0.016768162714845613,
+        "rapport": 0.18722322340135406
+      },
+      {
+        "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_TURQUOISE_DN",
+        "k": 40,
+        "W_sc": 0.23333333333333334,
+        "delta_sc": 0.0036945407739002673,
+        "delta_predit": 0.018847958207546554,
+        "rapport": 0.19601809030014752
+      },
+      {
+        "nom": "REACTOME_EXPRESSION_OF_BMAL_ARNTL_CLOCK_AND_NPAS2",
+        "k": 30,
+        "W_sc": 0.2082236842105263,
+        "delta_sc": 0.002290143443210655,
+        "delta_predit": 0.015248717096221845,
+        "rapport": 0.15018597490919947
+      },
+      {
+        "nom": "WP_PROTEASOME_DEGRADATION",
+        "k": 57,
+        "W_sc": 0.38345864661654133,
+        "delta_sc": 0.009494442580087763,
+        "delta_predit": 0.0357434194066363,
+        "rapport": 0.2656277081964066
+      },
+      {
+        "nom": "REACTOME_RAB_GEFS_EXCHANGE_GTP_FOR_GDP_ON_RABS",
+        "k": 80,
+        "W_sc": 0.22608695652173913,
+        "delta_sc": 0.0048630423007579955,
+        "delta_predit": 0.025319165279247356,
+        "rapport": 0.19206961395144997
+      },
+      {
+        "nom": "WP_TROP2_REGULATORY_SIGNALING",
+        "k": 31,
+        "W_sc": 0.24193548387096775,
+        "delta_sc": 0.004666943144899911,
+        "delta_predit": 0.017231618993461296,
+        "rapport": 0.2708360222374246
+      },
+      {
+        "nom": "DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP",
+        "k": 137,
+        "W_sc": 0.17883211678832117,
+        "delta_sc": 0.009793261083808553,
+        "delta_predit": 0.02788962525899868,
+        "rapport": 0.351143516374381
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_CYCLE_G1_S_PHASE_TRANSITION",
+        "k": 129,
+        "W_sc": 0.24869396697000337,
+        "delta_sc": 0.019347279786264333,
+        "delta_predit": 0.033878572727589054,
+        "rapport": 0.5710771803119337
+      },
+      {
+        "nom": "WP_FAS_LIGAND_PATHWAY_AND_STRESS_INDUCTION_OF_HEAT_SHOCK_PROTEINS",
+        "k": 40,
+        "W_sc": 0.24166666666666664,
+        "delta_sc": 0.0038228123452653676,
+        "delta_predit": 0.01935407945943156,
+        "rapport": 0.19751971946164812
+      },
+      {
+        "nom": "NAGASHIMA_NRG1_SIGNALING_DN",
+        "k": 39,
+        "W_sc": 0.1987661461345672,
+        "delta_sc": 0.0024195376289068964,
+        "delta_predit": 0.016690907341050394,
+        "rapport": 0.14496141997961806
+      },
+      {
+        "nom": "REACTOME_NUCLEAR_PORE_COMPLEX_NPC_DISASSEMBLY",
+        "k": 33,
+        "W_sc": 0.25460487225193107,
+        "delta_sc": 0.0012989284454829136,
+        "delta_predit": 0.018462348963393632,
+        "rapport": 0.07035553536867785
+      },
+      {
+        "nom": "WP_BASE_EXCISION_REPAIR",
+        "k": 40,
+        "W_sc": 0.22794117647058823,
+        "delta_sc": 0.002611147052670044,
+        "delta_predit": 0.018527542644701307,
+        "rapport": 0.1409332636682289
+      },
+      {
+        "nom": "KONIGORSKI_INCREASED_SUBCUTANEOUS_ADIPOSE_TISSUE_TOTAL_RATIO_DN",
+        "k": 49,
+        "W_sc": 0.27604726100966703,
+        "delta_sc": 0.010728985517100385,
+        "delta_predit": 0.02369800396489093,
+        "rapport": 0.4527379408407389
+      },
+      {
+        "nom": "REACTOME_FLT3_SIGNALING",
+        "k": 37,
+        "W_sc": 0.23008534850640117,
+        "delta_sc": 0.0037653661835901735,
+        "delta_predit": 0.017998477091562676,
+        "rapport": 0.2092047101782462
+      },
+      {
+        "nom": "WP_APOPTOSIS",
+        "k": 73,
+        "W_sc": 0.2346093453895717,
+        "delta_sc": 0.008137277582080538,
+        "delta_predit": 0.024943821865541466,
+        "rapport": 0.3262241698944196
+      },
+      {
+        "nom": "GOBP_INFLAMMATORY_RESPONSE_TO_ANTIGENIC_STIMULUS",
+        "k": 43,
+        "W_sc": 0.27616279069767447,
+        "delta_sc": 0.0037737525597338834,
+        "delta_predit": 0.022326963826785874,
+        "rapport": 0.16902220064541315
+      },
+      {
+        "nom": "REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION",
+        "k": 88,
+        "W_sc": 0.3979978354978355,
+        "delta_sc": 0.016238878158446712,
+        "delta_predit": 0.04569384157311605,
+        "rapport": 0.355384393156404
+      },
+      {
+        "nom": "REACTOME_RSV_HOST_INTERACTIONS",
+        "k": 67,
+        "W_sc": 0.21759707953737806,
+        "delta_sc": 0.005510569296434075,
+        "delta_predit": 0.02271799739860205,
+        "rapport": 0.24256404293686412
+      },
+      {
+        "nom": "WP_HIPPO_MERLIN_SIGNALING_DYSREGULATION",
+        "k": 48,
+        "W_sc": 0.2520833333333333,
+        "delta_sc": 0.005570528954109063,
+        "delta_predit": 0.021752395364894206,
+        "rapport": 0.2560880703326696
+      },
+      {
+        "nom": "REACTOME_TAK1_DEPENDENT_IKK_AND_NF_KAPPA_B_ACTIVATION",
+        "k": 43,
+        "W_sc": 0.22646733111849388,
+        "delta_sc": 0.0035561159540971428,
+        "delta_predit": 0.019063427050808837,
+        "rapport": 0.18654127322538586
+      },
+      {
+        "nom": "WP_CHOLESTEROL_METABOLISM_WITH_BLOCH_AND_KANDUTSCH_RUSSELL_PATHWAYS",
+        "k": 38,
+        "W_sc": 0.2118421052631579,
+        "delta_sc": 0.0034830592984694294,
+        "delta_predit": 0.017193288046195486,
+        "rapport": 0.20258250132906705
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_CELL_DIVISION",
+        "k": 86,
+        "W_sc": 0.2062689585439838,
+        "delta_sc": 0.0051677727215058405,
+        "delta_predit": 0.02457534009323592,
+        "rapport": 0.2102828567946537
+      },
+      {
+        "nom": "REACTOME_APOPTOTIC_EXECUTION_PHASE",
+        "k": 34,
+        "W_sc": 0.2542892156862745,
+        "delta_sc": 0.0082196374152322,
+        "delta_predit": 0.01869832914667149,
+        "rapport": 0.4395920807017875
+      },
+      {
+        "nom": "WP_IL2_SIGNALING",
+        "k": 35,
+        "W_sc": 0.23035714285714287,
+        "delta_sc": 0.003987417490141456,
+        "delta_predit": 0.01756031029485866,
+        "rapport": 0.22706987651060467
+      },
+      {
+        "nom": "BONOME_OVARIAN_CANCER_SURVIVAL_OPTIMAL_DEBULKING",
+        "k": 160,
+        "W_sc": 0.18854166666666666,
+        "delta_sc": 0.008894229582097114,
+        "delta_predit": 0.030888164985561305,
+        "rapport": 0.2879494326145541
+      },
+      {
+        "nom": "REACTOME_UB_SPECIFIC_PROCESSING_PROTEASES",
+        "k": 134,
+        "W_sc": 0.2713876270819814,
+        "delta_sc": 0.02365788747302005,
+        "delta_predit": 0.0370549477747526,
+        "rapport": 0.6384542117514292
+      },
+      {
+        "nom": "KIM_ALL_DISORDERS_DURATION_CORR_DN",
+        "k": 123,
+        "W_sc": 0.29851537645811244,
+        "delta_sc": 0.023651719381384377,
+        "delta_predit": 0.03883579192155746,
+        "rapport": 0.6090185937023596
+      },
+      {
+        "nom": "GOBP_REGULATION_OF_ORGAN_GROWTH",
+        "k": 30,
+        "W_sc": 0.20672268907563024,
+        "delta_sc": 0.0009249502384195918,
+        "delta_predit": 0.015176109630837218,
+        "rapport": 0.06094778312223916
+      },
+      {
+        "nom": "REACTOME_DNA_DOUBLE_STRAND_BREAK_RESPONSE",
+        "k": 76,
+        "W_sc": 0.2868421052631579,
+        "delta_sc": 0.01398947296872342,
+        "delta_predit": 0.030000261350831135,
+        "rapport": 0.4663117032590735
+      },
+      {
+        "nom": "WP_REGULATION_OF_ACTIN_CYTOSKELETON",
+        "k": 83,
+        "W_sc": 0.25903614457831325,
+        "delta_sc": 0.008358983508390514,
+        "delta_predit": 0.02859507871684262,
+        "rapport": 0.29232245139675167
+      },
+      {
+        "nom": "GAUSSMANN_MLL_AF4_FUSION_TARGETS_E_UP",
+        "k": 38,
+        "W_sc": 0.21769005847953216,
+        "delta_sc": 0.003837243540333851,
+        "delta_predit": 0.017515997547956914,
+        "rapport": 0.21907079684316533
+      },
+      {
+        "nom": "GOBP_MICROTUBULE_ORGANIZING_CENTER_ORGANIZATION",
+        "k": 112,
+        "W_sc": 0.18361801242236025,
+        "delta_sc": 0.0019861232115807683,
+        "delta_predit": 0.025815622971574033,
+        "rapport": 0.07693493253165799
+      },
+      {
+        "nom": "REACTOME_FCERI_MEDIATED_CA_2_MOBILIZATION",
+        "k": 32,
+        "W_sc": 0.22058823529411764,
+        "delta_sc": 0.0016822882268974371,
+        "delta_predit": 0.01633712241552252,
+        "rapport": 0.10297335014757747
+      },
+      {
+        "nom": "WP_HISTONE_MODIFICATIONS",
+        "k": 37,
+        "W_sc": 0.20537831064146855,
+        "delta_sc": 0.000757331977341951,
+        "delta_predit": 0.016638558849913426,
+        "rapport": 0.045516681112432504
+      },
+      {
+        "nom": "SCHLOSSER_SERUM_RESPONSE_UP",
+        "k": 99,
+        "W_sc": 0.25447408871321914,
+        "delta_sc": 0.016074765231551543,
+        "delta_predit": 0.03055876649609527,
+        "rapport": 0.5260279479410774
+      },
+      {
+        "nom": "REACTOME_METABOLISM_OF_AMINO_ACIDS_AND_DERIVATIVES",
+        "k": 239,
+        "W_sc": 0.3316771269177127,
+        "delta_sc": -0.0009852628314764812,
+        "delta_predit": 0.05854163877140921,
+        "rapport": -0.016830120443394006
+      },
+      {
+        "nom": "WP_DISORDERS_OF_MITOCHONDRIAL_HOMEOSTATIS_DYNAMICS_PROTEIN_IMPORT_AND_QUALITY_CONTROL",
+        "k": 54,
+        "W_sc": 0.22612085769980506,
+        "delta_sc": 0.004037560409482584,
+        "delta_predit": 0.021141490715446173,
+        "rapport": 0.1909780376334912
+      },
+      {
+        "nom": "LEIN_MIDBRAIN_MARKERS",
+        "k": 32,
+        "W_sc": 0.2162828947368421,
+        "delta_sc": 0.0021875460242131825,
+        "delta_predit": 0.016114986716979463,
+        "rapport": 0.13574606437052084
+      },
+      {
+        "nom": "GOBP_VESICLE_LOCALIZATION",
+        "k": 98,
+        "W_sc": 0.19065096394288944,
+        "delta_sc": 0.0074629339371369,
+        "delta_predit": 0.0248297851590549,
+        "rapport": 0.30056377408546864
+      },
+      {
+        "nom": "WP_PANCREATIC_ADENOCARCINOMA_PATHWAY",
+        "k": 69,
+        "W_sc": 0.22722567287784678,
+        "delta_sc": 0.00660508586018666,
+        "delta_predit": 0.023742760587088324,
+        "rapport": 0.2781936765928814
+      },
+      {
+        "nom": "THUM_SYSTOLIC_HEART_FAILURE_DN",
+        "k": 171,
+        "W_sc": 0.21125730994152048,
+        "delta_sc": 0.019220333309776315,
+        "delta_predit": 0.03423088144058029,
+        "rapport": 0.5614910426171744
+      },
+      {
+        "nom": "REACTOME_RAC2_GTPASE_CYCLE",
+        "k": 65,
+        "W_sc": 0.23571428571428574,
+        "delta_sc": 0.007954026842331322,
+        "delta_predit": 0.023732729231276794,
+        "rapport": 0.3351501112585442
+      },
+      {
+        "nom": "WP_CALCIUM_REGULATION_IN_CARDIAC_CELLS",
+        "k": 74,
+        "W_sc": 0.28234163016771713,
+        "delta_sc": 0.007890462522830271,
+        "delta_predit": 0.029214141014580773,
+        "rapport": 0.27009051948137525
+      },
+      {
+        "nom": "SMID_BREAST_CANCER_ERBB2_UP",
+        "k": 65,
+        "W_sc": 0.20457079152731328,
+        "delta_sc": 0.0007648093167508434,
+        "delta_predit": 0.021495075814894495,
+        "rapport": 0.03558067546897821
+      },
+      {
+        "nom": "GOBP_CELL_CELL_JUNCTION_ASSEMBLY",
+        "k": 56,
+        "W_sc": 0.22175324675324676,
+        "delta_sc": 0.0026412490607798053,
+        "delta_predit": 0.021200914261573427,
+        "rapport": 0.12458184718793278
+      },
+      {
+        "nom": "REACTOME_CLEC7A_DECTIN_1_SIGNALING",
+        "k": 85,
+        "W_sc": 0.3301790281329924,
+        "delta_sc": 0.020188014637118997,
+        "delta_predit": 0.03624813551935587,
+        "rapport": 0.5569393942024673
+      },
+      {
+        "nom": "WP_FOLATE_METABOLISM",
+        "k": 32,
+        "W_sc": 0.1937295751633987,
+        "delta_sc": 0.0017576598002209888,
+        "delta_predit": 0.01499975454593068,
+        "rapport": 0.1171792374894447
+      },
+      {
+        "nom": "HORIUCHI_WTAP_TARGETS_DN",
+        "k": 205,
+        "W_sc": 0.21260162601626015,
+        "delta_sc": 0.01935299508903058,
+        "delta_predit": 0.03736194334985685,
+        "rapport": 0.5179868431309724
+      },
+      {
+        "nom": "GOBP_RESPONSE_TO_STEROID_HORMONE",
+        "k": 177,
+        "W_sc": 0.1807909604519774,
+        "delta_sc": 0.006907562587047897,
+        "delta_predit": 0.03156603167539567,
+        "rapport": 0.21882898230860098
+      },
+      {
+        "nom": "REACTOME_MATERNAL_TO_ZYGOTIC_TRANSITION_MZT",
+        "k": 40,
+        "W_sc": 0.2389423076923077,
+        "delta_sc": 0.0027088774628805466,
+        "delta_predit": 0.01918713894084073,
+        "rapport": 0.14118193813224403
+      },
+      {
+        "nom": "WP_PERTURBATIONS_TO_HOST_CELL_AUTOPHAGY_INDUCED_BY_SARS_COV_2_PROTEINS",
+        "k": 39,
+        "W_sc": 0.23969331322272497,
+        "delta_sc": 0.005673262383125655,
+        "delta_predit": 0.01901077213208724,
+        "rapport": 0.29842356447742946
+      },
+      {
+        "nom": "GROSS_HYPOXIA_VIA_ELK3_ONLY_DN",
+        "k": 34,
+        "W_sc": 0.21691176470588236,
+        "delta_sc": 0.0012194605424744455,
+        "delta_predit": 0.016602943710600268,
+        "rapport": 0.07344845370377737
+      },
+      {
+        "nom": "GOBP_NEUTROPHIL_CHEMOTAXIS",
+        "k": 49,
+        "W_sc": 0.2523809523809524,
+        "delta_sc": 0.004282107456678641,
+        "delta_predit": 0.021980063711630644,
+        "rapport": 0.1948177909244542
+      },
+      {
+        "nom": "REACTOME_GAMMA_CARBOXYLATION_HYPUSINYLATION_HYDROXYLATION_AND_ARYLSULFATASE_ACTIVATION",
+        "k": 42,
+        "W_sc": 0.24166666666666664,
+        "delta_sc": 0.0018155168572658307,
+        "delta_predit": 0.019792460035579502,
+        "rapport": 0.09172770105394705
+      },
+      {
+        "nom": "WP_PRION_DISEASE_PATHWAY",
+        "k": 32,
+        "W_sc": 0.22413340336134452,
+        "delta_sc": 0.003644403452424212,
+        "delta_predit": 0.01652233363973454,
+        "rapport": 0.22057437719692274
+      },
+      {
+        "nom": "SOGA_COLORECTAL_CANCER_MYC_UP",
+        "k": 72,
+        "W_sc": 0.1956796223100571,
+        "delta_sc": 0.0025348812386258766,
+        "delta_predit": 0.021900380625872323,
+        "rapport": 0.11574599007796507
+      },
+      {
+        "nom": "REACTOME_INFLUENZA_INFECTION",
+        "k": 154,
+        "W_sc": 0.4989747095010252,
+        "delta_sc": -0.006011435633648753,
+        "delta_predit": 0.08144705741653199,
+        "rapport": -0.07380789219806193
+      },
+      {
+        "nom": "BEAUCHAMP_MISS_54_MYRISTOYLATION_INHIBITION_SENSITIVE_SIGNATURE",
+        "k": 53,
+        "W_sc": 0.4169811320754717,
+        "delta_sc": 0.011965553552691612,
+        "delta_predit": 0.03845777694026416,
+        "rapport": 0.31113482121646063
+      },
+      {
+        "nom": "REACTOME_AMPK_INDUCED_ERAD_AND_LYSOSOME_MEDIATED_DEGRADATION_OF_PD_L1_CD274",
+        "k": 52,
+        "W_sc": 0.31868131868131866,
+        "delta_sc": 0.010176111905988966,
+        "delta_predit": 0.02788919439541922,
+        "rapport": 0.3648765095796523
+      },
+      {
+        "nom": "WP_APOPTOSIS_MODULATION_AND_SIGNALING",
+        "k": 73,
+        "W_sc": 0.22983106827657157,
+        "delta_sc": 0.0050719406768840805,
+        "delta_predit": 0.024567686784867298,
+        "rapport": 0.20644762859839905
+      }
+    ]
+  }
+}
