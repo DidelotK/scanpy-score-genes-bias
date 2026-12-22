@@ -1,0 +1,335 @@
+# Question 06 — le défaut de `score_genes` sur des matrices de cellules uniques
+
+Pré-enregistrée le 2026-12-22, **avant** tout calcul de `W`, de `Δ`, de score ou
+de p-value sur ce jeu de données. Les règles sont celles codées dans
+[`scripts/sc06.py`](scripts/sc06.py) et
+[`scripts/verdicts06.py`](scripts/verdicts06.py), commités juste après ce
+fichier. Tout écart entre ces fichiers et celui-ci est un bug, pas une mise à
+jour.
+
+Les hypothèses portent la lettre **S** (cellules uniques). H appartient à
+l'analyse 04, K à l'analyse 05.
+
+## 1. Pourquoi
+
+Les cinq analyses rendues portent toutes sur du tissu entier. Le `README.md` du
+dépôt le reconnaît comme la limite la plus sérieuse de l'ensemble : « One bulk
+dataset, one trait. Nothing is measured on single cells, scanpy's main use. »
+C'est aussi la première objection qu'un relecteur formulerait, et c'est le
+régime qui décide si ces chiffres comptent pour la discussion en cours sur
+`score_genes`.
+
+Il y a une raison mécanique de penser que le régime change tout. `score_genes`
+découpe les gènes en 25 classes d'abondance par `rank(method="min") // (G/24)`,
+puis tire un groupe de contrôles **par classe occupée** au lieu d'un **par gène
+de la liste**. Sur une matrice creuse, une grande partie des gènes a la même
+valeur moyenne — zéro ou presque — donc le rang minimal est partagé par des
+milliers de gènes, qui tombent tous dans la même classe. Le nombre de classes
+réellement occupées s'effondre, et c'est exactement la quantité par laquelle le
+défaut opère.
+
+Mais le sens de l'effet n'est pas déductible. Moins de classes occupées peut
+rendre les deux pondérations **plus proches** (à la limite, une seule classe
+occupée les rend identiques) aussi bien que plus éloignées. Personne ne le sait.
+Un « quasi nul » serait un résultat utile et sera rapporté tel quel.
+
+## 2. Ce que je sais déjà
+
+Règle du dépôt : ce qui est connu au moment de fixer les seuils est déclaré ici.
+
+- **Tous les résultats des analyses 01 à 05**, y compris les verdicts K1 à K5, le
+  rapport `D_B/D_A = 0,094` sur bulk et les `Δ` des 397 listes publiées de
+  l'analyse 05. Ces fichiers servent ici de comparateur, et ils sont commités
+  depuis le 22/12 au matin, donc antérieurs à ce pré-enregistrement.
+- **Un inventaire du jeu de cellules uniques a tourné avant ce commit**
+  (`scripts/inventaire06.py`, `results/sc06/inventaire06.json`). Il ne mesure que
+  des **effectifs** : nombre de cellules, de types cellulaires, de donneurs,
+  distribution des âges, et taille de l'univers de gènes selon quatre règles de
+  détection candidates. Précédent explicite : la phase `population` de
+  l'analyse 05 a tourné avant le commit de `QUESTION-05.md` pour la même raison,
+  et sa section 2 le déclare. Le motif est le même : l'analyse 04 a payé cher
+  d'avoir fixé H2 sans vérifier qu'elle était éprouvable, alors que c'était
+  calculable le jour même.
+  Ce que l'inventaire a mesuré, et que je connais donc : **1 821 725 cellules,
+  108 donneurs, 38 types cellulaires annotés, âges de 11 à 65 ans (25 valeurs
+  entières distinctes)**. Tailles d'univers selon la règle de détection :
+  27 182 gènes à « ≥ 3 cellules », **11 225 à « ≥ 1 % des cellules »**,
+  7 393 à « ≥ 5 % », et **2 471 à la règle du bulk « ≥ 20 % »**. Ce dernier
+  chiffre est la raison chiffrée de l'écart de règle annoncé en section 4 :
+  appliquer la règle du bulk ici écarterait 92 % des gènes détectés.
+  Vingt-quatre types cellulaires passent la règle d'inclusion de la section 4,
+  tous avec 107 ou 108 donneurs et l'étendue d'âge complète.
+- **Ce que l'inventaire n'a délibérément pas mesuré** : le taux de zéros par
+  unité, le nombre de classes d'abondance occupées, et toute valeur de `W`, de
+  `Δ` ou de p. Les deux premiers sont sous hypothèse (S4) ; les regarder avant de
+  fixer leur seuil serait la faute que la section 10 de `QUESTION-04.md`
+  interdit.
+- **Une sonde de coût a tourné avant ce commit** (`--phase sonde`,
+  `results/sc06/cout06.json`) sur une liste de 124 gènes tirée avec la graine
+  jetable 999, hors de la population de l'analyse. Elle n'écrit **que des
+  durées** : 12,6 s par unité pour `Δ`, 30,2 s pour `D_A`/`D_B`, soit **6,7 h et
+  8,0 h** aux tailles fixées en section 4. Le dépôt exige qu'un chiffre de coût
+  sorte d'un fichier ; il ne peut pas en sortir sans avoir été mesuré une fois,
+  et l'analyse 04 a appris qu'une estimation faite de tête se trompe d'un facteur
+  deux. C'est ce chiffre qui a fixé le nombre de jeux de gènes scorés, avant que
+  le moindre `Δ` soit calculé. La sonde emploie `k = 124`, au-dessus de la taille
+  médiane attendue, donc l'estimation est plutôt haute.
+- Ordre de grandeur de connaissance générale, pas une mesure de ce jeu : une
+  matrice 10x de PBMC est creuse à environ 90–95 %. C'est pourquoi aucun seuil de
+  S4 ne porte sur une **valeur absolue** de taux de zéros, seulement sur une
+  **relation entre unités**.
+
+## 3. Le jeu de données, et pourquoi celui-là
+
+**Human Immune Health Atlas**, Allen Institute for Immunology — Gong *et al.*,
+*Nature*, 2025, [doi:10.1038/s41586-025-09686-5](https://doi.org/10.1038/s41586-025-09686-5),
+collection CZ CELLxGENE Discover
+[`77f9d7e9`](https://cellxgene.cziscience.com/collections/77f9d7e9-5675-49c3-abed-ce02f39eef1b),
+schéma CELLxGENE 7.1.0, chimie 10x 3′ v3.
+
+Trois propriétés décident du choix :
+
+1. **108 donneurs sains** — pédiatriques, jeunes adultes, adultes âgés — sans
+   antécédent de maladie chronique ou auto-immune, de l'infection chronique ni
+   d'allergie sévère.
+2. **L'âge du donneur est porté par chaque cellule**
+   (`obs/sample.subjectAgeAtDraw`). La question posée est donc **exactement celle
+   des analyses bulk** : le score monte-t-il avec l'âge. La comparaison entre
+   régimes est directe, et non analogique.
+3. **Annotations de type cellulaire standardisées** (`obs/cell_type`, Cell
+   Ontology), ce qui donne les unités d'analyse.
+
+**Alternative écartée, et pourquoi.** Tabula Sapiens couvre 35 tissus, ce qui
+ressemble davantage aux 49 tissus GTEx, mais ne compte que 3 à 15 donneurs par
+tissu (3 pour le pancréas). La question de l'âge y serait sans puissance. Un
+atlas multi-tissus mal doté en donneurs est moins utile ici qu'un seul
+compartiment bien doté — et la contrepartie, un seul compartiment, est énoncée en
+section 8.
+
+**Ce qui est téléchargé.** La collection expose huit fichiers : l'atlas entier et
+sept fichiers par lignage. Les sept lignages **partitionnent exactement** l'atlas
+(leurs effectifs somment à 1 821 725 cellules, le compte de l'atlas), donc on
+télécharge les sept et il n'y a **aucune sélection de fichier à justifier**.
+`scripts/download_iha06.py` échoue si la somme ne tombe pas juste, et échoue si le
+compte lu dans un fichier diffère de celui annoncé par l'API. Sommes SHA-256 dans
+`data/checksums.json` et `data/iha06/provenance06.json`.
+
+**Licence et citation — ce qui est vérifié et ce qui ne l'est pas.** Vérifié le
+2026-12-22 : accès libre sans compte, données dé-identifiées (le schéma CELLxGENE
+interdit les identifiants directs), article publié. Chaque fichier porte sa
+chaîne de citation dans `uns/citation`, recopiée telle quelle dans la provenance ;
+c'est elle qui sera citée. **Non vérifié, et il faut le dire** : les pages lues de
+CZ CELLxGENE Discover (`https://cellxgene.cziscience.com/tos/`, « Last Updated:
+December 15, 2025 ») n'énoncent **aucune licence Creative Commons** pour les jeux
+hébergés. Des sources secondaires annoncent du CC BY 4.0 ; la source primaire
+décrit une permission accordée à Biohub d'héberger et de dériver, pas une licence
+au réutilisateur. On n'affirmera donc pas « CC BY 4.0 ». Les données de séquence
+brutes (dbGaP phs003841) sont en accès contrôlé et **ne sont pas utilisées**.
+
+## 4. Les unités, l'univers de gènes et la variable de sortie
+
+**Unité d'analyse = un type cellulaire** (`obs/cell_type`), l'analogue d'un tissu
+GTEx. Règle d'inclusion, fixée ici : au moins **3 000 cellules** et au moins
+**50 donneurs** dans l'atlas. Les types écartés sont comptés et nommés, jamais
+complétés.
+
+**Sous-échantillonnage.** 1 500 cellules par unité, **stratifiées par donneur au
+prorata** (méthode du plus fort reste, au moins une cellule par donneur), graine
+6. Pourquoi stratifier : l'âge est une propriété du donneur, et un tirage
+uniforme pourrait laisser un donneur hors de l'échantillon et rétrécir l'étendue
+de la variable de sortie. Pourquoi plafonner : le harnais travaille sur des
+matrices denses en float64, et c'est le plafond qui garde le coût du même ordre
+qu'un tissu GTEx.
+
+**Univers de gènes.** Gènes détectés (compte brut non nul) dans **au moins 1 %
+des cellules de l'atlas entier**, appliqué **une fois** comme le ferait un
+utilisateur, identique pour toutes les unités. Les classes d'abondance sont en
+revanche recalculées **par unité**, comme elles le sont par tissu sur GTEx.
+
+**Écart assumé avec les analyses bulk, et pourquoi.** La règle du dépôt pour le
+bulk (`filter_genes`, détecté dans ≥ 20 % des échantillons) n'est **pas** reprise.
+Sur une matrice creuse elle ne laisserait que les gènes les plus exprimés, donc
+elle effacerait précisément le régime qu'on veut mesurer. La règle retenue est
+celle de la pratique en cellules uniques (`sc.pp.filter_genes`). Les quatre
+tailles d'univers mesurées par l'inventaire sont publiées, pour que le lecteur
+voie ce qu'aurait donné chaque règle.
+
+**Normalisation.** CP10K puis `log2(x+1)`, depuis `raw.X`. Le `X` fourni n'est pas
+employé : sa transformation n'est pas déclarée dans le fichier
+(`uns/x_approximate_distribution` est absent), et une analyse ne doit pas dépendre
+d'une convention non écrite. La base du logarithme est sans effet sur les classes
+d'abondance (un changement de base est un facteur positif, qui préserve les rangs
+des moyennes) et sans effet sur Spearman.
+
+**Variable de sortie : l'âge du donneur, porté par la cellule.** Spearman entre le
+score et l'âge, sur les cellules de l'unité.
+
+**Pseudo-réplication : reconnue, pas contournée.** Corréler sur les cellules
+traite les cellules d'un même donneur comme indépendantes, ce qu'elles ne sont
+pas. Ce bras reste **primaire** pour deux raisons : c'est ce que fait un
+utilisateur de `score_genes` sur un AnnData, et les deux nuls subissent
+exactement la même pseudo-réplication, ce qui laisse `D_A` et `D_B` comparables
+entre eux — et c'est leur rapport, pas la p-value, qui porte les verdicts. Un
+**bras secondaire par donneur**, qui l'élimine en moyennant les scores par
+donneur avant de corréler, est calculé et publié **sans verdict**, pour que
+l'écart entre les deux niveaux d'agrégation soit visible.
+
+**Les jeux de gènes sont ceux de l'analyse 05**, sans nouvelle sélection : la
+population MSigDB 2026.2.Hs, son tirage au sort (graine 5) et l'ordre des noms
+viennent de `echantillon05.json`, pré-enregistré et commité avant l'analyse 05.
+Seule la **taille** change, l'univers n'étant pas le même ; la règle d'inclusion
+reste 30 à 500 gènes après intersection, et les jeux qui en sortent sont comptés
+et nommés, jamais remplacés. On score les **20 premiers de chaque collection**
+pour `Δ` (80 jeux) et les **10 premiers de chaque collection** pour `D_A`/`D_B`
+(40 jeux) : des sous-ensembles emboîtés dans l'ordre déjà commité, donc aucun
+choix nouveau. Le motif est le coût, et il est chiffré par la sonde.
+
+## 5. Hypothèses et règles
+
+Trois issues partout. `atteinte` et `rejetee` répondent à l'énoncé en gras ;
+« indéterminée » est un verdict honorable.
+
+**S1 — sur cellules uniques, l'écart structurel entre les deux pondérations est
+plus grand que sur bulk.** Pour chacune des cinq tailles de la grille de
+calibration de l'analyse 04 (30, 60, 124, 250, 500), on tire 2 000 listes
+uniformes par unité (graine 6) et on prend la médiane de `W`. Statistique :
+médiane, sur les unités, de l'écart au `W` médian du bulk à la même taille
+(`calib_structure04.json`, commité le 2026-12-20). IC à 95 % par
+rééchantillonnage des unités (10 000 tirages). **Atteinte** si les cinq IC sont
+entièrement au-dessus de 0 ; **rejetée** s'ils sont tous entièrement au-dessous ;
+**indéterminée** sinon. Cette mesure ne demande **aucune variable de sortie** :
+c'est la plus propre du lot.
+
+**S2 — pour les mêmes jeux de gènes publiés, le biais `Δ` du nul apparié est plus
+grand sur cellules uniques que sur bulk.** `Δ` est la quantité de l'analyse 04 :
+`|moyenne du nul apparié sous A| − |moyenne sous B|`, agrégée par la médiane sur
+les unités (sur bulk, la médiane par grappe anatomique). Comparaison **appariée
+par jeu de gènes**, le `Δ` bulk étant lu dans `verdicts05.json`. IC à 95 % de la
+différence médiane par rééchantillonnage des jeux de gènes. **Atteinte** si l'IC
+est entièrement au-dessus de 0, **rejetée** s'il est entièrement au-dessous,
+**indéterminée** sinon.
+
+**S3 — la correction divise au moins par deux les désaccords entre nul apparié et
+nul uniforme, sur cellules uniques aussi.** Rapport `D_B/D_A`, totaux sur les 40
+jeux de gènes, IC à 95 % par rééchantillonnage des jeux. **Atteinte** si l'IC est
+entièrement sous 0,5 ; **rejetée** s'il est entièrement au-dessus ;
+**indéterminée** sinon. À lire à côté du bulk : 902 → 85 sur 7 837 comparaisons,
+rapport 0,094, IC [0,073 ; 0,120].
+
+**S4 — le nombre de classes d'abondance occupées prédit le biais, d'une unité à
+l'autre.** Spearman entre le nombre médian de classes occupées par les jeux de
+gènes scorés dans une unité et le `Δ` médian de cette unité. p de permutation
+(10 000 permutations), IC à 95 % par rééchantillonnage des unités. Le signe
+attendu est **négatif** — moins de classes occupées, plus de biais — et il est
+déclaré ici, avant les données. **Atteinte** si ρ ≤ −0,40 et p < 0,01 ;
+**rejetée** si l'IC à 95 % est entièrement au-dessus de −0,40, ce qui dit que le
+lien n'est pas aussi fort que le mécanisme l'annonce, ou qu'il a l'autre signe ;
+**indéterminée** sinon. Le taux de zéros par unité est publié avec sa corrélation
+au `Δ`, **sans verdict** : il est quasi colinéaire au nombre de classes occupées,
+et c'est ce dernier que le mécanisme nomme.
+
+**S5 — `W` transfère d'un régime à l'autre : le `Δ` d'un jeu de gènes est prédit
+par sa structure, quel que soit le régime de données.** C'est l'hypothèse qui
+peut échouer franchement, et c'est l'enjeu pratique : si elle tient, l'outil
+d'audit de l'analyse 04 — calculer `W` sans jamais regarder la variable de
+sortie — vaut aussi en cellules uniques ; sinon, il ne vaut que sur bulk.
+Opération : ajuster `log(Δ) ~ 1 + W + log(k)` par moindres carrés sur les **397
+listes publiées de l'analyse 05, déjà commitées** (aucun calcul nouveau côté
+bulk), puis prédire le `Δ` de chaque jeu de gènes à partir de son `W`
+**mesuré sur cellules uniques** et de sa taille. Statistique : médiane du rapport
+`Δ` observé / `Δ` prédit, IC à 95 % par rééchantillonnage des jeux de gènes.
+**Atteinte** si l'IC tient dans [0,75 ; 1,333] ; **rejetée** s'il est entièrement
+hors de cette bande ; **indéterminée** sinon, ou s'il reste moins de 15 jeux
+jugeables. Un jeu dont le `W` tombe **hors de la plage de `W` du bulk** n'est pas
+extrapolé : il est écarté, compté et nommé, conformément à la règle du dépôt qui
+interdit d'extrapoler une grille de calibration.
+
+**Publié sans verdict** : le sens des désaccords ; le bras par donneur ; les
+résultats par collection et par unité ; le nombre de classes occupées et le taux
+de zéros de chaque unité ; les quatre tailles d'univers candidates.
+
+## 6. Banc d'essai
+
+`scripts/banc_seuils06.py`, lancé **avant** ce commit (obligation C2.4), importe
+les fonctions de verdict de `sc06.py` : il éprouve le code qui décidera, pas une
+recopie. Les trois branches des cinq règles sont vivantes
+([`results/banc_seuils06.json`](results/banc_seuils06.json)).
+
+**Il a corrigé une de ces règles avant qu'elle soit commitée.** La première
+rédaction de S4 rejetait si l'IC de ρ tenait dans [−0,20 ; 0,20]. Le banc l'a
+déclarée **impossible** : avec une vingtaine d'unités, la demi-largeur de Fisher
+vaut 0,37 à 0,66, donc un IC aussi étroit ne peut jamais survenir, et la règle ne
+pouvait rendre qu'un seul verdict. Prouver l'absence de lien demanderait des
+centaines d'unités, que ce jeu n'a pas. La règle réécrite tranche une question
+que le dispositif peut trancher : le lien est-il **aussi fort** que le mécanisme
+l'annonce. Ce n'est pas un seuil déplacé — rien n'avait encore été commité, et
+aucune donnée n'avait été vue.
+
+**Ce que le banc annonce de la sévérité des règles, pour qu'on ne le découvre pas
+après** : sous ses lois déclarées, la branche `atteinte` de S5 ne se déclenche que
+dans 5,8 % des tirages. Elle est vivante, mais S5 est la plus exigeante des cinq,
+parce qu'une bande d'équivalence demande un intervalle étroit. Ses lois sont des
+priors larges, non sourcées, et le banc l'imprime.
+
+## 7. Conventions reprises sans modification
+
+- Les trois pondérations (A = `scanpy` actuel, B = PR #4373 par gène, C = Seurat),
+  les deux nuls et la quantité `W` sont **importés** de
+  `ctrlvariants.py`, `permnull.py`, `calib_structure04.py` et
+  `calib_artefact04.py`. Seule C n'est pas employée ici : l'analyse 03 l'a déjà
+  située, et l'ajouter triplerait le coût sans répondre à la question du régime.
+- 25 classes d'abondance, `ctrl_size = 50`, gènes de la liste exclus des
+  contrôles, graines fixes, p empiriques par `(compte+1)/(N+1)`.
+- 1 000 réplicats de nul pour `Δ` (comme la calibration 04), 5 000 listes par nul
+  pour les p empiriques (comme l'analyse 05, et non 20 000 : l'erreur
+  Monte-Carlo sur un p de 0,05 vaut alors environ 0,003).
+- Reprise par unité de travail, avec une empreinte qui couvre les paramètres, la
+  **composition** de l'univers de gènes et celle du jeu de gènes. Changer l'un
+  invalide le point de reprise au lieu de mélanger deux calculs.
+- Toute statistique agrégée sur les unités porte un intervalle rééchantillonné,
+  comme l'exige la section 7 de `QUESTION-04.md`.
+
+## 8. Limites connues d'avance
+
+- **Un seul compartiment.** Les PBMC ne sont pas un atlas multi-tissus. Rien ici
+  ne dit ce que donnerait un tissu solide dissocié, dont la structure de
+  dispersion diffère.
+- **Pseudo-réplication du bras primaire**, décrite en section 4. Le bras par
+  donneur la mesure, il ne la corrige pas pour les verdicts.
+- **`W` et `Δ` sont apparentés par construction** : S5 vérifie un transport entre
+  régimes, pas une loi.
+- **Un seul trait**, l'âge, comme dans toutes les analyses précédentes.
+- **La variable d'âge a un trou.** La cohorte est bâtie en trois groupes
+  (pédiatrique, jeune adulte, adulte âgé) et ne contient **aucun donneur dans la
+  quarantaine** : les décennies présentes sont 10, 20, 30, 50 et 60. Spearman
+  accommode cette distribution, mais ce n'est pas un échantillonnage uniforme de
+  l'âge, et une relation non monotone y serait mal vue. Constaté par l'inventaire
+  avant ce commit, et déclaré ici plutôt que découvert dans le rapport.
+- **Les unités ne sont pas indépendantes** : les 24 types cellulaires viennent
+  des mêmes 108 donneurs, et plusieurs sont des états voisins d'un même lignage
+  (quatre sous-types de lymphocytes T CD4, trois de monocytes). Le
+  rééchantillonnage par unité les traite comme échangeables, ce qu'elles ne sont
+  pas, donc les IC de S1 et S4 sont optimistes. Même réserve que les « 49 tissus
+  indépendants » rétablie dans le rapport 03.
+- **Les jeux de gènes se recouvrent.** Le rééchantillonnage par jeu traite les
+  unités comme solidaires, mais pas les jeux apparentés : ses IC sont un peu
+  optimistes. Même réserve que K4.
+- **Les p-values ne sont pas corrigées** pour la multiplicité, et un désaccord
+  entre nuls n'est pas une erreur dans une publication donnée.
+- **1 500 cellules par unité** est un plafond de coût, pas une propriété du jeu.
+  Un plafond plus haut rapprocherait les p de leur valeur asymptotique sans
+  changer la structure des classes d'abondance, qui est ce qui porte le défaut.
+- **Aucune conclusion biologique ni clinique**, et aucun jugement sur `scanpy`
+  comme logiciel.
+
+## 9. Règles de conduite
+
+Aucun seuil ne bouge après ce commit ; un amendement s'ajoute en fin de fichier,
+daté et justifié, jamais une modification en place. Aucun verdict n'est lu avant
+que toutes les unités de travail d'une phase soient calculées ; le script
+s'arrête s'il en manque. Un jeu de gènes sans nul apparié dans plus de 10 % des
+unités est écarté, compté, jamais remplacé. Tout garde-fou échoue quand il ne
+peut pas vérifier. Un chiffre rapporté n'est pas un résultat tant qu'il n'a pas
+été re-dérivé depuis les fichiers : la synthèse sera recalculée par un script
+indépendant qui n'importe pas le code d'origine. Si un résultat contredit une
+conclusion antérieure du projet, il est dit tel quel dans le rapport.
