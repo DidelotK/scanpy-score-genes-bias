@@ -236,11 +236,11 @@ l'est d'un panel comparable. Ils ne répondent pas à la même question.
 
 C'est l'observation la plus instructive du lot.
 
-| Jeu | moyenne du nul apparié **(score primaire)** | écart-type | q95 | écart-type supposé par le p nominal |
-|---|---|---|---|---|
-| GSE113957 | −0,140 | **0,265** | +0,338 | 0,088 |
-| GSE164471 | **+0,123** | 0,119 | +0,323 | 0,141 |
-| GSE53890 | −0,039 | **0,346** | +0,534 | 0,162 |
+| Jeu | moyenne du nul apparié **(score primaire)** | écart-type | moyenne du nul uniforme | écart-type du nul uniforme | q95 (apparié) | écart-type supposé par le p nominal |
+|---|---|---|---|---|---|---|
+| GSE113957 | −0,140 | **0,265** | −0,004 | 0,284 | +0,338 | 0,088 |
+| GSE164471 | **+0,123** | 0,119 | −0,005 | 0,150 | +0,323 | 0,141 |
+| GSE53890 | −0,039 | **0,346** | −0,009 | 0,344 | +0,534 | 0,162 |
 
 La dernière colonne vaut 1/√(n−3), la convention de Fisher annoncée en
 section 5 de `QUESTION.md`.
@@ -261,6 +261,22 @@ Spearman — et il n'en diffère pas dans un sens constant.** Dans la peau il es
 0,141). Le p nominal traite une liste de gènes comme un échantillon
 indépendant ; une liste de gènes co-régulés et abondants n'en est pas un, et
 l'erreur qui en résulte ne va pas toujours dans le même sens.
+
+**Et cette largeur n'est pas imputable à l'appariement.** Le nul uniforme, qui
+ne s'apparie sur rien, est aussi large que l'apparié : plus large dans la peau
+(0,284 contre 0,265) et dans le muscle (0,150 contre 0,119), à peine plus étroit
+dans le cerveau (0,344 contre 0,346). Ce que l'appariement sur l'abondance
+déplace est le **centre** du nul, pas sa dispersion — les moyennes du nul
+uniforme sont à peu près nulles dans les trois jeux là où celles du nul apparié
+s'en écartent. L'explication avancée au paragraphe précédent vaut donc pour
+n'importe quelle liste de gènes, et ces chiffres ne permettent pas de la
+départager de l'appariement sur l'abondance.
+
+*(Correction du 2026-12-22 : les deux colonnes du nul uniforme existaient dans
+`results/resultats.json` et n'étaient pas affichées. Ce sont elles qui montrent
+que l'élargissement n'est pas propre au nul apparié ; l'explication avancée
+restait donc indépartageable de l'observation tant qu'elles manquaient. Constat
+d'une relecture adverse.)*
 
 Là où l'écart-type est sous-estimé, l'effondrement des p est spectaculaire :
 2,7·10⁻⁵ → 0,043 dans la peau, soit **un facteur ~1 500**.
