@@ -5,7 +5,13 @@
 > Ce document a été versionné **dans le même commit que ses propres résultats**
 > (`f0cdaef`, 17:44 : `QUESTION.md`, `rapport-01-replication.md`,
 > `results/resultats.json` et tous les scripts). `git log --follow` ne montre
-> aucun commit antérieur, et les amendements A1 à A5 y figuraient déjà.
+> aucun commit antérieur. **Quatre des cinq amendements y figuraient déjà, pas
+> cinq** : `git show f0cdaef:QUESTION.md` contient A1 à A4 et pas A5, lequel est
+> arrivé douze minutes plus tard dans `11695db` (17:56), après la lecture des
+> premiers résultats. A5 est la règle de décision conservatrice qui conduit le
+> verdict de l'analyse 01 à INDÉCIDABLE. *(Correction du 2026-12-22 à cet
+> avertissement — ajouté lui-même après coup, et non au texte du protocole
+> ci-dessous, qui n'est pas modifié. Constat d'une relecture adverse.)*
 >
 > Le texte ci-dessous a bien été écrit avant le chargement de toute matrice
 > d'expression, mais **le dépôt ne peut pas le corroborer**. Ce document ne
