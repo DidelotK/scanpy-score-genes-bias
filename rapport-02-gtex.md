@@ -28,8 +28,20 @@
 > moins vérifiable, pas plus.
 
 **Protocole pré-enregistré** dans [`QUESTION-02.md`](QUESTION-02.md), versionné
-seul (`b0dcf65`, 18:23) deux heures avant ses résultats (`a635124`, 20:30), et
-avant tout téléchargement d'expression.
+**sans ses résultats** (`b0dcf65`, 18:23, avec les deux scripts
+`download_gtex.py` et `analyze_gtex.py`) deux heures avant eux (`a635124`,
+20:30), et avant tout téléchargement d'expression.
+
+**Une réserve sur cette antériorité, ajoutée le 2026-12-22.** Le commit des
+résultats ajoute lui-même **24 lignes** à ce protocole : c'est l'amendement A1,
+qui corrige la spécification du nul **uniforme** — l'un des deux objets que
+comparent H1 et H3. Cet amendement est candide sur ses circonstances (défaut
+trouvé par relecture du code pendant l'exécution, 49 tissus relancés
+intégralement, première exécution conservée dans
+`results/gtex/_avant_correction_nul_uniforme.json`), mais il n'a **pas
+d'antériorité vérifiable sur les résultats**, et ce rapport ne le mentionnait
+que dans sa section Reproductibilité, sans dire quand il avait été versionné.
+Constat d'une relecture adverse.
 
 **Chiffres** : tous issus de
 [`results/gtex/resultats_gtex.json`](results/gtex/resultats_gtex.json) et des

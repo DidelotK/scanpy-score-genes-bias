@@ -37,7 +37,9 @@
 > méthodes réutilisées ensuite. **Ne pas le citer comme une étude
 > pré-enregistrée.** La contribution défendable de ce dépôt est
 > l'[analyse 02](rapport-02-gtex.md), dont le pré-enregistrement est versionné
-> seul (`b0dcf65`, 18:23) deux heures avant ses résultats (`a635124`, 20:30).
+> **sans ses résultats** (`b0dcf65`, 18:23, avec deux scripts) deux heures avant
+> eux (`a635124`, 20:30) — sous la réserve, énoncée en tête de ce rapport-là,
+> que le commit des résultats ajoute 24 lignes au protocole.
 
 **Protocole** : [`QUESTION.md`](QUESTION.md), versionné en même temps que les
 résultats — voir l'encadré ci-dessus ; amendements datés à la fin de ce
