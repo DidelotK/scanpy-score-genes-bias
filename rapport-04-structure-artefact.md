@@ -4,21 +4,23 @@
 > `scripts/assemble04.py`, qui produit `rapport-04-structure-artefact.md`. C'est ce
 > dernier qui se lit et se cite. Ne pas recopier un tableau ici à la main.
 
-**Rapport partiel.** Deux hypothèses sur quatre sont rendues : H1, la corrélation entre
-structure et artefact, et H3, la position des signatures publiées dans l'espace des
-structures. **H2 et H4 sont en cours de calcul** et leurs sections sont marquées comme
-telles : elles portent un tableau d'attente qui nomme le fichier manquant, et aucune
-valeur partielle n'y est rendue. Les conclusions de ce rapport ne sont donc pas
-complètes, et les sections 9 et 10 disent lesquelles manquent.
+Les quatre hypothèses sont rendues : H1, la corrélation entre structure et artefact ; H2,
+l'équivalence entre une signature publiée et des listes aléatoires de même structure ; H3,
+la position des signatures publiées dans l'espace des structures ; H4, l'effet de la
+correction sur le choix du nul. **Aucun de ces quatre verdicts ne se lit seul** : les
+sections 9 et 10 disent ce que chacun vaut.
 
-**Réponse courte, sur ce qui est rendu.** L'ampleur de l'artefact est liée à la
+**Réponse courte.** L'ampleur de l'artefact est liée à la
 structure de la liste, mais **seulement à taille contrôlée** : sans ce contrôle, `W`
 prédit mal, et c'est la taille de la liste qui porte l'essentiel de la relation. Les
 signatures publiées se trouvent presque toutes dans la queue haute de `W` — mais ce
 constat compare des listes curées à un tirage uniforme, ce qui est beaucoup plus faible
 que ce que le pré-enregistrement laissait entendre. Enfin, la relation H1 est mesurée
 sur une plage de `W` **construite, pas rencontrée**, et sur des listes **choisies par
-décile**, pas tirées au hasard.
+décile**, pas tirées au hasard. À structure égale, aucune signature publiée ne se distingue
+des listes aléatoires, mais le test n'aurait vu qu'un écart de l'ordre du simple au double.
+La correction proposée réduit fortement les désaccords entre les deux nuls sans les annuler,
+et ceux qui restent sont des franchissements de seuil.
 
 Pré-enregistrement : [`QUESTION-04.md`](QUESTION-04.md), avec **un amendement et une
 correction**. L'amendement fixe les seuils ; la correction, écrite après deux relectures
@@ -100,9 +102,11 @@ Le détail des exclusions, dans l'ordre du fichier de provenance :
 Le repère non aveugle, SAUL_SEN_MAYO, est exclu des candidats : ses chiffres étaient connus avant l'analyse 04 et il ne sert jamais de test.
 
 Deux choses à retenir de ce tableau avant tout résultat. D'abord, **la liste des noms
-candidats est un échantillon de convenance** : MSigDB n'expose pas d'énumération
-mécanique sans compte, et les interdits du pré-enregistrement excluent d'en créer un. La
-liste est commitée avant le premier téléchargement, ce qui empêche de la choisir après
+candidats est un échantillon de convenance**. Le fichier de provenance le justifie par
+l'absence d'énumération mécanique de MSigDB sans compte : **cette justification est
+fausse**, les collections complètes sont en accès libre, ce qui a été découvert après coup
+([`QUESTION-05.md`](QUESTION-05.md)). Un recensement était donc possible et n'a pas été
+fait. La liste est commitée avant le premier téléchargement, ce qui empêche de la choisir après
 coup, mais elle n'est pas un recensement. Ensuite, **la règle d'inclusion et la grille de
 calibration ne se parlaient pas** : la première accepte les signatures de 20 à 600 gènes,
 la seconde ne couvre que 30 à 500. Les signatures tombées dans cet écart sont déclarées
@@ -247,23 +251,96 @@ décevant.**
 
 ## 6. H2 — les signatures publiées sont-elles ordinaires, à structure égale ?
 
-**Section en attente.** H2 demande si une signature publiée, à `W` et `k` donnés, subit le
-même artefact qu'une liste aléatoire de mêmes `W` et `k`. Le calcul est en cours.
+H2 demande si une signature publiée, à `W` et `k` donnés, subit le même artefact qu'une
+liste aléatoire de mêmes `W` et `k`.
 
-### Tableau 5 — H2, en attente du calcul
+### Tableau 5 — H2, les signatures publiées comparées à des listes de structure appariée
 
-| | |
-|---|---|
-| Fichier attendu | `results/gtex/signatures04_H2.json` |
-| État | **absent : la phase est en cours de calcul** |
-| Unités déjà sur disque | 3 |
+| Signature | k | W | Δ signature | Médiane appariées | Bande 5–95 % | Écart-type | Dans la bande ? | Dans la marge ? | Appariées utilisables | Candidates tirées | Verdict |
+|---|---:|---:|---:|---:|---|---:|---|---|---:|---:|---|
+| FRIDMAN_SENESCENCE_UP | 74 | 0,4449 | 0,0404 | 0,0487 | [0,0326 ; 0,1035] | 0,0272 | **oui** | **oui** | 40 | 1 800 | **atteinte** |
+| REACTOME_CELLULAR_SENESCENCE | 127 | 0,3578 | 0,0639 | 0,0580 | [0,0431 ; 0,1020] | 0,0171 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 51 | 0,3032 | 0,0278 | 0,0346 | [0,0227 ; 0,0704] | 0,0157 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 28 | 0,2698 | 0,0190 | 0,0151 | [0,0061 ; 0,0300] | 0,0072 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 63 | 0,2778 | 0,0287 | 0,0325 | [0,0213 ; 0,0701] | 0,0167 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 33 | 0,2576 | 0,0148 | 0,0194 | [0,0125 ; 0,0370] | 0,0081 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| GOBP_CELLULAR_SENESCENCE | 78 | 0,3252 | 0,0423 | 0,0431 | [0,0220 ; 0,0758] | 0,0175 | **oui** | **oui** | 40 | 1 200 | **atteinte** |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 101 | 0,3905 | 0,0459 | 0,0532 | [0,0370 ; 0,0980] | 0,0223 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| KAMMINGA_SENESCENCE | 37 | 0,2342 | 0,0161 | 0,0137 | [0,0066 ; 0,0221] | 0,0043 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 32 | 0,2646 | 0,0186 | 0,0180 | [0,0116 ; 0,0390] | 0,0083 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 53 | 0,2539 | 0,0229 | 0,0211 | [0,0138 ; 0,0274] | 0,0051 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| DEMAGALHAES_AGING_UP | 53 | 0,3933 | 0,0452 | 0,0350 | [0,0226 ; 0,0838] | 0,0184 | **oui** | **oui** | 40 | 1 200 | **atteinte** |
+| LY_AGING_PREMATURE_DN | 29 | 0,2440 | 0,0155 | 0,0151 | [0,0087 ; 0,0207] | 0,0036 | **oui** | **oui** | 40 | 600 | **atteinte** |
 
-**Aucune valeur partielle n'est rendue ici.** Le verdict de H2 est rendu signature par signature, mais la phase n'est pas terminée et les unités déjà calculées sont celles que l'ordre de passage a servies en premier. En publier les Δ reviendrait à choisir un sous-ensemble après l'avoir vu. Le tableau se remplira sans que cette section change, dès que l'agrégat existera.
+Seuils de l'amendement 1, fixés le 2026-12-20 (amendement 1) : au moins 30 listes appariées, tolérance de ±0.1 sur k, bande de W de ±0.02, marge de 1.5 écart-type, graine 2.
 
-Ce que le tableau contiendra, puisque les seuils sont pré-enregistrés : pour chaque signature, son Δ, la médiane et l'écart-type des Δ de ses listes appariées, la bande 5–95 %, le nombre de listes appariées réellement obtenues et de candidates tirées, et le verdict — atteinte si le Δ est dans la bande **et** à moins de 1,5 écart-type de la médiane, rejetée si les deux échouent, indéterminée sinon.
+**la marge est large : l'atteindre est une preuve faible, la seule reference disponible etant la dispersion des listes aleatoires elles-memes.**
 
-Deux points sont déjà établis sur le dispositif de H2, et ils comptent pour lire le
-tableau quand il arrivera.
+**Les listes appariées ne sont pas « au hasard » au sens du brief** : structure CHOISIE, contenu ALEATOIRE. Un tirage uniforme ne depasse pas W = 0,2833 et ne pouvait apparier six des treize signatures ; les candidates sont donc tirees autour d'une classe d'abondance centrale avec une largeur variable. Le contenu reste sans rapport avec l'age, ce qui est la seule propriete dont H2 a besoin d'elles. Ce ne sont pas des listes « au hasard » au sens du brief, et le rapport le dira.
+
+**Ce que la règle pouvait rejeter — vérification exigée par la correction 2 (C2.2), hors verdict.** Un Δ n'est rejeté qu'en dehors de l'intervalle des deux dernières colonnes.
+
+| Signature | Bord bas de la bande, en écarts-types | Bord haut, en écarts-types | Appariées de Δ inférieur | Rejet au-dessous de | Rejet au-dessus de |
+|---|---:|---:|---:|---:|---:|
+| FRIDMAN_SENESCENCE_UP | 0,59 | 2,01 | 7 | 0,0079 | 0,1035 |
+| REACTOME_CELLULAR_SENESCENCE | 0,87 | 2,57 | 31 | 0,0323 | 0,1020 |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 0,76 | 2,29 | 9 | 0,0111 | 0,0704 |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 1,26 | 2,07 | 30 | 0,0044 | 0,0300 |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 0,67 | 2,25 | 14 | 0,0075 | 0,0701 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 0,85 | 2,18 | 8 | 0,0072 | 0,0370 |
+| GOBP_CELLULAR_SENESCENCE | 1,21 | 1,88 | 19 | 0,0169 | 0,0758 |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 0,73 | 2,02 | 11 | 0,0198 | 0,0980 |
+| KAMMINGA_SENESCENCE | 1,63 | 1,92 | 28 | 0,0066 | 0,0221 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 0,77 | 2,55 | 22 | 0,0056 | 0,0390 |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 1,43 | 1,24 | 24 | 0,0135 | 0,0287 |
+| DEMAGALHAES_AGING_UP | 0,67 | 2,66 | 31 | 0,0074 | 0,0838 |
+| LY_AGING_PREMATURE_DN | 1,80 | 1,55 | 21 | 0,0087 | 0,0207 |
+
+**Lecture post hoc, hors verdict.** Tout est rapporté à la médiane des listes appariées de la même signature.
+
+| Signature | Δ signature / médiane | Rejet au-dessous de | Rejet au-dessus de | 95ᵉ / 5ᵉ centile des appariées |
+|---|---:|---:|---:|---:|
+| FRIDMAN_SENESCENCE_UP | 0,83 | 0,16 | 2,12 | 3,2 |
+| REACTOME_CELLULAR_SENESCENCE | 1,10 | 0,56 | 1,76 | 2,4 |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 0,81 | 0,32 | 2,04 | 3,1 |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 1,26 | 0,29 | 1,98 | 4,9 |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 0,88 | 0,23 | 2,15 | 3,3 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 0,76 | 0,37 | 1,91 | 3,0 |
+| GOBP_CELLULAR_SENESCENCE | 0,98 | 0,39 | 1,76 | 3,5 |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 0,86 | 0,37 | 1,84 | 2,7 |
+| KAMMINGA_SENESCENCE | 1,17 | 0,48 | 1,61 | 3,3 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 1,03 | 0,31 | 2,17 | 3,4 |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 1,09 | 0,64 | 1,36 | 2,0 |
+| DEMAGALHAES_AGING_UP | 1,29 | 0,21 | 2,40 | 3,7 |
+| LY_AGING_PREMATURE_DN | 1,03 | 0,58 | 1,37 | 2,4 |
+
+Signatures sous la médiane de leurs appariées : 6 sur 13. Rang moyen parmi les appariées : 0,49 (0,50 attendu sans penchant).
+
+**Le verdict est « atteinte » pour les treize signatures, et c'est une preuve faible.** Le
+pré-enregistrement l'annonçait : la marge est auto-échelonnée sur la dispersion des listes
+appariées, faute d'autre référence. La dernière table du tableau 5 dit combien elle est
+large. Pour être rejetée, une signature aurait dû subir, selon le cas, un artefact inférieur
+à une fraction comprise entre 0,16 et 0,64 de la médiane de ses appariées, ou supérieur à
+1,36 à 2,40 fois cette médiane. **H2 écarte donc une différence de l'ordre du simple au
+double, pas une différence de quelques dizaines de pour cent.**
+
+**Aucun penchant d'ensemble n'apparaît**, et cette lecture-là est faite après coup : les
+signatures se répartissent de part et d'autre de la médiane de leurs appariées, avec un rang
+moyen voisin du milieu. Treize signatures dont plusieurs s'incluent ne permettent pas d'en
+dire davantage.
+
+**La vérification exigée par la correction 2 donne tort à son soupçon, dans un sens
+seulement.** C2.2 craignait que la clause de marge ne contraigne rien. C'est à peu près vrai
+du côté haut, où la bande empirique dépasse 1,5 écart-type pour douze signatures sur treize.
+C'est faux du côté bas : les `Δ` appariés sont dissymétriques, le bord bas de la bande est à
+moins de 1,5 écart-type pour onze signatures sur treize, et c'est la marge qui y décide. Elle
+y rend le rejet plus difficile encore.
+
+**À `W` et `k` fixés, l'artefact varie encore beaucoup.** Entre listes appariées à une même
+signature, le 95ᵉ centile de `Δ` vaut de 2,0 à 4,9 fois le 5ᵉ. `W` et `k` ne suffisent donc
+pas à prévoir l'artefact d'une liste *particulière* : ils décrivent une tendance. Cette
+observation est faite après coup, sa cause n'a pas été cherchée, et la part due au bruit de
+mesure de `Δ` n'a pas été séparée du reste.
 
 **Les listes appariées sont tirées avec une structure choisie, et il a fallu les changer
 pour que H2 soit éprouvable.** Elles étaient d'abord tirées uniformément ; or pour
@@ -274,11 +351,6 @@ signature. Les deux hypothèses s'asphyxiaient mutuellement. Les candidates sont
 tirées autour d'une classe d'abondance centrale, comme le vivier forcé de la calibration.
 **Aucun seuil n'a été déplacé** : l'amendement fixe la bande et le nombre minimal de
 listes, pas la façon de les tirer.
-
-**La marge d'équivalence est large, et l'atteindre sera une preuve faible.** Elle est
-auto-échelonnée sur la dispersion des listes appariées, faute d'autre référence
-disponible. Un verdict « atteinte » voudra dire que la signature n'est pas distinguable
-de listes aléatoires de même structure, avec la puissance d'une trentaine de listes.
 
 ## 7. H3 — les signatures publiées occupent-elles une région particulière ?
 
@@ -424,7 +496,12 @@ généralise pas à la lettre ; son sens pratique, lui, tient.
 3. **Les signatures publiées retenues sont presque toutes au-dessus du 95ᵉ centile de `W`
    des listes uniformes de même taille.** Dit autrement, et c'est la seule formulation que
    ce dispositif autorise : ce ne sont pas des tirages uniformes.
-4. **Rien n'est établi sur H2 ni sur H4** à la date de ce rapport.
+4. **À structure égale, aucune des treize signatures publiées ne se distingue des listes
+   aléatoires**, à la précision du test près, qui est grossière : il n'exclut qu'un écart de
+   l'ordre du simple au double.
+5. **La correction réduit d'un facteur cinq environ les tissus où le choix du nul change la
+   conclusion, sans les annuler.** Les désaccords restants opposent des p-values voisines, de
+   part et d'autre du seuil. Ce second point a été examiné après coup.
 
 ## 10. Ce que ce rapport n'établit pas
 
@@ -452,7 +529,8 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
    — des jeux de taille appariée **sans rapport avec la sénescence**, tirés des mêmes
    collections — n'existe pas dans ce dépôt et n'a pas été collecté. L'ajouter maintenant
    serait ajouter une hypothèse après avoir vu le résultat de H3 : il est donc **proposé
-   comme travail distinct**.
+   comme travail distinct**, pré-enregistré depuis dans
+   [`QUESTION-05.md`](QUESTION-05.md).
 
 **Les autres limites, dans l'ordre du pré-enregistrement.**
 
@@ -478,7 +556,9 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
 11. **Rien sur la sénescence comme phénomène biologique, ni sur la qualité des signatures
     étudiées, ni sur les analyses publiées nommément.** Vérifier ce que telle publication
     a réellement calculé demanderait de lire son code, ce qui n'est pas le périmètre.
-12. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
+12. **H2 n'est pas un test puissant**, et son « atteinte » n'est pas une preuve d'identité :
+    la section 6 chiffre l'écart qu'elle aurait laissé passer.
+13. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
     persiste ses temps par liste que depuis un commit postérieur à son premier tirage ;
     l'estimateur de coût échoue en le disant plutôt que d'inventer une durée. Aucune durée
     n'est donc citée dans ce rapport.
@@ -501,7 +581,7 @@ trois, et il n'est pas présenté comme une garantie.
 .venv\Scripts\python.exe -I scripts/test_h1_04.py             # H1, aux deux tirages
 .venv\Scripts\python.exe -I scripts/download_signatures04.py  # signatures et provenance
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H3
-.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H2   # en cours
+.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H2
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H4
 .venv\Scripts\python.exe -I scripts/tables04.py            # tableaux de ce rapport
 .venv\Scripts\python.exe -I scripts/assemble04.py          # insertion des tableaux

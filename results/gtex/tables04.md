@@ -107,17 +107,67 @@ La définition exacte de ce qui est corrélé : « Spearman entre W par grappe e
 
 Le `W` par grappe des listes de calibration n'était persisté nulle part : il est régénéré depuis la graine par un script dont la garde « echoue si le W par tissu regenere ne reproduit pas celui des fichiers commites, liste par liste », à la tolérance `1e-12`. Pire écart de reproduction constaté : 0.0 pour la graine 0, 0.0 pour la graine 1.
 
-### Tableau 5 — H2, en attente du calcul
+### Tableau 5 — H2, les signatures publiées comparées à des listes de structure appariée
 
-| | |
-|---|---|
-| Fichier attendu | `results/gtex/signatures04_H2.json` |
-| État | **absent : la phase est en cours de calcul** |
-| Unités déjà sur disque | 3 |
+| Signature | k | W | Δ signature | Médiane appariées | Bande 5–95 % | Écart-type | Dans la bande ? | Dans la marge ? | Appariées utilisables | Candidates tirées | Verdict |
+|---|---:|---:|---:|---:|---|---:|---|---|---:|---:|---|
+| FRIDMAN_SENESCENCE_UP | 74 | 0,4449 | 0,0404 | 0,0487 | [0,0326 ; 0,1035] | 0,0272 | **oui** | **oui** | 40 | 1 800 | **atteinte** |
+| REACTOME_CELLULAR_SENESCENCE | 127 | 0,3578 | 0,0639 | 0,0580 | [0,0431 ; 0,1020] | 0,0171 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 51 | 0,3032 | 0,0278 | 0,0346 | [0,0227 ; 0,0704] | 0,0157 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 28 | 0,2698 | 0,0190 | 0,0151 | [0,0061 ; 0,0300] | 0,0072 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 63 | 0,2778 | 0,0287 | 0,0325 | [0,0213 ; 0,0701] | 0,0167 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 33 | 0,2576 | 0,0148 | 0,0194 | [0,0125 ; 0,0370] | 0,0081 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| GOBP_CELLULAR_SENESCENCE | 78 | 0,3252 | 0,0423 | 0,0431 | [0,0220 ; 0,0758] | 0,0175 | **oui** | **oui** | 40 | 1 200 | **atteinte** |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 101 | 0,3905 | 0,0459 | 0,0532 | [0,0370 ; 0,0980] | 0,0223 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| KAMMINGA_SENESCENCE | 37 | 0,2342 | 0,0161 | 0,0137 | [0,0066 ; 0,0221] | 0,0043 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 32 | 0,2646 | 0,0186 | 0,0180 | [0,0116 ; 0,0390] | 0,0083 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 53 | 0,2539 | 0,0229 | 0,0211 | [0,0138 ; 0,0274] | 0,0051 | **oui** | **oui** | 40 | 600 | **atteinte** |
+| DEMAGALHAES_AGING_UP | 53 | 0,3933 | 0,0452 | 0,0350 | [0,0226 ; 0,0838] | 0,0184 | **oui** | **oui** | 40 | 1 200 | **atteinte** |
+| LY_AGING_PREMATURE_DN | 29 | 0,2440 | 0,0155 | 0,0151 | [0,0087 ; 0,0207] | 0,0036 | **oui** | **oui** | 40 | 600 | **atteinte** |
 
-**Aucune valeur partielle n'est rendue ici.** Le verdict de H2 est rendu signature par signature, mais la phase n'est pas terminée et les unités déjà calculées sont celles que l'ordre de passage a servies en premier. En publier les Δ reviendrait à choisir un sous-ensemble après l'avoir vu. Le tableau se remplira sans que cette section change, dès que l'agrégat existera.
+Seuils de l'amendement 1, fixés le 2026-12-20 (amendement 1) : au moins 30 listes appariées, tolérance de ±0.1 sur k, bande de W de ±0.02, marge de 1.5 écart-type, graine 2.
 
-Ce que le tableau contiendra, puisque les seuils sont pré-enregistrés : pour chaque signature, son Δ, la médiane et l'écart-type des Δ de ses listes appariées, la bande 5–95 %, le nombre de listes appariées réellement obtenues et de candidates tirées, et le verdict — atteinte si le Δ est dans la bande **et** à moins de 1,5 écart-type de la médiane, rejetée si les deux échouent, indéterminée sinon.
+**la marge est large : l'atteindre est une preuve faible, la seule reference disponible etant la dispersion des listes aleatoires elles-memes.**
+
+**Les listes appariées ne sont pas « au hasard » au sens du brief** : structure CHOISIE, contenu ALEATOIRE. Un tirage uniforme ne depasse pas W = 0,2833 et ne pouvait apparier six des treize signatures ; les candidates sont donc tirees autour d'une classe d'abondance centrale avec une largeur variable. Le contenu reste sans rapport avec l'age, ce qui est la seule propriete dont H2 a besoin d'elles. Ce ne sont pas des listes « au hasard » au sens du brief, et le rapport le dira.
+
+**Ce que la règle pouvait rejeter — vérification exigée par la correction 2 (C2.2), hors verdict.** Un Δ n'est rejeté qu'en dehors de l'intervalle des deux dernières colonnes.
+
+| Signature | Bord bas de la bande, en écarts-types | Bord haut, en écarts-types | Appariées de Δ inférieur | Rejet au-dessous de | Rejet au-dessus de |
+|---|---:|---:|---:|---:|---:|
+| FRIDMAN_SENESCENCE_UP | 0,59 | 2,01 | 7 | 0,0079 | 0,1035 |
+| REACTOME_CELLULAR_SENESCENCE | 0,87 | 2,57 | 31 | 0,0323 | 0,1020 |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 0,76 | 2,29 | 9 | 0,0111 | 0,0704 |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 1,26 | 2,07 | 30 | 0,0044 | 0,0300 |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 0,67 | 2,25 | 14 | 0,0075 | 0,0701 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 0,85 | 2,18 | 8 | 0,0072 | 0,0370 |
+| GOBP_CELLULAR_SENESCENCE | 1,21 | 1,88 | 19 | 0,0169 | 0,0758 |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 0,73 | 2,02 | 11 | 0,0198 | 0,0980 |
+| KAMMINGA_SENESCENCE | 1,63 | 1,92 | 28 | 0,0066 | 0,0221 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 0,77 | 2,55 | 22 | 0,0056 | 0,0390 |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 1,43 | 1,24 | 24 | 0,0135 | 0,0287 |
+| DEMAGALHAES_AGING_UP | 0,67 | 2,66 | 31 | 0,0074 | 0,0838 |
+| LY_AGING_PREMATURE_DN | 1,80 | 1,55 | 21 | 0,0087 | 0,0207 |
+
+**Lecture post hoc, hors verdict.** Tout est rapporté à la médiane des listes appariées de la même signature.
+
+| Signature | Δ signature / médiane | Rejet au-dessous de | Rejet au-dessus de | 95ᵉ / 5ᵉ centile des appariées |
+|---|---:|---:|---:|---:|
+| FRIDMAN_SENESCENCE_UP | 0,83 | 0,16 | 2,12 | 3,2 |
+| REACTOME_CELLULAR_SENESCENCE | 1,10 | 0,56 | 1,76 | 2,4 |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 0,81 | 0,32 | 2,04 | 3,1 |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 1,26 | 0,29 | 1,98 | 4,9 |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 0,88 | 0,23 | 2,15 | 3,3 |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 0,76 | 0,37 | 1,91 | 3,0 |
+| GOBP_CELLULAR_SENESCENCE | 0,98 | 0,39 | 1,76 | 3,5 |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 0,86 | 0,37 | 1,84 | 2,7 |
+| KAMMINGA_SENESCENCE | 1,17 | 0,48 | 1,61 | 3,3 |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 1,03 | 0,31 | 2,17 | 3,4 |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 1,09 | 0,64 | 1,36 | 2,0 |
+| DEMAGALHAES_AGING_UP | 1,29 | 0,21 | 2,40 | 3,7 |
+| LY_AGING_PREMATURE_DN | 1,03 | 0,58 | 1,37 | 2,4 |
+
+Signatures sous la médiane de leurs appariées : 6 sur 13. Rang moyen parmi les appariées : 0,49 (0,50 attendu sans penchant).
 
 ### Tableau 6 — H3, les signatures publiées occupent-elles la queue haute de W ?
 

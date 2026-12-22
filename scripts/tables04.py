@@ -394,6 +394,39 @@ else:
           f"| {n(v['bord_haut_en_ecarts_types'], 2)} "
           f"| {v['rang_parmi_les_appariees']} | {n(v['seuil_bas_de_rejet'])} "
           f"| {n(v['seuil_haut_de_rejet'])} |" for v in vb]
+
+    # Lecture post hoc, hors verdict : taille de l'écart que la règle laisse passer,
+    # penchant d'ensemble, et dispersion de Delta à W et k fixés.
+    ph = []
+    for x in H2["signatures"]:
+        if "q05_appariees" not in x:
+            continue
+        m = x["mediane_appariees"]
+        v = next(v for v in vb if v["nom"] == x["nom"])
+        ph.append({"nom": x["nom"],
+                   "rapport_a_la_mediane": x["delta_signature"] / m,
+                   "rejet_bas_sur_mediane": v["seuil_bas_de_rejet"] / m,
+                   "rejet_haut_sur_mediane": v["seuil_haut_de_rejet"] / m,
+                   "q95_sur_q05": x["q95_appariees"] / x["q05_appariees"]})
+    DERIVES["h2_lecture_post_hoc"] = ph
+    for cle in ("rapport_a_la_mediane", "rejet_bas_sur_mediane",
+                "rejet_haut_sur_mediane", "q95_sur_q05"):
+        DERIVES[f"h2_min_{cle}"] = min(v[cle] for v in ph)
+        DERIVES[f"h2_max_{cle}"] = max(v[cle] for v in ph)
+    rang = float(np.mean([v["rang_parmi_les_appariees"] / x["n_appariees_utilisables"]
+                          for v, x in zip(vb, [x for x in H2["signatures"]
+                                               if "q05_appariees" in x])]))
+    DERIVES["h2_rang_moyen"] = rang
+    L += ["", "**Lecture post hoc, hors verdict.** Tout est rapporté à la médiane des "
+              "listes appariées de la même signature.", "",
+          "| Signature | Δ signature / médiane | Rejet au-dessous de | Rejet au-dessus "
+          "de | 95ᵉ / 5ᵉ centile des appariées |", "|---|---:|---:|---:|---:|"]
+    L += [f"| {v['nom']} | {n(v['rapport_a_la_mediane'], 2)} "
+          f"| {n(v['rejet_bas_sur_mediane'], 2)} | {n(v['rejet_haut_sur_mediane'], 2)} "
+          f"| {n(v['q95_sur_q05'], 1)} |" for v in ph]
+    L += ["", f"Signatures sous la médiane de leurs appariées : "
+              f"{DERIVES['h2_n_sous_la_mediane']} sur {len(vb)}. Rang moyen parmi les "
+              f"appariées : {n(rang, 2)} (0,50 attendu sans penchant)."]
     S.append(("H2, les signatures publiées comparées à des listes de structure "
               "appariée", L))
 

@@ -64,6 +64,7 @@ AUTORISES = {
     "0.40", "0.4", "0.20", "0.2", "0.01", "0.05",   # H1
     "0.02", "1.5", "30",                            # H2 : bande de W, marge, listes mini
     "600",                                          # règle d'inclusion : 20 à 600 gènes
+    "95",                                           # niveau du quantile de H2 et H3
     # dates du pré-enregistrement, de l'amendement et de la correction
     "2026", "19", "20", "21",
     # renvois à des sections de QUESTION-04.md et numéros d'analyse
@@ -79,10 +80,17 @@ AUTORISES = {
 # les milliers de p par tissu de H4 faisaient tomber le contrôle négatif à 50,9 % pour un
 # plancher de 75 %. Le plancher n'a pas bougé ; c'est l'ensemble accepté qui est resserré.
 # Celles que le rapport cite une par une sont persistées dans derives_tables04.json.
-BRUTES_NON_CITEES = {"par_tissu", "deltas_appariees", "W_min_max_des_candidates"}
+# Même geste à l'arrivée de H2 (64,5 % avant resserrement) : les étendues et erreurs types
+# par liste de la calibration sortent de l'ensemble, le rapport n'en cite aucune.
+BRUTES_NON_CITEES = {"par_tissu", "deltas_appariees", "W_min_max_des_candidates",
+                     "delta_min", "delta_max", "delta_median_par_tissu",
+                     "erreur_type_bootstrap", "erreur_type_mc_mediane",
+                     "mediane_erreur_type_mc_de_A_seule",
+                     "mediane_erreur_type_mc_de_B_seule",
+                     "mediane_erreur_type_mc_de_l_ecart_par_tissu"}
 
 
-def valeurs_des_fichiers() -> tuple[set, list]:
+def valeurs_des_fichiers() -> tuple[set, set, list]:
     """Toutes les mises en forme plausibles des valeurs numériques des fichiers 04."""
     vus: set[float] = set()
     absents: list[str] = []
@@ -117,19 +125,23 @@ def valeurs_des_fichiers() -> tuple[set, list]:
         absents.append("provenance04.json")
 
     # Une part stockée en fraction est souvent écrite en pourcentage dans le rapport :
-    # 0,95 -> 95 %. C'est une MISE EN FORME de la même valeur, pas un autre nombre. Le
-    # facteur n'est appliqué qu'aux fractions, pour ne pas fabriquer des formes à partir
-    # de comptes entiers.
-    vus |= {v * 100 for v in vus if 0 < abs(v) < 1}
+    # 0,95 -> 95 %. C'est une MISE EN FORME de la même valeur, pas un autre nombre. Ces
+    # formes ne valent que pour un nombre SUIVI DE « % » : admises partout, elles faisaient
+    # accepter « 2,12 » parce qu'un Δ de 0,0212 existe quelque part.
+    return (mises_en_forme(vus),
+            mises_en_forme({v * 100 for v in vus if 0 < abs(v) < 1}), absents)
+
+
+def mises_en_forme(valeurs: set) -> set:
     formes = set()
-    for v in vus:
+    for v in valeurs:
         # Le signe est écrit à part dans le rapport : c'est la GRANDEUR qui compte, et
         # c'est aussi la raison pour laquelle un chiffre écrit à l'envers passe.
         x = abs(v)
         for d in range(0, 5):
             formes.add(f"{x:.{d}f}")
             formes.add(f"{x:.{d}f}".rstrip("0").rstrip(".") if d else f"{x:.0f}")
-    return {f.lstrip("+") for f in formes}, absents
+    return formes
 
 
 def normalise(brut: str) -> str:
@@ -143,10 +155,10 @@ def connu(s: str, formes: set) -> bool:
             or s.rstrip("0").rstrip(".") in formes)
 
 
-def autotest(formes: set, bruts: list) -> tuple[float, int, int]:
+def autotest(formes: set, formes_pct: set, bruts: list) -> tuple[float, int, int]:
     """Contrôle négatif : perturbe le dernier chiffre et exige un taux de rejet."""
     teste = rejete = 0
-    for b in bruts:
+    for b, pct in bruts:
         s = normalise(b)
         if not s or not s[-1].isdigit() or s in AUTORISES:
             continue
@@ -157,7 +169,7 @@ def autotest(formes: set, bruts: list) -> tuple[float, int, int]:
             continue
         faux = s[:-1] + str((int(s[-1]) + 1) % 10)
         teste += 1
-        if not connu(faux, formes):
+        if not connu(faux, formes | formes_pct if pct else formes):
             rejete += 1
     taux = rejete / teste if teste else 0.0
     return taux, rejete, teste
@@ -175,15 +187,17 @@ texte = re.sub(r"```.*?```", " ", texte, flags=re.S)
 # ce qui la rendrait assez permissive pour ne plus rien vérifier.
 texte = re.sub(r"`[^`]*`", " ", texte)
 
-formes, absents = valeurs_des_fichiers()
+formes, formes_pct, absents = valeurs_des_fichiers()
 
 # Un nombre collé à des lettres fait partie d'un identifiant (H1, D_A, GTEx v8) et n'est
 # pas un résultat : on ne le contrôle pas.
-bruts = re.findall(r"(?<![0-9A-Za-z])\d[\d \u202f\u00a0]*(?:[.,]\d+)?(?![0-9A-Za-z])",
-                   texte)
-inconnus = [b.strip() for b in bruts if not connu(normalise(b), formes)]
+MOTIF = r"(?<![0-9A-Za-z])\d[\d \u202f\u00a0]*(?:[.,]\d+)?(?![0-9A-Za-z])"
+bruts = [(m.group(), texte[m.end():].lstrip(" \u202f\u00a0").startswith("%"))
+         for m in re.finditer(MOTIF, texte)]
+inconnus = [b.strip() for b, pct in bruts
+            if not connu(normalise(b), formes | formes_pct if pct else formes)]
 
-taux, rejete, teste = autotest(formes, bruts)
+taux, rejete, teste = autotest(formes, formes_pct, bruts)
 
 print("PORTÉE DU CONTRÔLE : il vérifie que chaque nombre du rapport EXISTE dans les "
       "fichiers de results/gtex/ ;")

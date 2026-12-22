@@ -16,7 +16,235 @@
   "p_permutation_g0__exposant": -5,
   "p_permutation_g1__mantisse": 9.999000099989999,
   "p_permutation_g1__exposant": -5,
-  "n_unites_H2_deja_sur_disque": 3,
+  "h2_verification_c22": [
+    {
+      "nom": "FRIDMAN_SENESCENCE_UP",
+      "bord_bas_en_ecarts_types": 0.593629239063438,
+      "bord_haut_en_ecarts_types": 2.0111990265078257,
+      "seuil_bas_de_rejet": 0.007872603874260975,
+      "seuil_haut_de_rejet": 0.10349354370728582,
+      "rang_parmi_les_appariees": 7,
+      "sous_la_mediane": true
+    },
+    {
+      "nom": "REACTOME_CELLULAR_SENESCENCE",
+      "bord_bas_en_ecarts_types": 0.8719871811696548,
+      "bord_haut_en_ecarts_types": 2.5653441973417057,
+      "seuil_bas_de_rejet": 0.03232282154066286,
+      "seuil_haut_de_rejet": 0.10196908074462109,
+      "rang_parmi_les_appariees": 31,
+      "sous_la_mediane": false
+    },
+    {
+      "nom": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+      "bord_bas_en_ecarts_types": 0.7583462639588375,
+      "bord_haut_en_ecarts_types": 2.2922390664061494,
+      "seuil_bas_de_rejet": 0.011072540082166307,
+      "seuil_haut_de_rejet": 0.07044183470584212,
+      "rang_parmi_les_appariees": 9,
+      "sous_la_mediane": true
+    },
+    {
+      "nom": "REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE",
+      "bord_bas_en_ecarts_types": 1.255907239774823,
+      "bord_haut_en_ecarts_types": 2.0732453183834405,
+      "seuil_bas_de_rejet": 0.004380308466359204,
+      "seuil_haut_de_rejet": 0.029967460131778846,
+      "rang_parmi_les_appariees": 30,
+      "sous_la_mediane": false
+    },
+    {
+      "nom": "REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE",
+      "bord_bas_en_ecarts_types": 0.673842146469113,
+      "bord_haut_en_ecarts_types": 2.252583317128056,
+      "seuil_bas_de_rejet": 0.007519171829238315,
+      "seuil_haut_de_rejet": 0.0700630675841401,
+      "rang_parmi_les_appariees": 14,
+      "sous_la_mediane": true
+    },
+    {
+      "nom": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+      "bord_bas_en_ecarts_types": 0.8539688032008056,
+      "bord_haut_en_ecarts_types": 2.1779386082736165,
+      "seuil_bas_de_rejet": 0.007218668667101826,
+      "seuil_haut_de_rejet": 0.03701508663347417,
+      "rang_parmi_les_appariees": 8,
+      "sous_la_mediane": true
+    },
+    {
+      "nom": "GOBP_CELLULAR_SENESCENCE",
+      "bord_bas_en_ecarts_types": 1.208333705801668,
+      "bord_haut_en_ecarts_types": 1.8760891891033245,
+      "seuil_bas_de_rejet": 0.016878029278049628,
+      "seuil_haut_de_rejet": 0.07579671946178505,
+      "rang_parmi_les_appariees": 19,
+      "sous_la_mediane": true
+    },
+    {
+      "nom": "WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER",
+      "bord_bas_en_ecarts_types": 0.726703813820117,
+      "bord_haut_en_ecarts_types": 2.0156952822466643,
+      "seuil_bas_de_rejet": 0.0197528538020735,
+      "seuil_haut_de_rejet": 0.0980359486916331,
+      "rang_parmi_les_appariees": 11,
+      "sous_la_mediane": true
+    },
+    {
+      "nom": "KAMMINGA_SENESCENCE",
+      "bord_bas_en_ecarts_types": 1.6256325587081981,
+      "bord_haut_en_ecarts_types": 1.9196927566964217,
+      "seuil_bas_de_rejet": 0.006648676680145476,
+      "seuil_haut_de_rejet": 0.022057607679357872,
+      "rang_parmi_les_appariees": 28,
+      "sous_la_mediane": false
+    },
+    {
+      "nom": "TANG_SENESCENCE_TP53_TARGETS_UP",
+      "bord_bas_en_ecarts_types": 0.7684209318127043,
+      "bord_haut_en_ecarts_types": 2.5490336114854095,
+      "seuil_bas_de_rejet": 0.005597953171701284,
+      "seuil_haut_de_rejet": 0.03900746874254178,
+      "rang_parmi_les_appariees": 22,
+      "sous_la_mediane": false
+    },
+    {
+      "nom": "TANG_SENESCENCE_TP53_TARGETS_DN",
+      "bord_bas_en_ecarts_types": 1.433509113171528,
+      "bord_haut_en_ecarts_types": 1.23900599892779,
+      "seuil_bas_de_rejet": 0.013463239696470187,
+      "seuil_haut_de_rejet": 0.028722910031908695,
+      "rang_parmi_les_appariees": 24,
+      "sous_la_mediane": false
+    },
+    {
+      "nom": "DEMAGALHAES_AGING_UP",
+      "bord_bas_en_ecarts_types": 0.6707413530708844,
+      "bord_haut_en_ecarts_types": 2.6567955010608495,
+      "seuil_bas_de_rejet": 0.0074095957907811955,
+      "seuil_haut_de_rejet": 0.08379007115311529,
+      "rang_parmi_les_appariees": 31,
+      "sous_la_mediane": false
+    },
+    {
+      "nom": "LY_AGING_PREMATURE_DN",
+      "bord_bas_en_ecarts_types": 1.79526080845131,
+      "bord_haut_en_ecarts_types": 1.5549645682331137,
+      "seuil_bas_de_rejet": 0.008745279146950042,
+      "seuil_haut_de_rejet": 0.020669912279579396,
+      "rang_parmi_les_appariees": 21,
+      "sous_la_mediane": false
+    }
+  ],
+  "h2_n_marge_active_en_bas": 11,
+  "h2_n_marge_active_en_haut": 1,
+  "h2_n_sous_la_mediane": 6,
+  "h2_n_jugees": 13,
+  "h2_n_seuil_bas_negatif": 0,
+  "h2_n_atteinte": 13,
+  "h2_n_rejetee": 0,
+  "h2_n_indeterminee": 0,
+  "h2_lecture_post_hoc": [
+    {
+      "nom": "FRIDMAN_SENESCENCE_UP",
+      "rapport_a_la_mediane": 0.8293139969045632,
+      "rejet_bas_sur_mediane": 0.1615811247880504,
+      "rejet_haut_sur_mediane": 2.1241514837547064,
+      "q95_sur_q05": 3.1789473056743307
+    },
+    {
+      "nom": "REACTOME_CELLULAR_SENESCENCE",
+      "rapport_a_la_mediane": 1.1013557741823359,
+      "rejet_bas_sur_mediane": 0.5570943492344077,
+      "rejet_haut_sur_mediane": 1.7574702941075762,
+      "q95_sur_q05": 2.3668742093242745
+    },
+    {
+      "nom": "REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP",
+      "rapport_a_la_mediane": 0.8056237985234865,
+      "rejet_bas_sur_mediane": 0.3204254119862721,
+      "rejet_haut_sur_mediane": 2.038498279454621,
+      "q95_sur_q05": 3.105424535963248
+    },
+    {
+      "nom": "REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE",
+      "rapport_a_la_mediane": 1.2559840917116674,
+      "rejet_bas_sur_mediane": 0.2896751944465972,
+      "rejet_haut_sur_mediane": 1.98178505176348,
+      "q95_sur_q05": 4.890093239054407
+    },
+    {
+      "nom": "REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE",
+      "rapport_a_la_mediane": 0.8829243857605942,
+      "rejet_bas_sur_mediane": 0.23122034560969706,
+      "rejet_haut_sur_mediane": 2.1544934826847126,
+      "q95_sur_q05": 3.2910989201428618
+    },
+    {
+      "nom": "REACTOME_ONCOGENE_INDUCED_SENESCENCE",
+      "rapport_a_la_mediane": 0.7643573378971105,
+      "rejet_bas_sur_mediane": 0.37265809837309744,
+      "rejet_haut_sur_mediane": 1.910874765427347,
+      "q95_sur_q05": 2.972521571328033
+    },
+    {
+      "nom": "GOBP_CELLULAR_SENESCENCE",
+      "rapport_a_la_mediane": 0.983031379756465,
+      "rejet_bas_sur_mediane": 0.3920048385932605,
+      "rejet_haut_sur_mediane": 1.7604354328948766,
+      "q95_sur_q05": 3.45030543295745
+    },
+    {
+      "nom": "WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER",
+      "rapport_a_la_mediane": 0.8641218216942406,
+      "rejet_bas_sur_mediane": 0.37162274465606543,
+      "rejet_haut_sur_mediane": 1.8444113793785843,
+      "q95_sur_q05": 2.6516524191641877
+    },
+    {
+      "nom": "KAMMINGA_SENESCENCE",
+      "rapport_a_la_mediane": 1.1749454463149587,
+      "rejet_bas_sur_mediane": 0.48480554970058115,
+      "rejet_haut_sur_mediane": 1.6083878237010123,
+      "q95_sur_q05": 3.3175936717192336
+    },
+    {
+      "nom": "TANG_SENESCENCE_TP53_TARGETS_UP",
+      "rapport_a_la_mediane": 1.0320258286955184,
+      "rejet_bas_sur_mediane": 0.31143338574984686,
+      "rejet_haut_sur_mediane": 2.1701196289802325,
+      "q95_sur_q05": 3.3527753797781648
+    },
+    {
+      "nom": "TANG_SENESCENCE_TP53_TARGETS_DN",
+      "rapport_a_la_mediane": 1.0872592929105922,
+      "rejet_bas_sur_mediane": 0.6382777183106323,
+      "rejet_haut_sur_mediane": 1.3617222816893677,
+      "q95_sur_q05": 1.98496175995656
+    },
+    {
+      "nom": "DEMAGALHAES_AGING_UP",
+      "rapport_a_la_mediane": 1.2923372417224381,
+      "rejet_bas_sur_mediane": 0.21187305779943053,
+      "rejet_haut_sur_mediane": 2.3959280762022113,
+      "q95_sur_q05": 3.699815354971514
+    },
+    {
+      "nom": "LY_AGING_PREMATURE_DN",
+      "rapport_a_la_mediane": 1.025010591006565,
+      "rejet_bas_sur_mediane": 0.5778088835481808,
+      "rejet_haut_sur_mediane": 1.3656806988794488,
+      "q95_sur_q05": 2.363550886398878
+    }
+  ],
+  "h2_min_rapport_a_la_mediane": 0.7643573378971105,
+  "h2_max_rapport_a_la_mediane": 1.2923372417224381,
+  "h2_min_rejet_bas_sur_mediane": 0.1615811247880504,
+  "h2_max_rejet_bas_sur_mediane": 0.6382777183106323,
+  "h2_min_rejet_haut_sur_mediane": 1.3617222816893677,
+  "h2_max_rejet_haut_sur_mediane": 2.3959280762022113,
+  "h2_min_q95_sur_q05": 1.98496175995656,
+  "h2_max_q95_sur_q05": 4.890093239054407,
+  "h2_rang_moyen": 0.49038461538461536,
   "p_binomial_h3__mantisse": 1.025390625000009,
   "p_binomial_h3__exposant": -12,
   "n_inclusions_strictes_entre_signatures_retenues": 4,

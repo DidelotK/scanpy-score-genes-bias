@@ -53,7 +53,7 @@ après coup ; les amendements sont additifs et datés.
 | | question | verdict | chiffre principal |
 |---|---|---|---|
 | **H1** | le biais est-il prédictible depuis la seule structure de la liste ? | **atteinte**, répliquée | ρ partiel 0,661 puis **0,728** sur une seconde graine (seuil 0,40) |
-| **H2** | à structure égale, une signature publiée subit-elle le même biais qu'une liste aléatoire ? | **en cours** | — |
+| **H2** | à structure égale, une signature publiée subit-elle le même biais qu'une liste aléatoire ? | **atteinte**, preuve faible | 13 signatures sur 13 ; seul un écart du simple au double aurait été vu |
 | **H3** | les signatures de sénescence ont-elles cette structure ? | atteinte, **réserve sérieuse** | 10 jeux sur 11 jugeables au-dessus du 95ᵉ centile |
 | **H4** | la correction supprime-t-elle **tout** désaccord entre les deux nuls ? | **rejetée**, mais les restes sont marginaux | 87 désaccords → **17** sur 637 ; 7 listes sur 13 en gardent |
 
@@ -63,6 +63,13 @@ ampleur corrèle avec une quantité `W` qui se calcule depuis la seule matrice d
 sans jamais regarder l'âge. *Réserve que nous énonçons nous-mêmes* : `W` et l'écart sont
 structurellement apparentés, la corrélation est proche d'une identité algébrique. C'est
 une vérification de cohérence solide, pas une découverte.
+
+**H2 — à structure égale, une signature publiée n'a rien de spécial.** Les 13 signatures
+tombent dans la plage de listes aléatoires de même taille et de même `W`, sans penchant
+d'ensemble (6 sous la médiane, 7 au-dessus). La marge est large : le test n'écarte qu'un
+écart de l'ordre du simple au double. Il montre aussi, après coup, que `W` et la taille ne
+suffisent pas à prévoir le biais d'une liste *particulière* : entre listes de même
+structure, il varie encore d'un facteur 2 à 4,9.
 
 **H4 — la correction fait l'essentiel du travail.** Le verdict « rejetée » dit seulement
 « pas exactement zéro », et notre règle ne pouvait guère en rendre un autre (correction 2
@@ -111,9 +118,12 @@ dans les résultats, jamais que la phrase l'attache à la *bonne grandeur*.
 
 Travail en cours, et le README le dit plutôt que de laisser croire à un résultat clos.
 
-- **H1, H3, H4 : mesurés**, H4 sur les 13 signatures.
-- **H2 : en cours de calcul.** Elle dit si le biais d'une signature publiée est celui de
-  n'importe quelle liste de même structure. Aucune des quatre hypothèses ne dit quelles
+- **Analyse 04 : les quatre hypothèses sont mesurées**, sur 13 signatures
+  ([rapport](rapport-04-structure-artefact.md)).
+- **Analyse 05 : en cours de calcul.** Le même défaut mesuré sur un tirage au sort de listes
+  publiées, tous sujets confondus, avec des règles écrites avant tout calcul
+  ([`QUESTION-05.md`](QUESTION-05.md)).
+- **Portée.** Aucune des quatre hypothèses ne dit quelles
   conclusions publiées seraient à revoir : ce dépôt mesure un biais, pas ce qu'il invalide.
 - **Relecture extérieure : aucune à ce jour.** C'est la limite la plus sérieuse de ce
   travail, et elle n'est pas technique.

@@ -4,21 +4,23 @@
 > `scripts/assemble04.py`, qui produit `rapport-04-structure-artefact.md`. C'est ce
 > dernier qui se lit et se cite. Ne pas recopier un tableau ici à la main.
 
-**Rapport partiel.** Deux hypothèses sur quatre sont rendues : H1, la corrélation entre
-structure et artefact, et H3, la position des signatures publiées dans l'espace des
-structures. **H2 et H4 sont en cours de calcul** et leurs sections sont marquées comme
-telles : elles portent un tableau d'attente qui nomme le fichier manquant, et aucune
-valeur partielle n'y est rendue. Les conclusions de ce rapport ne sont donc pas
-complètes, et les sections 9 et 10 disent lesquelles manquent.
+Les quatre hypothèses sont rendues : H1, la corrélation entre structure et artefact ; H2,
+l'équivalence entre une signature publiée et des listes aléatoires de même structure ; H3,
+la position des signatures publiées dans l'espace des structures ; H4, l'effet de la
+correction sur le choix du nul. **Aucun de ces quatre verdicts ne se lit seul** : les
+sections 9 et 10 disent ce que chacun vaut.
 
-**Réponse courte, sur ce qui est rendu.** L'ampleur de l'artefact est liée à la
+**Réponse courte.** L'ampleur de l'artefact est liée à la
 structure de la liste, mais **seulement à taille contrôlée** : sans ce contrôle, `W`
 prédit mal, et c'est la taille de la liste qui porte l'essentiel de la relation. Les
 signatures publiées se trouvent presque toutes dans la queue haute de `W` — mais ce
 constat compare des listes curées à un tirage uniforme, ce qui est beaucoup plus faible
 que ce que le pré-enregistrement laissait entendre. Enfin, la relation H1 est mesurée
 sur une plage de `W` **construite, pas rencontrée**, et sur des listes **choisies par
-décile**, pas tirées au hasard.
+décile**, pas tirées au hasard. À structure égale, aucune signature publiée ne se distingue
+des listes aléatoires, mais le test n'aurait vu qu'un écart de l'ordre du simple au double.
+La correction proposée réduit fortement les désaccords entre les deux nuls sans les annuler,
+et ceux qui restent sont des franchissements de seuil.
 
 Pré-enregistrement : [`QUESTION-04.md`](QUESTION-04.md), avec **un amendement et une
 correction**. L'amendement fixe les seuils ; la correction, écrite après deux relectures
@@ -70,9 +72,11 @@ exacte et son URL consignés dans un fichier de provenance.
 <!--T1-->
 
 Deux choses à retenir de ce tableau avant tout résultat. D'abord, **la liste des noms
-candidats est un échantillon de convenance** : MSigDB n'expose pas d'énumération
-mécanique sans compte, et les interdits du pré-enregistrement excluent d'en créer un. La
-liste est commitée avant le premier téléchargement, ce qui empêche de la choisir après
+candidats est un échantillon de convenance**. Le fichier de provenance le justifie par
+l'absence d'énumération mécanique de MSigDB sans compte : **cette justification est
+fausse**, les collections complètes sont en accès libre, ce qui a été découvert après coup
+([`QUESTION-05.md`](QUESTION-05.md)). Un recensement était donc possible et n'a pas été
+fait. La liste est commitée avant le premier téléchargement, ce qui empêche de la choisir après
 coup, mais elle n'est pas un recensement. Ensuite, **la règle d'inclusion et la grille de
 calibration ne se parlaient pas** : la première accepte les signatures de 20 à 600 gènes,
 la seconde ne couvre que 30 à 500. Les signatures tombées dans cet écart sont déclarées
@@ -148,13 +152,36 @@ décevant.**
 
 ## 6. H2 — les signatures publiées sont-elles ordinaires, à structure égale ?
 
-**Section en attente.** H2 demande si une signature publiée, à `W` et `k` donnés, subit le
-même artefact qu'une liste aléatoire de mêmes `W` et `k`. Le calcul est en cours.
+H2 demande si une signature publiée, à `W` et `k` donnés, subit le même artefact qu'une
+liste aléatoire de mêmes `W` et `k`.
 
 <!--T5-->
 
-Deux points sont déjà établis sur le dispositif de H2, et ils comptent pour lire le
-tableau quand il arrivera.
+**Le verdict est « atteinte » pour les treize signatures, et c'est une preuve faible.** Le
+pré-enregistrement l'annonçait : la marge est auto-échelonnée sur la dispersion des listes
+appariées, faute d'autre référence. La dernière table du tableau 5 dit combien elle est
+large. Pour être rejetée, une signature aurait dû subir, selon le cas, un artefact inférieur
+à une fraction comprise entre 0,16 et 0,64 de la médiane de ses appariées, ou supérieur à
+1,36 à 2,40 fois cette médiane. **H2 écarte donc une différence de l'ordre du simple au
+double, pas une différence de quelques dizaines de pour cent.**
+
+**Aucun penchant d'ensemble n'apparaît**, et cette lecture-là est faite après coup : les
+signatures se répartissent de part et d'autre de la médiane de leurs appariées, avec un rang
+moyen voisin du milieu. Treize signatures dont plusieurs s'incluent ne permettent pas d'en
+dire davantage.
+
+**La vérification exigée par la correction 2 donne tort à son soupçon, dans un sens
+seulement.** C2.2 craignait que la clause de marge ne contraigne rien. C'est à peu près vrai
+du côté haut, où la bande empirique dépasse 1,5 écart-type pour douze signatures sur treize.
+C'est faux du côté bas : les `Δ` appariés sont dissymétriques, le bord bas de la bande est à
+moins de 1,5 écart-type pour onze signatures sur treize, et c'est la marge qui y décide. Elle
+y rend le rejet plus difficile encore.
+
+**À `W` et `k` fixés, l'artefact varie encore beaucoup.** Entre listes appariées à une même
+signature, le 95ᵉ centile de `Δ` vaut de 2,0 à 4,9 fois le 5ᵉ. `W` et `k` ne suffisent donc
+pas à prévoir l'artefact d'une liste *particulière* : ils décrivent une tendance. Cette
+observation est faite après coup, sa cause n'a pas été cherchée, et la part due au bruit de
+mesure de `Δ` n'a pas été séparée du reste.
 
 **Les listes appariées sont tirées avec une structure choisie, et il a fallu les changer
 pour que H2 soit éprouvable.** Elles étaient d'abord tirées uniformément ; or pour
@@ -165,11 +192,6 @@ signature. Les deux hypothèses s'asphyxiaient mutuellement. Les candidates sont
 tirées autour d'une classe d'abondance centrale, comme le vivier forcé de la calibration.
 **Aucun seuil n'a été déplacé** : l'amendement fixe la bande et le nombre minimal de
 listes, pas la façon de les tirer.
-
-**La marge d'équivalence est large, et l'atteindre sera une preuve faible.** Elle est
-auto-échelonnée sur la dispersion des listes appariées, faute d'autre référence
-disponible. Un verdict « atteinte » voudra dire que la signature n'est pas distinguable
-de listes aléatoires de même structure, avec la puissance d'une trentaine de listes.
 
 ## 7. H3 — les signatures publiées occupent-elles une région particulière ?
 
@@ -232,7 +254,12 @@ généralise pas à la lettre ; son sens pratique, lui, tient.
 3. **Les signatures publiées retenues sont presque toutes au-dessus du 95ᵉ centile de `W`
    des listes uniformes de même taille.** Dit autrement, et c'est la seule formulation que
    ce dispositif autorise : ce ne sont pas des tirages uniformes.
-4. **Rien n'est établi sur H2 ni sur H4** à la date de ce rapport.
+4. **À structure égale, aucune des treize signatures publiées ne se distingue des listes
+   aléatoires**, à la précision du test près, qui est grossière : il n'exclut qu'un écart de
+   l'ordre du simple au double.
+5. **La correction réduit d'un facteur cinq environ les tissus où le choix du nul change la
+   conclusion, sans les annuler.** Les désaccords restants opposent des p-values voisines, de
+   part et d'autre du seuil. Ce second point a été examiné après coup.
 
 ## 10. Ce que ce rapport n'établit pas
 
@@ -260,7 +287,8 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
    — des jeux de taille appariée **sans rapport avec la sénescence**, tirés des mêmes
    collections — n'existe pas dans ce dépôt et n'a pas été collecté. L'ajouter maintenant
    serait ajouter une hypothèse après avoir vu le résultat de H3 : il est donc **proposé
-   comme travail distinct**.
+   comme travail distinct**, pré-enregistré depuis dans
+   [`QUESTION-05.md`](QUESTION-05.md).
 
 **Les autres limites, dans l'ordre du pré-enregistrement.**
 
@@ -286,7 +314,9 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
 11. **Rien sur la sénescence comme phénomène biologique, ni sur la qualité des signatures
     étudiées, ni sur les analyses publiées nommément.** Vérifier ce que telle publication
     a réellement calculé demanderait de lire son code, ce qui n'est pas le périmètre.
-12. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
+12. **H2 n'est pas un test puissant**, et son « atteinte » n'est pas une preuve d'identité :
+    la section 6 chiffre l'écart qu'elle aurait laissé passer.
+13. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
     persiste ses temps par liste que depuis un commit postérieur à son premier tirage ;
     l'estimateur de coût échoue en le disant plutôt que d'inventer une durée. Aucune durée
     n'est donc citée dans ce rapport.
@@ -309,7 +339,7 @@ trois, et il n'est pas présenté comme une garantie.
 .venv\Scripts\python.exe -I scripts/test_h1_04.py             # H1, aux deux tirages
 .venv\Scripts\python.exe -I scripts/download_signatures04.py  # signatures et provenance
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H3
-.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H2   # en cours
+.venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H2
 .venv\Scripts\python.exe -I scripts/score_signatures04.py --phase H4
 .venv\Scripts\python.exe -I scripts/tables04.py            # tableaux de ce rapport
 .venv\Scripts\python.exe -I scripts/assemble04.py          # insertion des tableaux
