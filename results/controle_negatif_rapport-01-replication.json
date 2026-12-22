@@ -1,0 +1,72 @@
+{
+  "tirages": 54400,
+  "acceptes": 15903,
+  "taux_faux_negatif": 0.29233455882352943,
+  "taux_detection": 0.7076654411764706,
+  "par_nombre_de_decimales": {
+    "0": {
+      "tirages": 27200,
+      "acceptes": 2,
+      "taux_accepte": 7.352941176470588e-05,
+      "taux_detection": 0.9999264705882352,
+      "taux_detection_pourcent": 99.99264705882352
+    },
+    "1": {
+      "tirages": 4400,
+      "acceptes": 4400,
+      "taux_accepte": 1.0,
+      "taux_detection": 0.0,
+      "taux_detection_pourcent": 0.0
+    },
+    "2": {
+      "tirages": 4800,
+      "acceptes": 3574,
+      "taux_accepte": 0.7445833333333334,
+      "taux_detection": 0.2554166666666666,
+      "taux_detection_pourcent": 25.541666666666664
+    },
+    "3": {
+      "tirages": 16400,
+      "acceptes": 7701,
+      "taux_accepte": 0.4695731707317073,
+      "taux_detection": 0.5304268292682928,
+      "taux_detection_pourcent": 53.04268292682928
+    },
+    "4": {
+      "tirages": 1600,
+      "acceptes": 226,
+      "taux_accepte": 0.14125,
+      "taux_detection": 0.85875,
+      "taux_detection_pourcent": 85.875
+    }
+  },
+  "decimales_non_controlees": [
+    1,
+    2
+  ],
+  "nombres_du_rapport_non_controles": [
+    "0.05",
+    "0,05",
+    "0,09",
+    "0,23",
+    "0,24",
+    "0,31",
+    "0,38",
+    "0,43",
+    "0,46",
+    "1,1",
+    "1,13",
+    "1,2",
+    "2,3",
+    "2,7",
+    "2,85",
+    "2,9",
+    "3,09",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "6.4"
+  ]
+}

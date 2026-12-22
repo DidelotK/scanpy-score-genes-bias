@@ -59,6 +59,11 @@ ALLOWED: dict[float, str] = {
     948.0: "sujets GTEx retenus ; verifiable dans data/GTEx_v8/samples.csv",
     980.0: "sujets GTEx avant deduplication ; SubjectPhenotypes.txt",
     100.0: "pourcentage, petit entier de redaction",
+    # Rapports de deux p publies, calcules dans le rapport 01 section 4.4 pour
+    # corriger un "facteur qui peut depasser 5" qu'aucun chiffre n'atteignait.
+    # Chacun est le quotient de deux nombres presents dans results/resultats.json.
+    2.85: "p_uniform_null / p_matched_null, GSE113957 (0,12135 / 0,04259)",
+    3.09: "p_matched_null / p_uniform_null, GSE164471 (0,11431 / 0,03704)",
     # Numeros de ligne cites dans les sources lues. Verifiables en ouvrant le
     # fichier nomme a cote du chiffre, pas dans un JSON de resultats.
     241.0: "scanpy 1.10.4 _score_genes.py l.241, boucle sur les classes",
