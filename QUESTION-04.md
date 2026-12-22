@@ -616,3 +616,48 @@ premier point du §10** : le banc se lance avant, ou il ne sert à rien.
 
 Le plancher de branche de 1 % est lui-même un seuil : le modifier demande un
 amendement daté, au même titre que les autres.
+
+---
+
+# Amendement 2 — le 2026-12-22, après deux relectures adverses du rapport complet
+
+Écrit **après** tous les résultats de l'analyse 04, et avant les calculs qu'il décrit.
+**Il ne fixe aucun seuil, ne modifie aucun verdict et n'en rendra aucun** : tout ce qui en
+sort est descriptif. Il répare des obligations de ce document restées sans exécution et sans
+aveu, trouvées indépendamment par deux relectures.
+
+## A2.1 Ce qui manquait
+
+1. **H4 porte sur « toutes les listes, publiées comme aléatoires » (A1.3), et seules les
+   treize signatures publiées ont été scorées.** Aucune liste aléatoire ne l'a été.
+2. **Le FDR par famille de la section 7 n'a jamais été calculé**, alors que le rapport en
+   discutait les limites comme s'il existait.
+3. **L'intervalle à deux niveaux de la section 7** manque pour les `Δ` des signatures et pour
+   `D_A` et `D_B`.
+4. **Les listes appariées de H2 ont une taille décalée.** `vivier_apparie` tire un seul `k`
+   par lot de candidates : pour dix signatures, les quarante appariées ont toutes la même
+   taille, différente de celle de la signature. C'est dans la tolérance de ±10 %, donc
+   conforme, mais `Δ` croît avec `k`. Ni la taille, ni `W`, ni l'origine (tirage uniforme ou
+   structure forcée) des appariées n'étaient persistés.
+
+## A2.2 Ce qui est calculé
+
+- **H4 sur listes aléatoires** : vingt-six listes, deux par signature, à sa taille exacte.
+  L'une est tirée uniformément ; l'autre est la première candidate dont `W` est à ±0,02 de
+  celui de la signature. Mêmes 20 000 listes par nul. Sont rendus `D_A`, `D_B` et les écarts
+  entre p, séparément pour les deux sortes.
+- **H2 à taille exacte** : quarante appariées par signature au `k` exact, `W` à ±0,02, prises
+  dans un ordre mélangé pour que l'origine ne dépende pas du rang. La règle d'A1.3 leur est
+  appliquée **comme analyse de sensibilité** : le verdict de H2 reste celui du calcul
+  d'origine, et tout désaccord entre les deux sera publié.
+- **Composition des appariées d'origine**, régénérée à l'identique et persistée.
+- **`Δ` par tissu des treize signatures**, avec intervalle rééchantillonné par tissu et par
+  grappe ; mêmes intervalles pour `D_A`, `D_B` et leur rapport.
+- **FDR de Benjamini-Hochberg** par signature et par nul, et les discordances comptées sur q.
+
+## A2.3 Ce que ces calculs ne pourront pas faire
+
+`Δ` ne dépend de la liste que par son profil de classes d'abondance et par l'exclusion de ses
+propres gènes du nul. Il est aveugle à la co-expression et au lien de la liste avec l'âge.
+**H2 ne pouvait donc détecter qu'un profil atypique, pas « quelque chose dans la construction »
+d'une signature au sens large de la section 3.** Aucun calcul supplémentaire ne change cela.
