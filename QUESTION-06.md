@@ -432,3 +432,182 @@ gènes et les classes d'abondance ont été construits. À l'intérieur d'une m�
 valides — les analyses 04 et 05 ne sont pas remises en cause. Mais **un `W`
 publié n'est pas transportable d'une étude à l'autre sans que la convention soit
 dite**, et le rapport 06 doit le signaler.
+
+---
+
+## Amendement 3 — 22 décembre 2026, relecture adverse du rapport 06 pour sélection favorable
+
+**Pourquoi.** Une relecture adverse du dépôt voisin a trouvé une classe de défaut
+que les garde-fous de ce dépôt ne savent pas voir : un tableau dont chaque
+chiffre est exact, correctement re-dérivé depuis sa clé, et dont il manque la
+moitié — la moitié la moins commode pour la phrase qui suit. Trois formes
+voisines y ont été relevées : une arithmétique faite en prose à partir de
+chiffres justes et qui compte faux, un en-tête de colonne recouvrant deux
+grandeurs différentes, et une affirmation d'ordre des opérations qui n'a pas eu
+lieu. Aucun de ces défauts n'est détectable par `assemble06.py` (qui refuse un
+chiffre tapé à la main, pas une colonne absente) ni par `rederive06.py` (qui
+recalcule ce qui est publié, pas ce qui ne l'est pas).
+
+Le rapport 06 a donc été balayé pour cette classe de défaut le 22/12/2026 au
+soir, sur `rapport-06-cellules-uniques.md` et `report-06-en.md`. **Rien n'est
+corrigé par cet amendement** : une réparation faite le soir même sur un texte
+déjà public vaut moins qu'une réparation faite à froid. Cet amendement
+**consigne**, ne déplace aucun seuil, ne touche à aucune règle et ne requalifie
+aucun verdict.
+
+### A. Constats étayés par un fichier et une ligne
+
+**A1 — Une affirmation fausse, et c'est la plus lourde.** § 5, S3,
+[`rapport-06-cellules-uniques.md:159`](rapport-06-cellules-uniques.md) et
+[`report-06-en.md:155`](report-06-en.md) : « Les deux intervalles se recouvrent :
+rien ici ne permet de dire que la correction aide plus ou moins sur cellules
+uniques qu'en bulk. » **Ils ne se recouvrent pas.** `verdicts06.json`,
+`S3.ic95` = [0,1333 ; 0,4722] et `S3.bulk_analyse_05.ic95` = [0,0727 ; 0,1197] :
+la borne basse des cellules uniques est au-dessus de la borne haute du bulk.
+Aggravant : l'IC du bulk n'est **imprimé nulle part dans le rapport** (il n'est
+que dans la § 5 de ce fichier), donc le lecteur ne peut pas vérifier
+l'affirmation qu'on lui demande d'accepter. La phrase conclut dans le sens
+prudent, ce qui est précisément la forme que prend ce défaut : elle ne
+sur-vend rien, elle affirme simplement une chose que les chiffres contredisent.
+À réparer, et à remplacer par une clé, pas par une autre phrase tapée.
+
+**A2 — La moitié manquante d'un tableau, et c'est exactement le défaut du dépôt
+voisin.** § 5, tableau de S1,
+[`rapport-06-cellules-uniques.md:128`](rapport-06-cellules-uniques.md). Cinq de
+ses six colonnes portent les deux régimes ; la sixième, « Classes occupées
+(c. u.) », n'en porte qu'un. **La moitié bulk existe, mesurée et commitée** :
+`controle_univers06.json`,
+`variantes.A_convention_du_depot.<taille>.classes_occupees_mediane` = 17 / 21 /
+23 / 24 / 24, contre 17 / 22 / 24 / 24 / 24 sur cellules uniques. Elles sont
+quasi identiques. Or le paragraphe qui suit le tableau explique l'écart de `W`
+par une occupation des classes « inégale » en bulk : montrée, la colonne bulk
+n'étaye pas cette phrase en *nombre* de classes. Ce qui diffère réellement est
+l'*effectif* des classes — `effectif_classe_min_max` = [3 ; 1440] en bulk contre
+468 par classe sur cellules uniques, dans ce même fichier — et cette
+quantité-là n'est montrée nulle part. Le mécanisme énoncé est juste ; la colonne
+publiée pour l'étayer n'est pas celle qui l'étaye, et celle qui ferait hésiter le
+lecteur est disponible et absente.
+
+**A3 — Deux chiffres différents pour la même grandeur, sous deux en-têtes qui se
+lisent pareil.** « `W` médian bulk » (§ 5, lignes 132 et 133) vaut 0,2139 à
+k = 124 et 0,1986 à k = 250, lus dans `results/gtex/calib_structure04.json` ;
+« A, convention du dépôt » (§ 7, lignes 217 et 218) vaut 0,2151 et 0,1990, lus
+dans `controle_univers06.json`. C'est la même quantité, recalculée avec un autre
+tirage de listes — ce que l'amendement 1 prévoyait, garde-fou à 0,005 près — et
+**le rapport ne le dit pas**. Conséquence mesurable : à k = 124, les trois parts
+de la décomposition du § 7 somment à −0,0484 alors que l'écart du § 5 vaut
+−0,0472 ; un lecteur qui additionne les colonnes n'obtient pas le chiffre de
+l'autre tableau. Il faut nommer la recomputation dans l'en-tête ou en note.
+
+**A4 — Un même nom pour deux grandeurs.** « Classes occupées » désigne au § 5,
+tableau de S1, la médiane sur 2 000 listes **aléatoires** de taille k par unité
+(`sc06.py:364`), et au § 5, S4, lignes 173–175, la médiane sur les jeux de gènes
+**réels** scorés dans l'unité (20 à 21). Les deux séries ne se recouvrent même
+pas (17 contre 20 au bas de la grille) et rien dans le texte ne permet au lecteur
+de comprendre pourquoi. C'est la forme « en-tête recouvrant deux grandeurs » de
+la classe de défaut.
+
+**A5 — Une colonne calculée sur un dixième de son échantillon, sans le dire.**
+`sc06.py:364` : `occ = ... for l in listes[:200]`, alors que le `W_median` de la
+même ligne du tableau porte sur les 2 000 listes. La réduction à 200 est un choix
+de coût défendable, mais elle n'est déclarée ni dans ce fichier ni dans le
+rapport.
+
+**A6 — Une arithmétique en prose dont le dénominateur n'est pas celui qu'on
+croit.** § 10, [`rapport-06-cellules-uniques.md:296`](rapport-06-cellules-uniques.md)
+et `report-06-en.md:280` : « **135 listes écartées sur 265 retenues** ». « sur »
+se lit « sur un total de » : le lecteur calcule 135/265 = 51 % d'attrition, quand
+la population est de 400 (`verdicts06.json`, `n_jeux_ecartes` = 135 +
+`n_jeux_retenus` = 265) et l'attrition de 34 %. Le total de 400 n'apparaît nulle
+part dans le rapport. Ici l'erreur de lecture va **contre** l'auteur, ce qui ne
+la rend pas moins fautive.
+
+**A7 — Cinq limites promises par la § 8 de ce fichier ne sont pas portées au
+rapport.** Vérifié par recherche littérale dans les deux versions : ni
+« optimist », ni « indépendan », ni « multiplicit », ni « un seul trait », ni
+« apparent » n'y figurent. Manquent donc :
+
+- **un seul trait, l'âge** — alors que c'est la moitié de la phrase du README
+  que cette analyse était censée lever (« One bulk dataset, one trait ») ;
+- **les unités ne sont pas indépendantes** : 24 types cellulaires issus des
+  mêmes 108 donneurs, dont quatre sous-types T CD4 et trois de monocytes, « donc
+  les IC de S1 et S4 sont optimistes ». C'est la plus lourde des cinq : le
+  tableau de S1 affiche des IC aussi serrés que [−0,0054 ; −0,0054] sans la
+  moindre réserve, nulle part ;
+- **les jeux de gènes se recouvrent**, donc les IC rééchantillonnés par jeu sont
+  eux aussi optimistes ;
+- **les p-values ne sont pas corrigées** pour la multiplicité ;
+- **`W` et `Δ` sont apparentés par construction : S5 vérifie un transport entre
+  régimes, pas une loi.**
+
+**A8 — Les cinq exclusions de S5 sont toutes du même côté, et le rapport ne le
+dit pas.** `verdicts06.json` : les 75 listes jugées couvrent `W` de 0,1788 à
+0,4990 ; les cinq listes de `jeux_hors_plage` couvrent 0,1373 à 0,1544, donc
+**toutes sous le plancher**, et toutes grandes (k de 200 à 322). L'exclusion est
+pré-enregistrée (§ 5) et légitime ; le lecteur de « 5 listes sont hors de la
+plage de `W` du modèle » (ligne 186) supposera qu'elles se répartissent des deux
+côtés. Ce que cette unilatéralité fait au rapport médian n'a pas été calculé et
+ne doit pas être deviné.
+
+**A9 — Deux publications promises sans verdict n'ont pas eu lieu.** La § 5 de ce
+fichier annonce comme publiés sans verdict « les résultats par collection et par
+unité ». Le mot « collection » n'apparaît pas une fois dans l'un ou l'autre
+rapport, aucun agrégat par collection n'existe dans `results/sc06/`, et aucun
+fichier n'est nommé où le lecteur trouverait le détail par unité. Les étiquettes
+de collection sont bien dans `verdicts06.json`, jeu par jeu ; rien n'en est tiré.
+
+### B. Ce que le balayage a trouvé juste, et qui méritait d'être vérifié
+
+- **La grille de tailles est déclarée et entière.** 30 / 60 / 124 / 250 / 500 est
+  la grille complète de l'analyse 04, codée en dur
+  (`scripts/calib_structure04.py:47`) et citée identique par `QUESTION-04.md:304`.
+  124 n'est pas un choix d'après coup, et aucune taille n'est omise.
+- **Les sous-ensembles 80 et 40 sont justifiés par écrit avant les données**
+  (§ 4 : les 20 puis les 10 premiers de chaque collection, dans un ordre commité
+  par l'analyse 05, pour un motif de coût chiffré par la sonde). Emboîtés, donc
+  sans choix nouveau.
+- **Aucune unité n'est citée en exemple.** Les deux rapports ne nomment aucun
+  type cellulaire individuel ; il n'y a donc pas d'exemple favorable à une
+  phrase. Les 135 listes écartées et les 5 hors plage sont bien nommées dans les
+  fichiers, avec leur motif, comme promis.
+- **Aucune chronologie inventée.** La § 10 affirme que les deux contrôles ont été
+  déclarés par amendement avant d'être lancés ; les horodatages le confirment :
+  `structure06.json` 17:10:40 → amendement 1 commité 17:16:49 →
+  `controle_univers06.json` 17:23:13 ; amendement 2 commité 17:33:24 →
+  `controle_s5_06.json` 19:30:38 ; `verdicts06.json` 19:29:27, après les deux.
+- **Les conséquences imposées par les amendements sont portées** : celle de
+  l'amendement 2 au § 8, celle de l'amendement 1 (« le dire comme un défaut de ma
+  règle ») au § 7.
+- **La traduction ne perd aucune réserve.** Les deux § 10 portent les mêmes huit
+  limites, une pour une, et les mêmes réserves de § 5 et § 7. L'erreur A1 est
+  dans les deux versions à l'identique, ce qui est cohérent avec un garde-fou de
+  parité de clés qui fonctionne : il garantit les mêmes chiffres, il ne garantit
+  rien sur les phrases.
+
+### C. Doutes que je ne peux pas étayer
+
+- **Je ne peux pas dire si ces omissions sont une sélection favorable ou du
+  rangement.** A1 va dans le sens prudent, A6 va contre l'auteur, A2 et A7 vont
+  dans le sens confortable. Une direction mélangée plaide contre un biais
+  systématique — mais c'est aussi à cela que ressemble le rangement, et de
+  l'intérieur je ne sais pas distinguer les deux. Le dépôt voisin a montré que
+  l'auteur n'en sait rien non plus.
+- Je ne sais pas si un lecteur additionne effectivement les trois colonnes du
+  § 7 (A3).
+- Je n'ai pas calculé l'effet de A8 sur le rapport médian de S5, et je ne
+  l'estime pas.
+
+### D. Ce que cet amendement engage pour la suite
+
+Rien n'est corrigé ce soir. À froid, et dans cet ordre : A1 d'abord (une
+affirmation fausse dans un texte public), puis A7 et A2, puis A3, A4, A6, A9,
+enfin A5 et A8. Chaque réparation passe par une clé de `results/`, jamais par un
+chiffre ou une borne tapés — y compris la phrase de A1, dont le remplacement doit
+lire les deux IC depuis `verdicts06.json`.
+
+**Et une leçon sur le dispositif, qui dépasse le rapport 06.** `assemble06.py`
+refuse un chiffre inventé et `rederive06.py` recalcule tout chiffre publié :
+aucun des deux ne voit une colonne absente, un dénominateur implicite, un en-tête
+qui recouvre deux grandeurs, ni une limite promise et non écrite. Les neuf
+constats ci-dessus sont tous passés au travers. Le dépôt a donc une classe
+entière de défauts sans garde-fou, et c'est à écrire tel quel.
