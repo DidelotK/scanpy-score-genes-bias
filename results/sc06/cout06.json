@@ -1,0 +1,10 @@
+{
+  "nature": "durees seules ; aucun Delta, aucune p-value n'est ecrit ici",
+  "liste_de_sonde": "124 genes tires avec la graine jetable 999, hors population de l'analyse",
+  "n_unites": 24,
+  "n_cellules_par_unite": 1500,
+  "secondes_delta_par_unite": 12.6,
+  "secondes_desaccords_par_unite": 30.2,
+  "heures_phase_delta_estimees": 6.71,
+  "heures_phase_desaccords_estimees": 8.04
+}

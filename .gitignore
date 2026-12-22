@@ -25,3 +25,8 @@ results/gtex/signatures04_par_unite/
 # Points de reprise par liste de l analyse 05
 results/gtex/msigdb05_par_liste/
 results/gtex/complements04_par_unite/
+
+# Analyse 06 : matrices par unite (122 Mio) et points de reprise par jeu de genes.
+# Regenerables par `sc06.py --phase unites` depuis les h5ad et la graine.
+results/sc06/unites/
+results/sc06/par_unite_de_travail/

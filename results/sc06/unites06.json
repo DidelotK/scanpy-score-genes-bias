@@ -1,0 +1,297 @@
+{
+  "nature": "construction des unites ; aucune mesure sous hypothese",
+  "regles": {
+    "n_cellules_par_unite": 1500,
+    "graine": 6,
+    "n_cellules_min": 3000,
+    "n_donneurs_min": 50,
+    "detection_min_frac": 0.01,
+    "normalisation": "CP10K puis log2(x+1) depuis raw.X",
+    "stratification": "au prorata par donneur, plus fort reste"
+  },
+  "n_genes_univers": 11225,
+  "empreinte_univers": "1a22276e5b8130a4",
+  "n_symboles_en_double_retires": 0,
+  "n_cellules_atlas": 1821725,
+  "n_types_eligibles": 24,
+  "types_eligibles": [
+    "naive thymus-derived CD4-positive, alpha-beta T cell",
+    "CD14-positive, CD16-negative classical monocyte",
+    "central memory CD4-positive, alpha-beta T cell",
+    "effector memory CD8-positive, alpha-beta T cell",
+    "effector memory CD4-positive, alpha-beta T cell",
+    "CD16-positive, CD56-dim natural killer cell, human",
+    "naive thymus-derived CD8-positive, alpha-beta T cell",
+    "naive B cell",
+    "mature gamma-delta T cell",
+    "memory B cell",
+    "mucosal-associated invariant T cell",
+    "CD14-low, CD16-positive monocyte",
+    "central memory CD8-positive, alpha-beta T cell",
+    "CD4-positive, alpha-beta memory T cell",
+    "memory regulatory T cell",
+    "naive regulatory T cell",
+    "CD1c-positive myeloid dendritic cell",
+    "intermediate monocyte",
+    "transitional stage B cell",
+    "Be cell",
+    "CD16-negative, CD56-bright natural killer cell, human",
+    "platelet",
+    "plasmacytoid dendritic cell",
+    "CD8aa(I) thymocyte"
+  ],
+  "types_ecartes": {
+    "natural killer cell": {
+      "n_cellules": 2825,
+      "n_donneurs": 108,
+      "lignages": [
+        "iha_nk_ilc.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 34.0,
+      "n_ages_distincts": 25
+    },
+    "memory CCR4-positive regulatory T cell": {
+      "n_cellules": 2693,
+      "n_donneurs": 108,
+      "lignages": [
+        "iha_cd4t.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 55.0,
+      "n_ages_distincts": 25
+    },
+    "double negative thymocyte": {
+      "n_cellules": 2349,
+      "n_donneurs": 108,
+      "lignages": [
+        "iha_cd4t.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 32.0,
+      "n_ages_distincts": 25
+    },
+    "T cell": {
+      "n_cellules": 2320,
+      "n_donneurs": 108,
+      "lignages": [
+        "iha_cd4t.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 35.0,
+      "n_ages_distincts": 25
+    },
+    "plasma cell": {
+      "n_cellules": 2151,
+      "n_donneurs": 106,
+      "lignages": [
+        "iha_b_plasma.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 55.0,
+      "n_ages_distincts": 25
+    },
+    "CD8-positive, alpha-beta regulatory T cell": {
+      "n_cellules": 1781,
+      "n_donneurs": 108,
+      "lignages": [
+        "iha_cd4t.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 35.0,
+      "n_ages_distincts": 25
+    },
+    "erythrocyte": {
+      "n_cellules": 1508,
+      "n_donneurs": 87,
+      "lignages": [
+        "iha_other.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 29.0,
+      "n_ages_distincts": 25
+    },
+    "CD8-positive, alpha-beta memory T cell": {
+      "n_cellules": 1283,
+      "n_donneurs": 107,
+      "lignages": [
+        "iha_cd8t.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 34.0,
+      "n_ages_distincts": 25
+    },
+    "common myeloid progenitor": {
+      "n_cellules": 1075,
+      "n_donneurs": 106,
+      "lignages": [
+        "iha_other.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 34.0,
+      "n_ages_distincts": 25
+    },
+    "CD141-positive myeloid dendritic cell": {
+      "n_cellules": 943,
+      "n_donneurs": 108,
+      "lignages": [
+        "iha_dc.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 35.0,
+      "n_ages_distincts": 25
+    },
+    "innate lymphoid cell": {
+      "n_cellules": 844,
+      "n_donneurs": 107,
+      "lignages": [
+        "iha_nk_ilc.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 31.0,
+      "n_ages_distincts": 25
+    },
+    "Axl+ dendritic cell, human": {
+      "n_cellules": 522,
+      "n_donneurs": 107,
+      "lignages": [
+        "iha_dc.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 34.0,
+      "n_ages_distincts": 25
+    },
+    "common lymphoid progenitor": {
+      "n_cellules": 373,
+      "n_donneurs": 99,
+      "lignages": [
+        "iha_other.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 65,
+      "age_median": 31.0,
+      "n_ages_distincts": 25
+    },
+    "basophil mast progenitor cell": {
+      "n_cellules": 78,
+      "n_donneurs": 54,
+      "lignages": [
+        "iha_other.h5ad"
+      ],
+      "age_min": 11,
+      "age_max": 63,
+      "age_median": 34.0,
+      "n_ages_distincts": 22
+    }
+  },
+  "unites": {
+    "platelet": {
+      "fichier": "platelet.npz",
+      "empreinte": "ca4e019c94befbad"
+    },
+    "CD1c-positive myeloid dendritic cell": {
+      "fichier": "CD1c-positive_myeloid_dendritic_cell.npz",
+      "empreinte": "bc04e127640c18d5"
+    },
+    "plasmacytoid dendritic cell": {
+      "fichier": "plasmacytoid_dendritic_cell.npz",
+      "empreinte": "327306d8cd21d0ac"
+    },
+    "CD16-positive, CD56-dim natural killer cell, human": {
+      "fichier": "CD16-positive,_CD56-dim_natural_killer_cell,_human.npz",
+      "empreinte": "aa8f7ebd477c045b"
+    },
+    "CD16-negative, CD56-bright natural killer cell, human": {
+      "fichier": "CD16-negative,_CD56-bright_natural_killer_cell,_human.npz",
+      "empreinte": "9306bf3e92e432cc"
+    },
+    "naive B cell": {
+      "fichier": "naive_B_cell.npz",
+      "empreinte": "7247e4979d96a4f0"
+    },
+    "memory B cell": {
+      "fichier": "memory_B_cell.npz",
+      "empreinte": "8446b30e3ca5dfd1"
+    },
+    "transitional stage B cell": {
+      "fichier": "transitional_stage_B_cell.npz",
+      "empreinte": "d14f5c9be2b0cea6"
+    },
+    "Be cell": {
+      "fichier": "Be_cell.npz",
+      "empreinte": "4cd8f154bd85114e"
+    },
+    "CD14-positive, CD16-negative classical monocyte": {
+      "fichier": "CD14-positive,_CD16-negative_classical_monocyte.npz",
+      "empreinte": "55330703c414a519"
+    },
+    "CD14-low, CD16-positive monocyte": {
+      "fichier": "CD14-low,_CD16-positive_monocyte.npz",
+      "empreinte": "a2ba114f4c364bad"
+    },
+    "intermediate monocyte": {
+      "fichier": "intermediate_monocyte.npz",
+      "empreinte": "3228d7e07341db4b"
+    },
+    "effector memory CD8-positive, alpha-beta T cell": {
+      "fichier": "effector_memory_CD8-positive,_alpha-beta_T_cell.npz",
+      "empreinte": "cbcec14826e95376"
+    },
+    "naive thymus-derived CD8-positive, alpha-beta T cell": {
+      "fichier": "naive_thymus-derived_CD8-positive,_alpha-beta_T_cell.npz",
+      "empreinte": "c56409ae2d3c416d"
+    },
+    "mature gamma-delta T cell": {
+      "fichier": "mature_gamma-delta_T_cell.npz",
+      "empreinte": "ef8df49dd38d03dd"
+    },
+    "mucosal-associated invariant T cell": {
+      "fichier": "mucosal-associated_invariant_T_cell.npz",
+      "empreinte": "7a6fa08d989bf7cc"
+    },
+    "central memory CD8-positive, alpha-beta T cell": {
+      "fichier": "central_memory_CD8-positive,_alpha-beta_T_cell.npz",
+      "empreinte": "8f7809f5a9f9c4f5"
+    },
+    "CD8aa(I) thymocyte": {
+      "fichier": "CD8aa(I)_thymocyte.npz",
+      "empreinte": "0e64cf0f0e40211d"
+    },
+    "naive thymus-derived CD4-positive, alpha-beta T cell": {
+      "fichier": "naive_thymus-derived_CD4-positive,_alpha-beta_T_cell.npz",
+      "empreinte": "a8f49b0206e9983f"
+    },
+    "central memory CD4-positive, alpha-beta T cell": {
+      "fichier": "central_memory_CD4-positive,_alpha-beta_T_cell.npz",
+      "empreinte": "51a25e03a7d713bd"
+    },
+    "effector memory CD4-positive, alpha-beta T cell": {
+      "fichier": "effector_memory_CD4-positive,_alpha-beta_T_cell.npz",
+      "empreinte": "291794658f5fceb3"
+    },
+    "CD4-positive, alpha-beta memory T cell": {
+      "fichier": "CD4-positive,_alpha-beta_memory_T_cell.npz",
+      "empreinte": "daaf2b280184bd2e"
+    },
+    "memory regulatory T cell": {
+      "fichier": "memory_regulatory_T_cell.npz",
+      "empreinte": "2d5a739ded89539a"
+    },
+    "naive regulatory T cell": {
+      "fichier": "naive_regulatory_T_cell.npz",
+      "empreinte": "2c1beb384260adcf"
+    }
+  }
+}

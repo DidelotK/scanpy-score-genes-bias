@@ -1,0 +1,193 @@
+{
+  "nature": "banc des regles de l'analyse 06, lance avant leur commit",
+  "regles": [
+    {
+      "nom": "S1",
+      "enonce": "ecart de W entre cellules uniques et bulk, aux cinq tailles",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.554055,
+        "rejetee": 0.155215,
+        "indeterminee": 0.29073
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.2497,
+        "rejetee": 0.250125,
+        "indeterminee": 0.500175
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "centre": {
+          "source": "prior large : rien dans le depot ne dit le signe de cet ecart sur matrice creuse",
+          "anteriorite": "non_sourcee"
+        },
+        "spread": {
+          "source": "dispersion entre tailles de liste",
+          "anteriorite": "non_sourcee"
+        },
+        "demi": {
+          "source": "bootstrap sur une vingtaine d'unites",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "centre",
+        "demi",
+        "spread"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "S2",
+      "enonce": "difference appariee de Delta, cellules uniques moins bulk",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.375135,
+        "rejetee": 0.26728,
+        "indeterminee": 0.357585
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.250085,
+        "rejetee": 0.250615,
+        "indeterminee": 0.4993
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "bas": {
+          "source": "prior large ; Delta bulk vaut 0,006 a 0,090 sur les 397 listes de l'analyse 05",
+          "anteriorite": "anterieure"
+        },
+        "demi": {
+          "source": "bootstrap par jeu de genes",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "demi"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "S3",
+      "enonce": "rapport D_B / D_A sur cellules uniques",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.271395,
+        "rejetee": 0.45581,
+        "indeterminee": 0.272795
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.06257,
+        "rejetee": 0.49887,
+        "indeterminee": 0.43856
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "r": {
+          "source": "prior large ; 0,094 mesure sur bulk par l'analyse 05, rien ne dit qu'il se transporte",
+          "anteriorite": "anterieure"
+        },
+        "demi": {
+          "source": "bootstrap par jeu de genes, 40 jeux",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "demi"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "S4",
+      "enonce": "lien entre classes d'abondance occupees et biais, par unite",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.31462,
+        "rejetee": 0.289515,
+        "indeterminee": 0.395865
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.259965,
+        "rejetee": 0.49479,
+        "indeterminee": 0.245245
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "rho": {
+          "source": "prior large, dissymetrique parce que le mecanisme predit un signe negatif",
+          "anteriorite": "non_sourcee"
+        },
+        "n": {
+          "source": "nombre d'unites attendu",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "n",
+        "rho"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    },
+    {
+      "nom": "S5",
+      "enonce": "rapport Delta observe / Delta predit par la relation bulk",
+      "frequences_sous_les_lois_declarees": {
+        "atteinte": 0.05761,
+        "rejetee": 0.449715,
+        "indeterminee": 0.492675
+      },
+      "frequences_en_balayage_large": {
+        "atteinte": 0.00704,
+        "rejetee": 0.478225,
+        "indeterminee": 0.514735
+      },
+      "etat_des_branches": {
+        "atteinte": "vivante",
+        "rejetee": "vivante",
+        "indeterminee": "vivante"
+      },
+      "lois": {
+        "r": {
+          "source": "prior large : un transport parfait vaut 1, un changement de regime peut donner 0,5 comme 2",
+          "anteriorite": "non_sourcee"
+        },
+        "demi": {
+          "source": "bootstrap par jeu de genes",
+          "anteriorite": "non_sourcee"
+        },
+        "n": {
+          "source": "jeux de genes dont le W tombe dans la plage bulk",
+          "anteriorite": "non_sourcee"
+        }
+      },
+      "lois_non_anterieures": [
+        "demi",
+        "n",
+        "r"
+      ],
+      "notes": [],
+      "verdict_du_banc": "passe",
+      "ou_meurt": []
+    }
+  ]
+}

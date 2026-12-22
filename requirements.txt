@@ -11,6 +11,8 @@ pandas==2.2.3
 scipy==1.14.1
 matplotlib==3.9.2
 pyarrow==18.1.0
+# Analysis 06 reads .h5ad files (HDF5) directly; h5py pulls no pyarrow.
+h5py==3.16.0
 
 # Optional, for --device cuda only. An RTX 5090 (Blackwell, sm_120) needs a CUDA 12.8+ build,
 # installed separately:
