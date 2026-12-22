@@ -333,3 +333,58 @@ peut pas vérifier. Un chiffre rapporté n'est pas un résultat tant qu'il n'a p
 été re-dérivé depuis les fichiers : la synthèse sera recalculée par un script
 indépendant qui n'importe pas le code d'origine. Si un résultat contredit une
 conclusion antérieure du projet, il est dit tel quel dans le rapport.
+
+---
+
+## Amendement 1 — 2026-12-22, un contrôle post hoc sur l'origine de l'écart de `W`
+
+Ajouté après avoir vu le résultat de S1 et **avant** d'écrire le rapport. Cet
+amendement **ne déplace aucun seuil** et **ne change aucun verdict** : S1 reste
+tranchée par la règle de la section 5, telle qu'elle a été commitée. Il déclare
+un calcul **descriptif, sans verdict**, et dit pourquoi il est devenu nécessaire.
+
+**Ce que la phase structurelle a montré, et qui pose un problème de lecture.** Le
+`W` des listes aléatoires est plus *petit* sur cellules uniques que sur bulk, et
+l'écart croît avec la taille de la liste. Cela va contre le mécanisme énoncé en
+section 1, qui prévoyait l'inverse. Mais en regardant *pourquoi*, un défaut de la
+comparaison apparaît, et il n'est pas dans les données : **les deux `W` ne sont
+pas construits de la même façon.**
+
+- Sur **bulk**, les classes d'abondance sont découpées tissu par tissu sur tous
+  les gènes que le filtre de ce tissu retient (environ 33 000), puis les listes
+  sont tirées dans l'intersection des 49 tissus (25 474 gènes). Classes découpées
+  sur un ensemble, listes tirées dans un autre : les effectifs par classe
+  deviennent inégaux dans l'univers de tirage.
+- Sur **cellules uniques**, l'univers de tirage *est* l'ensemble sur lequel les
+  classes sont découpées (11 225 gènes), donc les 24 classes y ont le même
+  effectif à une unité près — 468 gènes chacune, vérifié.
+
+Attribuer l'écart entier à la matrice creuse serait donc mettre au compte du
+régime ce qui vient de la plomberie. Refuser de le mesurer serait pire.
+
+**Ce qui est calculé.** `scripts/controle_univers06.py`, sur les mêmes 49 tissus
+GTEx, purement structurel — aucun score, aucun âge, aucun tirage de contrôle —
+produit trois variantes qui ne diffèrent que d'un pas à la fois :
+
+| | Variante | Classes découpées sur | Univers de tirage |
+|---|---|---|---|
+| **A** | convention des analyses 02 à 05 | tous les gènes du tissu | 25 474 (intersection) |
+| **B** | convention alignée sur 06 | l'univers de tirage | 25 474 |
+| **C** | convention et taille alignées | l'univers de tirage | 11 225, tiré au sort |
+
+L'écart total se décompose alors en trois parts lisibles : A→B la convention de
+découpage, B→C la taille de l'univers, C→cellules uniques **le reste, et lui seul
+peut être porté au compte du régime de données**.
+
+**Garde-fou.** La variante A est recalculée par ce script avec un autre tirage de
+listes que `calib_structure04.py` ; le script **échoue** si elle ne retombe pas
+sur le `W` du fichier commité à 0,005 près. Sans cela, le contrôle ne comparerait
+pas ce qu'il annonce.
+
+**Ce que cet amendement ne fait pas.** Il n'ajoute pas d'hypothèse, il ne touche
+pas aux règles de S1 à S5, et il ne requalifie pas le verdict de S1. Le rapport
+énoncera le verdict pré-enregistré, puis la décomposition, puis ce que la
+décomposition permet et ne permet pas de dire. Si le reste C→cellules uniques est
+proche de zéro, il faudra écrire que **S1, telle qu'elle était posée, ne séparait
+pas le régime de sa plomberie** — et le dire comme un défaut de ma règle, pas
+comme un résultat.
