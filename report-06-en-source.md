@@ -180,6 +180,14 @@ fitted on the {{Y.n_listes_bulk|n}} bulk gene sets of analysis 05
 {{V.S5.n_jugeables|n}} gene sets. {{V.S5.n_hors_plage_de_W|n}} gene sets fall outside the model's
 `W` range and are not judged; they are named in the results rather than extrapolated.
 
+**Those exclusions are all on one side, and that needs saying.** The bulk model's `W` range runs
+from {{V.S5.ajustement_bulk.W_min_max.0|4}} to {{V.S5.ajustement_bulk.W_min_max.1|4}}; the
+{{V.S5.n_hors_plage_de_W|n}} excluded gene sets all fall **below the lower bound**, none above, and
+they are long gene sets. The exclusion rule was pre-registered and has not moved; but a reader of
+"outside the range" assumes departures on both sides, and that is not the case. What this
+one-sidedness does to the median ratio has not been computed and is not guessed here.
+*(Clarification added on 22 December 2026, found by an adversarial review.)*
+
 ## 6. The per-donor arm
 
 A cell's age is its donor's age: the main arm is therefore pseudoreplicated. Both nulls share that

@@ -193,6 +193,14 @@ ajusté sur les {{Y.n_listes_bulk|n}} listes bulk de l'analyse 05
 {{V.S5.n_jugeables|n}} listes. {{V.S5.n_hors_plage_de_W|n}} listes sont hors de la plage de `W` du
 modèle et ne sont pas jugées ; elles sont nommées dans les résultats plutôt qu'extrapolées.
 
+**Ces exclusions sont toutes du même côté, et c'est à dire.** La plage de `W` du modèle bulk va de
+{{V.S5.ajustement_bulk.W_min_max.0|4}} à {{V.S5.ajustement_bulk.W_min_max.1|4}} ; les
+{{V.S5.n_hors_plage_de_W|n}} listes écartées tombent **toutes sous la borne basse**, aucune
+au-dessus, et ce sont des listes longues. La règle d'exclusion était pré-enregistrée et n'a pas
+bougé ; mais un lecteur qui lit « hors de la plage » suppose des écarts des deux côtés, et ce n'est
+pas le cas. Ce que cette unilatéralité fait au rapport médian n'a pas été calculé et n'est pas
+deviné ici. *(Précision ajoutée le 22 décembre 2026, constat d'une relecture adverse.)*
+
 ## 6. Le bras par donneur
 
 L'âge d'une cellule est celui de son donneur : le bras principal est donc
