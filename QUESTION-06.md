@@ -388,3 +388,47 @@ décomposition permet et ne permet pas de dire. Si le reste C→cellules uniques
 proche de zéro, il faudra écrire que **S1, telle qu'elle était posée, ne séparait
 pas le régime de sa plomberie** — et le dire comme un défaut de ma règle, pas
 comme un résultat.
+
+---
+
+## Amendement 2 — 22 décembre 2026, la même confusion atteint S5
+
+**Pourquoi.** Le contrôle de l'amendement 1 a été lancé et a répondu : l'écart de
+`W` entre bulk et cellules uniques vient presque entièrement de la convention de
+découpage des classes (A→B), à peine de la taille de l'univers (B→C), et il ne
+reste quasi rien pour le régime de données. Ce constat ne concerne pas que S1.
+**S5 ajuste `log(Δ) ~ 1 + W + log(k)` sur les 397 listes bulk de l'analyse 05 —
+dont les `W` sont de convention A — puis prédit le Δ des cellules uniques à
+partir d'un `W` de convention B.** Les deux `W` ne sont donc pas sur la même
+échelle, et S5 peut être rejetée pour cette seule raison, sans qu'aucun transport
+de régime ait été mis en défaut.
+
+Je ne l'avais pas vu en écrivant §5 : à ce moment-là je croyais `W` défini par la
+seule liste de gènes. C'est faux, et c'est l'amendement 1 qui l'a établi.
+
+**Ce que j'ajoute.** `scripts/controle_s5_06.py`, **post hoc, descriptif, sans
+verdict**. Il recalcule le `W` des 397 listes bulk sous la convention B, réajuste
+le modèle, et refait la comparaison de S5 avec ce second modèle. Il publie les
+deux côte à côte, plus la corrélation entre `W` de convention A et `W` de
+convention B sur ces mêmes 397 listes.
+
+**Garde-fou.** Le script recalcule aussi le `W` de convention A et **échoue** si
+l'écart médian avec le `W` commité par l'analyse 05 dépasse 0,01. Il échoue
+également si une liste ne retrouve pas son `k` dans l'univers commun, parce qu'il
+comparerait alors autre chose que ce qu'il annonce.
+
+**Ce que cet amendement ne fait pas.** Il ne change aucune règle : le verdict de
+S5 reste celui que tranche la règle pré-enregistrée sur le modèle de convention A,
+et c'est ce verdict-là que le rapport énonce. Il ne corrige pas non plus les Δ :
+seuls les `W` sont recalculés, les 397 Δ bulk restent ceux de l'analyse 05,
+produits sous la convention A. Un contrôle complet exigerait de refaire tous les
+calculs GPU de l'analyse 05 sous la convention B ; ce n'est pas fait, et le
+rapport le dira ainsi.
+
+**Conséquence déjà acquise, à écrire quel que soit le résultat.** `W` n'est pas
+une propriété de la seule liste de gènes : il dépend de la façon dont l'univers de
+gènes et les classes d'abondance ont été construits. À l'intérieur d'une même
+étude la convention est constante et les comparaisons entre listes restent
+valides — les analyses 04 et 05 ne sont pas remises en cause. Mais **un `W`
+publié n'est pas transportable d'une étude à l'autre sans que la convention soit
+dite**, et le rapport 06 doit le signaler.

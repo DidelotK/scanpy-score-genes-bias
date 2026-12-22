@@ -460,19 +460,28 @@ def d_d_un_jeu(noms, unites, genes, device) -> dict:
             ligne[f"{nom}__rho"] = rho
             ligne[f"{nom}__p_apparie"] = float((np.sum(nm >= rho) + 1) / (N_NUL + 1))
             ligne[f"{nom}__p_uniforme"] = float((np.sum(nu >= rho) + 1) / (N_NUL + 1))
-            # Bras secondaire par donneur : memes listes de nul, meme ponderation,
-            # une observation par donneur au lieu d'une par cellule.
-            w_m = CV.control_weights(cfg["variant"], u["bins"], idx_m,
-                                     CV.bin_pools(u["bins"]), cfg["ctrl_size"],
-                                     np.random.default_rng(SEED + 1))
-            sc_m = CV.scores_weighted(u["x"], idx_m, w_m,
-                                      exclude_set=cfg["exclude_set"])
+            # Bras secondaire par donneur : une observation par donneur au lieu
+            # d'une par cellule. Memes listes de nul (`idx_m`) ET memes tirages
+            # de controle que le bras par cellule : le decoupage en blocs de 64
+            # avec un seul generateur qui avance reproduit exactement la
+            # sequence de `CV.spearman_null_variant`. Ce decoupage est aussi ce
+            # qui empeche de materialiser (5000, k, 1500) flottants d'un coup --
+            # 2 Gio pour k = 38, 18 Gio pour k = 322.
+            rng_d = np.random.default_rng(SEED + 1)
+            pools_d = CV.bin_pools(u["bins"])
+            nd = np.empty(idx_m.shape[0], dtype=np.float64)
+            for s in range(0, idx_m.shape[0], 64):
+                si = idx_m[s:s + 64]
+                w_m = CV.control_weights(cfg["variant"], u["bins"], si, pools_d,
+                                         cfg["ctrl_size"], rng_d)
+                sc_m = CV.scores_weighted(u["x"], si, w_m,
+                                          exclude_set=cfg["exclude_set"])
+                nd[s:s + 64] = spearman_par_donneur(
+                    np.nan_to_num(sc_m, nan=0.0), u["donneurs"], u["age"])
             rho_d = spearman_par_donneur(
                 CV.observed_score(u["x"], sig, u["bins"],
                                   rng=np.random.default_rng(SEED), **cfg)[None, :],
                 u["donneurs"], u["age"])[0]
-            nd = spearman_par_donneur(np.nan_to_num(sc_m, nan=0.0),
-                                      u["donneurs"], u["age"])
             ligne[f"{nom}__rho_donneur"] = float(rho_d)
             ligne[f"{nom}__p_apparie_donneur"] = float(
                 (np.sum(nd >= rho_d) + 1) / (len(nd) + 1))

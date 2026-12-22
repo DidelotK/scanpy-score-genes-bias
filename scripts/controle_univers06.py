@@ -59,17 +59,18 @@ def _taille_univers_sc() -> int:
         encoding="utf-8"))["n_genes_univers"])
 
 
-def main() -> int:
-    t0 = time.perf_counter()
+def moyennes_gtex() -> tuple[list[str], dict[str, str], dict[str, pd.Series]]:
+    """Moyenne d'expression par gene et par tissu, apres le MEME filtre que les
+    analyses 02 a 05. C'est tout ce dont W a besoin.
+
+    Extrait de `main` pour que `controle_s5_06.py` lise les memes chiffres par le
+    meme code plutot que par une copie.
+    """
     samples = pd.read_csv(GTEX / "samples.csv")
     slugs = sorted(samples["tissue_slug"].unique())
     noms = {s: samples[samples["tissue_slug"] == s]["tissue"].iloc[0] for s in slugs}
     if len(slugs) != 49:
         die(f"{len(slugs)} tissus au lieu de 49 : le perimetre a change")
-    n_sc = _taille_univers_sc()
-
-    # Moyenne d'expression par gene et par tissu, apres le MEME filtre que les
-    # analyses 02 a 05. C'est tout ce dont W a besoin.
     moyennes: dict[str, pd.Series] = {}
     for i, slug in enumerate(slugs, 1):
         chemin = GTEX / "tissues" / f"{slug}.parquet"
@@ -82,6 +83,13 @@ def main() -> int:
         moyennes[slug] = expr.mean(axis=1)
         print(f"[{i:2d}/49] {noms[slug]:<44} {len(expr):>6} genes", flush=True)
         del brut, expr
+    return slugs, noms, moyennes
+
+
+def main() -> int:
+    t0 = time.perf_counter()
+    n_sc = _taille_univers_sc()
+    slugs, noms, moyennes = moyennes_gtex()
 
     commun = sorted(set.intersection(*(set(s.index) for s in moyennes.values())))
     if len(commun) < n_sc:

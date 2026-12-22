@@ -149,6 +149,66 @@ def test_equivalence_desaccords() -> None:
                 for p in ("A_scanpy_bin", "B_pr4373_gene")))
 
 
+def test_partage_des_tirages_par_donneur() -> None:
+    """Le bras par donneur tire bien les MEMES controles que le bras par cellule.
+
+    Le bras par donneur reconstruit les scores lui-meme, par blocs de 64 avec un
+    seul generateur qui avance. Le commentaire du code affirme que cette
+    sequence est exactement celle de `CV.spearman_null_variant`. Si c'etait faux,
+    les deux bras partageraient les listes de nul mais pas les tirages de
+    controle, et la comparaison entre eux n'aurait plus de sens. On le verifie en
+    refaisant le meme decoupage et en exigeant les memes rho par cellule.
+    """
+    CV = S.CV
+    # 2000 genes sur 25 classes : 80 genes par reservoir, soit plus que
+    # `ctrl_size = 50`. En-dessous, le tirage prend le reservoir ENTIER et ne
+    # depend plus du generateur : l'epreuve passerait sans rien prouver, ce que
+    # le controle negatif plus bas a effectivement revele.
+    u = unite_synthetique(n_genes=2000, n_cellules=50, graine=11)
+    genes = [f"G{i}" for i in sorted(
+        np.random.default_rng(12).choice(2000, size=25, replace=False))]
+    sig = np.array([u["pos"][g] for g in genes])
+    idx = permnull.sample_matched_indices(u["bins"], sig, 200,
+                                          np.random.default_rng(1),
+                                          contexte="epreuve")
+    cfg = S.PONDERATIONS["B_pr4373_gene"]
+
+    attendu = CV.spearman_null_variant(u["x"], idx, u["bins"], u["age"],
+                                        rng=np.random.default_rng(7),
+                                        device="numpy", chunk=64, **cfg)
+    rng = np.random.default_rng(7)
+    pools = CV.bin_pools(u["bins"])
+    obtenu = np.empty(idx.shape[0])
+    for s in range(0, idx.shape[0], 64):
+        si = idx[s:s + 64]
+        w = CV.control_weights(cfg["variant"], u["bins"], si, pools,
+                               cfg["ctrl_size"], rng)
+        sc = np.nan_to_num(CV.scores_weighted(u["x"], si, w,
+                                              exclude_set=cfg["exclude_set"]),
+                           nan=0.0)
+        obtenu[s:s + 64] = [stats.spearmanr(l, u["age"]).statistic for l in sc]
+    ecart = float(np.max(np.abs(attendu - obtenu)))
+    verifie("le bras par donneur rejoue les tirages du bras par cellule",
+            ecart <= 1e-9, f"ecart max {ecart:.1e}")
+
+    # CONTROLE NEGATIF. Si le decoupage n'avait aucune importance, l'epreuve
+    # ci-dessus passerait aussi avec un autre decoupage ; elle ne prouverait
+    # rien. Un bloc de 32 doit donc donner des tirages differents.
+    rng = np.random.default_rng(7)
+    autre = np.empty(idx.shape[0])
+    for s in range(0, idx.shape[0], 32):
+        si = idx[s:s + 32]
+        w = CV.control_weights(cfg["variant"], u["bins"], si, pools,
+                               cfg["ctrl_size"], rng)
+        sc = np.nan_to_num(CV.scores_weighted(u["x"], si, w,
+                                              exclude_set=cfg["exclude_set"]),
+                           nan=0.0)
+        autre[s:s + 32] = [stats.spearmanr(l, u["age"]).statistic for l in sc]
+    bouge = float(np.max(np.abs(attendu - autre)))
+    verifie("l'epreuve de partage des tirages n'est pas une tautologie",
+            bouge > 1e-9, f"un bloc de 32 deplace les rho de {bouge:.2e}")
+
+
 def test_garde_nul_apparie() -> None:
     """Une liste trop concentree doit faire ECHOUER le nul apparie, pas le retrecir."""
     u = unite_synthetique(n_genes=400, n_cellules=40, graine=5)
@@ -197,6 +257,7 @@ def main() -> int:
     test_tirage_stratifie()
     test_equivalence_delta()
     test_equivalence_desaccords()
+    test_partage_des_tirages_par_donneur()
     test_garde_nul_apparie()
     test_verdicts()
     S.OUT.mkdir(parents=True, exist_ok=True)

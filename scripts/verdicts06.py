@@ -201,7 +201,11 @@ def phase_verdicts(noms, unites, retenus, ecartes) -> None:
     for x in gardes:
         w_sc = float(np.median(_w_par_unite(noms, unites, x["genes"])))
         if not (w_lo <= w_sc <= w_hi):
-            hors.append({"nom": x["nom"], "W_sc": w_sc})
+            # On publie aussi k et Delta des jeux hors plage : la regle ne les
+            # juge pas, mais `controle_s5_06.py` en a besoin et les taire
+            # obligerait a recharger les matrices pour les retrouver.
+            hors.append({"nom": x["nom"], "W_sc": w_sc, "k": x["k"],
+                         "delta_sc": x["delta_median"]})
             continue
         pred = float(np.exp(coef @ [1.0, w_sc, np.log(x["k"])]))
         rapports.append(x["delta_median"] / pred)
