@@ -100,8 +100,8 @@ pages ne cite de publication affectée. C'est ce que mesure ce rapport.
 
 Chaque variante tourne avec les valeurs par défaut documentées de son
 implémentation d'origine. C'est voulu — on compare ce que les utilisateurs
-obtiennent réellement — mais cela signifie que **C diffère de B par trois
-choses à la fois**, pas seulement par la déduplication. Voir §6.
+obtiennent réellement — mais cela signifie que **C diffère de B par quatre
+réglages à la fois**, pas seulement par la déduplication. Voir §6.
 
 Vérification de l'implémentation, dans `scripts/test_ctrlvariants.py` : la
 variante A, alimentée par un ensemble de contrôles rejoué à l'identique depuis
@@ -286,10 +286,16 @@ des deux. Cet écart dépasse le plancher de bruit de Monte-Carlo, qui vaut envi
 médiane sur 49 tissus : l'intervalle qui manquait est au §6 bis.
 
 Mais **on ne peut pas encore en conclure quoi que ce soit sur la déduplication
-de Seurat**, parce que C diffère de B par trois choses à la fois : la
+de Seurat**, parce que C diffère de B par quatre réglages à la fois : la
 déduplication, `ctrl = 100` au lieu de 50, `nbin = 24` au lieu de 25, et
 l'absence d'exclusion des gènes de la signature. Attribuer l'écart à la
 première serait une inférence sans support.
+
+*(Correction du 2026-12-22 : ces deux phrases disaient « trois choses » alors que
+l'énumération en compte quatre et que le tableau du §2 montre bien quatre
+réglages qui diffèrent. Aucun verdict n'en dépendait, mais le compte
+sous-estimait les confusions dont ce paragraphe s'interdit ensuite de conclure.
+Constat d'une relecture adverse.)*
 
 La question ouverte — posée publiquement le 28/09/2026 par un mainteneur de
 scanpy sous la PR #4373, et restée sans réponse — est de savoir si la
