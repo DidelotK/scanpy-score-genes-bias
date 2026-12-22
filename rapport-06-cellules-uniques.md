@@ -125,13 +125,22 @@ liste.
 était mal posée.** `W` de listes aléatoires est **plus petit** sur cellules uniques à chacune des
 cinq tailles, et l'écart se creuse avec la taille :
 
-| Taille de liste | `W` médian bulk | `W` médian cellules uniques | Écart | IC à 95 % de l'écart | Classes occupées (bulk) | Classes occupées (c. u.) |
+| Taille de liste | `W` médian bulk | `W` médian cellules uniques | Écart | IC à 95 % de l'écart | Classes occupées par une liste aléatoire, bulk | idem, cellules uniques |
 |---:|---:|---:|---:|---:|---:|---:|
 | 30 | 0,2095 | 0,2042 | −0,0054 | [−0,0054 ; −0,0054] | 17,0 | 17,0 |
 | 60 | 0,2262 | 0,2111 | −0,0151 | [−0,0167 ; −0,0146] | 21,0 | 22,0 |
 | 124 | 0,2139 | 0,1667 | −0,0472 | [−0,0472 ; −0,0470] | 23,0 | 24,0 |
 | 250 | 0,1986 | 0,1200 | −0,0786 | [−0,0793 ; −0,0786] | 24,0 | 24,0 |
 | 500 | 0,1867 | 0,0833 | −0,1033 | [−0,1037 ; −0,1027] | 24,0 | 24,0 |
+
+**Ce que la colonne « classes occupées » compte ici, et ce qu'elle ne compte pas.** C'est le nombre
+médian de classes qu'une liste **tirée au hasard** de cette taille occupe, mesuré sur les
+200 premières des
+2 000 listes de chaque taille — un sous-échantillon de coût, qui n'était
+déclaré ni ici ni dans le pré-enregistrement. Ce n'est **pas** la grandeur que S4 corrèle plus bas :
+celle-là porte sur les jeux de gènes **réels** scorés dans chaque unité. Les deux séries ne sont pas
+comparables et portaient jusqu'ici le même nom. *(Précisions ajoutées le 22 décembre 2026, constats
+d'une relecture adverse.)*
 
 Le mécanisme est maintenant clair, et il n'a rien à voir avec la rareté. `scanpy` découpe ses
 classes d'abondance **par les rangs** : sur cellules uniques, où l'univers de tirage est aussi
@@ -181,8 +190,8 @@ Un biais plus petit mais des désaccords tout de même nombreux n'est pas une co
 retourne une conclusion n'est pas l'amplitude absolue du biais, c'est son amplitude rapportée à la
 dispersion du nul.
 
-**S4 — le nombre de classes occupées prédit-il le biais d'une unité à l'autre ? Rejetée, et la
-mesure manque de matière.** La règle exigeait un lien négatif d'au moins 0,40 ; la corrélation
+**S4 — le nombre de classes occupées des jeux de gènes réels prédit-il le biais d'une unité à
+l'autre ? Rejetée, et la mesure manque de matière.** La règle exigeait un lien négatif d'au moins 0,40 ; la corrélation
 observée est **positive**, ρ = 0,507, p de permutation
 0,013, IC à 95 % [0,165 ; 0,754]. Il faut ajouter une
 réserve qui pèse plus que le verdict : sur les 24 unités, le nombre médian de

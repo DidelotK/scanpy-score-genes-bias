@@ -116,6 +116,15 @@ cinq tailles, et l'écart se creuse avec la taille :
 
 {{TABLE_S1}}
 
+**Ce que la colonne « classes occupées » compte ici, et ce qu'elle ne compte pas.** C'est le nombre
+médian de classes qu'une liste **tirée au hasard** de cette taille occupe, mesuré sur les
+{{T.n_listes_sous_echantillon_classes_occupees|n}} premières des
+{{T.n_listes_par_taille|n}} listes de chaque taille — un sous-échantillon de coût, qui n'était
+déclaré ni ici ni dans le pré-enregistrement. Ce n'est **pas** la grandeur que S4 corrèle plus bas :
+celle-là porte sur les jeux de gènes **réels** scorés dans chaque unité. Les deux séries ne sont pas
+comparables et portaient jusqu'ici le même nom. *(Précisions ajoutées le 22 décembre 2026, constats
+d'une relecture adverse.)*
+
 Le mécanisme est maintenant clair, et il n'a rien à voir avec la rareté. `scanpy` découpe ses
 classes d'abondance **par les rangs** : sur cellules uniques, où l'univers de tirage est aussi
 celui sur lequel les classes sont coupées, les {{I.univers_de_genes_par_regle.min_1pct.n_genes|n}}
@@ -164,8 +173,8 @@ Un biais plus petit mais des désaccords tout de même nombreux n'est pas une co
 retourne une conclusion n'est pas l'amplitude absolue du biais, c'est son amplitude rapportée à la
 dispersion du nul.
 
-**S4 — le nombre de classes occupées prédit-il le biais d'une unité à l'autre ? Rejetée, et la
-mesure manque de matière.** La règle exigeait un lien négatif d'au moins 0,40 ; la corrélation
+**S4 — le nombre de classes occupées des jeux de gènes réels prédit-il le biais d'une unité à
+l'autre ? Rejetée, et la mesure manque de matière.** La règle exigeait un lien négatif d'au moins 0,40 ; la corrélation
 observée est **positive**, ρ = {{V.S4.rho_classes_occupees_delta|3}}, p de permutation
 {{V.S4.p_permutation|3}}, IC à 95 % [{{V.S4.ic95.0|3}} ; {{V.S4.ic95.1|3}}]. Il faut ajouter une
 réserve qui pèse plus que le verdict : sur les {{V.S4.n_unites|n}} unités, le nombre médian de

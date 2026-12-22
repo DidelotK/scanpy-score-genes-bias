@@ -117,13 +117,21 @@ universe. `Δ` is therefore a **paired** bulk / single-cell comparison, gene set
 `W` of random gene sets is **smaller** on single cells at each of the five sizes, and the gap widens
 with size:
 
-| List size | Median bulk `W` | Median single-cell `W` | Gap | 95% CI of the gap | Occupied bins (bulk) | Occupied bins (s. c.) |
+| List size | Median bulk `W` | Median single-cell `W` | Gap | 95% CI of the gap | Bins occupied by a random gene set, bulk | same, single cells |
 |---:|---:|---:|---:|---:|---:|---:|
 | 30 | 0.2095 | 0.2042 | −0.0054 | [−0.0054 ; −0.0054] | 17.0 | 17.0 |
 | 60 | 0.2262 | 0.2111 | −0.0151 | [−0.0167 ; −0.0146] | 21.0 | 22.0 |
 | 124 | 0.2139 | 0.1667 | −0.0472 | [−0.0472 ; −0.0470] | 23.0 | 24.0 |
 | 250 | 0.1986 | 0.1200 | −0.0786 | [−0.0793 ; −0.0786] | 24.0 | 24.0 |
 | 500 | 0.1867 | 0.0833 | −0.1033 | [−0.1037 ; −0.1027] | 24.0 | 24.0 |
+
+**What the "occupied bins" column counts here, and what it does not.** It is the median number of
+bins a **randomly drawn** gene set of that size occupies, measured on the first
+200 of the
+2,000 gene sets drawn at each size — a cost subsample, declared neither here
+nor in the pre-registration. It is **not** the quantity S4 correlates below: that one is about the
+**real** gene sets scored in each unit. The two series are not comparable and until now carried the
+same name. *(Clarifications added on 22 December 2026, found by an adversarial review.)*
 
 The mechanism is now clear, and it has nothing to do with sparsity. `scanpy` cuts its abundance bins
 **by rank**: on single cells, where the drawing universe is also the universe the bins are cut on,
@@ -169,8 +177,8 @@ helps in both cases. Of the
 A smaller bias with still-frequent disagreements is not a contradiction: what flips a conclusion is
 not the absolute size of the bias, it is its size relative to the spread of the null.
 
-**S4 — do occupied bins predict the bias across units? Rejected, and the measurement has little to
-work with.** The rule required a negative link of at least 0.40; the correlation observed is
+**S4 — do the occupied bins of the real gene sets predict the bias across units? Rejected, and the
+measurement has little to work with.** The rule required a negative link of at least 0.40; the correlation observed is
 **positive**, ρ = 0.507, permutation p
 0.013, 95% CI [0.165, 0.754]. One reservation weighs more
 than the verdict: across the 24 units, the median number of occupied bins only

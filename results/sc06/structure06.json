@@ -1,6 +1,7 @@
 {
   "nature": "W, classes occupees et taux de zeros par unite ; aucun score, aucun age",
   "n_listes_par_taille": 2000,
+  "n_listes_sous_echantillon_classes_occupees": 200,
   "graine": 6,
   "comparateur_bulk": "results/gtex/calib_structure04.json, commite le 2026-12-20 avant l'analyse 04",
   "unites": {

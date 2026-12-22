@@ -108,6 +108,14 @@ with size:
 
 {{TABLE_S1}}
 
+**What the "occupied bins" column counts here, and what it does not.** It is the median number of
+bins a **randomly drawn** gene set of that size occupies, measured on the first
+{{T.n_listes_sous_echantillon_classes_occupees|n}} of the
+{{T.n_listes_par_taille|n}} gene sets drawn at each size — a cost subsample, declared neither here
+nor in the pre-registration. It is **not** the quantity S4 correlates below: that one is about the
+**real** gene sets scored in each unit. The two series are not comparable and until now carried the
+same name. *(Clarifications added on 22 December 2026, found by an adversarial review.)*
+
 The mechanism is now clear, and it has nothing to do with sparsity. `scanpy` cuts its abundance bins
 **by rank**: on single cells, where the drawing universe is also the universe the bins are cut on,
 the {{I.univers_de_genes_par_regle.min_1pct.n_genes|n}}
@@ -152,8 +160,8 @@ helps in both cases. Of the
 A smaller bias with still-frequent disagreements is not a contradiction: what flips a conclusion is
 not the absolute size of the bias, it is its size relative to the spread of the null.
 
-**S4 — do occupied bins predict the bias across units? Rejected, and the measurement has little to
-work with.** The rule required a negative link of at least 0.40; the correlation observed is
+**S4 — do the occupied bins of the real gene sets predict the bias across units? Rejected, and the
+measurement has little to work with.** The rule required a negative link of at least 0.40; the correlation observed is
 **positive**, ρ = {{V.S4.rho_classes_occupees_delta|3}}, permutation p
 {{V.S4.p_permutation|3}}, 95% CI [{{V.S4.ic95.0|3}}, {{V.S4.ic95.1|3}}]. One reservation weighs more
 than the verdict: across the {{V.S4.n_unites|n}} units, the median number of occupied bins only

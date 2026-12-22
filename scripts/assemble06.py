@@ -89,8 +89,8 @@ def table_s1():
     # le controle de l'amendement 1 ; elle manquait, et son absence laissait
     # croire que le bulk occupe moins de classes, ce qui est faux.
     lig = ["| Taille de liste | `W` médian bulk | `W` médian cellules uniques "
-           "| Écart | IC à 95 % de l'écart | Classes occupées (bulk) "
-           "| Classes occupées (c. u.) |",
+           "| Écart | IC à 95 % de l'écart | Classes occupées par une liste aléatoire, bulk "
+           "| idem, cellules uniques |",
            "|---:|---:|---:|---:|---:|---:|---:|"]
     for k in ("30", "60", "124", "250", "500"):
         s = F["V"]["S1"]["par_taille"][k]
@@ -105,8 +105,9 @@ def table_s1():
         ("Taille de liste", "List size"), ("`W` médian bulk", "Median bulk `W`"),
         ("`W` médian cellules uniques", "Median single-cell `W`"),
         ("IC à 95 % de l'écart", "95% CI of the gap"), ("Écart", "Gap"),
-        ("Classes occupées (bulk)", "Occupied bins (bulk)"),
-        ("Classes occupées (c. u.)", "Occupied bins (s. c.)")])
+        ("Classes occupées par une liste aléatoire, bulk",
+         "Bins occupied by a random gene set, bulk"),
+        ("idem, cellules uniques", "same, single cells")])
 
 
 def table_decomposition():

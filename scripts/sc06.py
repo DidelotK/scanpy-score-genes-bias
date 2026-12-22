@@ -77,6 +77,10 @@ N_BOOT = 10_000
 SEUIL_SIGNIFICATIF = 0.05
 TAILLES_GRILLE = [30, 60, 124, 250, 500]   # grille de calibration de l'analyse 04
 N_LISTES_STRUCTURE = 2000
+# Les classes occupees se comptent sur un sous-echantillon des listes, par cout.
+# Ce nombre est PERSISTE dans structure06.json : le rapport cite la colonne et
+# doit pouvoir dire sur combien de listes elle repose, sans le taper a la main.
+N_LISTES_CLASSES_OCCUPEES = 200
 MARGE_P = 0.05
 # Seuils de verdict
 S1_RIEN = 0.0
@@ -361,7 +365,8 @@ def phase_structure(noms: list[str], unites: dict) -> None:
             listes = np.stack([rng.choice(n_genes, size=k, replace=False)
                                for _ in range(N_LISTES_STRUCTURE)])
             w = w_des_listes(u["bins"], listes)
-            occ = np.array([classes_occupees(u["bins"], l) for l in listes[:200]])
+            occ = np.array([classes_occupees(u["bins"], l)
+                            for l in listes[:N_LISTES_CLASSES_OCCUPEES]])
             par_taille[str(k)] = {
                 "W_median": float(np.median(w)),
                 "W_quantiles": {str(q): float(np.quantile(w, q))
@@ -383,7 +388,9 @@ def phase_structure(noms: list[str], unites: dict) -> None:
     ecrit(OUT / "structure06.json",
           {"nature": "W, classes occupees et taux de zeros par unite ; "
                      "aucun score, aucun age",
-           "n_listes_par_taille": N_LISTES_STRUCTURE, "graine": GRAINE,
+           "n_listes_par_taille": N_LISTES_STRUCTURE,
+           "n_listes_sous_echantillon_classes_occupees": N_LISTES_CLASSES_OCCUPEES,
+           "graine": GRAINE,
            "comparateur_bulk": "results/gtex/calib_structure04.json, commite "
                                "le 2026-12-20 avant l'analyse 04",
            "unites": lignes})
