@@ -23,6 +23,7 @@ how often the two disagree on p < 0.05.
 | 160 gene sets drawn at random from MSigDB | 7,837 | 902 | **85** |
 | 13 published senescence/ageing gene sets | 637 | 87 | **17** |
 | 26 random lists of the same sizes as those 13 | 1,274 | 61 | **10** |
+| 40 of those MSigDB gene sets, on **single cells** (24 immune cell types) | 960 | 44 | **12** |
 
 **The fix removes most of the problem, not all of it.** Most remaining disagreements oppose close
 p-values on either side of 0.05, but 3 of the 10 on random lists oppose clearly different ones.
@@ -36,13 +37,18 @@ p-values on either side of 0.05, but 3 of the 10 on random lists oppose clearly 
 - Brain regions carry 59% of the 902 disagreements for 27% of the comparisons. The reduction ratio
   is 0.094 overall and 0.149 outside the brain.
 - "Per-gene sampling" is our reimplementation of the PR's logic, not its code.
-- One bulk dataset, one trait. Nothing is measured on single cells, scanpy's main use.
+- One bulk dataset and one trait for analyses 01 to 05. **Analysis 06 now measures the defect on
+  single-cell matrices** (one immune atlas, 1,821,725 cells, 108 donors): the fix cuts
+  disagreements there too, but the bias itself is about eight times *smaller* than on bulk, and
+  the `W` thresholds calibrated on bulk do **not** transfer. Still one dataset, still one trait,
+  and single cells are covered only for blood-borne immune cell types.
 - **No human outside the project has reviewed this work.**
 
 ## Reports
 
 | | Report | Pre-registration (French) |
 |---|---|---|
+| **Analysis 06**, single-cell matrices | [French](rapport-06-cellules-uniques.md) | [`QUESTION-06.md`](QUESTION-06.md) |
 | **Analysis 05**, randomly drawn published gene sets | [English](report-05-en.md) · [French](rapport-05-listes-publiees.md) | [`QUESTION-05.md`](QUESTION-05.md) |
 | **Analysis 04**, list structure, 13 gene sets, random lists | [English](report-04-en.md) · [French](rapport-04-structure-artefact.md) | [`QUESTION-04.md`](QUESTION-04.md), [brief](BRIEF-04-multi-signatures.md) |
 | Analysis 03, three ways of drawing controls | [French](rapport-03-variantes.md) | [`QUESTION-03.md`](QUESTION-03.md) |
@@ -109,6 +115,40 @@ Rules committed before the computation.
 
 Against controls of matched abundance, 1,124 comparisons reach p < 0.05 with the current score and
 504 with the corrected one.
+
+### Analysis 06: single-cell matrices
+
+Rules committed before the computation, in `QUESTION-06.md`, with two amendments appended and dated
+afterwards (both declare post-hoc controls that carry **no verdict**). Data: Human Immune Health
+Atlas, 24 cell types of at least 3,000 cells and 50 donors, 1,500 cells each after stratified
+sampling, 11,225 genes, and the gene sets already drawn by analysis 05.
+
+| | Question | Verdict | Key figure |
+|---|---|---|---|
+| **S1** | is the structural gap between the weightings larger on single cells? | **rejected** | `W` is *smaller* at all five sizes; at k = 500, 0.1867 → 0.0833 |
+| **S2** | is the matched-null bias `Δ` larger on single cells, same gene sets? | **rejected** | median `Δ` 0.00509 vs 0.04238; 0 of 80 gene sets larger |
+| **S3** | does the fix at least halve the disagreements? | **met** | 44 → **12** out of 960; ratio 0.273 [0.133, 0.472] |
+| **S4** | do occupied bins predict the bias across units? | **rejected** | ρ = +0.507, the opposite sign to the one declared |
+| **S5** | does `W` transfer from one regime to the other? | **rejected** | ratio 0.219 [0.199, 0.264], band 0.75–1.33 |
+
+- **S3 is the useful one.** It bears on what changes a conclusion rather than on the size of a bias.
+  A smaller bias with still-frequent disagreements is not a contradiction: what flips a conclusion is
+  the bias relative to the spread of the null, not its absolute size.
+- **S1 was badly posed, and the first amendment's control says so.** It assumed sparsity would crush
+  genes into fewer abundance bins. The opposite holds: scanpy cuts its bins **by rank**, so on single
+  cells, where the drawing universe is also the universe the bins are cut on, occupancy is almost
+  perfectly even and a random list is close to uniform by construction. Decomposing the gap shows it
+  comes almost entirely from that binning convention, not from the data regime.
+- **`W` is not a property of a gene list alone.** It depends on how the gene universe and the bins were
+  built. Within one study the convention is constant, so analyses 04 and 05 stand; but a published `W`
+  is not transferable unless its convention is stated. The second amendment's control shows the S5
+  rejection is *not* itself a convention artefact: refitting the bulk model on `W` of the aligned
+  convention moves the ratio only from 0.221 to 0.208.
+- **S4's measurement has little to work with.** Across the 24 units the median number of occupied bins
+  spans only 20 to 21. The rule should not have been written on a quantity whose variation had not
+  been checked.
+- **Secondary per-donor arm, no verdict.** Aggregating per cell rather than per donor changes the
+  p < 0.05 conclusion for 91 units out of 960 under the current score and 73 under the fix.
 
 ### Earlier analyses, and what became of them
 
@@ -238,6 +278,14 @@ found a flaw in our own H4 rule. It has been mandatory before committing rules s
 
 The commands are in section 9 of the [report](report-05-en.md).
 
+### Analysis 06
+
+The commands are in section 11 of the [report](rapport-06-cellules-uniques.md). The single-cell
+matrices (`.h5ad`) are downloaded by `scripts/download_iha06.py`, which verifies that the seven
+lineage files partition the atlas exactly rather than assuming it, and records each file's SHA-256
+and its citation string. The per-unit matrices are not versioned: they regenerate from the `.h5ad`
+files and the seed.
+
 ### Tests
 
 ```powershell
@@ -282,3 +330,8 @@ vectorising the code: about 2,600× per draw, on CPU.
 By Kévin and Claude, an AI assistant by Anthropic. [`CONTRIBUTORS.md`](CONTRIBUTORS.md) says who did
 what, and [`CITATION.cff`](CITATION.cff) how to cite this work. MIT licence. Only open-access,
 de-identified data is used.
+
+The single-cell data of analysis 06 comes from CZ CELLxGENE Discover. Its terms of use name **no
+Creative Commons licence**, so this repository does not claim one for it. What is verified: free
+access without an account, de-identified data, a published article, and the citation string read
+from each file. Its controlled-access raw sequence data is not used.

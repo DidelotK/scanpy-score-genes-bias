@@ -40,11 +40,16 @@ AUTORISES = {
     "0,05", "0,5", "0,40", "0,75", "1,33", "1,5", "0,01", "0,02", "0,10",
     "95", "90", "95ᵉ", "0,005", "1,333",
     "01", "02", "03", "04", "05", "06", "07",
-    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13",
+    # Numeros de section, d'analyse et de version. 12 et 13 ont ete RETIRES :
+    # le rapport ne va pas au-dela du § 11, et les autoriser laissait passer un
+    # nombre invente, ce que l'autotest a montre.
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11",
     "20", "21", "22", "24", "25", "30", "40", "49", "50", "60", "80", "100",
     "124", "250", "500", "1 000", "1 500", "2 000", "3 000", "5 000", "10 000",
     "2026", "2025", "2026.2", "3845", "4373", "7.1.0",
     "11", "65",                     # etendue d'age, de l'inventaire, citee telle quelle
+    "15",                           # donneurs par tissu de Tabula Sapiens, source externe
+    "4.0", "4,0",                   # nom de licence (CC BY 4.0), pas une mesure
 }
 
 EN = "--en" in sys.argv
