@@ -262,6 +262,23 @@ there.
 but they share one compartment; nothing here holds for a dissociated solid tissue, for isolated
 nuclei, or for a technology other than 10x 3′ v3.
 
+**One trait only, age**, as in every previous analysis in this repository. Nothing here says what
+another outcome variable would give.
+
+**The units are not independent, so the S1 and S4 intervals are optimistic.** The
+{{V.n_unites|n}} cell types come from the same {{I.n_donneurs|n}} donors, and several are neighbouring
+states of one lineage — four CD4 T cell subtypes, three monocyte subtypes. Resampling by unit treats
+them as exchangeable, which they are not. This bears in particular on the very tight intervals in the
+S1 table.
+
+**The gene sets overlap**, and resampling by gene set does not treat related sets as bound together:
+its intervals are a little optimistic too. Same reservation as K4 of analysis 05.
+
+**The p-values are not corrected** for multiplicity, and a disagreement between nulls is not an error
+in any given publication.
+
+**`W` and `Δ` are related by construction**: S5 checks a transport between regimes, not a law.
+
 **One normalisation protocol.** CP10K then log2(x+1) from raw counts. The base of the logarithm has
 no effect on abundance bins or on Spearman, but another protocol — SCTransform, for instance — was
 not tried.

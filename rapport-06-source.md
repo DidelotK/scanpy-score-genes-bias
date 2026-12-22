@@ -277,6 +277,24 @@ périphérique. Les types cellulaires y sont nombreux mais ils partagent un mêm
 ici ne vaut pour un tissu solide dissocié, pour du nucléaire isolé, ni pour une autre technologie
 que 10x 3′ v3.
 
+**Un seul trait, l'âge**, comme dans toutes les analyses précédentes de ce dépôt. Rien ici ne dit
+ce que donnerait une autre variable de sortie.
+
+**Les unités ne sont pas indépendantes, et les intervalles de S1 et S4 sont donc optimistes.** Les
+{{V.n_unites|n}} types cellulaires viennent des mêmes {{I.n_donneurs|n}} donneurs, et plusieurs sont
+des états voisins d'un même lignage — quatre sous-types de lymphocytes T CD4, trois de monocytes. Le
+rééchantillonnage par unité les traite comme échangeables, ce qu'elles ne sont pas. Cela vaut en
+particulier pour les intervalles très serrés du tableau de S1.
+
+**Les jeux de gènes se recouvrent**, et le rééchantillonnage par jeu ne traite pas les jeux
+apparentés comme solidaires : ses intervalles sont eux aussi un peu optimistes. Même réserve que K4
+de l'analyse 05.
+
+**Les p-values ne sont pas corrigées** pour la multiplicité, et un désaccord entre nuls n'est pas
+une erreur dans une publication donnée.
+
+**`W` et `Δ` sont apparentés par construction** : S5 vérifie un transport entre régimes, pas une loi.
+
 **Un seul protocole de normalisation.** CP10K puis log2(x+1) depuis les comptages bruts. La base du
 logarithme est sans effet sur les classes d'abondance comme sur Spearman, mais un autre protocole
 — SCTransform, par exemple — n'a pas été essayé.
