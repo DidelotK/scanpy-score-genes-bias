@@ -1,9 +1,8 @@
-# Environnement SÉPARÉ, uniquement pour scripts/test_score_genes.py, qui
-# vérifie que le score primaire est identique à scanpy.tl.score_genes.
+# SEPARATE environment, only for scripts/test_score_genes.py, which checks that the
+# primary score is identical to scanpy.tl.score_genes.
 #
-# Ne JAMAIS installer torch dans ce venv : `import pyarrow` puis `import torch`
-# échoue sur cette machine (WinError 1114), et anndata importe pandas donc
-# pyarrow. Voir README.md, section "Piège d'environnement".
+# NEVER install torch in this venv: `import pyarrow` then `import torch` fails on Windows
+# (WinError 1114), and anndata imports pandas, hence pyarrow. See README.md, "Technical notes".
 numpy==2.1.3
 pandas==2.2.3
 scipy==1.14.1

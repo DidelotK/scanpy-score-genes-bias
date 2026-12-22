@@ -1,27 +1,26 @@
 cff-version: 1.2.0
-message: "Si vous utilisez ce travail, merci de le citer ainsi."
-title: "scanpy-score-genes-bias : mesure du biais de pondération de scanpy.tl.score_genes et de l'effet de la correction PR #4373"
+message: "If you use this work, please cite it as below."
+title: "scanpy-score-genes-bias: measuring the control-weighting bias of scanpy.tl.score_genes and the effect of the fix proposed in PR #4373"
 abstract: >-
-  scanpy.tl.score_genes constitue son jeu de contrôle en tirant un groupe témoin par
-  classe d'abondance occupée au lieu d'un par gène de la signature, ce qui biaise le nul
-  apparié. Ce dépôt mesure ce biais sur 49 tissus GTEx et une centaine de listes de gènes,
-  sous des hypothèses pré-enregistrées avant tout calcul. Le biais est présent pour toutes
-  les structures de liste testées ; son ampleur est prédictible depuis une propriété
-  structurelle calculable depuis la seule matrice d'expression ; et la correction proposée
-  en amont le réduit d'environ 80 % sans l'annuler. Aucune conclusion biologique ni
-  clinique n'est tirée : l'objet est un instrument de mesure.
-# Nom de famille et ORCID a completer par Kevin avant tout depot de preprint.
+  scanpy.tl.score_genes builds its control set by drawing one control group per occupied
+  expression bin instead of one per gene of the set, which biases the matched null. This
+  repository measures that bias on 49 GTEx tissues, with synthetic gene lists, 13 published
+  senescence and ageing gene sets, and gene sets drawn at random from MSigDB, under hypotheses
+  committed before computation. The bias is present for all list structures tested; at
+  controlled list size, it grows with a structural property computed from the expression matrix
+  alone. On 160 randomly drawn gene sets, the fix proposed upstream reduces disagreements
+  between the matched and uniform nulls from 902 to 85 out of 7,837 comparisons. No biological
+  or clinical conclusion is drawn: the subject is a measuring instrument.
+# Surname and ORCID to be completed by Kevin before any preprint submission.
 #
-# AVERTISSEMENT SUR LA SECONDE ENTREE. Claude Opus 5 est un assistant IA, pas une
-# personne. Il figure ici parce qu'il a ecrit le code et conduit les analyses, et
-# que l'effacer serait inexact. Mais la plupart des revues et des serveurs de
-# preprints (ICMJE, bioRxiv) N'ACCEPTENT PAS une IA comme auteur, au motif qu'elle
-# ne peut pas assumer la responsabilite du travail. Pour un depot formel, il faudra
-# la deplacer en remerciements ou en section Contributions. Le fichier CONTRIBUTORS.md
-# dit qui a fait quoi, precisement.
+# ABOUT THE SECOND ENTRY. Claude is an AI assistant, not a person. It is listed because it
+# wrote the code and ran the analyses, and leaving it out would be inaccurate. But most
+# journals and preprint servers (ICMJE, bioRxiv) DO NOT ACCEPT an AI as an author, because it
+# cannot take responsibility for the work. For a formal submission, move it to the
+# acknowledgements or a Contributions section. CONTRIBUTORS.md says precisely who did what.
 authors:
   - name: "Kévin"
-  - name: "Claude Opus 5 (Anthropic) — assistant IA, voir CONTRIBUTORS.md"
+  - name: "Claude (Anthropic) — AI assistant, see CONTRIBUTORS.md"
 license: MIT
 keywords:
   - scanpy
