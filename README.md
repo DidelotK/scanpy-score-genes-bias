@@ -19,7 +19,11 @@ il évalue un **instrument de mesure**, pas un phénomène.
 > [PR #4373](https://github.com/scverse/scanpy/pull/4373) cuts the number of gene set ×
 > tissue pairs where the choice of null flips the significance call **from 87 to 17** out
 > of 637. In the remaining 17 the two p-values are close (all between 0.039 and 0.076), with
-> a small systematic shift left. p-values are uncorrected and tissues share donors. Only
+> a small systematic shift left. On 160 gene sets **drawn at random from MSigDB**, the same count
+> goes **from 902 to 85** out of 7,837 (ratio 0.094; 0.149 outside brain, which carries 59 % of the
+> disagreements). Tests are one-sided (score increasing with age), p-values are uncorrected,
+> tissues share donors, and the nulls ignore co-expression, so these counts are not counts of
+> true associations. Only
 > open-access, de-identified data is used. No human outside the project has reviewed this
 > yet. Reports and pre-registrations are in French.
 
@@ -96,9 +100,26 @@ tirages uniformes »**, ce qui est beaucoup plus faible. Deux raisons, toutes de
 dans le rapport : 4 des 13 signatures retenues sont **strictement incluses** dans une
 autre, donc il y a au plus 9 unités indépendantes sur 13 et 8 sur 11 — le p binomial est
 anticonservateur ; et le comparateur qui ferait de H3 un vrai test, des jeux de taille
-appariée **sans rapport avec la sénescence**, n'a pas été collecté. L'ajouter maintenant
-reviendrait à poser une hypothèse après avoir vu le résultat : c'est donc proposé comme
-**travail distinct**, pas rattrapé en silence.
+appariée **sans rapport avec la sénescence**, manquait. L'analyse 05 l'a apporté : ce
+déséquilibre est courant dans les listes publiées, et rien ne montre que celles de sénescence
+soient à part.
+
+**Analyse 05 — le même défaut, sur des listes publiées tirées au sort.** Règles commitées avant le
+calcul ([`QUESTION-05.md`](QUESTION-05.md)), détail dans le
+[rapport 05](rapport-05-listes-publiees.md).
+
+| | question | verdict | chiffre principal |
+|---|---|---|---|
+| **K1** | les signatures de sénescence sont-elles plus déséquilibrées que des listes comparables ? | **indéterminée** | rang moyen 0,59 [0,35 ; 0,83], 9 unités seulement |
+| **K2** | le déséquilibre est-il courant dans les listes publiées ? | **atteinte**, attendue | 84,8 % de 5 437 listes au-dessus du 95ᵉ centile |
+| **K3** | le lien entre `W` et le biais tient-il sur des listes réelles ? | **atteinte**, en partie par construction | ρ partiel 0,637 [0,557 ; 0,710] |
+| **K4** | la correction divise-t-elle au moins par deux les désaccords ? | **atteinte** | 902 → **85** sur 7 837 ; rapport 0,094, et 0,149 hors cerveau |
+| **K5** | les désaccords restants opposent-ils des p voisines ? | **atteinte**, presque acquise | 84 sur 85 |
+
+Le cerveau porte 59 % des désaccords de `scanpy`, pour 27 % des comparaisons. Face à des témoins
+de même abondance, on compte 1 124 résultats à p < 0,05 avec le score actuel et 504 avec le score
+corrigé ; ce ne sont pas des nombres d'associations vraies. **Tous les tests de H4, K4 et K5 sont
+unilatéraux** : ils ne voient que les hausses avec l'âge. En bilatéral, la conclusion de K4 tient (1 123 → 132).
 
 ## Ce que ce dépôt ne dit pas
 
@@ -129,9 +150,8 @@ Travail en cours, et le README le dit plutôt que de laisser croire à un résul
 
 - **Analyse 04 : les quatre hypothèses sont mesurées**, sur 13 signatures
   ([rapport](rapport-04-structure-artefact.md)).
-- **Analyse 05 : en cours de calcul.** Le même défaut mesuré sur un tirage au sort de listes
-  publiées, tous sujets confondus, avec des règles écrites avant tout calcul
-  ([`QUESTION-05.md`](QUESTION-05.md)).
+- **Analyse 05 : terminée**, sur 400 listes publiées tirées au sort
+  ([rapport](rapport-05-listes-publiees.md)).
 - **Portée.** Aucune des quatre hypothèses ne dit quelles
   conclusions publiées seraient à revoir : ce dépôt mesure un biais, pas ce qu'il invalide.
 - **Compléments de l'analyse 04 : en cours de calcul.** Deux relectures adverses ont trouvé
@@ -410,6 +430,14 @@ les règles pré-enregistrées qui auraient une branche de verdict inatteignable
 peut pas échouer ne teste rien. Pour l'analyse 04 il a tourné **après coup**, et il a trouvé un
 défaut dans nos propres règles (H4) ; il est obligatoire avant commit depuis. Sa
 propre limite est écrite dans la correction 2.
+
+## Analyse 05 — et sur des listes publiées quelconques ?
+
+Pré-enregistrement : [`QUESTION-05.md`](QUESTION-05.md). Rapport :
+[`rapport-05-listes-publiees.md`](rapport-05-listes-publiees.md), qui donne les commandes. Ses
+chiffres ne sont pas tapés : `scripts/assemble05.py` les insère depuis des clés nommées des
+fichiers de résultats, et refuse un nombre écrit à la main. Les p-values par liste et par tissu
+sont publiées ([`p_par_tissu05.csv`](results/gtex/p_par_tissu05.csv)).
 
 ## Vérification des rapports
 

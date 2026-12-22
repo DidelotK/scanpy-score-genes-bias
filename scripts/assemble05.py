@@ -22,7 +22,8 @@ F = {c: json.loads((G / f"{n}.json").read_text(encoding="utf-8")) for c, n in
 AUTORISES = {"0,05", "0,5", "0,40", "0,20", "0,25", "0,75", "0,90", "95", "90", "95ᵉ", "10",
              "100", "40", "160", "400", "5 000", "30", "500", "20", "2026.2", "2026", "21",
              "22", "03", "04", "05", "3845", "4373", "1", "2", "3", "4", "5", "6", "7", "8",
-             "9", "13", "49"}
+             "9", "13", "49", "25", "50", "01",
+             "0,3", "0,7"}  # coupures descriptives choisies pour la lecture des p et la puissance
 
 
 def fr(x, f):
@@ -40,7 +41,7 @@ def table_k1():
            "|---|---:|---:|---:|---:|---:|---|"]
     for s in sorted(F["V"]["K1"]["signatures"], key=lambda s: -s["rang"]):
         lig.append(f"| {s['nom']} | {s['k']} | {fr(s['W'], '3')} | {s['n_comparables']} | "
-                   f"{fr(s['W_median_comparables'], '3')} | {fr(s['rang'], '2')} | "
+                   f"{fr(s['W_median_comparables'], '3')} | {fr(s['rang'], '3')} | "
                    f"{'oui' if s['contenue_dans_une_autre'] else 'non'} |")
     return "\n".join(lig)
 
@@ -65,6 +66,7 @@ def rend(src):
 
 
 src = (R / "rapport-05-source.md").read_text(encoding="utf-8")
+out = rend(src)   # avant l'autotest : sinon une source deja refusee le fait reussir a vide
 if "--test" in sys.argv:
     cas = [src + "\nIl reste 87 listes.", src + "\nUn rapport de 0,094.",
            src + "\n{{V.K4.absent|3}}", src + "\n{{V.K4.rapport|n}}", src + "\nSoit 12 %."]
@@ -75,6 +77,5 @@ if "--test" in sys.argv:
             continue
         sys.exit(f"ECHEC : faute acceptee : {c.splitlines()[-1]}")
     print(f"{len(cas)} fautes sur {len(cas)} refusees")
-out = rend(src)
 (R / "rapport-05-listes-publiees.md").write_text(out, encoding="utf-8", newline="\n")
 print("ecrit :", len(re.findall(r"\{\{", src)), "valeurs inserees depuis les resultats")

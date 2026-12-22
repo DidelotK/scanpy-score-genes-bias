@@ -8,19 +8,21 @@ Règles écrites avant le calcul : [`QUESTION-05.md`](QUESTION-05.md). Analyse p
 
 ## 1. En bref
 
-`scanpy.tl.score_genes` choisit mal ses gènes de contrôle
+`scanpy.tl.score_genes` pondère mal ses gènes de contrôle
 ([scanpy#3845](https://github.com/scverse/scanpy/issues/3845)). L'analyse 04 l'avait mesuré sur
 13 signatures choisies par nous. Ici, les listes sont **tirées au sort** dans quatre
 collections de MSigDB, sans regarder leur sujet.
 
-- **Le choix du nul change bien plus souvent la conclusion avec scanpy qu'avec la
-  correction proposée** ([PR #4373](https://github.com/scverse/scanpy/pull/4373)) :
-  902 désaccords contre 85, sur 7 837
-  comparaisons liste × tissu.
-- **Avec des témoins de même abondance, scanpy déclare
-  1 124 associations à l'âge sous le seuil de 0,05, la
-  version corrigée 504.** Lecture faite après coup.
-- **Les désaccords qui restent opposent des p-values voisines**, à une exception près.
+- **Avec le score actuel, la conclusion dépend bien plus souvent du choix des témoins** :
+  902 désaccords sur 7 837 comparaisons liste × tissu,
+  contre 85 avec la pondération proposée dans la
+  [PR #4373](https://github.com/scverse/scanpy/pull/4373).
+- **Face à des témoins de même abondance, le score actuel donne
+  1 124 associations positives avec l'âge à p < 0,05, le
+  score corrigé 504.** Totaux lus après coup.
+- **L'effet est concentré dans le cerveau** : 59 % des
+  désaccords du score actuel, pour 27 % des
+  comparaisons. Il existe aussi ailleurs.
 - **Rien ne permet de dire que les signatures de sénescence sont à part** : le test ne tranche
   pas, et le déséquilibre qu'on leur avait trouvé est courant dans les listes publiées.
 
@@ -28,21 +30,30 @@ Aucune conclusion biologique ni clinique : ce travail porte sur un instrument de
 
 ## 2. Ce qui est comparé
 
-Une liste de gènes reçoit un score par échantillon, corrélé à l'âge. Pour savoir si cette
-corrélation dépasse le hasard, on la compare à des listes témoins, tirées de deux façons :
+**Le défaut.** Le score d'une liste est la moyenne de ses gènes moins celle de gènes de contrôle
+d'abondance voisine. Les gènes sont rangés en 25 classes d'abondance. Le score actuel tire 50
+contrôles *par classe occupée* : une classe pèse autant qu'elle contienne un gène de la liste ou
+trente. La correction en tire 50 *par gène de la liste*. Notre version corrigée reproduit cette
+logique de tirage, pas le code de la PR, qui n'est pas fusionnée.
 
-- **nul apparié** : mêmes classes d'abondance que la liste ;
-- **nul uniforme** : n'importe quels gènes.
+**`W`** mesure le déséquilibre d'une liste : `(1/2) · Σ_b |n_b/k − 1/B|`, avec `k` gènes, `B`
+classes occupées et `n_b` gènes dans la classe `b`. **`Δ`** mesure de combien le score actuel
+éloigne le nul apparié de zéro, en plus du score corrigé.
 
-Un **désaccord** est un tissu où l'un des nuls donne p < 0,05 et l'autre non. `D_A` les compte
-avec scanpy actuel, `D_B` avec la correction. `W` mesure le déséquilibre d'une liste entre
-classes d'abondance ; `Δ` mesure de combien scanpy éloigne le nul apparié de zéro, en plus de
-la version corrigée. Données : GTEx, 49 tissus.
+**Le test.** Le score est corrélé à l'âge, et cette corrélation est comparée à celle de listes
+témoins : de mêmes classes d'abondance (**nul apparié**) ou tirées parmi tous les gènes (**nul
+uniforme**). `score_genes` ne calcule aucune p-value : ce test est le nôtre. **Il est
+unilatéral** : seule une hausse du score avec l'âge peut être significative. Ce choix vient de
+l'analyse 01, où il se justifiait pour une signature ; `QUESTION-05.md` ne le rappelait pas.
 
-**Listes.** MSigDB 2026.2, collections CGP, Reactome, WikiPathways et GO BP. Après exclusion
+Un **désaccord** est un tissu où l'un des nuls donne p < 0,05 et l'autre non : `D_A` avec le score
+actuel, `D_B` avec le score corrigé. Données : GTEx, 49 tissus.
+
+**Les listes.** MSigDB 2026.2, collections CGP, Reactome, WikiPathways et GO BP. Après exclusion
 des signatures de l'analyse 04 et des noms évoquant le vieillissement, la population compte
-5 437 listes de 30 à 500 gènes. On en tire 100 par collection pour `Δ`, dont 40
-servent aux désaccords.
+5 437 listes de 30 à 500 gènes (dès 20 gènes pour les comparables de K1). On en tire
+100 par collection pour `Δ`, dont 40 servent aux désaccords. Chaque liste est réduite aux gènes
+présents dans les 49 tissus.
 
 ## 3. Les cinq verdicts
 
@@ -54,9 +65,27 @@ servent aux désaccords.
 | **K4** | la correction divise au moins par deux les désaccords | **atteinte** | rapport 0,094 [0,073 ; 0,120], sur 160 listes |
 | **K5** | les désaccords restants sont marginaux (écart entre les p < 0,05) | **atteinte** | 84 sur 85, IC de la part [0,963 ; 1,000] |
 
+**Trois de ces « atteintes » étaient attendues.** K2 : le rapport 04 l'annonçait. K4 : ses 13
+signatures montraient déjà une réduction bien plus forte que le seuil retenu. K5 : voir ci-dessous.
+
+Par collection :
+
+| | CGP | Reactome | WikiPathways | GO BP |
+|---|---:|---:|---:|---:|
+| K2, part au-dessus du 95ᵉ centile | 88,7 % | 88,8 % | 88,6 % | 79,4 % |
+| K3, ρ partiel | 0,60 | 0,76 | 0,58 | 0,60 |
+| K4, désaccords du score actuel | 320 | 133 | 184 | 265 |
+| K4, désaccords du score corrigé | 24 | 14 | 21 | 26 |
+| dont marginaux (K5) | 24 | 14 | 21 | 25 |
+| Conclusions changées, nul apparié | 253 | 94 | 132 | 187 |
+| Conclusions changées, nul uniforme | 99 | 35 | 75 | 102 |
+
 ## 4. K4 et K5 — ce que la correction change
 
-| | scanpy actuel | corrigé |
+Les totaux, le sens des désaccords et le décompte de K5 étaient prévus. **Tout le reste de cette
+section a été calculé après avoir vu les verdicts.**
+
+| | score actuel | score corrigé |
 |---|---:|---:|
 | Désaccords entre les deux nuls | 902 | 85 |
 | dont écart entre les p inférieur à 0,05 | 78 | 84 |
@@ -67,98 +96,125 @@ servent aux désaccords.
 | Listes ayant au moins un désaccord, sur 160 | 132 | 57 |
 | Maximum pour une liste, sur 49 tissus | 24 | 5 |
 
-Par collection, de scanpy à la version corrigée : CGP 320 →
-24, Reactome 133 →
-14, WikiPathways
-184 → 21,
-GO BP 265 → 26.
-Le seuil de K4 (diviser par deux) était prudent : l'analyse 04 avait déjà montré une réduction
-bien plus forte sur ses signatures, et nous le savions en l'écrivant. La réduction n'est pas
-universelle : 3 listes ont
+La réduction n'est pas universelle : 3 listes ont
 davantage de désaccords après correction.
 
-**K5 confirme une observation de l'analyse 04 sur d'autres listes.** Sa portée est limitée : sous
-la correction, l'écart entre les deux p est inférieur à 0,05 dans
-99,0 % de *toutes* les comparaisons, donc
-K5 était presque acquise dès lors que les deux nuls s'accordaient. Le critère n'est pas vide pour
-autant : sous scanpy, 8,6 % des désaccords seulement le
-satisfont.
+**K4 résiste aux contrôles demandés en relecture :**
+
+| | score actuel | score corrigé | Rapport | IC à 95 % |
+|---|---:|---:|---:|---|
+| Règle pré-enregistrée | 902 | 85 | 0,094 | [0,073 ; 0,120] |
+| Même calcul, listes et groupes de tissus rééchantillonnés ensemble | 902 | 85 | 0,094 | [0,059 ; 0,231] |
+| Test bilatéral | 1 123 | 132 | 0,118 | [0,094 ; 0,145] |
+| Hors cerveau | 368 | 55 | 0,149 | — |
+
+**Le cerveau pèse lourd.** Ses 13 régions, prélevées en
+partie chez les mêmes donneurs, portent 534 des
+902 désaccords du score actuel. Nous n'en avons pas cherché la cause.
+
+**K5 confirme une observation de l'analyse 04 sur d'autres listes**, mais elle était presque
+acquise : avec le score corrigé, l'écart entre les deux p est inférieur à 0,05 dans
+99,0 % de *toutes* les comparaisons. Le
+critère n'est pas vide pour autant : avec le score actuel, 8,6 %
+des désaccords seulement le satisfont. L'unique exception a un écart de
+0,051, à peine au-delà de la limite.
 
 **Ce qui reste n'est pas du pur hasard de tirage.** Deux nuls de 5 000 listes, à p vraies égales,
 donneraient environ 33 désaccords ; on en
-observe 85, le plus souvent avec un p apparié plus grand. Un petit écart
-systématique subsiste donc près du seuil. Sur l'ensemble des comparaisons, c'est l'inverse : le p
-apparié est plus petit dans 4 262 cas et plus grand
-dans 3 522. La cause n'a pas été cherchée.
+observe 85. Le nul apparié ramène les p vers 0,5 des deux côtés : quand les p
+sont basses (moyenne sous 0,3), la sienne est la plus grande dans
+1 906 cas contre
+644 ; quand
+elles sont hautes (au-dessus de 0,7), elle est la plus petite dans
+2 248 cas contre
+419. C'est ce
+que donnerait un nul apparié légèrement plus étalé, ce que nous n'avons pas vérifié directement.
 
 ## 5. Combien de conclusions changent
 
-Section descriptive, sans verdict. Nombre de comparaisons sous p < 0,05, sur
-7 837 :
+À nul identique, passer du score actuel au score corrigé change la conclusion. Ce tableau était
+prévu, sauf les deux dernières lignes :
 
-| | scanpy actuel | corrigé |
+| | nul apparié | nul uniforme |
+|---|---:|---:|
+| Conclusions changées, sur 7 837 | 666 | 311 |
+| Listes concernées, sur 160 | 120 | 98 |
+| Tissus concernés, sur 49 | 45 | 40 |
+| Cessent d'être significatives | 643 | 32 |
+| Le deviennent | 23 | 279 |
+
+**L'effet s'inverse donc selon les témoins** : le score actuel donne plus de résultats significatifs
+que le score corrigé avec le nul apparié, et moins avec le nul uniforme. Une partie de ces
+changements vient simplement de p proches du seuil ; nous ne l'avons pas chiffrée.
+
+Nombre de résultats significatifs, lu après coup :
+
+| | score actuel | score corrigé |
 |---|---:|---:|
 | Nul apparié | 1 124 | 504 |
 | Nul uniforme | 302 | 549 |
+| Nul apparié, test bilatéral | 1 218 | 560 |
+| Nul uniforme, test bilatéral | 567 | 654 |
 | Nul apparié, FDR à 0,05 par liste | 464 | 20 |
 | Nul uniforme, FDR à 0,05 par liste | 14 | 21 |
 
-Pour repère, si aucune liste n'avait de lien avec l'âge, un test bien calibré donnerait environ
-392 résultats sous 0,05 par hasard.
-
-Avec le nul apparié, passer de scanpy à la version corrigée change
-666 conclusions :
-643 cessent d'être significatives,
-23 le deviennent. Avec le nul uniforme, le même passage
-en change 311 : le défaut ne touche donc pas que
-les analyses à nul apparié.
-
-**Ce que ces nombres ne disent pas.** Nous ne savons pas lesquelles de ces associations sont
-vraies : une conclusion qui disparaît n'est pas forcément un faux positif démontré. Et beaucoup
-d'analyses qui utilisent `score_genes` ne comparent pas leur score à des listes aléatoires.
+**Ce que ces nombres ne disent pas.** Ils ne comptent pas des associations vraies, même avec le
+score corrigé. Les gènes d'une liste publiée varient souvent ensemble, ceux d'une liste témoin
+beaucoup moins : la corrélation d'une liste publiée avec l'âge est donc plus dispersée, et ce test
+peut dépasser 5 % de résultats « significatifs » sans lien propre avec l'âge. Une conclusion qui
+disparaît n'est pas non plus un faux positif démontré. Enfin, beaucoup d'analyses qui utilisent
+`score_genes` ne comparent pas leur score à des listes aléatoires.
 
 ## 6. K1 et K2 — les signatures de sénescence sont-elles à part ?
 
 **K2** : 4 612 des 5 437 listes, soit
-84,8 %, dépassent le 95ᵉ centile d'un tirage uniforme. L'hypothèse H3 de
-l'analyse 04, qui trouvait les signatures de sénescence au-dessus de ce seuil, décrivait donc une
-propriété banale des listes publiées.
+84,8 %, dépassent le 95ᵉ centile d'un tirage uniforme. La part monte avec la
+taille, de 77 % pour les plus petites listes à
+97 % pour les plus grandes. L'hypothèse H3 de l'analyse
+04, qui trouvait les signatures de sénescence au-dessus de ce seuil, décrivait donc une propriété
+courante des listes publiées.
 
-**K1** compare chaque signature aux listes de même collection et de taille proche. Un rang de 0,5
-est le milieu.
+**K1** compare chaque signature, de sénescence ou de vieillissement, aux listes de même collection
+et de taille proche. Un rang de 0,5 est le milieu.
 
 | Signature | Gènes | `W` | Listes comparables | `W` médian des comparables | Rang | Incluse dans une autre |
 |---|---:|---:|---:|---:|---:|---|
-| FRIDMAN_SENESCENCE_UP | 74 | 0,445 | 210 | 0,300 | 0,95 | non |
-| DEMAGALHAES_AGING_UP | 53 | 0,393 | 206 | 0,290 | 0,94 | non |
-| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 101 | 0,390 | 25 | 0,331 | 0,92 | non |
-| GOBP_CELLULAR_SENESCENCE | 78 | 0,325 | 178 | 0,289 | 0,76 | non |
-| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 28 | 0,270 | 99 | 0,256 | 0,67 | oui |
-| TANG_SENESCENCE_TP53_TARGETS_UP | 32 | 0,265 | 218 | 0,263 | 0,50 | non |
-| REACTOME_CELLULAR_SENESCENCE | 127 | 0,358 | 35 | 0,367 | 0,49 | non |
-| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 51 | 0,303 | 99 | 0,311 | 0,46 | oui |
-| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 33 | 0,258 | 127 | 0,261 | 0,46 | oui |
-| LY_AGING_PREMATURE_DN | 29 | 0,244 | 184 | 0,250 | 0,43 | non |
-| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 63 | 0,278 | 64 | 0,320 | 0,20 | oui |
-| TANG_SENESCENCE_TP53_TARGETS_DN | 53 | 0,254 | 206 | 0,290 | 0,18 | non |
-| KAMMINGA_SENESCENCE | 37 | 0,234 | 210 | 0,271 | 0,14 | non |
+| FRIDMAN_SENESCENCE_UP | 74 | 0,445 | 210 | 0,300 | 0,952 | non |
+| DEMAGALHAES_AGING_UP | 53 | 0,393 | 206 | 0,290 | 0,937 | non |
+| WP_SENESCENCE_AND_AUTOPHAGY_IN_CANCER | 101 | 0,390 | 25 | 0,331 | 0,920 | non |
+| GOBP_CELLULAR_SENESCENCE | 78 | 0,325 | 178 | 0,289 | 0,764 | non |
+| REACTOME_DNA_DAMAGE_TELOMERE_STRESS_INDUCED_SENESCENCE | 28 | 0,270 | 99 | 0,256 | 0,672 | oui |
+| TANG_SENESCENCE_TP53_TARGETS_UP | 32 | 0,265 | 218 | 0,263 | 0,505 | non |
+| REACTOME_CELLULAR_SENESCENCE | 127 | 0,358 | 35 | 0,367 | 0,486 | non |
+| REACTOME_SENESCENCE_ASSOCIATED_SECRETORY_PHENOTYPE_SASP | 51 | 0,303 | 99 | 0,311 | 0,465 | oui |
+| REACTOME_ONCOGENE_INDUCED_SENESCENCE | 33 | 0,258 | 127 | 0,261 | 0,457 | oui |
+| LY_AGING_PREMATURE_DN | 29 | 0,244 | 184 | 0,250 | 0,432 | non |
+| REACTOME_OXIDATIVE_STRESS_INDUCED_SENESCENCE | 63 | 0,278 | 64 | 0,320 | 0,203 | oui |
+| TANG_SENESCENCE_TP53_TARGETS_DN | 53 | 0,254 | 206 | 0,290 | 0,184 | non |
+| KAMMINGA_SENESCENCE | 37 | 0,234 | 210 | 0,271 | 0,140 | non |
 
-Seules les 9 signatures qu'aucune autre ne contient comptent.
+Seules les 9 signatures qu'aucune autre ne contient comptent ;
 5 sont au-dessus du milieu. **L'indétermination n'est pas
-une preuve d'absence** : avec si peu d'unités, seul un écart net pouvait être vu.
+une preuve d'absence** : avec la dispersion observée, un rang moyen vrai de 0,7 n'aurait été
+détecté qu'environ 40 % du temps (calcul fait après coup).
 
 ## 7. K3 — `W` et `Δ` sur des listes réelles
 
-À taille contrôlée, plus une liste est déséquilibrée, plus scanpy décale son nul. L'analyse 04
-l'avait vu sur des listes construites pour étaler `W` ; la relation tient sur des listes
-ordinaires, et dans chaque collection (ρ de 0,58 à
-0,76). `Δ` est positif pour
-397 listes sur 397, de médiane
-0,032.
+À taille contrôlée, plus une liste est déséquilibrée, plus le score actuel décale son nul.
+L'analyse 04 l'avait vu sur des listes construites pour étaler `W` ; la relation tient sur des
+listes ordinaires, dans chaque collection. `Δ` est positif pour 397 listes
+sur 397, de médiane 0,032.
 
-Trois réserves. `W` et `Δ` sont apparentés par construction : c'est une vérification de cohérence.
-La taille compte au moins autant (ρ brut de 0,82 avec `Δ`). Et `Δ` ne dit
-pas le sens du décalage, qui varie avec la liste et le tissu.
+- **C'est une vérification de cohérence** : `W` et `Δ` sont apparentés par construction.
+- **La taille compte davantage que `W`.** Corrélations avec `Δ` : 0,82
+  pour la taille et 0,78 pour `W` ; chacune à l'autre
+  fixée, 0,77 et
+  0,64. Dans ces listes, taille et `W` sont liés
+  (0,52) : sans contrôle de la taille, `W` paraît donc plus prédictif qu'il ne l'est.
+- **`Δ` ne dit pas le sens du décalage.** Il varie, mais il est le plus souvent vers le bas :
+  71 % des couples liste × tissu. Un nul décalé vers le
+  bas fait paraître une hausse avec l'âge plus rare qu'elle n'est, d'où les
+  862 désaccords significatifs sous le nul apparié seul.
 
 3 listes sont écartées, comme la règle le prévoyait, faute de nul apparié dans
 plus de 4 tissus : 19,
@@ -171,26 +227,35 @@ nul apparié peut donc manquer pour certaines des listes où il importe le plus.
 
 1. **Un seul jeu de données et un seul trait** : GTEx, tissus entiers, l'âge. Rien n'est mesuré sur
    des cellules uniques, l'usage principal de scanpy.
-2. **Les comparaisons ne sont pas indépendantes.** Les mêmes donneurs sont dans plusieurs tissus et
-   des listes partagent des gènes. Rééchantillonner les tissus plutôt que les listes donne, pour K4,
-   [0,071 ; 0,131] : la conclusion
-   ne change pas. Aucun des deux intervalles ne traite les deux dépendances à la fois.
-3. **Les p-values de K4 et K5 ne sont pas corrigées**, comme la règle le voulait. Avec un FDR par
-   liste, les désaccords passent de 452 à
-   5 (calcul fait après coup).
-4. **Lu après les verdicts**, donc à prendre comme description : la section 5, sauf le nombre de
-   conclusions qui changent, dont la publication était prévue ; le FDR ; la part de hasard des
-   tirages ; les résultats de `Δ` et de K3 par collection.
+2. **Un test unilatéral et un nul qui ignore la co-expression** (sections 2 et 5).
+3. **Des comparaisons dépendantes** : mêmes donneurs dans plusieurs tissus, listes qui partagent des
+   gènes. Les intervalles des règles ne traitent que les tissus d'une même liste comme solidaires ;
+   ils sont un peu optimistes. Celui qui croise listes et groupes de tissus est en section 4 ; pour K5,
+   il vaut [0,929 ; 1,000].
+4. **Des p-values non corrigées** dans K4 et K5, comme la règle le voulait. Avec un FDR par liste, les
+   désaccords passent de 452 à 5
+   (après coup).
 5. **`D_A` et `D_B` mesurent un accord entre deux nuls, pas une justesse.** Deux nuls peuvent
    s'accorder et se tromper ensemble.
-6. **Exclure par le nom ne garantit pas l'absence de rapport avec le vieillissement.**
-7. **Aucun humain extérieur au projet n'a relu ce travail.**
+6. **Exclure par le nom ne garantit pas l'absence de rapport avec le vieillissement** : l'échantillon
+   contient par exemple `LAU_APOPTOSIS_CDKN2A_UP`.
+7. **Trois comparaisons manquent** : le nul apparié n'existe pas dans tous les tissus pour
+   `WP_OXIDATIVE_PHOSPHORYLATION`.
+8. **Aucun humain extérieur au projet n'a relu ce travail.** Un relecteur indépendant l'a fait le 22
+   décembre, mais c'est un modèle d'IA, comme l'un des auteurs. Il n'a trouvé aucun verdict faux ; il
+   a fait ajouter le test unilatéral, le poids du cerveau, la co-expression et des résultats promis
+   puis oubliés.
 
 ## 9. Refaire et vérifier
 
 Calculé le 22 décembre 2026. Tous les verdicts ont été recalculés par un second script, qui
 n'importe rien du premier et s'arrête au premier désaccord. Il repart des p-values et des `Δ` par
-liste : il ne revérifie pas leur calcul, qui est celui de l'analyse 04.
+liste : il ne revérifie ni leur calcul, ni celui de `W`, qui sont ceux de l'analyse 04.
+
+Les phases `delta` et `desaccords` demandent un GPU (`--device cuda`, par défaut). Pour relire les
+résultats sans rien relancer, les p-values et les nuls moyens par liste et par tissu sont publiés
+dans [`p_par_tissu05.csv`](results/gtex/p_par_tissu05.csv) et
+[`delta_par_tissu05.csv`](results/gtex/delta_par_tissu05.csv).
 
 ```powershell
 .\.venv\Scripts\python.exe -I scripts\msigdb05.py --phase population

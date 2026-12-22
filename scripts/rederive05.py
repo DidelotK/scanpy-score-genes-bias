@@ -206,7 +206,6 @@ out["apres_coup"] = {
     "p_apparie_inferieur_a_uniforme_B": int((P[:, 2] < P[:, 3]).sum()),
     "significatifs": {f"{v}_{u}": int(s[:, i].sum()) for i, (v, u) in enumerate(
         (v, u) for v in "AB" for u in ("apparie", "uniforme"))},
-    "n_attendu_sous_0.05_si_rien": .05 * len(P),
     "changements_A_vers_B_nul_apparie": int((s[:, 0] ^ s[:, 2]).sum()),
     "dont_perdus_nul_apparie": int((s[:, 0] & ~s[:, 2]).sum()),
     "dont_gagnes_nul_apparie": int((~s[:, 0] & s[:, 2]).sum()),
@@ -225,5 +224,122 @@ out["apres_coup"] = {
     "tissus_absents": [{"liste": nm, "n_tissus": int((nomL == nm).sum())}
                        for nm in np.unique(nomL) if (nomL == nm).sum() < 49],
 }
+# ---- controles ajoutes apres la relecture du 22/12 : tous post hoc, sans verdict
+import csv
+
+
+def grappe(slug):
+    """Meme regle que calib_structure04.grappe, ecrite sur les slugs."""
+    for p_ in ("brain", "skin", "artery", "esophagus", "colon", "heart", "cervix", "adipose"):
+        if slug.startswith(p_):
+            return p_
+    return slug
+
+
+BR = np.array([t.startswith("brain") for t in tisL])
+GR = np.array([grappe(t) for t in tisL])
+
+
+def boot_croise(num, den):
+    """Listes ET grappes anatomiques retirees ensemble."""
+    ul, il = np.unique(nomL, return_inverse=True)
+    ug, ig = np.unique(GR, return_inverse=True)
+    N, D = np.zeros((len(ul), len(ug))), np.zeros((len(ul), len(ug)))
+    np.add.at(N, (il, ig), num); np.add.at(D, (il, ig), den)
+    r = []
+    for _ in range(NB):
+        wl = np.bincount(rng.integers(0, len(ul), len(ul)), minlength=len(ul))
+        wg = np.bincount(rng.integers(0, len(ug), len(ug)), minlength=len(ug))
+        d_ = wl @ D @ wg
+        if d_ > 0:
+            r.append(wl @ N @ wg / d_)
+    return [float(x) for x in np.percentile(r, [2.5, 97.5])]
+
+
+def controle(P_, noms_, n_nul):
+    """D et significatifs du test bilateral ; p basse = (nb de nuls <= rho + 1) / (n + 1)."""
+    P2 = np.minimum(1, 2 * np.minimum(P_, 1 - P_ + 1 / (n_nul + 1)))
+    s2 = P2 < .05
+    a, b = s2[:, 0] ^ s2[:, 1], s2[:, 2] ^ s2[:, 3]
+    return {"D_A": int(a.sum()), "D_B": int(b.sum()), "rapport": float(b.sum() / a.sum()),
+            "D_B_marginales": int((b & (abs(P2[:, 2] - P2[:, 3]) < .05)).sum()),
+            "significatifs": {n: int(s2[:, i].sum()) for i, n in enumerate(noms_)}}, a, b
+
+
+NOMS = ["A_apparie", "A_uniforme", "B_apparie", "B_uniforme"]
+bil, a2, b2 = controle(P, NOMS, 5000)
+bil["ic95_par_liste"] = boot_groupes(nomL, b2, a2)
+chg, chgu = s[:, 0] ^ s[:, 2], s[:, 1] ^ s[:, 3]
+moyA = np.array([t["A_scanpy_bin"]["moyenne"] for x in L for t in x[4]["par_tissu"].values()])
+pm3 = np.digitize((P[:, 2] + P[:, 3]) / 2, [.3, .7])
+tail = lambda y: float(np.corrcoef(*(stats.rankdata(np.round(z, 13)) for z in y))[0, 1])
+
+
+def residu(y, x):
+    X = np.c_[np.ones(len(x)), x]
+    return y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
+
+
+tr = {}
+for lo_, hi_ in ((30, 59), (60, 119), (120, 249), (250, 500)):
+    x = [e["W"] > np.interp(e["k"], gr, q95) for e in S if lo_ <= e["k"] <= hi_]
+    tr[f"{lo_}_{hi_}"] = float(np.mean(x))
+hors = ~BR
+h4 = [(x["nom"], t["slug"], *(t[f"{v}__p_{u}"] for v in (A, B) for u in ("apparie", "uniforme")))
+      for x in j(G / "signatures04_H4.json")["signatures"] for t in x["par_tissu"]]
+P4 = np.array([x[2:] for x in h4])
+br4 = np.array([x[1].startswith("brain") for x in h4])
+s4 = P4 < .05
+b04, _, _ = controle(P4, NOMS, 20000)
+b04.update(n=len(P4), unilateral_D_A=int((s4[:, 0] ^ s4[:, 1]).sum()),
+           unilateral_D_B=int((s4[:, 2] ^ s4[:, 3]).sum()),
+           D_A_cerveau=int((s4[:, 0] ^ s4[:, 1])[br4].sum()),
+           D_B_cerveau=int((s4[:, 2] ^ s4[:, 3])[br4].sum()), n_cerveau=int(br4.sum()))
+# Puissance de K1 : dispersion observee, normale tronquee a [0, 1]
+sd = float(np.std(rangs, ddof=1))
+pui = {}
+for vrai in (.7, .8):
+    t_ = np.clip(rng.normal(vrai, sd, (20000, n)), 0, 1)
+    bas_ = t_.mean(1) - stats.t.ppf(.975, n - 1) * t_.std(1, ddof=1) / np.sqrt(n)
+    pui[str(vrai)] = float((bas_ > .5).mean())
+out["apres_relecture"] = {
+    "bilateral": bil, "analyse04_H4": b04,
+    "cerveau": {"part_comparaisons": float(BR.mean()), "D_A": int(dA[BR].sum()),
+                "part_D_A": float(dA[BR].sum() / dA.sum()), "D_B": int(dB[BR].sum()),
+                "n_tissus": len(set(tisL[BR])),
+                "part_perdues": float((s[:, 0] & ~s[:, 2] & BR).sum() / (s[:, 0] & ~s[:, 2]).sum())},
+    "hors_cerveau": {"D_A": int(dA[hors].sum()), "D_B": int(dB[hors].sum()),
+                     "rapport": float(dB[hors].sum() / dA[hors].sum()),
+                     "A_apparie": int(s[hors, 0].sum()), "B_apparie": int(s[hors, 2].sum())},
+    "n_grappes": len(set(GR)) if len(set(GR)) == 29 else sys.exit("grappes"),
+    "ic95_K4_listes_x_grappes": boot_croise(dB, dA),
+    "ic95_K5_listes_x_grappes": boot_croise(mB, dB),
+    "part_decalages_A_negatifs": float((moyA < 0).mean()),
+    "p_B_apparie_plus_grand_que_uniforme": {
+        z_: {"plus_grand": int((P[:, 2] > P[:, 3])[pm3 == i].sum()),
+             "plus_petit": int((P[:, 2] < P[:, 3])[pm3 == i].sum())}
+        for i, z_ in enumerate(("p_moyen_sous_0_3", "p_moyen_0_3_a_0_7", "p_moyen_sur_0_7"))},
+    "B_apparie_p_sur_0_95": int((P[:, 2] > .95).sum()),
+    "changements_nul_uniforme_perdus": int((s[:, 1] & ~s[:, 3]).sum()),
+    "changements_nul_uniforme_gagnes": int((~s[:, 1] & s[:, 3]).sum()),
+    "changements": {n_: {"listes": len(set(nomL[x])), "tissus": len(set(tisL[x])),
+                         **{c: int(x[colL == c].sum()) for c in C}}
+                    for n_, x in (("apparie", chg), ("uniforme", chgu))},
+    "K5_par_collection": {c: [int(mB[colL == c].sum()), int(dB[colL == c].sum())] for c in C},
+    "correlations_avec_delta": {
+        "taille_brut": tail((k, d)), "W_brut": tail((w, d)),
+        "taille_partiel_a_W_fixe": tail((residu(np.log(k), w), residu(d, w)))},
+    "K2_par_taille": tr, "K1_puissance": pui}
+with open(G / "p_par_tissu05.csv", "w", newline="", encoding="utf-8") as fh:
+    c_ = csv.writer(fh, lineterminator="\n")
+    c_.writerow(["liste", "collection", "k", "tissu", "scanpy_p_apparie", "scanpy_p_uniforme",
+                 "corrige_p_apparie", "corrige_p_uniforme"])
+    c_.writerows([*x[:4], *(f"{v:.6f}" for v in x[4:])] for x in lig)
+with open(G / "delta_par_tissu05.csv", "w", newline="", encoding="utf-8") as fh:
+    c_ = csv.writer(fh, lineterminator="\n")
+    c_.writerow(["liste", "collection", "k", "tissu", "scanpy_nul_moyen", "corrige_nul_moyen"])
+    for x in L:
+        c_.writerows([x[4]["nom"], x[0], x[3], t, f"{v[A]['moyenne']:.6f}", f"{v[B]['moyenne']:.6f}"]
+                     for t, v in x[4]["par_tissu"].items())
 (G / "derives05.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(json.dumps(out, indent=1, ensure_ascii=False))

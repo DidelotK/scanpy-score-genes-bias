@@ -271,6 +271,12 @@ corrigée, le nul apparié rend le plus souvent un p un peu plus grand que le nu
 reste donc un petit décalage systématique, dont la cause n'a pas été cherchée. L'énoncé de
 l'analyse 03, « zéro discordance », était vrai de SenMayo et ne se généralise pas.
 
+**Le test est unilatéral, et ce rapport ne le disait pas avant le 22 décembre** : seule une
+hausse du score avec l'âge peut être significative. Le choix vient de l'analyse 01. Avec un test
+bilatéral, calculé après coup, les désaccords passent de 91 à 10 au lieu de 87 à 17 ; le verdict
+reste « rejetée ». Les régions cérébrales portent 51 des 87 désaccords de scanpy, pour 169 des 637
+comparaisons.
+
 **Les p de cette section sont bruts, comme la définition de `D` le voulait.** Le FDR par
 famille promis à la section 7 du pré-enregistrement n'avait pas été calculé.
 
@@ -313,8 +319,9 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
    d'unités au plus indépendantes. La réserve de non-indépendance que la section 7 du
    pré-enregistrement promettait pour toutes les p-values a été reproduite sur l'axe des
    signatures ; elle est levée ici, pas dissimulée.
-3. **H3 compare des listes curées à un tirage uniforme.** N'importe quel jeu MSigDB serait
-   probablement au-dessus du 95ᵉ centile, pour la même raison : un jeu curé rassemble des
+3. **H3 compare des listes curées à un tirage uniforme.** L'[analyse 05](rapport-05-listes-publiees.md)
+   l'a vérifié depuis : la grande majorité des listes publiées dépassent ce centile. Comme nous
+   l'écrivions avant elle, n'importe quel jeu MSigDB serait probablement au-dessus du 95ᵉ centile, pour la même raison : un jeu curé rassemble des
    gènes co-exprimés, donc d'abondances voisines. Le comparateur qui ferait de H3 un test
    — des jeux de taille appariée **sans rapport avec la sénescence**, tirés des mêmes
    collections — n'existe pas dans ce dépôt et n'a pas été collecté. L'ajouter maintenant
@@ -342,20 +349,23 @@ pré-enregistrement, et ils affaiblissent les verdicts de ce rapport.
 9. **L'échantillon de signatures est un échantillon de convenance**, et deux signatures
    candidates n'ont pas pu être téléchargées. Un biais de sélection des noms candidats
    n'est pas exclu, même si la liste a été commitée avant le premier téléchargement.
-10. **Rien au-delà de GTEx** : un seul jeu de données, une seule quantification, un âge en
+10. **Le nul ignore la co-expression.** Les gènes d'une liste publiée varient souvent ensemble,
+    ceux d'une liste témoin beaucoup moins. Un p sous 0,05 ne montre donc pas, à lui seul, un lien
+    propre avec l'âge, même sous la pondération corrigée.
+11. **Rien au-delà de GTEx** : un seul jeu de données, une seule quantification, un âge en
     tranches de dix ans.
-11. **Rien sur la sénescence comme phénomène biologique, ni sur la qualité des signatures
+12. **Rien sur la sénescence comme phénomène biologique, ni sur la qualité des signatures
     étudiées, ni sur les analyses publiées nommément.** Vérifier ce que telle publication
     a réellement calculé demanderait de lire son code, ce qui n'est pas le périmètre.
-12. **H2 n'est pas un test puissant**, et son « atteinte » n'est pas une preuve d'identité :
+13. **H2 n'est pas un test puissant**, et son « atteinte » n'est pas une preuve d'identité :
     la section 6 chiffre l'écart qu'elle aurait laissé passer.
-13. **Trois obligations du pré-enregistrement n'étaient pas tenues quand les verdicts ont été
+14. **Trois obligations du pré-enregistrement n'étaient pas tenues quand les verdicts ont été
     rendus** : H4 sur des listes aléatoires, le FDR par famille, et l'intervalle à deux
     niveaux sur les `Δ` des signatures et sur `D`. Deux relectures adverses les ont trouvées.
-14. **H2 a été calculée sur deux machines, en plusieurs processus**, puis assemblée. Dix
+15. **H2 a été calculée sur deux machines, en plusieurs processus**, puis assemblée. Dix
     signatures sur treize viennent de la seconde. L'équivalence a été contrôlée avant, par
     l'identité des données et le rejeu de valeurs connues, sans écart.
-15. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
+16. **Des durées citées par l'amendement 1 ne sont dans aucun fichier.** La calibration ne
     persiste ses temps par liste que depuis un commit postérieur à son premier tirage ;
     l'estimateur de coût échoue en le disant plutôt que d'inventer une durée. Aucune durée
     n'est donc citée dans ce rapport.

@@ -118,6 +118,13 @@ def valeurs_des_fichiers() -> tuple[set, set, list]:
             absents.append(nom)
             continue
         visite(json.loads(f.read_text(encoding="utf-8")))
+    # Controles bilateral et cerveau de H4, calcules par rederive05.py : ce bloc-la, pas le
+    # reste du fichier, qui appartient a l'analyse 05.
+    f = OUT / "derives05.json"
+    if f.exists():
+        visite(json.loads(f.read_text(encoding="utf-8"))["apres_relecture"]["analyse04_H4"])
+    else:
+        absents.append(f.name)
     prov = DATA / "provenance04.json"
     if prov.exists():
         visite(json.loads(prov.read_text(encoding="utf-8")))

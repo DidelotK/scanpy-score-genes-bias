@@ -108,7 +108,6 @@
       "B_apparie": 504,
       "B_uniforme": 549
     },
-    "n_attendu_sous_0.05_si_rien": 391.85,
     "changements_A_vers_B_nul_apparie": 666,
     "dont_perdus_nul_apparie": 643,
     "dont_gagnes_nul_apparie": 23,
@@ -165,5 +164,134 @@
         "n_tissus": 46
       }
     ]
+  },
+  "apres_relecture": {
+    "bilateral": {
+      "D_A": 1123,
+      "D_B": 132,
+      "rapport": 0.11754229741763135,
+      "D_B_marginales": 128,
+      "significatifs": {
+        "A_apparie": 1218,
+        "A_uniforme": 567,
+        "B_apparie": 560,
+        "B_uniforme": 654
+      },
+      "ic95_par_liste": [
+        0.09436693477067155,
+        0.14465486183330856
+      ]
+    },
+    "analyse04_H4": {
+      "D_A": 91,
+      "D_B": 10,
+      "rapport": 0.10989010989010989,
+      "D_B_marginales": 10,
+      "significatifs": {
+        "A_apparie": 117,
+        "A_uniforme": 40,
+        "B_apparie": 54,
+        "B_uniforme": 60
+      },
+      "n": 637,
+      "unilateral_D_A": 87,
+      "unilateral_D_B": 17,
+      "D_A_cerveau": 51,
+      "D_B_cerveau": 5,
+      "n_cerveau": 169
+    },
+    "cerveau": {
+      "part_comparaisons": 0.2654076815107822,
+      "D_A": 534,
+      "part_D_A": 0.5920177383592018,
+      "D_B": 30,
+      "n_tissus": 13,
+      "part_perdues": 0.5940902021772939
+    },
+    "hors_cerveau": {
+      "D_A": 368,
+      "D_B": 55,
+      "rapport": 0.14945652173913043,
+      "A_apparie": 505,
+      "B_apparie": 263
+    },
+    "n_grappes": 29,
+    "ic95_K4_listes_x_grappes": [
+      0.058864701659558295,
+      0.23104727327425884
+    ],
+    "ic95_K5_listes_x_grappes": [
+      0.9285714285714286,
+      1.0
+    ],
+    "part_decalages_A_negatifs": 0.7146750308515014,
+    "p_B_apparie_plus_grand_que_uniforme": {
+      "p_moyen_sous_0_3": {
+        "plus_grand": 1906,
+        "plus_petit": 644
+      },
+      "p_moyen_0_3_a_0_7": {
+        "plus_grand": 1197,
+        "plus_petit": 1370
+      },
+      "p_moyen_sur_0_7": {
+        "plus_grand": 419,
+        "plus_petit": 2248
+      }
+    },
+    "B_apparie_p_sur_0_95": 565,
+    "changements_nul_uniforme_perdus": 32,
+    "changements_nul_uniforme_gagnes": 279,
+    "changements": {
+      "apparie": {
+        "listes": 120,
+        "tissus": 45,
+        "CGP": 253,
+        "REACTOME": 94,
+        "WIKIPATHWAYS": 132,
+        "GOBP": 187
+      },
+      "uniforme": {
+        "listes": 98,
+        "tissus": 40,
+        "CGP": 99,
+        "REACTOME": 35,
+        "WIKIPATHWAYS": 75,
+        "GOBP": 102
+      }
+    },
+    "K5_par_collection": {
+      "CGP": [
+        24,
+        24
+      ],
+      "REACTOME": [
+        14,
+        14
+      ],
+      "WIKIPATHWAYS": [
+        21,
+        21
+      ],
+      "GOBP": [
+        25,
+        26
+      ]
+    },
+    "correlations_avec_delta": {
+      "taille_brut": 0.8228357918921746,
+      "W_brut": 0.7831351654309091,
+      "taille_partiel_a_W_fixe": 0.7727947611466609
+    },
+    "K2_par_taille": {
+      "30_59": 0.7706620510601471,
+      "60_119": 0.8752374920835972,
+      "120_249": 0.9214145383104125,
+      "250_500": 0.9659735349716446
+    },
+    "K1_puissance": {
+      "0.7": 0.4032,
+      "0.8": 0.71085
+    }
   }
 }
