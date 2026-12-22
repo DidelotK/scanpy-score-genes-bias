@@ -7,8 +7,10 @@
 > `scanpy.tl.score_genes`, que l'analyse 03 a isolé sur les mêmes 49 tissus.
 > Avec un échantillonnage des contrôles par gène plutôt que par classe
 > d'abondance, la discordance de **17 tissus sur 49** annoncée ci-dessous
-> tombe à **0 sur 49**, le décalage du nul disparaît dans **49 tissus sur
-> 49**, et les **25** tissus significatifs après FDR se réduisent à **2**.
+> tombe à **0 sur 49**, le décalage du nul **passe sous la tolérance déclarée
+> de 0,05** dans **49 tissus sur 49** — il ne s'annule pas pour autant, voir le
+> §4 du rapport 03 —, et les **25** tissus significatifs après FDR se réduisent
+> à **2**.
 >
 > Son pré-enregistrement [`QUESTION-03.md`](QUESTION-03.md) fixait le seuil
 > `D_B ≤ 5` avant tout calcul et m'engageait, s'il était franchi, à l'écrire
