@@ -112,7 +112,9 @@ def table_s1():
 
 def table_decomposition():
     """Decomposition post hoc de l'ecart de W (amendement 1)."""
-    lig = ["| Taille | A, convention du dépôt | B, convention alignée "
+    # "A recalcule" et non "A" : cette colonne n'est PAS celle du tableau de S1.
+    # Meme grandeur, autre tirage de listes, d'ou des ecarts de l'ordre de 0,001.
+    lig = ["| Taille | A, convention du dépôt (recalculée) | B, convention alignée "
            "| C, + taille alignée | Cellules uniques | Part convention | "
            "Part taille | Reste |",
            "|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -127,7 +129,8 @@ def table_decomposition():
             f"{fr(d['part_taille_B_vers_C'], '4')} | "
             f"{fr(d['reste_attribuable_au_regime_C_vers_sc'], '4')} |")
     return _trad("\n".join(lig), [
-        ("Taille", "Size"), ("A, convention du dépôt", "A, repository convention"),
+        ("Taille", "Size"),
+        ("A, convention du dépôt (recalculée)", "A, repository convention (recomputed)"),
         ("B, convention alignée", "B, aligned convention"),
         ("C, + taille alignée", "C, + aligned size"),
         ("Cellules uniques", "Single cells"),

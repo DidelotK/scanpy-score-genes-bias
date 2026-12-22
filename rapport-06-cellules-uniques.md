@@ -234,13 +234,22 @@ façon dont les classes d'abondance ont été construites ?
 **Pour `W` (amendement 1).** La décomposition sépare trois parts : la convention de découpage
 (A→B), la taille de l'univers (B→C), et le reste, seul imputable au régime de données.
 
-| Taille | A, convention du dépôt | B, convention alignée | C, + taille alignée | Cellules uniques | Part convention | Part taille | Reste |
+| Taille | A, convention du dépôt (recalculée) | B, convention alignée | C, + taille alignée | Cellules uniques | Part convention | Part taille | Reste |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 30 | 0,2095 | 0,2042 | 0,2042 | 0,2042 | −0,0054 | 0,0000 | 0,0000 |
 | 60 | 0,2262 | 0,2095 | 0,2095 | 0,2111 | −0,0167 | −0,0000 | 0,0016 |
 | 124 | 0,2151 | 0,1680 | 0,1653 | 0,1667 | −0,0470 | −0,0027 | 0,0013 |
 | 250 | 0,1990 | 0,1207 | 0,1193 | 0,1200 | −0,0783 | −0,0014 | 0,0007 |
 | 500 | 0,1867 | 0,0860 | 0,0827 | 0,0833 | −0,1007 | −0,0033 | 0,0007 |
+
+**Pourquoi la colonne A de ce tableau ne redonne pas exactement le `W` bulk du § 5.** C'est la même
+grandeur, mesurée deux fois avec deux tirages de listes différents : le § 5 lit
+`calib_structure04.json`, ce tableau lit le recalcul du contrôle, dont le garde-fou n'exige qu'une
+reproduction à 0,005 près, pas à l'identique. Les écarts
+constatés valent 0,0012 à k = 124 et
+0,0004 à k = 250 — d'où, à ces deux tailles, trois parts qui ne
+somment pas tout à fait à l'écart du § 5. Le lecteur qui additionne les colonnes doit le savoir. *(Précision ajoutée le 22 décembre 2026,
+constat d'une relecture adverse.)*
 
 La convention emporte presque tout l'écart ; la taille de l'univers n'en prend qu'une miette ; il
 ne reste quasi rien pour le régime. **S1, telle qu'elle était posée, ne séparait pas le régime de

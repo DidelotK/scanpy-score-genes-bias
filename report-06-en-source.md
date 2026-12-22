@@ -206,6 +206,15 @@ regime.
 
 {{TABLE_DECOMPOSITION}}
 
+**Why column A of this table does not exactly reproduce the bulk `W` of § 5.** It is the same
+quantity, measured twice with two different draws of gene sets: § 5 reads `calib_structure04.json`,
+this table reads the control's recomputation, whose guard only requires reproduction to within
+{{X.garde_reproduction_de_A.tolerance|3}}, not exactly. The observed gaps are
+{{X.garde_reproduction_de_A.ecarts.124|4}} at k = 124 and
+{{X.garde_reproduction_de_A.ecarts.250|4}} at k = 250 — hence, at those two sizes, three shares that
+do not quite sum to the gap in § 5. A reader adding up the columns needs to know. *(Clarification
+added on 22 December 2026, found by an adversarial review.)*
+
 The convention carries away almost the whole gap; the size of the universe takes only a crumb; there
 is next to nothing left for the regime. **S1, as it was posed, did not separate the regime from its
 plumbing.** I say this as a defect of my rule, not as a result: the rule was written believing `W`

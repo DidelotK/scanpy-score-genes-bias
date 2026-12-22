@@ -221,13 +221,22 @@ the abundance bins were built?
 (A→B), the size of the universe (B→C), and the remainder, the only part attributable to the data
 regime.
 
-| Size | A, repository convention | B, aligned convention | C, + aligned size | Single cells | Convention share | Size share | Remainder |
+| Size | A, repository convention (recomputed) | B, aligned convention | C, + aligned size | Single cells | Convention share | Size share | Remainder |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 30 | 0.2095 | 0.2042 | 0.2042 | 0.2042 | −0.0054 | 0.0000 | 0.0000 |
 | 60 | 0.2262 | 0.2095 | 0.2095 | 0.2111 | −0.0167 | −0.0000 | 0.0016 |
 | 124 | 0.2151 | 0.1680 | 0.1653 | 0.1667 | −0.0470 | −0.0027 | 0.0013 |
 | 250 | 0.1990 | 0.1207 | 0.1193 | 0.1200 | −0.0783 | −0.0014 | 0.0007 |
 | 500 | 0.1867 | 0.0860 | 0.0827 | 0.0833 | −0.1007 | −0.0033 | 0.0007 |
+
+**Why column A of this table does not exactly reproduce the bulk `W` of § 5.** It is the same
+quantity, measured twice with two different draws of gene sets: § 5 reads `calib_structure04.json`,
+this table reads the control's recomputation, whose guard only requires reproduction to within
+0.005, not exactly. The observed gaps are
+0.0012 at k = 124 and
+0.0004 at k = 250 — hence, at those two sizes, three shares that
+do not quite sum to the gap in § 5. A reader adding up the columns needs to know. *(Clarification
+added on 22 December 2026, found by an adversarial review.)*
 
 The convention carries away almost the whole gap; the size of the universe takes only a crumb; there
 is next to nothing left for the regime. **S1, as it was posed, did not separate the regime from its

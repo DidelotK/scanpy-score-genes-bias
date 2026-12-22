@@ -219,6 +219,15 @@ façon dont les classes d'abondance ont été construites ?
 
 {{TABLE_DECOMPOSITION}}
 
+**Pourquoi la colonne A de ce tableau ne redonne pas exactement le `W` bulk du § 5.** C'est la même
+grandeur, mesurée deux fois avec deux tirages de listes différents : le § 5 lit
+`calib_structure04.json`, ce tableau lit le recalcul du contrôle, dont le garde-fou n'exige qu'une
+reproduction à {{X.garde_reproduction_de_A.tolerance|3}} près, pas à l'identique. Les écarts
+constatés valent {{X.garde_reproduction_de_A.ecarts.124|4}} à k = 124 et
+{{X.garde_reproduction_de_A.ecarts.250|4}} à k = 250 — d'où, à ces deux tailles, trois parts qui ne
+somment pas tout à fait à l'écart du § 5. Le lecteur qui additionne les colonnes doit le savoir. *(Précision ajoutée le 22 décembre 2026,
+constat d'une relecture adverse.)*
+
 La convention emporte presque tout l'écart ; la taille de l'univers n'en prend qu'une miette ; il
 ne reste quasi rien pour le régime. **S1, telle qu'elle était posée, ne séparait pas le régime de
 sa plomberie.** Je le dis comme un défaut de ma règle, pas comme un résultat : la règle a été
