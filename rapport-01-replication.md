@@ -203,9 +203,16 @@ Le cas de la peau mérite d'être relevé, parce qu'il est contre-intuitif et qu
 n'est pas un défaut des critères mais un fait : avec le score z-moyen, SenMayo y
 **bat nettement le nul apparié** (p apparié = 0,0076) tout en étant **non
 significatif au test de Spearman ordinaire** (ρ = +0,089, p nominal = 0,31). Les
-deux énoncés sont compatibles : le nul apparié est centré sur ρ = −0,140 dans ce
-jeu (section 4.3), si bien qu'un ρ faiblement positif est déjà inhabituel pour
-une liste de gènes de cette abondance. Un test dit que l'association n'est pas
+deux énoncés sont compatibles : le nul apparié **du score z-moyen** est centré
+sur ρ = −0,241 dans ce jeu (`null_matched_sec_mean_rho`), si bien qu'un ρ
+faiblement positif est déjà inhabituel pour une liste de gènes de cette
+abondance.
+
+*(Correction du 2026-12-22 : ce paragraphe citait −0,140, qui est la moyenne du
+nul du score **primaire** — celle du tableau 4.3 — alors qu'il raisonne sur le
+score secondaire. Le chiffre juste est plus négatif, donc l'argument tient plus
+fortement et non moins ; il n'en était pas moins le mauvais, et la valeur du
+score secondaire n'était affichée nulle part. Constat d'une relecture adverse.)* Un test dit que l'association n'est pas
 distinguable de zéro ; l'autre dit qu'elle n'est pas distinguable de zéro mais
 l'est d'un panel comparable. Ils ne répondent pas à la même question.
 
@@ -229,7 +236,7 @@ l'est d'un panel comparable. Ils ne répondent pas à la même question.
 
 C'est l'observation la plus instructive du lot.
 
-| Jeu | moyenne du nul apparié | écart-type | q95 | écart-type supposé par le p nominal |
+| Jeu | moyenne du nul apparié **(score primaire)** | écart-type | q95 | écart-type supposé par le p nominal |
 |---|---|---|---|---|
 | GSE113957 | −0,140 | **0,265** | +0,338 | 0,088 |
 | GSE164471 | **+0,123** | 0,119 | +0,323 | 0,141 |
