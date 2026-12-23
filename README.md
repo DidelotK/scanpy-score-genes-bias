@@ -42,12 +42,20 @@ p-values on either side of 0.05, but 3 of the 10 on random lists oppose clearly 
   disagreements there too, but the bias itself is about eight times *smaller* than on bulk, and
   the `W` thresholds calibrated on bulk do **not** transfer. Still one dataset, still one trait,
   and single cells are covered only for blood-borne immune cell types.
+- **These counts do not tell any individual reader whether their own result is affected, and
+  analysis 07 shows we cannot tell them.** Structure alone — our own `W` statistic included —
+  separates verdict flips from non-flips at AUROC 0.568, CI [0.519, 0.613]; catching 90% of the
+  flips would mean flagging 86% of everything, and `W` does **worse than the plain size of the
+  gene list** (0.666). `W` predicts how far a score moves, not whether a verdict crosses a
+  threshold, because that also depends on where the p-value already stood. Three of the four
+  pre-registered hypotheses are rejected and the fourth is undetermined.
 - **No human outside the project has reviewed this work.**
 
 ## Reports
 
 | | Report | Pre-registration (French) |
 |---|---|---|
+| **Analysis 07**, can structure alone tell you in advance? **No** | [French](rapport-07-structure-ne-predit-pas.md) | [`QUESTION-07.md`](QUESTION-07.md) |
 | **Analysis 06**, single-cell matrices | [English](report-06-en.md) · [French](rapport-06-cellules-uniques.md) | [`QUESTION-06.md`](QUESTION-06.md) |
 | **Analysis 05**, randomly drawn published gene sets | [English](report-05-en.md) · [French](rapport-05-listes-publiees.md) | [`QUESTION-05.md`](QUESTION-05.md) |
 | **Analysis 04**, list structure, 13 gene sets, random lists | [English](report-04-en.md) · [French](rapport-04-structure-artefact.md) | [`QUESTION-04.md`](QUESTION-04.md), [brief](BRIEF-04-multi-signatures.md) |

@@ -221,10 +221,27 @@ def table_bulk() -> pd.DataFrame:
     p = pd.read_csv(OUT / "p_par_tissu05.csv")
     fusion = structure.merge(p, on=["liste", "collection", "k", "tissu"],
                              how="inner", validate="one_to_one")
-    if len(fusion) != len(p) or len(fusion) != len(structure):
-        die(f"la fusion rend {len(fusion)} lignes pour {len(structure)} "
-            f"structures et {len(p)} mesures : les deux tables ne decrivent "
-            f"pas les memes comparaisons, on s'arrete")
+    if len(fusion) != len(p):
+        die(f"la fusion rend {len(fusion)} lignes pour {len(p)} mesures : une "
+            f"comparaison mesuree par l'analyse 05 n'a pas de structure, on "
+            f"s'arrete")
+    # Les comparaisons sans mesure sont celles ou l'analyse 05 n'a pas pu
+    # construire de nul apparie : une classe du nul manquait de genes. Elles
+    # sont comptees et NOMMEES, jamais oubliees -- et leur motif vient du
+    # fichier de l'analyse 05, pas d'une supposition d'ici.
+    manquantes = structure.merge(p[["liste", "tissu"]].assign(_m=1),
+                                 on=["liste", "tissu"], how="left")
+    manquantes = manquantes[manquantes["_m"].isna()]
+    sans_mesure = []
+    for r in manquantes.itertuples():
+        f = OUT / "msigdb05_par_liste" / f"desaccords_{r.liste}.json"
+        motif = "fichier de l'analyse 05 absent"
+        if f.exists():
+            d = json.loads(f.read_text(encoding="utf-8"))
+            motif = d.get("tissus_sans_nul_apparie", {}).get(r.tissu, motif)
+        sans_mesure.append({"liste": r.liste, "tissu": r.tissu,
+                            "W": float(r.W), "motif": motif})
+    fusion.attrs["sans_mesure"] = sans_mesure
 
     fusion["Y1"] = ((fusion["scanpy_p_apparie"] < SEUIL_P)
                     != (fusion["corrige_p_apparie"] < SEUIL_P))
@@ -246,25 +263,36 @@ def table_cellules_uniques() -> pd.DataFrame:
 
     pop = {x["nom"]: x for x in
            json.loads(POP.read_text(encoding="utf-8"))["listes"]}
-    lignes = []
+    lignes, ignorees = [], []
     for f in sorted((dossier / "par_unite_de_travail").glob("desaccords_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         nom = d["nom"]
-        genes = pop[nom]["genes"] if nom in pop else None
-        for unite, v in d["par_unite"].items():
+        if nom not in pop:
+            die(f"{nom} mesure par l'analyse 06 mais absent de "
+                f"population05.json : sa liste de genes est introuvable, "
+                f"donc son W aussi, et on ne devine pas")
+        genes = pop[nom]["genes"]
+        for v in d["par_unite"]:
+            unite = v["unite"]
             cle = unite.replace(" ", "_").replace("/", "_")
-            if cle not in unites or genes is None:
+            if cle not in unites:
+                ignorees.append({"liste": nom, "unite": unite,
+                                 "motif": "matrice de l'unite non retrouvee "
+                                          "sous results/sc06/unites"})
                 continue
             bin_ids, pos_u = unites[cle]
             idx = np.array([pos_u[g] for g in genes if g in pos_u])
             if len(idx) == 0:
+                ignorees.append({"liste": nom, "unite": unite,
+                                 "motif": "aucun gene de la liste dans "
+                                          "l'univers de cette unite"})
                 continue
             lignes.append({
                 "liste": nom, "unite": unite, "k": int(len(idx)),
                 "W": w_d_une_liste(bin_ids, idx),
                 "classes_occupees": classes_occupees(bin_ids, idx),
-                "scanpy_p_apparie": v["scanpy_p_apparie"],
-                "corrige_p_apparie": v["corrige_p_apparie"],
+                "scanpy_p_apparie": v["A_scanpy_bin__p_apparie"],
+                "corrige_p_apparie": v["B_pr4373_gene__p_apparie"],
             })
     t = pd.DataFrame(lignes)
     if t.empty:
@@ -272,6 +300,7 @@ def table_cellules_uniques() -> pd.DataFrame:
             "pas etre jugee, et un garde-fou ne passe pas en silence")
     t["Y1"] = ((t["scanpy_p_apparie"] < SEUIL_P)
                != (t["corrige_p_apparie"] < SEUIL_P))
+    t.attrs["ignorees"] = ignorees
     return t
 
 
@@ -287,7 +316,8 @@ def main() -> int:
               "graine": GRAINE, "n_boot": N_BOOT, "n_parts": N_PARTS,
               "n_comparaisons": int(len(bulk)),
               "n_jeux": int(bulk["liste"].nunique()),
-              "n_tissus": int(bulk["tissu"].nunique())}
+              "n_tissus": int(bulk["tissu"].nunique()),
+              "comparaisons_sans_mesure": bulk.attrs.get("sans_mesure", [])}
 
     for etiq in ("Y1", "Y2"):
         y = bulk[etiq].to_numpy()
@@ -359,6 +389,7 @@ def main() -> int:
         "seuil_bulk": s_etoile,
         "plage_W_bulk": [w_min, w_max],
         "n_comparaisons": int(len(sc)),
+        "comparaisons_ignorees": sc.attrs.get("ignorees", []),
         "n_jugeables": int(len(jugeables)),
         "n_hors_plage_de_W": int(len(ecartees)),
         "hors_plage": sorted({f"{r.liste} / {r.unite}"
@@ -371,7 +402,29 @@ def main() -> int:
         "verdict": verdict_borne_haute(ic_sc, H4_SENSIBILITE, H4_SENSIBILITE),
     }
 
+    # Modele a deux variables, PUBLIE SANS VERDICT (QUESTION-07.md, H3). Mesure
+    # hors part, avec le meme decoupage par jeu de genes : un ajustement juge
+    # sur ses propres donnees se flatte toujours.
+    from sklearn.linear_model import LogisticRegression
+    parts1 = parts_par_jeu(noms)
+    X = np.column_stack([w, np.log(k)])
+    p_hors = np.empty(len(bulk), dtype=float)
+    for p in range(N_PARTS):
+        app, test = parts1 != p, parts1 == p
+        mod = LogisticRegression(max_iter=1000).fit(X[app], y1[app])
+        p_hors[test] = mod.predict_proba(X[test])[:, 1]
+    auroc_deux = auroc(y1, p_hors)
+
     sortie["descriptif_sans_verdict"] = {
+        "auroc_classes_occupees_Y1": auroc(
+            y1, bulk["classes_occupees"].to_numpy(dtype=float)),
+        "auroc_modele_W_et_log_k_hors_part_Y1": auroc_deux,
+        "ic95_auroc_modele_hors_part": list(ic_par_jeu(
+            noms, lambda i: auroc(y1[i], p_hors[i]))),
+        "note_modele": ("ajuste sur quatre cinquiemes des jeux de genes et "
+                        "evalue sur le cinquieme restant, meme decoupage que "
+                        "H2 ; publie sans verdict, le dossier promettait un "
+                        "seuil lisible et non un ajustement"),
         "W_quantiles": {str(q): float(np.quantile(w, q))
                         for q in (0, 0.05, 0.25, 0.5, 0.75, 0.95, 1)},
         "classes_occupees_quantiles": {

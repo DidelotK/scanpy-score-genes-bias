@@ -1,0 +1,201 @@
+{
+ "nature": "analyse 07 ; regles de QUESTION-07.md",
+ "graine": 7,
+ "n_boot": 10000,
+ "n_parts": 5,
+ "n_comparaisons": 7837,
+ "n_jeux": 160,
+ "n_tissus": 49,
+ "comparaisons_sans_mesure": [
+  {
+   "liste": "WP_OXIDATIVE_PHOSPHORYLATION",
+   "tissu": "adipose_subcutaneous",
+   "W": 0.41569767441860467,
+   "motif": "classe 24 demande 2 genes, le pool n'en offre que 1. Les listes du nul seraient plus petites que la signature (43 genes), donc non comparables au nul uniforme. Signature trop grande ou trop concentree pour ce jeu de donnees."
+  },
+  {
+   "liste": "WP_OXIDATIVE_PHOSPHORYLATION",
+   "tissu": "breast_mammary_tissue",
+   "W": 0.36046511627906974,
+   "motif": "classe 24 demande 6 genes, le pool n'en offre que 5. Les listes du nul seraient plus petites que la signature (43 genes), donc non comparables au nul uniforme. Signature trop grande ou trop concentree pour ce jeu de donnees."
+  },
+  {
+   "liste": "WP_OXIDATIVE_PHOSPHORYLATION",
+   "tissu": "liver",
+   "W": 0.5049833887043189,
+   "motif": "classe 24 demande 1 genes, le pool n'en offre que 0. Les listes du nul seraient plus petites que la signature (43 genes), donc non comparables au nul uniforme. Signature trop grande ou trop concentree pour ce jeu de donnees."
+  }
+ ],
+ "Y1": {
+  "n_positifs": 666,
+  "part_positifs": 0.08498149802220237,
+  "auroc_W": 0.5683023003480401,
+  "auroc_k": 0.6661346187911521,
+  "auroc_W_moins_k": -0.09783231844311202,
+  "ic95_auroc_W": [
+   0.5192054223683522,
+   0.6133403597569475
+  ],
+  "ic95_auroc_W_moins_k": [
+   -0.14808316196640744,
+   -0.04627110393334163
+  ],
+  "seuils_par_part": {
+   "0": 0.2333333333333333,
+   "1": 0.22807017543859648,
+   "2": 0.22939649578195975,
+   "3": 0.227116704805492,
+   "4": 0.22896281800391388
+  },
+  "sensibilite_hors_part": 0.8993993993993994,
+  "part_signalee_hors_part": 0.8619369656756412,
+  "ic95_sensibilite": [
+   0.8539119222623646,
+   0.9371360920416985
+  ],
+  "ic95_part_signalee": [
+   0.83424619576681,
+   0.888222534132959
+  ],
+  "seuil_sur_tout": 0.22939649578195975
+ },
+ "Y2": {
+  "n_positifs": 902,
+  "part_positifs": 0.11509506188592573,
+  "auroc_W": 0.5584582526693065,
+  "auroc_k": 0.653429373482304,
+  "auroc_W_moins_k": -0.09497112081299752,
+  "ic95_auroc_W": [
+   0.5096795272064489,
+   0.6034437677842983
+  ],
+  "ic95_auroc_W_moins_k": [
+   -0.14264672094814151,
+   -0.04510444353181743
+  ],
+  "seuils_par_part": {
+   "0": 0.23081232492997197,
+   "1": 0.22712418300653595,
+   "2": 0.22730739893211288,
+   "3": 0.22712418300653595,
+   "4": 0.22500723030945724
+  },
+  "sensibilite_hors_part": 0.9002217294900222,
+  "part_signalee_hors_part": 0.8692101569478117,
+  "ic95_sensibilite": [
+   0.8617648570766602,
+   0.9329610473325557
+  ],
+  "ic95_part_signalee": [
+   0.8424126804310536,
+   0.8941802314935512
+  ],
+  "seuil_sur_tout": 0.22807017543859648
+ },
+ "H1": {
+  "statistique": "AUROC de W pour Y1",
+  "valeur": 0.5683023003480401,
+  "ic95": [
+   0.5192054223683522,
+   0.6133403597569475
+  ],
+  "verdict": "indeterminee"
+ },
+ "H2": {
+  "statistique": "sensibilite et part signalee hors part",
+  "sensibilite": 0.8993993993993994,
+  "ic95_sensibilite": [
+   0.8539119222623646,
+   0.9371360920416985
+  ],
+  "part_signalee": 0.8619369656756412,
+  "ic95_part_signalee": [
+   0.83424619576681,
+   0.888222534132959
+  ],
+  "verdict": "rejetee"
+ },
+ "H3": {
+  "statistique": "AUROC(W) - AUROC(k) pour Y1",
+  "valeur": -0.09783231844311202,
+  "ic95": [
+   -0.14808316196640744,
+   -0.04627110393334163
+  ],
+  "verdict": "rejetee"
+ },
+ "H4": {
+  "seuil_bulk": 0.22939649578195975,
+  "plage_W_bulk": [
+   0.06818181818181818,
+   0.6131221719457014
+  ],
+  "n_comparaisons": 960,
+  "comparaisons_ignorees": [],
+  "n_jugeables": 960,
+  "n_hors_plage_de_W": 0,
+  "hors_plage": [],
+  "n_positifs": 8,
+  "sensibilite": 0.375,
+  "ic95_sensibilite": [
+   0.0,
+   0.7
+  ],
+  "part_signalee": 0.5114583333333333,
+  "attente_declaree": "rejetee (QUESTION-07.md section 2)",
+  "verdict": "rejetee"
+ },
+ "descriptif_sans_verdict": {
+  "auroc_classes_occupees_Y1": 0.6759515407193555,
+  "auroc_modele_W_et_log_k_hors_part_Y1": 0.6629975045468003,
+  "ic95_auroc_modele_hors_part": [
+   0.6166365389695492,
+   0.704284343751927
+  ],
+  "note_modele": "ajuste sur quatre cinquiemes des jeux de genes et evalue sur le cinquieme restant, meme decoupage que H2 ; publie sans verdict, le dossier promettait un seuil lisible et non un ajustement",
+  "W_quantiles": {
+   "0": 0.06818181818181818,
+   "0.05": 0.1998232561815432,
+   "0.25": 0.2531969309462916,
+   "0.5": 0.2976190476190476,
+   "0.75": 0.35509838998211096,
+   "0.95": 0.4573732194680739,
+   "1": 0.6131221719457014
+  },
+  "classes_occupees_quantiles": {
+   "0": 4.0,
+   "0.5": 16.0,
+   "1": 25.0
+  },
+  "par_collection": {
+   "CGP": {
+    "n_comparaisons": 1960,
+    "n_positifs_Y1": 253,
+    "auroc_W_Y1": 0.5831625647473435
+   },
+   "GOBP": {
+    "n_comparaisons": 1960,
+    "n_positifs_Y1": 187,
+    "auroc_W_Y1": 0.55868026336823
+   },
+   "REACTOME": {
+    "n_comparaisons": 1960,
+    "n_positifs_Y1": 94,
+    "auroc_W_Y1": 0.5776521630065449
+   },
+   "WIKIPATHWAYS": {
+    "n_comparaisons": 1957,
+    "n_positifs_Y1": 132,
+    "auroc_W_Y1": 0.5703632212536323
+   }
+  },
+  "part_marginale_des_positifs": 0.25825825825825827,
+  "cellules_uniques": {
+   "n_comparaisons": 960,
+   "n_positifs_Y1": 8,
+   "W_median": 0.23041350979346653,
+   "W_median_bulk": 0.2976190476190476
+  }
+ },
+ "secondes": 48.3
+}
