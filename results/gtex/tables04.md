@@ -107,7 +107,7 @@ La définition exacte de ce qui est corrélé : « Spearman entre W par grappe e
 
 **La corrélation brute, tailles confondues, est bien plus basse que la corrélation partielle** : sans contrôle de la taille, `W` seul prédit mal. C'est `Δ` qui croît d'abord avec k, et le ρ de la ligne correspondante le chiffre.
 
-Le `W` par grappe des listes de calibration n'était persisté nulle part : il est régénéré depuis la graine par un script dont la garde « echoue si le W par tissu regenere ne reproduit pas celui des fichiers commites, liste par liste », à la tolérance `1e-12`. Pire écart de reproduction constaté : 0.0 pour la graine 0, 0.0 pour la graine 1.
+Le `W` par grappe des listes de calibration n'était persisté nulle part : il est régénéré depuis la graine par un script dont la garde « echoue si le W par tissu regenere ne reproduit pas celui des fichiers commites, liste par liste », à la tolérance `1e-12`. Pire écart de reproduction constaté : 0,0 pour la graine 0, 0,0 pour la graine 1.
 
 ### Tableau 5 — H2, les signatures publiées comparées à des listes de structure appariée
 
@@ -127,7 +127,7 @@ Le `W` par grappe des listes de calibration n'était persisté nulle part : il e
 | DEMAGALHAES_AGING_UP | 53 | 0,3933 | 0,0452 | 0,0350 | [0,0226 ; 0,0838] | 0,0184 | **oui** | **oui** | 40 | 1 200 | **atteinte** |
 | LY_AGING_PREMATURE_DN | 29 | 0,2440 | 0,0155 | 0,0151 | [0,0087 ; 0,0207] | 0,0036 | **oui** | **oui** | 40 | 600 | **atteinte** |
 
-Seuils de l'amendement 1, fixés le 2026-12-20 (amendement 1) : au moins 30 listes appariées, tolérance de ±0.1 sur k, bande de W de ±0.02, marge de 1.5 écart-type, graine 2.
+Seuils de l'amendement 1, fixés le 2026-12-20 (amendement 1) : au moins 30 listes appariées, tolérance de ±0,1 sur k, bande de W de ±0,02, marge de 1,5 écart-type, graine 2.
 
 **la marge est large : l'atteindre est une preuve faible, la seule reference disponible etant la dispersion des listes aleatoires elles-memes.**
 

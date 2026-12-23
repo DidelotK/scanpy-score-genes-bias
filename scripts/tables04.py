@@ -30,6 +30,9 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import provenance  # noqa: E402
+
 RACINE = Path(__file__).resolve().parent.parent
 OUT = RACINE / "results" / "gtex"
 DATA = RACINE / "data"
@@ -75,13 +78,20 @@ for nom, obj in (("calib_structure04.json", STRUCT), ("test_h1_04.json", H1),
 DERIVES: dict = {}
 
 
+# La mise en forme vient du module de provenance, et tout nombre affiché s'enregistre au
+# passage dans REGISTRE. C'est ce registre qui permet, à la fin, de rattacher chaque
+# nombre publié à la CLÉ de results/ dont il est la mise en forme — et non plus seulement
+# de vérifier qu'il existe quelque part, ce qui ne disait rien de la grandeur désignée.
+REGISTRE = provenance.Registre()
+
+
 def n(x, d=4) -> str:
     """Nombre à la française : virgule décimale, espace fine pour les milliers."""
-    return f"{x:,.{d}f}".replace(",", "\u202f").replace(".", ",")
+    return REGISTRE.n(x, d)
 
 
 def mil(v) -> str:
-    return f"{v:,}".replace(",", "\u202f")
+    return REGISTRE.mil(v, 0)
 
 
 def sci(cle: str, v: float, d: int = 4) -> str:
@@ -103,6 +113,12 @@ def sci(cle: str, v: float, d: int = 4) -> str:
     return f"{n(m, d)}·10{exp}"
 
 
+def ent(v) -> str:
+    """Un entier affiché. `str` contournait le registre : un nombre affiché sans passer
+    par un formateur n'est jamais enregistré, donc jamais rattaché à sa clé."""
+    return REGISTRE.n(v, 0)
+
+
 def oui(b) -> str:
     return "**oui**" if b else "non"
 
@@ -118,17 +134,17 @@ ecart_regle = PROV["n_retenues"] - H3["n_signatures_retenues"]
 DERIVES["n_signatures_ecartees_par_la_regle_d_inclusion"] = ecart_regle
 L = ["| | |", "|---|---|",
      "| Données | GTEx, celles de l'analyse 02, **rien de retéléchargé** |",
-     f"| Tissus | {STRUCT['n_tissus']} |",
-     f"| Grappes anatomiques | {STRUCT['n_grappes']} |",
+     f"| Tissus | {n(STRUCT['n_tissus'], 0)} |",
+     f"| Grappes anatomiques | {n(STRUCT['n_grappes'], 0)} |",
      f"| Gènes de l'univers commun aux tissus | {mil(STRUCT['n_genes_univers_commun'])} |",
-     f"| Classes d'abondance | {STRUCT['n_bins']} |",
-     f"| Noms de signatures candidats | {PROV['n_candidats']} |",
-     f"| Téléchargées avec provenance complète | {PROV['n_retenues']} |",
-     f"| Écartées au téléchargement | {PROV['n_exclues']} |",
+     f"| Classes d'abondance | {n(STRUCT['n_bins'], 0)} |",
+     f"| Noms de signatures candidats | {n(PROV['n_candidats'], 0)} |",
+     f"| Téléchargées avec provenance complète | {n(PROV['n_retenues'], 0)} |",
+     f"| Écartées au téléchargement | {n(PROV['n_exclues'], 0)} |",
      f"| Écartées par la règle d'inclusion (taille dans l'univers GTEx) | "
-     f"{ecart_regle} |",
-     f"| **Signatures retenues** | **{H3['n_signatures_retenues']}** |",
-     f"| Écartées au total | {H3['n_signatures_ecartees']} |",
+     f"{n(ecart_regle, 0)} |",
+     f"| **Signatures retenues** | **{n(H3['n_signatures_retenues'], 0)}** |",
+     f"| Écartées au total | {n(H3['n_signatures_ecartees'], 0)} |",
      "", "Le détail des exclusions, dans l'ordre du fichier de provenance :",
      "", "| Signature écartée | Gènes MSigDB | Gènes dans l'univers GTEx | Motif |",
      "|---|---:|---:|---|"]
@@ -156,14 +172,14 @@ for k in STRUCT["tailles"]:
     pt, pg = b["mediane_par_tissu"], b["mediane_par_grappe"]
     mins.append(pt["min"])
     maxs.append(pt["max"])
-    L.append(f"| {k} | {n(pt['quantiles']['0.5'])} | {n(pg['quantiles']['0.5'])} "
+    L.append(f"| {n(k, 0)} | {n(pt['quantiles']['0.5'])} | {n(pg['quantiles']['0.5'])} "
              f"| {n(pg['quantiles']['0.05'])} | {n(pg['quantiles']['0.95'])} "
              f"| {n(pt['min'])} – {n(pt['max'])} "
              f"| {n(b['n_classes_occupees_mediane'], 1)} |")
 DERIVES["W_uniforme_min_toutes_tailles"] = min(mins)
 DERIVES["W_uniforme_max_toutes_tailles"] = max(maxs)
 L += ["", f"{mil(STRUCT['n_listes_par_taille'])} listes par taille, graine "
-          f"{STRUCT['graine']}. **Aucun score, aucun âge, aucun seuil** : "
+          f"{n(STRUCT['graine'], 0)}. **Aucun score, aucun âge, aucun seuil** : "
           f"{STRUCT['nature']}.",
       "", f"Sur l'ensemble des tailles, `W` des listes uniformes va de "
           f"**{n(DERIVES['W_uniforme_min_toutes_tailles'])} à "
@@ -184,40 +200,40 @@ L = ["| Tirage | Listes retenues | Écartées | k | W par grappe | Δ par grappe
 for g in ("0", "1"):
     h = H1["graine_0_mesure_non_un_verdict" if g == "0" else "graine_1_replication"]
     t = IC["tirages"][g]
-    L.append(f"| graine {g} | {h['n_listes_retenues']} | {h['n_listes_ecartees']} "
-             f"| {h['k_min']} – {h['k_max']} | {n(h['W_min'])} – {n(h['W_max'])} "
+    L.append(f"| graine {n(g, 0)} | {n(h['n_listes_retenues'], 0)} | {n(h['n_listes_ecartees'], 0)} "
+             f"| {n(h['k_min'], 0)} – {n(h['k_max'], 0)} | {n(h['W_min'])} – {n(h['W_max'])} "
              f"| {n(h['delta_min'])} – {n(h['delta_max'])} "
-             f"| {t['n_ic95_excluant_zero_par_tissu']} / "
-             f"{t['n_ic95_excluant_zero_par_grappe']} sur "
-             f"{t['n_listes_testees']} |")
+             f"| {n(t['n_ic95_excluant_zero_par_tissu'], 0)} / "
+             f"{n(t['n_ic95_excluant_zero_par_grappe'], 0)} sur "
+             f"{n(t['n_listes_testees'], 0)} |")
 # Minimum des bornes basses par grappe : la quantité qui porte l'affirmation
 # « Δ est positif pour toutes les listes », et qui dit à quel prix.
 for g in ("0", "1"):
     cand = [l for l in IC["tirages"][g]["listes"]
             if not l.get("non_aveugle") and "par_grappe" in l]
     pire = min(cand, key=lambda l: l["par_grappe"]["ic95"][0])
-    DERIVES[f"borne_basse_minimale_par_grappe_graine{g}"] = pire["par_grappe"]["ic95"][0]
-    DERIVES[f"liste_a_la_borne_basse_minimale_graine{g}"] = pire["id"]
-    DERIVES[f"k_a_la_borne_basse_minimale_graine{g}"] = pire["k"]
+    DERIVES[f"borne_basse_minimale_par_grappe_graine{n(g, 0)}"] = pire["par_grappe"]["ic95"][0]
+    DERIVES[f"liste_a_la_borne_basse_minimale_graine{n(g, 0)}"] = pire["id"]
+    DERIVES[f"k_a_la_borne_basse_minimale_graine{n(g, 0)}"] = pire["k"]
 L += ["", f"{mil(ART['0']['n_null'])} réplicats nuls par liste et par tissu, "
-          f"{ART['0']['n_tissus']} tissus. Les intervalles sont rééchantillonnés "
-          f"{mil(IC['n_bootstrap'])} fois, graine {IC['graine']}, aux deux niveaux "
+          f"{n(ART['0']['n_tissus'], 0)} tissus. Les intervalles sont rééchantillonnés "
+          f"{mil(IC['n_bootstrap'])} fois, graine {n(IC['graine'], 0)}, aux deux niveaux "
           f"exigés par la section 7 du pré-enregistrement ; **c'est la grappe qui se "
           f"cite**.",
       "", "| Tirage | Liste à la borne basse la plus faible | k | Médiane par grappe "
           "| IC 95 % par grappe |", "|---|---|---:|---:|---:|"]
 for g in ("0", "1"):
-    pid = DERIVES[f"liste_a_la_borne_basse_minimale_graine{g}"]
+    pid = DERIVES[f"liste_a_la_borne_basse_minimale_graine{n(g, 0)}"]
     l = next(x for x in IC["tirages"][g]["listes"] if x["id"] == pid)
-    L.append(f"| graine {g} | `{pid}` | {l['k']} | {n(l['par_grappe']['mediane'])} "
+    L.append(f"| graine {n(g, 0)} | `{pid}` | {n(l['k'], 0)} | {n(l['par_grappe']['mediane'])} "
              f"| [{n(l['par_grappe']['ic95'][0])} ; {n(l['par_grappe']['ic95'][1])}] |")
 sen = next(x for x in IC["tirages"]["0"]["listes"] if x.get("non_aveugle"))
 # Les seuls intervalles de calibration que le rapport cite, un par ligne du tableau.
 DERIVES["intervalles_cites_t3"] = [
     next(x for x in IC["tirages"][g]["listes"]
-         if x["id"] == DERIVES[f"liste_a_la_borne_basse_minimale_graine{g}"])["par_grappe"]
+         if x["id"] == DERIVES[f"liste_a_la_borne_basse_minimale_graine{n(g, 0)}"])["par_grappe"]
     for g in ("0", "1")] + [sen["par_grappe"]]
-L.append(f"| **repère non aveugle** | `{sen['id']}` | {sen['k']} "
+L.append(f"| **repère non aveugle** | `{sen['id']}` | {n(sen['k'], 0)} "
          f"| {n(sen['par_grappe']['mediane'])} "
          f"| [{n(sen['par_grappe']['ic95'][0])} ; "
          f"{n(sen['par_grappe']['ic95'][1])}] |")
@@ -226,7 +242,7 @@ L += ["", f"**L'affirmation « Δ est strictement positif pour toutes les listes
           f"pour toutes les listes testées des deux tirages, aux deux niveaux. Mais la "
           f"borne basse de la liste la plus faible vaut "
           f"{n(DERIVES['borne_basse_minimale_par_grappe_graine0'])} par grappe pour la "
-          f"graine {ART['0']['graine']} : à un cheveu de zéro. L'énoncé correct est que "
+          f"graine {n(ART['0']['graine'], 0)} : à un cheveu de zéro. L'énoncé correct est que "
           f"`Δ` est positif pour toutes les listes testées, et que pour les listes de "
           f"{DERIVES['k_a_la_borne_basse_minimale_graine0']} gènes cette positivité "
           f"tient de justesse.",
@@ -244,12 +260,12 @@ L += ["", "| Tirage | Liste | k | W par tissu | Tissus sans nul apparié | Écar
 for g in ("0", "1"):
     perdantes = [x for x in ART[g]["listes"]
                  if x.get("n_tissus_sans_nul_apparie", 0) > 0]
-    DERIVES[f"n_listes_sans_nul_apparie_graine{g}"] = len(perdantes)
+    DERIVES[f"n_listes_sans_nul_apparie_graine{n(g, 0)}"] = len(perdantes)
     for x in perdantes:
-        L.append(f"| graine {g} | `{x['id']}` | {x['k']} | {n(x['W'])} "
-                 f"| {x['n_tissus_sans_nul_apparie']} | {oui(x.get('ecartee'))} |")
+        L.append(f"| graine {n(g, 0)} | `{x['id']}` | {n(x['k'], 0)} | {n(x['W'])} "
+                 f"| {n(x['n_tissus_sans_nul_apparie'], 0)} | {oui(x.get('ecartee'))} |")
     if not perdantes:
-        L.append(f"| graine {g} | aucune | — | — | 0 | — |")
+        L.append(f"| graine {n(g, 0)} | aucune | — | — | 0 | — |")
 L += ["", f"**Le nul apparié n'existe pas toujours**, et la règle d'écartement est "
           f"celle qui était déclarée avant le calcul : « {ART['0']['regle_d_ecartement']} ». "
           f"C'est une limite du dispositif de nul apparié lui-même, pas un incident de "
@@ -288,7 +304,7 @@ L = ["| | graine 0 | graine 1 (réplication) |", "|---|---:|---:|",
      f"| p de permutation (bilatéral) | {sci('p_permutation_g0', g0['p_permutation'])} "
      f"| {sci('p_permutation_g1', g1['p_permutation'])} |",
      f"| Permutations | {mil(g0['n_permutations'])} | {mil(g1['n_permutations'])} |",
-     f"| Listes retenues | {g0['n_listes_retenues']} | {g1['n_listes_retenues']} |",
+     f"| Listes retenues | {n(g0['n_listes_retenues'], 0)} | {n(g1['n_listes_retenues'], 0)} |",
      f"| Statut | **mesure, pas verdict** | **{g1['verdict']}** |",
      "", f"Seuils de l'amendement 1, fixés le {s['fixes_le']} (vrai du second "
              f"tirage ; le premier était déjà mesuré) : atteinte si "
@@ -311,8 +327,8 @@ if WG:
               f"part : il est régénéré depuis la graine par un script dont la garde "
               f"« {WG['garde']} », à la tolérance `{WG['tolerance_de_reproduction']}`. "
               f"Pire écart de reproduction constaté : "
-              f"{WG['tirages']['0']['pire_ecart_de_reproduction']} pour la graine 0, "
-              f"{WG['tirages']['1']['pire_ecart_de_reproduction']} pour la graine 1."]
+              f"{n(WG['tirages']['0']['pire_ecart_de_reproduction'], 1)} pour la graine 0, "
+              f"{n(WG['tirages']['1']['pire_ecart_de_reproduction'], 1)} pour la graine 1."]
 S.append(("H1, la corrélation entre la structure W et l'artefact Δ", L))
 
 # --------------------------------------------------------------------- T5
@@ -346,26 +362,26 @@ else:
          "|---|---:|---:|---:|---:|---|---:|---|---|---:|---:|---|"]
     for x in H2["signatures"]:
         if "delta_signature" not in x:
-            L.append(f"| {x['nom']} | {x['k']} | {n(x['W'])} | — | — | — | — | — | — "
+            L.append(f"| {x['nom']} | {n(x['k'], 0)} | {n(x['W'])} | — | — | — | — | — | — "
                      f"| {x.get('n_appariees_utilisables', 0)} "
                      f"| {mil(x.get('n_listes_candidates_tirees', 0))} "
                      f"| **{x['verdict']}** : {x.get('motif', '')} |")
             continue
         bande = (f"[{n(x['q05_appariees'])} ; {n(x['q95_appariees'])}]"
                  if "q05_appariees" in x else "—")
-        L.append(f"| {x['nom']} | {x['k']} | {n(x['W'])} "
+        L.append(f"| {x['nom']} | {n(x['k'], 0)} | {n(x['W'])} "
                  f"| {n(x['delta_signature'])} "
                  f"| {n(x.get('mediane_appariees', float('nan')))} | {bande} "
                  f"| {n(x.get('ecart_type_appariees', float('nan')))} "
                  f"| {oui(x.get('dans_la_bande_5_95'))} "
                  f"| {oui(x.get('dans_la_marge_1_5_sd'))} "
-                 f"| {x['n_appariees_utilisables']} "
+                 f"| {n(x['n_appariees_utilisables'], 0)} "
                  f"| {mil(x['n_listes_candidates_tirees'])} "
                  f"| **{x['verdict']}** |")
     L += ["", f"Seuils de l'amendement 1, fixés le {s2['fixes_le']} : au moins "
-              f"{s2['n_appariees_min']} listes appariées, tolérance de ±"
-              f"{s2['tolerance_k']} sur k, bande de W de ±{s2['bande_W']}, marge de "
-              f"{s2['facteur_sd']} écart-type, graine {s2['graine_appariees']}.",
+              f"{n(s2['n_appariees_min'], 0)} listes appariées, tolérance de ±"
+              f"{n(s2['tolerance_k'], 1)} sur k, bande de W de ±{n(s2['bande_W'], 2)}, marge de "
+              f"{n(s2['facteur_sd'], 1)} écart-type, graine {n(s2['graine_appariees'], 0)}.",
           "", f"**{H2['avertissement']}.**",
           "", f"**Les listes appariées ne sont pas « au hasard » au sens du brief** : "
               f"{H2['nature_des_listes_appariees']}",
@@ -410,7 +426,7 @@ else:
           "au-dessus de |", "|---|---:|---:|---:|---:|---:|"]
     L += [f"| {v['nom']} | {n(v['bord_bas_en_ecarts_types'], 2)} "
           f"| {n(v['bord_haut_en_ecarts_types'], 2)} "
-          f"| {v['rang_parmi_les_appariees']} | {n(v['seuil_bas_de_rejet'])} "
+          f"| {n(v['rang_parmi_les_appariees'], 0)} | {n(v['seuil_bas_de_rejet'])} "
           f"| {n(v['seuil_haut_de_rejet'])} |" for v in vb]
 
     # Lecture post hoc, hors verdict : taille de l'écart que la règle laisse passer,
@@ -455,20 +471,20 @@ L = ["| Signature | k | W par grappe | W par tissu | 95ᵉ centile interpolé "
 for x in H3["signatures"]:
     seuil = n(x["seuil_q95_interpole"]) if x["seuil_q95_interpole"] else "—"
     au = "—" if x["au_dessus_du_q95"] is None else oui(x["au_dessus_du_q95"])
-    L.append(f"| {x['nom']} | {x['k']} | {n(x['W_median_par_grappe'])} "
+    L.append(f"| {x['nom']} | {n(x['k'], 0)} | {n(x['W_median_par_grappe'])} "
              f"| {n(x['W_median_par_tissu'])} | {seuil} | {au} "
              f"| {oui(x['jugeable'])} |")
 for x in H3["repere_non_aveugle"]:
-    L.append(f"| **{x['nom']}** (repère non aveugle, **hors décompte**) | {x['k']} "
+    L.append(f"| **{x['nom']}** (repère non aveugle, **hors décompte**) | {n(x['k'], 0)} "
              f"| {n(x['W_median_par_grappe'])} | {n(x['W_median_par_tissu'])} "
              f"| {n(x['seuil_q95_interpole'])} | {oui(x['au_dessus_du_q95'])} "
              f"| {oui(x['jugeable'])} |")
-L += ["", f"**Verdict : {H3['verdict']}.** {H3['n_au_dessus_du_q95']} signatures sur "
-          f"{H3['n_signatures_testees']} jugeables dépassent le "
+L += ["", f"**Verdict : {H3['verdict']}.** {n(H3['n_au_dessus_du_q95'], 0)} signatures sur "
+          f"{n(H3['n_signatures_testees'], 0)} jugeables dépassent le "
           f"{int(s3['quantile'] * 100)}ᵉ centile de `W` des listes uniformes de même "
           f"taille, règle « {s3['regle']} », p binomial "
           f"{sci('p_binomial_h3', H3['p_binomial'])}. "
-          f"{H3['n_signatures_non_jugeables']} signatures sont **non jugeables** et "
+          f"{n(H3['n_signatures_non_jugeables'], 0)} signatures sont **non jugeables** et "
           f"comptées comme telles.",
       "", f"**Un défaut de mes propres règles, et il n'est pas rattrapé après coup** : "
           f"« {H3['defaut_de_mes_propres_regles']} »"]
@@ -531,12 +547,12 @@ else:
     L = ["| Signature | k | D_A (scanpy) | D_B (corrigée) | Tissus utilisés "
          "| Tissus sans nul apparié |", "|---|---:|---:|---:|---:|---:|"]
     for x in H4["signatures"]:
-        L.append(f"| {x['nom']} | {x['k']} | {x['D_A_scanpy_bin']} "
-                 f"| {x['D_B_pr4373_gene']} | {x['n_tissus_utilises']} "
-                 f"| {x['n_tissus_sans_nul_apparie']} |")
+        L.append(f"| {x['nom']} | {n(x['k'], 0)} | {n(x['D_A_scanpy_bin'], 0)} "
+                 f"| {n(x['D_B_pr4373_gene'], 0)} | {n(x['n_tissus_utilises'], 0)} "
+                 f"| {n(x['n_tissus_sans_nul_apparie'], 0)} |")
     L += [f"| **médiane** | — | {n(H4['D_A_median'], 1)} | {n(H4['D_B_median'], 1)} "
           f"| — | — |",
-          f"| **total** | — | {H4['D_A_total']} | {H4['D_B_total']} | — | — |",
+          f"| **total** | — | {n(H4['D_A_total'], 0)} | {n(H4['D_B_total'], 0)} | — | — |",
           "", f"**Verdict : {H4['verdict']}.** {H4['motif']}",
           "", f"Seuils de l'amendement 1, fixés le {s4['fixes_le']} : tolérance "
               f"{s4['tolerance']}, contrôle de puissance « "
@@ -575,12 +591,12 @@ else:
     L += ["", "**Décomposition des discordances — lecture post hoc, hors verdict.**", "",
           "| | Pondération scanpy | Pondération corrigée |", "|---|---:|---:|"]
     for lib, cle, f in (
-            ("Comparaisons signature × tissu", "n_comparaisons", str),
-            ("Discordances", "n_discordances", str),
+            ("Comparaisons signature × tissu", "n_comparaisons", ent),
+            ("Discordances", "n_discordances", ent),
             ("dont significatives sous le nul apparié seul",
-             "n_significatif_apparie_seul", str),
+             "n_significatif_apparie_seul", ent),
             ("dont significatives sous le nul uniforme seul",
-             "n_significatif_uniforme_seul", str),
+             "n_significatif_uniforme_seul", ent),
             ("Écart médian entre les deux p, discordances seules",
              "ecart_p_median_des_discordances", n),
             ("Écart maximal entre les deux p, discordances seules",
@@ -606,8 +622,8 @@ L = ["| Signature | k | Δ par grappe | IC 95 % par grappe | IC 95 % par tissu "
 for x in CP["delta_signatures"]:
     e = ex[x["nom"]]
     b = [f"[{n(x[c][0])} ; {n(x[c][1])}]" for c in ("ic95_par_grappe", "ic95_par_tissu")]
-    L.append(f"| {x['nom']} | {e['k']} | {n(x['delta_par_grappe'])} | {b[0]} | {b[1]} "
-             f"| {x['n_tissus_decalage_A_positif']} sur {x['n_tissus']} "
+    L.append(f"| {x['nom']} | {n(e['k'], 0)} | {n(x['delta_par_grappe'])} | {b[0]} | {b[1]} "
+             f"| {n(x['n_tissus_decalage_A_positif'], 0)} sur {n(x['n_tissus'], 0)} "
              f"| {n(e['rapport_a_la_mediane'])} | {e['resultat_de_la_regle']} |")
 c2 = DERIVES["complements"] = {
     "n_h2_exact_atteinte": sum(e["resultat_de_la_regle"] == "atteinte" for e in ex.values()),
@@ -619,9 +635,9 @@ c2 = DERIVES["complements"] = {
         2 * x["n_tissus_decalage_A_positif"] < x["n_tissus"] for x in CP["delta_signatures"])}
 rk = CP["rho_decalage_de_k_contre_rapport"]
 L += ["", f"Quarante appariées par signature, toutes à la taille exacte. Signatures sous la "
-          f"médiane de leurs appariées : {CP['h2_taille_exacte']['n_sous_la_mediane']} sur "
+          f"médiane de leurs appariées : {n(CP['h2_taille_exacte']['n_sous_la_mediane'], 0)} sur "
           f"{len(ex)}. Dans le calcul d'origine, l'écart de taille des appariées et la position "
-          f"de la signature étaient liés : ρ = {n(rk['rho'], 2)} sur {rk['n']} signatures."]
+          f"de la signature étaient liés : ρ = {n(rk['rho'], 2)} sur {n(rk['n'], 0)} signatures."]
 S.append(("complément à H2 : intervalles des Δ, et appariées de taille exacte", L))
 
 blocs = (("13 signatures publiées", CP["h4_publiees"]),
@@ -632,9 +648,9 @@ def ligne(lib, f):
     L.append(f"| {lib} | " + " | ".join(f(b) for _, b in blocs) + " |")
 ligne("Comparaisons", lambda b: str(b["n_comparaisons"]))
 ligne("Désaccords, scanpy → corrigée",
-      lambda b: f"{b['A']['D_total']} → **{b['B']['D_total']}**")
+      lambda b: f"{n(b['A']['D_total'], 0)} → **{n(b['B']['D_total'], 0)}**")
 ligne("Listes avec au moins un désaccord, scanpy → corrigée",
-      lambda b: f"{b['A']['n_listes_avec_discordance']} → {b['B']['n_listes_avec_discordance']}")
+      lambda b: f"{n(b['A']['n_listes_avec_discordance'], 0)} → {n(b['B']['n_listes_avec_discordance'], 0)}")
 for b_ in blocs:
     b_[1]["_r"] = b_[1]["B"]["D_total"] / b_[1]["A"]["D_total"]
 ligne("Rapport", lambda b: n(b["_r"]))
@@ -643,12 +659,12 @@ for lib, c in (("tissu", "ic95_par_tissu"), ("grappe", "ic95_par_grappe"),
     ligne(f"IC 95 % du rapport, par {lib}",
           lambda b: f"[{n(b[c]['rapport_B_sur_A'][0])} ; {n(b[c]['rapport_B_sur_A'][1])}]")
 ligne("Désaccords **après FDR**, scanpy → corrigée",
-      lambda b: f"{b['A']['D_total_sur_q']} → **{b['B']['D_total_sur_q']}**")
+      lambda b: f"{n(b['A']['D_total_sur_q'], 0)} → **{n(b['B']['D_total_sur_q'], 0)}**")
 ligne("Écart médian entre les deux p d'un désaccord, corrigée",
       lambda b: n(b["B"]["ecart_median_des_discordances"]))
 ligne("Écart maximal, corrigée", lambda b: n(b["B"]["ecart_max_des_discordances"]))
 ligne("p apparié plus grand / plus petit que p uniforme, corrigée",
-      lambda b: f"{b['B']['n_p_apparie_plus_grand']} / {b['B']['n_p_apparie_plus_petit']}")
+      lambda b: f"{n(b['B']['n_p_apparie_plus_grand'], 0)} / {n(b['B']['n_p_apparie_plus_petit'], 0)}")
 UN = OUT / "complements04_par_unite"
 if UN.exists() and len(list(UN.glob("h4_*.json"))) == 26:
     res_ = []
@@ -672,10 +688,10 @@ c2.update({"D_A_aleatoires": sum(b["A"]["D_total"] for b in al),
            "rapports": [b["_r"] for _, b in blocs]})
 for _, b in blocs:
     del b["_r"]
-L += ["", f"Au total, sur les listes aléatoires : {c2['D_A_aleatoires']} désaccords sous "
-          f"scanpy, {c2['D_B_aleatoires']} sous la pondération corrigée, pour "
+L += ["", f"Au total, sur les listes aléatoires : {n(c2['D_A_aleatoires'], 0)} désaccords sous "
+          f"scanpy, {n(c2['D_B_aleatoires'], 0)} sous la pondération corrigée, pour "
           f"{mil(c2['n_comparaisons_aleatoires'])} comparaisons. Les "
-          f"{c2['D_B_aleatoires']} qui restent, chaque liste étant nommée d'après la "
+          f"{n(c2['D_B_aleatoires'], 0)} qui restent, chaque liste étant nommée d'après la "
           f"signature dont elle a la taille :", "",
       "| Sorte | Liste | Tissu | p apparié | p uniforme |", "|---|---|---|---:|---:|"]
 L += [f"| {x['sorte']} | {x['liste']} | `{x['tissu']}` | {n(x['p_apparie'])} "
@@ -685,7 +701,7 @@ S.append(("complément à H4 : listes aléatoires, intervalles et FDR", L))
 
 out = ["<!-- Généré par scripts/tables04.py. Ne pas éditer à la main. -->\n"]
 for i, (titre, lignes) in enumerate(S, 1):
-    out.append(f"### Tableau {i} — {titre}\n")
+    out.append(f"### Tableau {n(i, 0)} — {titre}\n")
     out.extend(lignes)
     out.append("")
 (OUT / "tables04.md").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -700,3 +716,9 @@ print(f"results/gtex/tables04.md ({len(S)} tableaux, "
 if manquants:
     print(f"ATTENTE : {', '.join(manquants)} rendu(s) en tableau d'attente, "
           f"agrégat absent. Aucune valeur partielle n'a été écrite.")
+
+# Rattache chaque nombre affiché à sa clé, et ARRÊTE si l'un d'eux ne s'y rattache pas :
+# une quantité dérivée qu'on affiche doit être persistée, pas seulement calculée dans une
+# f-string. C'est ce registre que verifie_rapport04.py recontrôle, clé par clé.
+provenance.ecris_manifeste(REGISTRE, OUT, OUT / "tables04.md",
+                           "manifeste_nombres04.json", "04")
