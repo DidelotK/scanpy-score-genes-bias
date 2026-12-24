@@ -1,5 +1,34 @@
 """Verifie que chaque chiffre d'un rapport provient bien des resultats calcules.
 
+CE QUE CE SCRIPT NE VERIFIE PAS, ET QUI A MIEUX DESORMAIS (note du 2026-12-24)
+=============================================================================
+Ce controle teste l'APPARTENANCE : il demande qu'un nombre du rapport existe
+QUELQUE PART dans les resultats, sous une de ses mises en forme plausibles. Il ne
+verifie JAMAIS qu'il designe la bonne grandeur, ni qu'il vient de la cle qu'on
+croit. Mesure du 2026-12-22, faite dans le depot voisin : d'une note contenant
+quatre facteurs calcules a la main, un controle d'appartenance n'en a refuse
+qu'UN, les trois autres passant par coincidence de chiffres. Mesure du 2026-12-24
+dans ce depot-ci, sur les clefs de results/ et results/gtex/ : le rendu « 0 » se
+rattache a plus de 45 000 cles, « 1 » a plus de 6 000, « 5 » a plus de 700.
+
+Les rapports suivants ont maintenant un controle de PROVENANCE PAR CLE, qui
+reparcourt le chemin de cle declare, relit la valeur et refait la mise en forme
+par une implementation distincte de celle du generateur :
+
+  rapport-01-replication.md       -> scripts/verifie_rapport01.py
+  rapport-02-gtex.md              -> scripts/verifie_rapport02.py
+  rapport-03-variantes.md         -> scripts/verifie_rapport03.py
+  rapport-04-structure-artefact.md-> scripts/verifie_rapport04.py
+  rapport-07-structure-ne-predit-pas.md -> scripts/verifie_rapport07.py
+  rapport-08-usages-publies.md    -> scripts/verifie_rapport08.py
+
+Pour ces rapports, ce script-ci n'est plus le garde-fou : c'est au mieux un
+second filet, beaucoup plus lache. Les rapports 05 et 06 sont assembles par cle
+declaree avec un auto-test, mais sans verificateur separe.
+
+Ce fichier n'est PAS modifie par ailleurs : son comportement, ses seuils et sa
+liste ALLOWED sont inchanges. Seule cette note est ajoutee.
+
 Un rapport honnete ne doit contenir aucun nombre qui n'existe pas dans le JSON
 de resultats. Ce script extrait tous les nombres du rapport, tous ceux du JSON,
 et signale ceux du rapport qui ne correspondent a rien -- a la precision
