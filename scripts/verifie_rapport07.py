@@ -25,6 +25,14 @@ import re
 import sys
 from pathlib import Path
 
+# Une console Windows en cp1252 ne sait pas ecrire le signe moins typographique
+# « − » que portent nos rendus negatifs. Sans cette ligne, un garde-fou qui veut
+# NOMMER un rendu negatif divergent meurt sur UnicodeEncodeError au lieu de dire
+# quoi diverge : il echoue, donc il ne passe pas en silence, mais il ne remplit
+# pas son office. Defaut mis au jour par un sabotage de l'analyse 09.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")
+
 R = Path(__file__).resolve().parent.parent
 G = R / "results" / "gtex"
 SOURCE = R / "rapport-07-source.md"
