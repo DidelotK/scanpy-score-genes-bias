@@ -17,7 +17,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0": {
       "valeur_persistee": 0.0,
@@ -53,7 +54,8 @@
           ]
         ]
       ],
-      "n_cles": 1015
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 1017
     },
     "0,0": {
       "valeur_persistee": 0.0,
@@ -89,7 +91,8 @@
           ]
         ]
       ],
-      "n_cles": 1015
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 1017
     },
     "0,0000": {
       "valeur_persistee": 0.0,
@@ -125,7 +128,8 @@
           ]
         ]
       ],
-      "n_cles": 1015
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 1017
     },
     "0,0003": {
       "valeur_persistee": 0.000316851259444,
@@ -159,7 +163,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0022": {
       "valeur_persistee": 0.00220774392873,
@@ -173,7 +178,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0026": {
       "valeur_persistee": 0.00262517213845,
@@ -207,7 +213,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0033": {
       "valeur_persistee": 0.00334983250837,
@@ -232,7 +239,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0036": {
       "valeur_persistee": 0.00355935251867,
@@ -247,7 +255,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0037": {
       "valeur_persistee": 0.00374326517524,
@@ -288,7 +297,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0042": {
       "valeur_persistee": 0.00424978751062,
@@ -313,7 +323,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0043": {
       "valeur_persistee": 0.00432172869148,
@@ -327,7 +338,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0044": {
       "valeur_persistee": 0.00438030846636,
@@ -342,7 +354,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0051": {
       "valeur_persistee": 0.00508655677848,
@@ -357,7 +370,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0056": {
       "valeur_persistee": 0.0055979531717,
@@ -372,7 +386,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0061": {
       "valeur_persistee": 0.00612819810724,
@@ -387,7 +402,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0066": {
       "valeur_persistee": 0.00664867668015,
@@ -410,7 +426,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0070": {
       "valeur_persistee": 0.00695346414857,
@@ -436,7 +453,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0072": {
       "valeur_persistee": 0.00716075986549,
@@ -451,7 +469,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0074": {
       "valeur_persistee": 0.00740959579078,
@@ -466,7 +485,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0075": {
       "valeur_persistee": 0.00751917182924,
@@ -481,7 +501,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0078": {
       "valeur_persistee": 0.00782054777186,
@@ -514,7 +535,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0079": {
       "valeur_persistee": 0.00787260387426,
@@ -529,7 +551,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0080": {
       "valeur_persistee": 0.00800657910528,
@@ -563,7 +586,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0081": {
       "valeur_persistee": 0.00810139078976,
@@ -578,7 +602,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0082": {
       "valeur_persistee": 0.00823134772527,
@@ -604,7 +629,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0083": {
       "valeur_persistee": 0.00825123196707,
@@ -619,7 +645,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0087": {
       "valeur_persistee": 0.00874527914695,
@@ -642,7 +669,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0093": {
       "valeur_persistee": 0.00934953252337,
@@ -685,7 +713,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,0102": {
       "valeur_persistee": 0.0102406803193,
@@ -713,7 +742,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0111": {
       "valeur_persistee": 0.0110725400822,
@@ -728,7 +758,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0116": {
       "valeur_persistee": 0.0116343817656,
@@ -743,7 +774,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0117": {
       "valeur_persistee": 0.0117253787192,
@@ -769,7 +801,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0125": {
       "valeur_persistee": 0.0124524198547,
@@ -784,7 +817,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0130": {
       "valeur_persistee": 0.0129773418152,
@@ -810,7 +844,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0134": {
       "valeur_persistee": 0.0133900224982,
@@ -838,7 +873,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0135": {
       "valeur_persistee": 0.0134632396965,
@@ -853,7 +889,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0137": {
       "valeur_persistee": 0.0137141100886,
@@ -868,7 +905,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0138": {
       "valeur_persistee": 0.0138014493676,
@@ -883,7 +921,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0141": {
       "valeur_persistee": 0.0140638819,
@@ -909,7 +948,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0142": {
       "valeur_persistee": 0.0141674550956,
@@ -937,7 +977,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0144": {
       "valeur_persistee": 0.014399280036,
@@ -960,7 +1001,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0146": {
       "valeur_persistee": 0.0146349916193,
@@ -986,7 +1028,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0147": {
       "valeur_persistee": 0.014725561409,
@@ -1012,7 +1055,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0148": {
       "valeur_persistee": 0.0148061786115,
@@ -1044,7 +1088,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0151": {
       "valeur_persistee": 0.0151214482646,
@@ -1059,7 +1104,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0155": {
       "valeur_persistee": 0.0154791350995,
@@ -1085,7 +1131,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0156": {
       "valeur_persistee": 0.0155579534885,
@@ -1111,7 +1158,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0157": {
       "valeur_persistee": 0.0156554725544,
@@ -1126,7 +1174,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0161": {
       "valeur_persistee": 0.0161133311988,
@@ -1168,7 +1217,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0164": {
       "valeur_persistee": 0.01638256616,
@@ -1194,7 +1244,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0165": {
       "valeur_persistee": 0.0164606281202,
@@ -1220,7 +1271,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0166": {
       "valeur_persistee": 0.016562080479,
@@ -1246,7 +1298,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0167": {
       "valeur_persistee": 0.0166668906376,
@@ -1261,7 +1314,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0169": {
       "valeur_persistee": 0.016878029278,
@@ -1276,7 +1330,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0171": {
       "valeur_persistee": 0.0171317004965,
@@ -1291,7 +1346,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0173": {
       "valeur_persistee": 0.0173413694848,
@@ -1326,7 +1382,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0175": {
       "valeur_persistee": 0.0174517576058,
@@ -1341,7 +1398,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0177": {
       "valeur_persistee": 0.0177077125687,
@@ -1367,7 +1425,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0180": {
       "valeur_persistee": 0.0179748011223,
@@ -1382,7 +1441,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0184": {
       "valeur_persistee": 0.0183748455614,
@@ -1397,7 +1457,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0186": {
       "valeur_persistee": 0.0185504590239,
@@ -1439,7 +1500,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0190": {
       "valeur_persistee": 0.018992298464,
@@ -1481,7 +1543,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0194": {
       "valeur_persistee": 0.0193707548517,
@@ -1496,7 +1559,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0198": {
       "valeur_persistee": 0.0197528538021,
@@ -1511,7 +1575,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,02": {
       "valeur_persistee": 0.02,
@@ -1539,7 +1604,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0207": {
       "valeur_persistee": 0.0206602850317,
@@ -1565,7 +1631,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0211": {
       "valeur_persistee": 0.0210930748642,
@@ -1580,7 +1647,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0213": {
       "valeur_persistee": 0.0212856292892,
@@ -1606,7 +1674,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0220": {
       "valeur_persistee": 0.0219681187462,
@@ -1621,7 +1690,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0221": {
       "valeur_persistee": 0.0220576076794,
@@ -1644,7 +1714,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0223": {
       "valeur_persistee": 0.0222667462919,
@@ -1659,7 +1730,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0226": {
       "valeur_persistee": 0.0226470953586,
@@ -1674,7 +1746,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0227": {
       "valeur_persistee": 0.0226834797916,
@@ -1689,7 +1762,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0229": {
       "valeur_persistee": 0.0229336416621,
@@ -1731,7 +1805,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,0242": {
       "valeur_persistee": 0.0242487875606,
@@ -1761,7 +1836,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0262": {
       "valeur_persistee": 0.02615600486,
@@ -1777,7 +1853,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0263": {
       "valeur_persistee": 0.0263486825659,
@@ -1801,7 +1878,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0272": {
       "valeur_persistee": 0.0272331300821,
@@ -1816,7 +1894,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0274": {
       "valeur_persistee": 0.0273953492266,
@@ -1831,7 +1910,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0276": {
       "valeur_persistee": 0.027598620069,
@@ -1854,7 +1934,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0278": {
       "valeur_persistee": 0.0278101375081,
@@ -1880,7 +1961,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0279": {
       "valeur_persistee": 0.0279486025699,
@@ -1895,7 +1977,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0281": {
       "valeur_persistee": 0.0280909517284,
@@ -1921,7 +2004,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0286": {
       "valeur_persistee": 0.0285788708088,
@@ -1947,7 +2031,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0287": {
       "valeur_persistee": 0.0287122664368,
@@ -1990,7 +2075,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,0292": {
       "valeur_persistee": 0.029198540073,
@@ -2014,7 +2100,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0300": {
       "valeur_persistee": 0.0299674601318,
@@ -2037,7 +2124,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0301": {
       "valeur_persistee": 0.0300991836474,
@@ -2063,7 +2151,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0312": {
       "valeur_persistee": 0.0311953578203,
@@ -2079,7 +2168,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0323": {
       "valeur_persistee": 0.0323228215407,
@@ -2094,7 +2184,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0325": {
       "valeur_persistee": 0.0325195077856,
@@ -2109,7 +2200,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0326": {
       "valeur_persistee": 0.0325559167095,
@@ -2124,7 +2216,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0327": {
       "valeur_persistee": 0.032714603255,
@@ -2158,7 +2251,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0329": {
       "valeur_persistee": 0.0329483525824,
@@ -2172,7 +2266,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0341": {
       "valeur_persistee": 0.0341460975577,
@@ -2207,7 +2302,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0346": {
       "valeur_persistee": 0.0345557489137,
@@ -2222,7 +2318,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0348": {
       "valeur_persistee": 0.0348252074428,
@@ -2248,7 +2345,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0349": {
       "valeur_persistee": 0.0348743682056,
@@ -2274,7 +2372,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0350": {
       "valeur_persistee": 0.0349718641329,
@@ -2289,7 +2388,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0359": {
       "valeur_persistee": 0.0358653967156,
@@ -2315,7 +2415,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0368": {
       "valeur_persistee": 0.0368162679827,
@@ -2341,7 +2442,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0370": {
       "valeur_persistee": 0.0369716437883,
@@ -2356,7 +2458,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0381": {
       "valeur_persistee": 0.0380710770123,
@@ -2382,7 +2485,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0385": {
       "valeur_persistee": 0.0384615384615,
@@ -2398,7 +2502,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0390": {
       "valeur_persistee": 0.0390074687425,
@@ -2421,7 +2526,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0392": {
       "valeur_persistee": 0.039198040098,
@@ -2445,7 +2551,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0395": {
       "valeur_persistee": 0.0394980250987,
@@ -2470,7 +2577,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0404": {
       "valeur_persistee": 0.0404060845199,
@@ -2512,7 +2620,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0413": {
       "valeur_persistee": 0.0412979351032,
@@ -2537,7 +2646,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0415": {
       "valeur_persistee": 0.0414979251037,
@@ -2551,7 +2661,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0421": {
       "valeur_persistee": 0.0421478926054,
@@ -2576,7 +2687,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0423": {
       "valeur_persistee": 0.0423250704464,
@@ -2618,7 +2730,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0426": {
       "valeur_persistee": 0.0426478676066,
@@ -2643,7 +2756,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0427": {
       "valeur_persistee": 0.0427478626069,
@@ -2668,7 +2782,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0431": {
       "valeur_persistee": 0.0430556656867,
@@ -2683,7 +2798,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0443": {
       "valeur_persistee": 0.0442977851107,
@@ -2708,7 +2824,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0446": {
       "valeur_persistee": 0.0446359142809,
@@ -2734,7 +2851,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0447": {
       "valeur_persistee": 0.0446977651117,
@@ -2759,7 +2877,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0450": {
       "valeur_persistee": 0.0449977501125,
@@ -2784,7 +2903,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0452": {
       "valeur_persistee": 0.0451954424314,
@@ -2826,7 +2946,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0455": {
       "valeur_persistee": 0.0455477226139,
@@ -2861,7 +2982,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0459": {
       "valeur_persistee": 0.0459306440646,
@@ -2903,7 +3025,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0463": {
       "valeur_persistee": 0.0463476826159,
@@ -2928,7 +3051,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0464": {
       "valeur_persistee": 0.0464476776161,
@@ -2953,7 +3077,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0471": {
       "valeur_persistee": 0.0470976451177,
@@ -2978,7 +3103,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0475": {
       "valeur_persistee": 0.0474976251187,
@@ -2992,7 +3118,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0485": {
       "valeur_persistee": 0.0484975751212,
@@ -3017,7 +3144,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0487": {
       "valeur_persistee": 0.0487222989974,
@@ -3032,7 +3160,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0489": {
       "valeur_persistee": 0.0488975551222,
@@ -3064,7 +3193,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0490": {
       "valeur_persistee": 0.0490475476226,
@@ -3078,7 +3208,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0491": {
       "valeur_persistee": 0.0491475426229,
@@ -3103,7 +3234,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0493": {
       "valeur_persistee": 0.0493475326234,
@@ -3117,7 +3249,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0495": {
       "valeur_persistee": 0.0494975251237,
@@ -3142,7 +3275,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0498": {
       "valeur_persistee": 0.0497615519576,
@@ -3168,7 +3302,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0502": {
       "valeur_persistee": 0.0502474876256,
@@ -3200,7 +3335,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0503": {
       "valeur_persistee": 0.0502974851257,
@@ -3225,7 +3361,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0508": {
       "valeur_persistee": 0.0508474576271,
@@ -3239,7 +3376,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0509": {
       "valeur_persistee": 0.0509474526274,
@@ -3253,7 +3391,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0511": {
       "valeur_persistee": 0.0510906015254,
@@ -3279,7 +3418,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0516": {
       "valeur_persistee": 0.051597420129,
@@ -3304,7 +3444,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0525": {
       "valeur_persistee": 0.0525473726314,
@@ -3329,7 +3470,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0531": {
       "valeur_persistee": 0.0530973451327,
@@ -3343,7 +3485,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0532": {
       "valeur_persistee": 0.05315297324,
@@ -3358,7 +3501,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0539": {
       "valeur_persistee": 0.0538973051347,
@@ -3383,7 +3527,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0556": {
       "valeur_persistee": 0.0555555555556,
@@ -3399,7 +3544,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0570": {
       "valeur_persistee": 0.0569599029859,
@@ -3425,7 +3571,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0578": {
       "valeur_persistee": 0.0578471076446,
@@ -3450,7 +3597,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0580": {
       "valeur_persistee": 0.0580203722854,
@@ -3465,7 +3613,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0584": {
       "valeur_persistee": 0.058397080146,
@@ -3489,7 +3638,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0594": {
       "valeur_persistee": 0.0594470276486,
@@ -3514,7 +3664,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0598": {
       "valeur_persistee": 0.0597797218348,
@@ -3542,7 +3693,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0610": {
       "valeur_persistee": 0.0609969501525,
@@ -3577,7 +3729,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,0616": {
       "valeur_persistee": 0.0616469176541,
@@ -3602,7 +3755,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0625": {
       "valeur_persistee": 0.0625,
@@ -3618,7 +3772,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0629": {
       "valeur_persistee": 0.0628968551572,
@@ -3659,7 +3814,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0639": {
       "valeur_persistee": 0.0639010720367,
@@ -3701,7 +3857,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0652": {
       "valeur_persistee": 0.0652413553405,
@@ -3727,7 +3884,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0671": {
       "valeur_persistee": 0.0671466426679,
@@ -3741,7 +3899,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0674": {
       "valeur_persistee": 0.0674081024098,
@@ -3754,7 +3913,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0683": {
       "valeur_persistee": 0.0683465826709,
@@ -3779,7 +3939,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0689": {
       "valeur_persistee": 0.0688965551722,
@@ -3804,7 +3965,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0701": {
       "valeur_persistee": 0.0700630675841,
@@ -3827,7 +3989,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0704": {
       "valeur_persistee": 0.0704418347058,
@@ -3850,7 +4013,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0712": {
       "valeur_persistee": 0.071196440178,
@@ -3895,7 +4059,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0753": {
       "valeur_persistee": 0.0753462326884,
@@ -3938,7 +4103,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "0,0758": {
       "valeur_persistee": 0.0757967194618,
@@ -3961,7 +4127,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0766": {
       "valeur_persistee": 0.0766171582931,
@@ -3987,7 +4154,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0806": {
       "valeur_persistee": 0.0806405265109,
@@ -4003,7 +4171,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0809": {
       "valeur_persistee": 0.080891139199,
@@ -4029,7 +4198,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0838": {
       "valeur_persistee": 0.0837900711531,
@@ -4052,7 +4222,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0861": {
       "valeur_persistee": 0.0860826678316,
@@ -4078,7 +4249,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0862": {
       "valeur_persistee": 0.0861866321359,
@@ -4104,7 +4276,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0899": {
       "valeur_persistee": 0.0899380873131,
@@ -4130,7 +4303,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0901": {
       "valeur_persistee": 0.0901454927254,
@@ -4145,7 +4319,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,0935": {
       "valeur_persistee": 0.0934781161877,
@@ -4171,7 +4346,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,0980": {
       "valeur_persistee": 0.0980359486916,
@@ -4194,7 +4370,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1": {
       "valeur_persistee": 0.1,
@@ -4208,7 +4385,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1020": {
       "valeur_persistee": 0.101969080745,
@@ -4231,7 +4409,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1031": {
       "valeur_persistee": 0.103069928818,
@@ -4264,7 +4443,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,1035": {
       "valeur_persistee": 0.103493543707,
@@ -4287,7 +4467,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1045": {
       "valeur_persistee": 0.104546567224,
@@ -4303,7 +4484,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1068": {
       "valeur_persistee": 0.106818459443,
@@ -4336,7 +4518,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,1116": {
       "valeur_persistee": 0.111623103909,
@@ -4362,7 +4545,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1134": {
       "valeur_persistee": 0.113389480332,
@@ -4388,7 +4572,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1159": {
       "valeur_persistee": 0.11594420279,
@@ -4402,7 +4587,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1186": {
       "valeur_persistee": 0.11856418303,
@@ -4428,7 +4614,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1226": {
       "valeur_persistee": 0.122641509434,
@@ -4444,7 +4631,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1250": {
       "valeur_persistee": 0.125,
@@ -4460,7 +4648,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1289": {
       "valeur_persistee": 0.128943552822,
@@ -4474,7 +4663,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1347": {
       "valeur_persistee": 0.134666666667,
@@ -4496,7 +4686,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1456": {
       "valeur_persistee": 0.145642717864,
@@ -4511,7 +4702,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1497": {
       "valeur_persistee": 0.149666666667,
@@ -4527,7 +4719,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1500": {
       "valeur_persistee": 0.15,
@@ -4569,7 +4762,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,1556": {
       "valeur_persistee": 0.155555555556,
@@ -4584,7 +4778,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,16": {
       "valeur_persistee": 0.161581124788,
@@ -4605,7 +4800,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1607": {
       "valeur_persistee": 0.160666666667,
@@ -4629,7 +4825,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1643": {
       "valeur_persistee": 0.164333333333,
@@ -4646,7 +4843,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1653": {
       "valeur_persistee": 0.165322580645,
@@ -4662,7 +4860,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1720": {
       "valeur_persistee": 0.17199140043,
@@ -4676,7 +4875,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1737": {
       "valeur_persistee": 0.173666666667,
@@ -4693,7 +4893,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1784": {
       "valeur_persistee": 0.178431372549,
@@ -4709,7 +4910,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1787": {
       "valeur_persistee": 0.178666666667,
@@ -4744,7 +4946,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,1807": {
       "valeur_persistee": 0.180724637681,
@@ -4761,7 +4964,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1867": {
       "valeur_persistee": 0.186666666667,
@@ -4788,7 +4992,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1875": {
       "valeur_persistee": 0.1875,
@@ -4819,7 +5024,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,1909": {
       "valeur_persistee": 0.190860215054,
@@ -4836,7 +5042,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1927": {
       "valeur_persistee": 0.192666666667,
@@ -4871,7 +5078,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "0,1944": {
       "valeur_persistee": 0.194444444444,
@@ -4897,7 +5105,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1954": {
       "valeur_persistee": 0.195402298851,
@@ -4912,7 +5121,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,1960": {
       "valeur_persistee": 0.196,
@@ -4939,7 +5149,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,1986": {
       "valeur_persistee": 0.198583333333,
@@ -4956,7 +5167,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2000": {
       "valeur_persistee": 0.2,
@@ -4994,7 +5206,8 @@
           ]
         ]
       ],
-      "n_cles": 48
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 48
     },
     "0,2076": {
       "valeur_persistee": 0.207575757576,
@@ -5011,7 +5224,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2095": {
       "valeur_persistee": 0.209523809524,
@@ -5054,7 +5268,8 @@
           ]
         ]
       ],
-      "n_cles": 11
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 11
     },
     "0,21": {
       "valeur_persistee": 0.211873057799,
@@ -5069,7 +5284,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2100": {
       "valeur_persistee": 0.21,
@@ -5086,7 +5302,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2135": {
       "valeur_persistee": 0.213534361851,
@@ -5111,7 +5328,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,2139": {
       "valeur_persistee": 0.213884992987,
@@ -5128,7 +5346,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2214": {
       "valeur_persistee": 0.221438928054,
@@ -5151,7 +5370,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,2262": {
       "valeur_persistee": 0.22619047619,
@@ -5194,7 +5414,8 @@
           ]
         ]
       ],
-      "n_cles": 7
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 7
     },
     "0,2268": {
       "valeur_persistee": 0.226782608696,
@@ -5211,7 +5432,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,23": {
       "valeur_persistee": 0.23122034561,
@@ -5226,7 +5448,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2333": {
       "valeur_persistee": 0.233333333333,
@@ -5271,7 +5494,8 @@
           ]
         ]
       ],
-      "n_cles": 59
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 60
     },
     "0,2342": {
       "valeur_persistee": 0.234234234234,
@@ -5311,7 +5535,8 @@
           ]
         ]
       ],
-      "n_cles": 6
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 6
     },
     "0,2344": {
       "valeur_persistee": 0.234444444444,
@@ -5326,7 +5551,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2350": {
       "valeur_persistee": 0.235,
@@ -5341,7 +5567,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2361": {
       "valeur_persistee": 0.236074270557,
@@ -5380,7 +5607,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,2369": {
       "valeur_persistee": 0.236883942766,
@@ -5395,7 +5623,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2372": {
       "valeur_persistee": 0.237222222222,
@@ -5410,7 +5639,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2383": {
       "valeur_persistee": 0.238260869565,
@@ -5426,7 +5656,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2416": {
       "valeur_persistee": 0.241574701129,
@@ -5441,7 +5672,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2419": {
       "valeur_persistee": 0.241935483871,
@@ -5482,7 +5714,8 @@
           ]
         ]
       ],
-      "n_cles": 7
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 7
     },
     "0,2436": {
       "valeur_persistee": 0.24357358871,
@@ -5497,7 +5730,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2440": {
       "valeur_persistee": 0.244031830239,
@@ -5537,7 +5771,8 @@
           ]
         ]
       ],
-      "n_cles": 9
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 9
     },
     "0,2448": {
       "valeur_persistee": 0.244833669355,
@@ -5552,7 +5787,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2450": {
       "valeur_persistee": 0.245,
@@ -5567,7 +5803,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2461": {
       "valeur_persistee": 0.246111111111,
@@ -5590,7 +5827,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,2476": {
       "valeur_persistee": 0.247641509434,
@@ -5605,7 +5843,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2477": {
       "valeur_persistee": 0.247731854839,
@@ -5620,7 +5859,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2482": {
       "valeur_persistee": 0.248235887097,
@@ -5635,7 +5875,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2496": {
       "valeur_persistee": 0.249621975806,
@@ -5650,7 +5891,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2500": {
       "valeur_persistee": 0.25,
@@ -5697,7 +5939,8 @@
           ]
         ]
       ],
-      "n_cles": 134
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 134
     },
     "0,2539": {
       "valeur_persistee": 0.253946232581,
@@ -5737,7 +5980,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,2576": {
       "valeur_persistee": 0.257575757576,
@@ -5779,7 +6023,8 @@
           ]
         ]
       ],
-      "n_cles": 17
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 17
     },
     "0,2597": {
       "valeur_persistee": 0.25974025974,
@@ -5822,7 +6067,8 @@
           ]
         ]
       ],
-      "n_cles": 18
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 18
     },
     "0,2646": {
       "valeur_persistee": 0.264583333333,
@@ -5862,7 +6108,8 @@
           ]
         ]
       ],
-      "n_cles": 6
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 6
     },
     "0,2657": {
       "valeur_persistee": 0.265666666667,
@@ -5878,7 +6125,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2667": {
       "valeur_persistee": 0.266666666667,
@@ -5924,7 +6172,8 @@
           ]
         ]
       ],
-      "n_cles": 61
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 61
     },
     "0,2698": {
       "valeur_persistee": 0.269841269841,
@@ -5968,7 +6217,8 @@
           ]
         ]
       ],
-      "n_cles": 23
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 23
     },
     "0,2703": {
       "valeur_persistee": 0.270336605891,
@@ -5984,7 +6234,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2767": {
       "valeur_persistee": 0.276705276705,
@@ -6022,7 +6273,8 @@
           ]
         ]
       ],
-      "n_cles": 8
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 8
     },
     "0,2778": {
       "valeur_persistee": 0.277777777778,
@@ -6064,7 +6316,8 @@
           ]
         ]
       ],
-      "n_cles": 43
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 43
     },
     "0,2833": {
       "valeur_persistee": 0.283333333333,
@@ -6106,7 +6359,8 @@
           ]
         ]
       ],
-      "n_cles": 10
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 10
     },
     "0,2838": {
       "valeur_persistee": 0.283783783784,
@@ -6144,7 +6398,8 @@
           ]
         ]
       ],
-      "n_cles": 9
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 9
     },
     "0,2845": {
       "valeur_persistee": 0.284493284493,
@@ -6159,7 +6414,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,29": {
       "valeur_persistee": 0.289675194447,
@@ -6174,7 +6430,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,2911": {
       "valeur_persistee": 0.291139240506,
@@ -6198,7 +6455,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,3000": {
       "valeur_persistee": 0.3,
@@ -6238,7 +6496,8 @@
           ]
         ]
       ],
-      "n_cles": 45
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 45
     },
     "0,3032": {
       "valeur_persistee": 0.303167420814,
@@ -6278,7 +6537,8 @@
           ]
         ]
       ],
-      "n_cles": 8
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 8
     },
     "0,31": {
       "valeur_persistee": 0.31143338575,
@@ -6293,7 +6553,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,3154": {
       "valeur_persistee": 0.315384615385,
@@ -6332,7 +6593,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,32": {
       "valeur_persistee": 0.320425411986,
@@ -6347,7 +6609,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,3252": {
       "valeur_persistee": 0.325236167341,
@@ -6387,7 +6650,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,3333": {
       "valeur_persistee": 0.333333333333,
@@ -6429,7 +6693,8 @@
           ]
         ]
       ],
-      "n_cles": 38
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 38
     },
     "0,3578": {
       "valeur_persistee": 0.357775590551,
@@ -6469,7 +6734,8 @@
           ]
         ]
       ],
-      "n_cles": 6
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 6
     },
     "0,37": {
       "valeur_persistee": 0.371622744656,
@@ -6484,7 +6750,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,3775": {
       "valeur_persistee": 0.377475247525,
@@ -6499,7 +6766,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,3836": {
       "valeur_persistee": 0.383647798742,
@@ -6514,7 +6782,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,3855": {
       "valeur_persistee": 0.385546218487,
@@ -6528,7 +6797,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,39": {
       "valeur_persistee": 0.392004838593,
@@ -6543,7 +6813,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,3905": {
       "valeur_persistee": 0.39047029703,
@@ -6583,7 +6854,8 @@
           ]
         ]
       ],
-      "n_cles": 6
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 6
     },
     "0,3933": {
       "valeur_persistee": 0.393323657475,
@@ -6623,7 +6895,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,4098": {
       "valeur_persistee": 0.409846574191,
@@ -6639,7 +6912,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,4250": {
       "valeur_persistee": 0.424970662322,
@@ -6653,7 +6927,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,4344": {
       "valeur_persistee": 0.434362934363,
@@ -6668,7 +6943,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,4449": {
       "valeur_persistee": 0.444906444906,
@@ -6708,7 +6984,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,4545": {
       "valeur_persistee": 0.454545454545,
@@ -6748,7 +7025,8 @@
           ]
         ]
       ],
-      "n_cles": 6
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 6
     },
     "0,48": {
       "valeur_persistee": 0.484805549701,
@@ -6763,7 +7041,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,49": {
       "valeur_persistee": 0.490384615385,
@@ -6776,7 +7055,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,5000": {
       "valeur_persistee": 0.5,
@@ -6801,7 +7081,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,5152": {
       "valeur_persistee": 0.515151515152,
@@ -6817,7 +7098,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,5403": {
       "valeur_persistee": 0.540307692308,
@@ -6841,7 +7123,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,5457": {
       "valeur_persistee": 0.545707070707,
@@ -6857,7 +7140,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,5580": {
       "valeur_persistee": 0.558,
@@ -6900,7 +7184,8 @@
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 5
     },
     "0,56": {
       "valeur_persistee": 0.557094349234,
@@ -6915,7 +7200,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,5738": {
       "valeur_persistee": 0.573777777778,
@@ -6939,7 +7225,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,58": {
       "valeur_persistee": 0.577808883548,
@@ -6954,7 +7241,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,59": {
       "valeur_persistee": 0.593629239063,
@@ -6969,7 +7257,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,64": {
       "valeur_persistee": 0.638277718311,
@@ -6990,7 +7279,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,6565": {
       "valeur_persistee": 0.656470588235,
@@ -7004,7 +7294,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,6608": {
       "valeur_persistee": 0.660792316927,
@@ -7018,7 +7309,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,67": {
       "valeur_persistee": 0.670741353071,
@@ -7033,7 +7325,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,7169": {
       "valeur_persistee": 0.716909862023,
@@ -7047,7 +7340,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,7282": {
       "valeur_persistee": 0.728200419337,
@@ -7061,7 +7355,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,73": {
       "valeur_persistee": 0.72670381382,
@@ -7076,7 +7371,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,7304": {
       "valeur_persistee": 0.730408163265,
@@ -7090,7 +7386,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,76": {
       "valeur_persistee": 0.758346263959,
@@ -7105,7 +7402,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,77": {
       "valeur_persistee": 0.768420931813,
@@ -7120,7 +7418,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,7860": {
       "valeur_persistee": 0.78595351591,
@@ -7134,7 +7433,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,81": {
       "valeur_persistee": 0.805623798523,
@@ -7157,7 +7457,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,8178": {
       "valeur_persistee": 0.817778173717,
@@ -7180,7 +7481,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,83": {
       "valeur_persistee": 0.829313996905,
@@ -7203,7 +7505,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,8373": {
       "valeur_persistee": 0.837258137093,
@@ -7226,7 +7529,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,85": {
       "valeur_persistee": 0.853968803201,
@@ -7241,7 +7545,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,8595": {
       "valeur_persistee": 0.859452573518,
@@ -7257,7 +7562,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,86": {
       "valeur_persistee": 0.864121821694,
@@ -7280,7 +7586,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,8605": {
       "valeur_persistee": 0.86050077408,
@@ -7296,7 +7603,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,87": {
       "valeur_persistee": 0.87198718117,
@@ -7311,7 +7619,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,8717": {
       "valeur_persistee": 0.871737771243,
@@ -7327,7 +7636,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,88": {
       "valeur_persistee": 0.882924385761,
@@ -7350,7 +7660,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,9329": {
       "valeur_persistee": 0.932859159166,
@@ -7366,7 +7677,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,9440": {
       "valeur_persistee": 0.944039392507,
@@ -7382,7 +7694,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,9700": {
       "valeur_persistee": 0.970025704033,
@@ -7398,7 +7711,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "0,98": {
       "valeur_persistee": 0.983031379756,
@@ -7421,7 +7735,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "0,9912": {
       "valeur_persistee": 0.991225385945,
@@ -7437,7 +7752,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1": {
       "valeur_persistee": 1.0,
@@ -7472,7 +7788,8 @@
           ]
         ]
       ],
-      "n_cles": 296
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 296
     },
     "1,0": {
       "valeur_persistee": 1.0,
@@ -7507,7 +7824,8 @@
           ]
         ]
       ],
-      "n_cles": 296
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 296
     },
     "1,0254": {
       "valeur_persistee": 1.025390625,
@@ -7520,7 +7838,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,03": {
       "valeur_persistee": 1.02501059101,
@@ -7543,7 +7862,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "1,0349": {
       "valeur_persistee": 1.03487132519,
@@ -7559,7 +7879,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,0472": {
       "valeur_persistee": 1.04718192464,
@@ -7575,7 +7896,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,09": {
       "valeur_persistee": 1.08725929291,
@@ -7598,7 +7920,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "1,10": {
       "valeur_persistee": 1.10135577418,
@@ -7621,7 +7944,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "1,1580": {
       "valeur_persistee": 1.15800755238,
@@ -7637,7 +7961,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,17": {
       "valeur_persistee": 1.17494544631,
@@ -7660,7 +7985,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "1,1956": {
       "valeur_persistee": 1.19564898486,
@@ -7676,7 +8002,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,21": {
       "valeur_persistee": 1.2083337058,
@@ -7691,7 +8018,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,24": {
       "valeur_persistee": 1.23900599893,
@@ -7706,7 +8034,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,26": {
       "valeur_persistee": 1.25590723977,
@@ -7721,7 +8050,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,29": {
       "valeur_persistee": 1.29233724172,
@@ -7750,7 +8080,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "1,36": {
       "valeur_persistee": 1.36172228169,
@@ -7771,7 +8102,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "1,37": {
       "valeur_persistee": 1.36568069888,
@@ -7786,7 +8118,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,43": {
       "valeur_persistee": 1.43350911317,
@@ -7801,7 +8134,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,4342": {
       "valeur_persistee": 1.43422666197,
@@ -7824,7 +8158,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "1,5": {
       "valeur_persistee": 1.5,
@@ -7838,7 +8173,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,55": {
       "valeur_persistee": 1.55496456823,
@@ -7853,7 +8189,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,61": {
       "valeur_persistee": 1.6083878237,
@@ -7868,7 +8205,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,63": {
       "valeur_persistee": 1.62563255871,
@@ -7883,7 +8221,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,76": {
       "valeur_persistee": 1.75747029411,
@@ -7898,7 +8237,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,80": {
       "valeur_persistee": 1.79526080845,
@@ -7913,7 +8253,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,84": {
       "valeur_persistee": 1.84441137938,
@@ -7928,7 +8269,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,88": {
       "valeur_persistee": 1.8760891891,
@@ -7943,7 +8285,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,91": {
       "valeur_persistee": 1.91087476543,
@@ -7958,7 +8301,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,92": {
       "valeur_persistee": 1.9196927567,
@@ -7973,7 +8317,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1,98": {
       "valeur_persistee": 1.98178505176,
@@ -7988,7 +8333,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "10": {
       "valeur_persistee": 10.0,
@@ -8027,7 +8373,8 @@
           ]
         ]
       ],
-      "n_cles": 26
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 26
     },
     "101": {
       "valeur_persistee": 101.0,
@@ -8067,7 +8414,8 @@
           ]
         ]
       ],
-      "n_cles": 29
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 29
     },
     "10 000": {
       "valeur_persistee": 10000.0,
@@ -8092,14 +8440,14 @@
           ]
         ],
         [
-          "test_h1_04.json",
+          "regle07.json",
           [
-            "graine_0_mesure_non_un_verdict",
-            "n_permutations"
+            "n_boot"
           ]
         ]
       ],
-      "n_cles": 5
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 6
     },
     "11": {
       "valeur_persistee": 11.0,
@@ -8139,7 +8487,8 @@
           ]
         ]
       ],
-      "n_cles": 18
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 18
     },
     "111": {
       "valeur_persistee": 111.0,
@@ -8178,7 +8527,8 @@
           ]
         ]
       ],
-      "n_cles": 30
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 30
     },
     "12": {
       "valeur_persistee": 12.0,
@@ -8218,7 +8568,8 @@
           ]
         ]
       ],
-      "n_cles": 12
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 12
     },
     "124": {
       "valeur_persistee": 124.0,
@@ -8257,7 +8608,8 @@
           ]
         ]
       ],
-      "n_cles": 98
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 98
     },
     "127": {
       "valeur_persistee": 127.0,
@@ -8297,7 +8649,8 @@
           ]
         ]
       ],
-      "n_cles": 26
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 26
     },
     "13": {
       "valeur_persistee": 13.0,
@@ -8334,7 +8687,8 @@
           ]
         ]
       ],
-      "n_cles": 25
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 25
     },
     "14": {
       "valeur_persistee": 14.0,
@@ -8377,7 +8731,8 @@
           ]
         ]
       ],
-      "n_cles": 12
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 12
     },
     "15": {
       "valeur_persistee": 15.0,
@@ -8416,7 +8771,8 @@
           ]
         ]
       ],
-      "n_cles": 10
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 10
     },
     "16": {
       "valeur_persistee": 16.0,
@@ -8428,6 +8784,14 @@
             "h4_uniforme",
             "A",
             "D_total"
+          ]
+        ],
+        [
+          "regle07.json",
+          [
+            "descriptif_sans_verdict",
+            "classes_occupees_quantiles",
+            "0.5"
           ]
         ],
         [
@@ -8445,18 +8809,10 @@
             "5",
             "n_genes_msigdb"
           ]
-        ],
-        [
-          "verdicts05.json",
-          [
-            "descriptif_sans_verdict",
-            "listes",
-            "33",
-            "D_A"
-          ]
         ]
       ],
-      "n_cles": 6
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 7
     },
     "17": {
       "valeur_persistee": 17.0,
@@ -8494,7 +8850,8 @@
           ]
         ]
       ],
-      "n_cles": 13
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 13
     },
     "17,0": {
       "valeur_persistee": 17.0,
@@ -8532,7 +8889,8 @@
           ]
         ]
       ],
-      "n_cles": 13
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 13
     },
     "18": {
       "valeur_persistee": 18.0,
@@ -8564,7 +8922,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "19": {
       "valeur_persistee": 19.0,
@@ -8605,7 +8964,8 @@
           ]
         ]
       ],
-      "n_cles": 11
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 11
     },
     "1 000": {
       "valeur_persistee": 1000.0,
@@ -8642,7 +9002,8 @@
           ]
         ]
       ],
-      "n_cles": 104
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 104
     },
     "1 200": {
       "valeur_persistee": 1200.0,
@@ -8683,7 +9044,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "1 274": {
       "valeur_persistee": 1274.0,
@@ -8697,7 +9059,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "1 800": {
       "valeur_persistee": 1800.0,
@@ -8721,7 +9084,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "2": {
       "valeur_persistee": 2.0,
@@ -8761,7 +9125,8 @@
           ]
         ]
       ],
-      "n_cles": 108
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 108
     },
     "2,0": {
       "valeur_persistee": 1.98496175996,
@@ -8782,7 +9147,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "2,01": {
       "valeur_persistee": 2.01119902651,
@@ -8797,7 +9163,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,02": {
       "valeur_persistee": 2.01569528225,
@@ -8812,7 +9179,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,04": {
       "valeur_persistee": 2.03849827945,
@@ -8827,7 +9195,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,07": {
       "valeur_persistee": 2.07324531838,
@@ -8842,7 +9211,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,12": {
       "valeur_persistee": 2.12415148375,
@@ -8857,7 +9227,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,15": {
       "valeur_persistee": 2.15449348268,
@@ -8872,7 +9243,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,17": {
       "valeur_persistee": 2.17011962898,
@@ -8887,7 +9259,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,18": {
       "valeur_persistee": 2.17793860827,
@@ -8902,7 +9275,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,25": {
       "valeur_persistee": 2.25258331713,
@@ -8917,7 +9291,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,29": {
       "valeur_persistee": 2.29223906641,
@@ -8932,7 +9307,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,4": {
       "valeur_persistee": 2.3635508864,
@@ -8947,7 +9323,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,40": {
       "valeur_persistee": 2.3959280762,
@@ -8968,7 +9345,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "2,55": {
       "valeur_persistee": 2.54903361149,
@@ -8983,7 +9361,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,57": {
       "valeur_persistee": 2.56534419734,
@@ -8998,7 +9377,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,66": {
       "valeur_persistee": 2.65679550106,
@@ -9013,7 +9393,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "2,7": {
       "valeur_persistee": 2.65165241916,
@@ -9028,7 +9409,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "20": {
       "valeur_persistee": 20.0,
@@ -9067,7 +9449,8 @@
           ]
         ]
       ],
-      "n_cles": 199
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 199
     },
     "21": {
       "valeur_persistee": 21.0,
@@ -9108,7 +9491,8 @@
           ]
         ]
       ],
-      "n_cles": 212
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 212
     },
     "21,0": {
       "valeur_persistee": 21.0,
@@ -9149,7 +9533,8 @@
           ]
         ]
       ],
-      "n_cles": 212
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 212
     },
     "218": {
       "valeur_persistee": 218.0,
@@ -9188,7 +9573,8 @@
           ]
         ]
       ],
-      "n_cles": 7
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 7
     },
     "22": {
       "valeur_persistee": 22.0,
@@ -9229,7 +9615,8 @@
           ]
         ]
       ],
-      "n_cles": 193
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 193
     },
     "23,0": {
       "valeur_persistee": 23.0,
@@ -9265,7 +9652,8 @@
           ]
         ]
       ],
-      "n_cles": 181
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 181
     },
     "232": {
       "valeur_persistee": 232.0,
@@ -9304,7 +9692,8 @@
           ]
         ]
       ],
-      "n_cles": 8
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 8
     },
     "24": {
       "valeur_persistee": 24.0,
@@ -9344,7 +9733,8 @@
           ]
         ]
       ],
-      "n_cles": 166
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 166
     },
     "24,0": {
       "valeur_persistee": 24.0,
@@ -9384,7 +9774,8 @@
           ]
         ]
       ],
-      "n_cles": 166
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 166
     },
     "25": {
       "valeur_persistee": 25.0,
@@ -9420,7 +9811,8 @@
           ]
         ]
       ],
-      "n_cles": 158
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 159
     },
     "250": {
       "valeur_persistee": 250.0,
@@ -9459,7 +9851,8 @@
           ]
         ]
       ],
-      "n_cles": 86
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 86
     },
     "25 474": {
       "valeur_persistee": 25474.0,
@@ -9484,7 +9877,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "28": {
       "valeur_persistee": 28.0,
@@ -9524,7 +9918,8 @@
           ]
         ]
       ],
-      "n_cles": 149
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 149
     },
     "29": {
       "valeur_persistee": 29.0,
@@ -9557,7 +9952,8 @@
           ]
         ]
       ],
-      "n_cles": 230
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 230
     },
     "2 000": {
       "valeur_persistee": 2000.0,
@@ -9570,7 +9966,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "3": {
       "valeur_persistee": 3.0,
@@ -9608,7 +10005,8 @@
           ]
         ]
       ],
-      "n_cles": 71
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 71
     },
     "3,0": {
       "valeur_persistee": 2.97252157133,
@@ -9623,7 +10021,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "3,1": {
       "valeur_persistee": 3.10542453596,
@@ -9638,7 +10037,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "3,2": {
       "valeur_persistee": 3.17894730567,
@@ -9653,7 +10053,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "3,3": {
       "valeur_persistee": 3.29109892014,
@@ -9668,7 +10069,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "3,4": {
       "valeur_persistee": 3.35277537978,
@@ -9683,7 +10085,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "3,5": {
       "valeur_persistee": 3.45030543296,
@@ -9698,7 +10101,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "3,7": {
       "valeur_persistee": 3.69981535497,
@@ -9713,7 +10117,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "30": {
       "valeur_persistee": 30.0,
@@ -9752,7 +10157,8 @@
           ]
         ]
       ],
-      "n_cles": 261
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 261
     },
     "307": {
       "valeur_persistee": 307.0,
@@ -9775,7 +10181,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "31": {
       "valeur_persistee": 31.0,
@@ -9814,7 +10221,8 @@
           ]
         ]
       ],
-      "n_cles": 124
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 124
     },
     "32": {
       "valeur_persistee": 32.0,
@@ -9853,7 +10261,8 @@
           ]
         ]
       ],
-      "n_cles": 169
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 169
     },
     "326": {
       "valeur_persistee": 326.0,
@@ -9868,7 +10277,8 @@
           ]
         ]
       ],
-      "n_cles": 1
+      "n_cles_listees": 1,
+      "n_cles_trouvees": 1
     },
     "33": {
       "valeur_persistee": 33.0,
@@ -9907,7 +10317,8 @@
           ]
         ]
       ],
-      "n_cles": 173
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 173
     },
     "37": {
       "valeur_persistee": 37.0,
@@ -9947,7 +10358,8 @@
           ]
         ]
       ],
-      "n_cles": 109
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 109
     },
     "4": {
       "valeur_persistee": 4.0,
@@ -9989,7 +10401,8 @@
           ]
         ]
       ],
-      "n_cles": 60
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 61
     },
     "4,0": {
       "valeur_persistee": 4.0,
@@ -10031,7 +10444,8 @@
           ]
         ]
       ],
-      "n_cles": 60
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 61
     },
     "4,9": {
       "valeur_persistee": 4.89009323905,
@@ -10052,7 +10466,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     },
     "40": {
       "valeur_persistee": 40.0,
@@ -10090,7 +10505,8 @@
           ]
         ]
       ],
-      "n_cles": 163
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 163
     },
     "401": {
       "valeur_persistee": 401.0,
@@ -10129,7 +10545,8 @@
           ]
         ]
       ],
-      "n_cles": 4
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 4
     },
     "419": {
       "valeur_persistee": 419.0,
@@ -10161,7 +10578,8 @@
           ]
         ]
       ],
-      "n_cles": 3
+      "n_cles_listees": 3,
+      "n_cles_trouvees": 3
     },
     "43": {
       "valeur_persistee": 43.0,
@@ -10200,7 +10618,8 @@
           ]
         ]
       ],
-      "n_cles": 91
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 91
     },
     "45": {
       "valeur_persistee": 45.0,
@@ -10240,7 +10659,8 @@
           ]
         ]
       ],
-      "n_cles": 87
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 87
     },
     "49": {
       "valeur_persistee": 49.0,
@@ -10276,7 +10696,8 @@
           ]
         ]
       ],
-      "n_cles": 478
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 479
     },
     "5": {
       "valeur_persistee": 5.0,
@@ -10314,7 +10735,8 @@
           ]
         ]
       ],
-      "n_cles": 34
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 35
     },
     "50": {
       "valeur_persistee": 50.0,
@@ -10352,7 +10774,8 @@
           ]
         ]
       ],
-      "n_cles": 82
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 82
     },
     "500": {
       "valeur_persistee": 500.0,
@@ -10391,7 +10814,8 @@
           ]
         ]
       ],
-      "n_cles": 85
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 85
     },
     "51": {
       "valeur_persistee": 51.0,
@@ -10430,7 +10854,8 @@
           ]
         ]
       ],
-      "n_cles": 116
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 116
     },
     "53": {
       "valeur_persistee": 53.0,
@@ -10471,7 +10896,8 @@
           ]
         ]
       ],
-      "n_cles": 82
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 82
     },
     "6": {
       "valeur_persistee": 6.0,
@@ -10513,7 +10939,8 @@
           ]
         ]
       ],
-      "n_cles": 22
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 22
     },
     "60": {
       "valeur_persistee": 60.0,
@@ -10552,7 +10979,8 @@
           ]
         ]
       ],
-      "n_cles": 127
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 127
     },
     "600": {
       "valeur_persistee": 600.0,
@@ -10595,7 +11023,8 @@
           ]
         ]
       ],
-      "n_cles": 20
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 20
     },
     "61": {
       "valeur_persistee": 61.0,
@@ -10633,7 +11062,8 @@
           ]
         ]
       ],
-      "n_cles": 47
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 47
     },
     "63": {
       "valeur_persistee": 63.0,
@@ -10672,7 +11102,8 @@
           ]
         ]
       ],
-      "n_cles": 102
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 102
     },
     "637": {
       "valeur_persistee": 637.0,
@@ -10708,7 +11139,8 @@
           ]
         ]
       ],
-      "n_cles": 7
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 7
     },
     "7": {
       "valeur_persistee": 7.0,
@@ -10748,7 +11180,8 @@
           ]
         ]
       ],
-      "n_cles": 28
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 29
     },
     "70": {
       "valeur_persistee": 70.0,
@@ -10787,7 +11220,8 @@
           ]
         ]
       ],
-      "n_cles": 34
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 34
     },
     "74": {
       "valeur_persistee": 74.0,
@@ -10827,7 +11261,8 @@
           ]
         ]
       ],
-      "n_cles": 42
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 42
     },
     "78": {
       "valeur_persistee": 78.0,
@@ -10867,7 +11302,8 @@
           ]
         ]
       ],
-      "n_cles": 38
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 38
     },
     "8": {
       "valeur_persistee": 8.0,
@@ -10904,7 +11340,8 @@
           ]
         ]
       ],
-      "n_cles": 23
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 25
     },
     "87": {
       "valeur_persistee": 87.0,
@@ -10943,7 +11380,8 @@
           ]
         ]
       ],
-      "n_cles": 40
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 40
     },
     "9": {
       "valeur_persistee": 9.0,
@@ -10982,7 +11420,8 @@
           ]
         ]
       ],
-      "n_cles": 19
+      "n_cles_listees": 4,
+      "n_cles_trouvees": 19
     },
     "9,9990": {
       "valeur_persistee": 9.99900009999,
@@ -11001,7 +11440,8 @@
           ]
         ]
       ],
-      "n_cles": 2
+      "n_cles_listees": 2,
+      "n_cles_trouvees": 2
     }
   }
 }
