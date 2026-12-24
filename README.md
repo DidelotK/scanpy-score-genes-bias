@@ -49,6 +49,13 @@ p-values on either side of 0.05, but 3 of the 10 on random lists oppose clearly 
   gene list** (0.666). `W` predicts how far a score moves, not whether a verdict crosses a
   threshold, because that also depends on where the p-value already stood. Three of the four
   pre-registered hypotheses are rejected and the fourth is undetermined.
+- **The defect sits in the less used of the two main functions, and analysis 08 counts it.** On
+  2026-12-24, Europe PMC indexed 277 documents containing both `score_genes` and `scanpy`, and
+  68 containing `score_genes_cell_cycle` — against 5,753 for Seurat's `AddModuleScore` (20.8×)
+  and 2,059 for `CellCycleScoring` (30.3×). Seurat samples per gene and is not affected. These
+  are counts of a string in indexed text, not of works using the function, and they are lower
+  bounds: Europe PMC indexes full text for open access only. The false-positive share is
+  unknown and was not estimated.
 - **No human outside the project has reviewed this work.**
 
 ## Measure it on your own data
@@ -82,6 +89,7 @@ no verdict on your data.
 
 | | Report | Pre-registration (French) |
 |---|---|---|
+| **Analysis 08**, how many published works use `score_genes`? | [French](rapport-08-usages-publies.md) | [`QUESTION-08.md`](QUESTION-08.md) |
 | **Analysis 07**, can structure alone tell you in advance? **No** | [French](rapport-07-structure-ne-predit-pas.md) | [`QUESTION-07.md`](QUESTION-07.md) |
 | **Analysis 06**, single-cell matrices | [English](report-06-en.md) · [French](rapport-06-cellules-uniques.md) | [`QUESTION-06.md`](QUESTION-06.md) |
 | **Analysis 05**, randomly drawn published gene sets | [English](report-05-en.md) · [French](rapport-05-listes-publiees.md) | [`QUESTION-05.md`](QUESTION-05.md) |

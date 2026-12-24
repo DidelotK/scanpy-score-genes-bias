@@ -1,0 +1,87 @@
+{
+ "nature": "analyse 08 ; recensement de chaines, regles de QUESTION-08.md",
+ "date": "2026-12-24",
+ "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+ "version_api": "6.9",
+ "ce_que_ce_n_est_pas": "un compte de travaux employant la fonction : on compte des documents dont le texte indexe contient une chaine, et c'est une borne inferieure, Europe PMC n'indexant le texte integral que de l'acces ouvert",
+ "part_de_faux_positifs": "inconnue, non estimee, non echantillonnee",
+ "recensement": {
+  "score_genes": {
+   "requete": "\"score_genes\"",
+   "hitCount": 300,
+   "version_api": "6.9"
+  },
+  "score_genes_et_scanpy": {
+   "requete": "\"score_genes\" AND \"scanpy\"",
+   "hitCount": 277,
+   "version_api": "6.9"
+  },
+  "score_genes_cell_cycle": {
+   "requete": "\"score_genes_cell_cycle\"",
+   "hitCount": 70,
+   "version_api": "6.9"
+  },
+  "score_genes_cell_cycle_et_scanpy": {
+   "requete": "\"score_genes_cell_cycle\" AND \"scanpy\"",
+   "hitCount": 68,
+   "version_api": "6.9"
+  },
+  "scanpy": {
+   "requete": "\"scanpy\"",
+   "hitCount": 7508,
+   "version_api": "6.9"
+  },
+  "AddModuleScore": {
+   "requete": "\"AddModuleScore\"",
+   "hitCount": 5929,
+   "version_api": "6.9"
+  },
+  "AddModuleScore_et_Seurat": {
+   "requete": "\"AddModuleScore\" AND \"Seurat\"",
+   "hitCount": 5753,
+   "version_api": "6.9"
+  },
+  "CellCycleScoring": {
+   "requete": "\"CellCycleScoring\"",
+   "hitCount": 2059,
+   "version_api": "6.9"
+  },
+  "AUCell": {
+   "requete": "\"AUCell\"",
+   "hitCount": 4813,
+   "version_api": "6.9"
+  },
+  "UCell": {
+   "requete": "\"UCell\"",
+   "hitCount": 1617,
+   "version_api": "6.9"
+  },
+  "singscore": {
+   "requete": "\"singscore\"",
+   "hitCount": 685,
+   "version_api": "6.9"
+  }
+ },
+ "par_annee": {
+  "requete": "\"score_genes\" AND \"scanpy\"",
+  "comptes": {
+   "2022": 22,
+   "2023": 33,
+   "2024": 33,
+   "2025": 54,
+   "2026": 119
+  }
+ },
+ "derives": {
+  "part_de_scanpy_citant_score_genes": 0.03689397975492808,
+  "rapport_AddModuleScore_sur_score_genes": 20.768953068592058,
+  "rapport_CellCycleScoring_sur_score_genes_cell_cycle": 30.279411764705884,
+  "part_de_score_genes_hors_contexte_scanpy": 0.07666666666666666
+ },
+ "github": {
+  "requete": "score_genes_cell_cycle language:python",
+  "total_count": 896,
+  "a_tourne": true,
+  "note": "fichiers de code, PAS des publications ; demande un compte GitHub, donc non reproductible sans compte"
+ }
+}
