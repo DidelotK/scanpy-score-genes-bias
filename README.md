@@ -51,6 +51,33 @@ p-values on either side of 0.05, but 3 of the 10 on random lists oppose clearly 
   pre-registered hypotheses are rejected and the fourth is undetermined.
 - **No human outside the project has reviewed this work.**
 
+## Measure it on your own data
+
+Analysis 07 looked for a way to tell you *in advance*, from the structure of your gene set
+alone, whether this defect changes your conclusion. **It failed.** So the repository offers
+measurement instead of prediction: [`score_par_gene.py`](score_par_gene.py) is a single file
+you can copy, depending only on `numpy` and `scipy` (`pandas` for reading a CSV).
+
+```
+python -I score_par_gene.py --matrice matrix.csv --liste genes.txt
+python -I score_par_gene.py --matrice matrix.csv --liste genes.txt --variable age.txt --nul 2000
+```
+
+It scores your gene set both ways and shows the two results side by side — and, if you give it
+the variable you are testing, the two correlations with their p-values, optionally against the
+abundance-matched null this repository's analyses use.
+
+Its `par_classe` mode is **numerically identical to `scanpy.tl.score_genes`, sampling
+included**: `scripts/test_score_par_gene.py` requires agreement to 1e-10 against scanpy itself
+(measured deviation 1.8e-15 on scanpy 1.10.4) and against this repository's own replica, by a
+separate code path. That identity holds for versions sampling through numpy's global RNG;
+1.13.1 changed the mechanism, so agreement there is statistical, not bit-for-bit. The sampling
+*domain* — the thing under study — is the same in both.
+
+Its `par_gene` mode is a **reimplementation of PR #4373's logic, not its code**. The tool
+draws no biological or clinical conclusion, does not say which weighting is right, and passes
+no verdict on your data.
+
 ## Reports
 
 | | Report | Pre-registration (French) |
