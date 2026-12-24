@@ -56,6 +56,19 @@ p-values on either side of 0.05, but 3 of the 10 on random lists oppose clearly 
   are counts of a string in indexed text, not of works using the function, and they are lower
   bounds: Europe PMC indexes full text for open access only. The false-positive share is
   unknown and was not estimated.
+- **On single-cell data, changing the random seed moves the cell ranking more than changing the
+  weighting does.** Analysis 10 measures scanpy's agreement with itself across seeds at 0.9585,
+  below its 0.9608 agreement with the per-gene draw; on 69.1% of pairs the two weightings agree
+  with each other more closely than scanpy agrees with itself. The pre-registered materiality
+  floor of 0.01 is not cleared, so that hypothesis is undetermined, not confirmed.
+- **The A/B classification describes a mechanism; it does not predict which tools give similar
+  scores.** Both class-B tools that sample agree more closely with scanpy (class A) than with
+  pegasus (class B). What separates pegasus is its other settings, not its weighting — and
+  analysis 10 does not isolate which setting, which is its heaviest limit.
+- **`W` can be recalibrated for single cells, and it is worth doing** (observed/predicted 0.221
+  when importing bulk coefficients, 1.132 when recalibrated in regime), **but at the level of a
+  single comparison the link drops to rho 0.274** against 0.637 in bulk. Nothing shows the
+  calibration holds for a cell type it has not seen.
 - **No human outside the project has reviewed this work.**
 
 ## Measure it on your own data
@@ -89,6 +102,8 @@ no verdict on your data.
 
 | | Report | Pre-registration (French) |
 |---|---|---|
+| **Analysis 10**, four abundance-matched weightings compared | [French](rapport-10-quatre-ponderations.md) | [`QUESTION-10.md`](QUESTION-10.md) |
+| **Analysis 09**, recalibrating `W` for single cells | [French](rapport-09-calibration-cellules-uniques.md) | [`QUESTION-09.md`](QUESTION-09.md) |
 | **Analysis 08**, how many published works use `score_genes`? | [French](rapport-08-usages-publies.md) | [`QUESTION-08.md`](QUESTION-08.md) |
 | **Analysis 07**, can structure alone tell you in advance? **No** | [French](rapport-07-structure-ne-predit-pas.md) | [`QUESTION-07.md`](QUESTION-07.md) |
 | **Analysis 06**, single-cell matrices | [English](report-06-en.md) · [French](rapport-06-cellules-uniques.md) | [`QUESTION-06.md`](QUESTION-06.md) |
