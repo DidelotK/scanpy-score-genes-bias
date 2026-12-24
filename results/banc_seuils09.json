@@ -1,0 +1,65 @@
+{
+  "nature": "banc des regles de l'analyse 09, lance avant leur commit",
+  "n_tirages_lois": 200000,
+  "graine": 9,
+  "lois": {
+    "C1": "rho uniforme sur [-0,8 ; 0,8], IC de Fisher a 80 jeux de genes ; prior large, NON SOURCE",
+    "C2 et C4": "rapport log-normal de log-moyenne 0 et d'ecart-type 1, demi-largeur en log uniforme sur [0,10 ; 0,60] ; prior large, NON SOURCE",
+    "C3": "gain normal centre en 0 d'ecart-type 0,5, demi-largeur uniforme sur [0,05 ; 0,50] ; prior large, NON SOURCE"
+  },
+  "frequences_sous_les_lois_declarees": {
+    "C1": {
+      "atteinte": 0.194725,
+      "rejetee": 0.424805,
+      "indeterminee": 0.38047
+    },
+    "C2": {
+      "atteinte": 0.028425,
+      "rejetee": 0.527555,
+      "indeterminee": 0.44402
+    },
+    "C4": {
+      "atteinte": 0.028425,
+      "rejetee": 0.527555,
+      "indeterminee": 0.44402
+    },
+    "C3": {
+      "atteinte": 0.29722,
+      "rejetee": 0.29719,
+      "indeterminee": 0.40559
+    }
+  },
+  "etat_des_branches": {
+    "C1": {
+      "atteinte": "vivante",
+      "rejetee": "vivante",
+      "indeterminee": "vivante"
+    },
+    "C2": {
+      "atteinte": "vivante",
+      "rejetee": "vivante",
+      "indeterminee": "vivante"
+    },
+    "C4": {
+      "atteinte": "vivante",
+      "rejetee": "vivante",
+      "indeterminee": "vivante"
+    },
+    "C3": {
+      "atteinte": "vivante",
+      "rejetee": "vivante",
+      "indeterminee": "vivante"
+    }
+  },
+  "branches_mortes": [],
+  "epreuves": {
+    "branches_des_quatre_regles": "passe",
+    "W_sur_un_cas_calcule_a_la_main": "passe",
+    "les_deux_voies_de_calcul_de_W_coincident": "passe",
+    "tirage_hypergeometrique_fidele_au_tirage_de_listes": "passe",
+    "reechantillonnage_groupe_par_jeu_et_non_par_observation": "passe",
+    "les_parts_ne_coupent_pas_un_jeu_de_genes": "passe",
+    "le_rapport_vaut_un_quand_le_modele_est_juste": "passe",
+    "les_garde_fous_s_arretent_au_lieu_de_rendre_un_chiffre": "passe"
+  }
+}
