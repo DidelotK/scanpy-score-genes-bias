@@ -1,0 +1,660 @@
+{
+ "empreinte_question": "489ad347e0b01842",
+ "graine": 10,
+ "graines_bruit": [
+  101,
+  102
+ ],
+ "n_boot": 10000,
+ "dessins": {
+  "bin": {
+   "variant": "bin",
+   "ctrl_size": 50,
+   "n_bins": 25,
+   "exclude_set": true
+  },
+  "gene": {
+   "variant": "gene",
+   "ctrl_size": 50,
+   "n_bins": 25,
+   "exclude_set": true
+  },
+  "seurat": {
+   "variant": "seurat",
+   "ctrl_size": 100,
+   "n_bins": 24,
+   "exclude_set": false
+  },
+  "pegasus": {
+   "variant": "pegasus",
+   "n_bins": 50,
+   "decoupage": "quantiles (pd.qcut)",
+   "tirage": "aucun",
+   "standardize": true,
+   "exclude_set": false
+  }
+ },
+ "unites": [
+  "Be_cell",
+  "CD14-low,_CD16-positive_monocyte",
+  "CD14-positive,_CD16-negative_classical_monocyte",
+  "CD16-negative,_CD56-bright_natural_killer_cell,_human",
+  "CD16-positive,_CD56-dim_natural_killer_cell,_human",
+  "CD1c-positive_myeloid_dendritic_cell",
+  "CD4-positive,_alpha-beta_memory_T_cell",
+  "CD8aa(I)_thymocyte",
+  "central_memory_CD4-positive,_alpha-beta_T_cell",
+  "central_memory_CD8-positive,_alpha-beta_T_cell",
+  "effector_memory_CD4-positive,_alpha-beta_T_cell",
+  "effector_memory_CD8-positive,_alpha-beta_T_cell",
+  "intermediate_monocyte",
+  "mature_gamma-delta_T_cell",
+  "memory_B_cell",
+  "memory_regulatory_T_cell",
+  "mucosal-associated_invariant_T_cell",
+  "naive_B_cell",
+  "naive_regulatory_T_cell",
+  "naive_thymus-derived_CD4-positive,_alpha-beta_T_cell",
+  "naive_thymus-derived_CD8-positive,_alpha-beta_T_cell",
+  "plasmacytoid_dendritic_cell",
+  "platelet",
+  "transitional_stage_B_cell"
+ ],
+ "n_unites": 24,
+ "jeux": [
+  {
+   "nom": "MONNIER_POSTRADIATION_TUMOR_ESCAPE_UP",
+   "collection": "CGP",
+   "k": 322
+  },
+  {
+   "nom": "REACTOME_MAP2K_AND_MAPK_ACTIVATION",
+   "collection": "REACTOME",
+   "k": 30
+  },
+  {
+   "nom": "WP_IL6_SIGNALING",
+   "collection": "WIKIPATHWAYS",
+   "k": 38
+  },
+  {
+   "nom": "GOBP_DETOXIFICATION",
+   "collection": "GOBP",
+   "k": 86
+  },
+  {
+   "nom": "REACTOME_AMINO_ACIDS_REGULATE_MTORC1",
+   "collection": "REACTOME",
+   "k": 45
+  },
+  {
+   "nom": "WP_16P11_2_PROXIMAL_DELETION_SYNDROME",
+   "collection": "WIKIPATHWAYS",
+   "k": 58
+  },
+  {
+   "nom": "REACTOME_GLYCOSPHINGOLIPID_METABOLISM",
+   "collection": "REACTOME",
+   "k": 34
+  },
+  {
+   "nom": "ZHONG_SECRETOME_OF_LUNG_CANCER_AND_FIBROBLAST",
+   "collection": "CGP",
+   "k": 96
+  },
+  {
+   "nom": "GOBP_REGULATION_OF_DENDRITE_DEVELOPMENT",
+   "collection": "GOBP",
+   "k": 48
+  },
+  {
+   "nom": "WP_PYRIMIDINE_METABOLISM",
+   "collection": "WIKIPATHWAYS",
+   "k": 69
+  },
+  {
+   "nom": "YAGI_AML_WITH_T_8_21_TRANSLOCATION",
+   "collection": "CGP",
+   "k": 270
+  },
+  {
+   "nom": "GOBP_ESTABLISHMENT_OF_PROTEIN_LOCALIZATION_TO_MEMBRANE",
+   "collection": "GOBP",
+   "k": 201
+  },
+  {
+   "nom": "REACTOME_GSK3B_MEDIATED_PROTEASOMAL_DEGRADATION_OF_PD_L1_CD274",
+   "collection": "REACTOME",
+   "k": 42
+  },
+  {
+   "nom": "GERY_CEBP_TARGETS",
+   "collection": "CGP",
+   "k": 82
+  },
+  {
+   "nom": "WP_OXIDATIVE_PHOSPHORYLATION",
+   "collection": "WIKIPATHWAYS",
+   "k": 43
+  },
+  {
+   "nom": "GOBP_SPHINGOLIPID_BIOSYNTHETIC_PROCESS",
+   "collection": "GOBP",
+   "k": 65
+  },
+  {
+   "nom": "WP_HOST_PATHOGEN_INTERACTION_OF_HUMAN_CORONAVIRUSES_MAPK_SIGNALING",
+   "collection": "WIKIPATHWAYS",
+   "k": 30
+  },
+  {
+   "nom": "GARGALOVIC_RESPONSE_TO_OXIDIZED_PHOSPHOLIPIDS_TURQUOISE_DN",
+   "collection": "CGP",
+   "k": 40
+  },
+  {
+   "nom": "GOBP_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE",
+   "collection": "GOBP",
+   "k": 263
+  },
+  {
+   "nom": "REACTOME_EXPRESSION_OF_BMAL_ARNTL_CLOCK_AND_NPAS2",
+   "collection": "REACTOME",
+   "k": 30
+  },
+  {
+   "nom": "WP_PROTEASOME_DEGRADATION",
+   "collection": "WIKIPATHWAYS",
+   "k": 57
+  },
+  {
+   "nom": "REACTOME_RAB_GEFS_EXCHANGE_GTP_FOR_GDP_ON_RABS",
+   "collection": "REACTOME",
+   "k": 80
+  },
+  {
+   "nom": "WP_TROP2_REGULATORY_SIGNALING",
+   "collection": "WIKIPATHWAYS",
+   "k": 31
+  },
+  {
+   "nom": "DUTERTRE_ESTRADIOL_RESPONSE_6HR_UP",
+   "collection": "CGP",
+   "k": 137
+  },
+  {
+   "nom": "GOBP_REGULATION_OF_CELL_CYCLE_G1_S_PHASE_TRANSITION",
+   "collection": "GOBP",
+   "k": 129
+  },
+  {
+   "nom": "WP_FAS_LIGAND_PATHWAY_AND_STRESS_INDUCTION_OF_HEAT_SHOCK_PROTEINS",
+   "collection": "WIKIPATHWAYS",
+   "k": 40
+  },
+  {
+   "nom": "NAGASHIMA_NRG1_SIGNALING_DN",
+   "collection": "CGP",
+   "k": 39
+  },
+  {
+   "nom": "REACTOME_NUCLEAR_PORE_COMPLEX_NPC_DISASSEMBLY",
+   "collection": "REACTOME",
+   "k": 33
+  },
+  {
+   "nom": "WP_BASE_EXCISION_REPAIR",
+   "collection": "WIKIPATHWAYS",
+   "k": 40
+  },
+  {
+   "nom": "KONIGORSKI_INCREASED_SUBCUTANEOUS_ADIPOSE_TISSUE_TOTAL_RATIO_DN",
+   "collection": "CGP",
+   "k": 49
+  },
+  {
+   "nom": "GOBP_FATTY_ACID_METABOLIC_PROCESS",
+   "collection": "GOBP",
+   "k": 200
+  },
+  {
+   "nom": "REACTOME_FLT3_SIGNALING",
+   "collection": "REACTOME",
+   "k": 37
+  },
+  {
+   "nom": "WP_APOPTOSIS",
+   "collection": "WIKIPATHWAYS",
+   "k": 73
+  },
+  {
+   "nom": "GOBP_INFLAMMATORY_RESPONSE_TO_ANTIGENIC_STIMULUS",
+   "collection": "GOBP",
+   "k": 43
+  },
+  {
+   "nom": "REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION",
+   "collection": "REACTOME",
+   "k": 88
+  },
+  {
+   "nom": "REACTOME_RSV_HOST_INTERACTIONS",
+   "collection": "REACTOME",
+   "k": 67
+  },
+  {
+   "nom": "WP_HIPPO_MERLIN_SIGNALING_DYSREGULATION",
+   "collection": "WIKIPATHWAYS",
+   "k": 48
+  },
+  {
+   "nom": "REACTOME_TAK1_DEPENDENT_IKK_AND_NF_KAPPA_B_ACTIVATION",
+   "collection": "REACTOME",
+   "k": 43
+  },
+  {
+   "nom": "WP_CHOLESTEROL_METABOLISM_WITH_BLOCH_AND_KANDUTSCH_RUSSELL_PATHWAYS",
+   "collection": "WIKIPATHWAYS",
+   "k": 38
+  },
+  {
+   "nom": "ENK_UV_RESPONSE_EPIDERMIS_UP",
+   "collection": "CGP",
+   "k": 206
+  }
+ ],
+ "n_jeux": 40,
+ "n_couples": 960,
+ "n_couples_retenus": 960,
+ "couples_sans_accord": [],
+ "jeux_ecartes": [
+  {
+   "nom": "GOBP_POSITIVE_REGULATION_OF_PROTEIN_CONTAINING_COMPLEX_DISASSEMBLY",
+   "collection": "GOBP",
+   "k": 24,
+   "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "ZHAN_MULTIPLE_MYELOMA_CD1_UP",
+   "collection": "CGP",
+   "k": 26,
+   "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "TURASHVILI_BREAST_DUCTAL_CARCINOMA_VS_LOBULAR_NORMAL_DN",
+   "collection": "CGP",
+   "k": 25,
+   "motif_exclusion": "25 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "GOBP_POSITIVE_REGULATION_OF_SMAD_PROTEIN_SIGNAL_TRANSDUCTION",
+   "collection": "GOBP",
+   "k": 21,
+   "motif_exclusion": "21 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "WP_GLYCEROPHOSPHOLIPID_BIOSYNTHETIC_PATHWAY",
+   "collection": "WIKIPATHWAYS",
+   "k": 26,
+   "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "REACTOME_DEVELOPMENTAL_CELL_LINEAGES_OF_THE_EXOCRINE_PANCREAS",
+   "collection": "REACTOME",
+   "k": 7,
+   "motif_exclusion": "7 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "WP_CYCLIN_DEPENDENT_KINASE_4_6_INHIBITORS_IN_BREAST_CANCER",
+   "collection": "WIKIPATHWAYS",
+   "k": 28,
+   "motif_exclusion": "28 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "GOBP_SCHWANN_CELL_DIFFERENTIATION",
+   "collection": "GOBP",
+   "k": 17,
+   "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "REACTOME_ARACHIDONATE_METABOLISM",
+   "collection": "REACTOME",
+   "k": 24,
+   "motif_exclusion": "24 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "KORKOLA_TERATOMA",
+   "collection": "CGP",
+   "k": 12,
+   "motif_exclusion": "12 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "REACTOME_PLASMA_LIPOPROTEIN_CLEARANCE",
+   "collection": "REACTOME",
+   "k": 26,
+   "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "KRASNOSELSKAYA_ILF3_TARGETS_DN",
+   "collection": "CGP",
+   "k": 18,
+   "motif_exclusion": "18 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "GOBP_POSITIVE_REGULATION_OF_RNA_SPLICING",
+   "collection": "GOBP",
+   "k": 27,
+   "motif_exclusion": "27 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "REACTOME_CYTOCHROME_P450_ARRANGED_BY_SUBSTRATE_TYPE",
+   "collection": "REACTOME",
+   "k": 18,
+   "motif_exclusion": "18 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "GOBP_RENAL_ABSORPTION",
+   "collection": "GOBP",
+   "k": 15,
+   "motif_exclusion": "15 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "REQUENA_INTRAHEPATIC_CHOLANGIOCARCINOMA_MARKERS_UP",
+   "collection": "CGP",
+   "k": 26,
+   "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "WP_MIRNA_REGULATION_OF_PROSTATE_CANCER_SIGNALING",
+   "collection": "WIKIPATHWAYS",
+   "k": 25,
+   "motif_exclusion": "25 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "NAKAMURA_ADIPOGENESIS_EARLY_DN",
+   "collection": "CGP",
+   "k": 17,
+   "motif_exclusion": "17 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "GOBP_REGULATION_OF_PLATELET_AGGREGATION",
+   "collection": "GOBP",
+   "k": 16,
+   "motif_exclusion": "16 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "SHIN_B_CELL_LYMPHOMA_CLUSTER_8",
+   "collection": "CGP",
+   "k": 29,
+   "motif_exclusion": "29 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  },
+  {
+   "nom": "GOBP_ANTIGEN_PROCESSING_AND_PRESENTATION_OF_PEPTIDE_OR_POLYSACCHARIDE_ANTIGEN_VIA_MHC_CLASS_II",
+   "collection": "GOBP",
+   "k": 26,
+   "motif_exclusion": "26 genes dans l'univers cellules uniques, hors de 30-500 (regle d'inclusion de l'analyse 05)"
+  }
+ ],
+ "accords": {
+  "bin__gene": {
+   "mediane": 0.9607738812328361,
+   "min": 0.7273586984643049,
+   "max": 0.9861663654072735
+  },
+  "bin__seurat": {
+   "mediane": 0.9724545406464625,
+   "min": 0.7799123784740527,
+   "max": 0.9914446681976303
+  },
+  "bin__pegasus": {
+   "mediane": 0.8674277988567995,
+   "min": 0.5301175262744561,
+   "max": 0.9590338129039169
+  },
+  "gene__seurat": {
+   "mediane": 0.9860034320015254,
+   "min": 0.8176880349803841,
+   "max": 0.9953914077295145
+  },
+  "gene__pegasus": {
+   "mediane": 0.8874339801928801,
+   "min": 0.5694274557942547,
+   "max": 0.9801638311839249
+  },
+  "pegasus__seurat": {
+   "mediane": 0.8907916207962759,
+   "min": 0.5815991562662917,
+   "max": 0.9837874630166502
+  }
+ },
+ "bruit": {
+  "bin": {
+   "mediane": 0.9584561130916058,
+   "min": 0.7017188224145802,
+   "max": 0.9869093915152851
+  },
+  "gene": {
+   "mediane": 0.9821905236402326,
+   "min": 0.7809483495343686,
+   "max": 0.9953026574678477
+  },
+  "seurat": {
+   "mediane": 0.9948383657059403,
+   "min": 0.8766693058294596,
+   "max": 0.9995867731496769
+  },
+  "pegasus": {
+   "mediane": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  }
+ },
+ "hors_verdict": {
+  "pegasus_reglages_scanpy__bin": {
+   "mediane": 0.9688922137298728,
+   "min": 0.8194832134112344,
+   "max": 0.9908767817230141
+  },
+  "pegasus_reglages_scanpy__gene": {
+   "mediane": 0.9909446981976436,
+   "min": 0.8711640283673175,
+   "max": 0.9978218123652499
+  },
+  "pegasus_reglages_scanpy__pegasus": {
+   "mediane": 0.8960004693335419,
+   "min": 0.5813151134733837,
+   "max": 0.9860276880123058
+  }
+ },
+ "H1": {
+  "valeur": 0.018391369951720027,
+  "ic": [
+   0.015341736507438437,
+   0.02425232011214229
+  ],
+  "seuil_atteinte": 0.01,
+  "seuil_rejet": -0.01,
+  "verdict": "atteinte",
+  "part_positive": 0.9885416666666667
+ },
+ "H2": {
+  "valeur": 0.006840076817811902,
+  "ic": [
+   0.005016922229743148,
+   0.009431895103064516
+  ],
+  "seuil_atteinte": 0.01,
+  "seuil_rejet": 0.0,
+  "verdict": "indeterminee",
+  "part_positive": 0.9395833333333333
+ },
+ "H3": {
+  "valeur": -0.02989834217704096,
+  "ic": [
+   -0.03394986308882803,
+   -0.025620764275895325
+  ],
+  "seuil_atteinte": 0.0,
+  "seuil_rejet": 0.0,
+  "verdict": "rejetee",
+  "part_positive": 0.1125
+ },
+ "H3_par_dessin": {
+  "gene": -0.021271228120545882,
+  "seurat": -0.02989834217704096,
+  "pegasus": 0.02052069712030985
+ },
+ "H2_part_sous_son_propre_bruit": 0.690625,
+ "par_unite": [
+  {
+   "unite": "Be_cell",
+   "accord_bin_gene": 0.9620653342512597,
+   "accord_gene_pegasus": 0.8855439562417583,
+   "accord_bin_pegasus": 0.8654067490696662
+  },
+  {
+   "unite": "CD14-low,_CD16-positive_monocyte",
+   "accord_bin_gene": 0.9627774305677469,
+   "accord_gene_pegasus": 0.9013467508207782,
+   "accord_bin_pegasus": 0.8779761982116436
+  },
+  {
+   "unite": "CD14-positive,_CD16-negative_classical_monocyte",
+   "accord_bin_gene": 0.9548351265933896,
+   "accord_gene_pegasus": 0.9010358777937235,
+   "accord_bin_pegasus": 0.876341617929608
+  },
+  {
+   "unite": "CD16-negative,_CD56-bright_natural_killer_cell,_human",
+   "accord_bin_gene": 0.9596955447535755,
+   "accord_gene_pegasus": 0.8986167584963372,
+   "accord_bin_pegasus": 0.8814598424265967
+  },
+  {
+   "unite": "CD16-positive,_CD56-dim_natural_killer_cell,_human",
+   "accord_bin_gene": 0.9577166869851942,
+   "accord_gene_pegasus": 0.8939686159860516,
+   "accord_bin_pegasus": 0.8742624756722115
+  },
+  {
+   "unite": "CD1c-positive_myeloid_dendritic_cell",
+   "accord_bin_gene": 0.9675438220194764,
+   "accord_gene_pegasus": 0.9176011260449448,
+   "accord_bin_pegasus": 0.8956796105242714
+  },
+  {
+   "unite": "CD4-positive,_alpha-beta_memory_T_cell",
+   "accord_bin_gene": 0.9603662490516662,
+   "accord_gene_pegasus": 0.8858466372651721,
+   "accord_bin_pegasus": 0.8668915586184704
+  },
+  {
+   "unite": "CD8aa(I)_thymocyte",
+   "accord_bin_gene": 0.9614877393278841,
+   "accord_gene_pegasus": 0.8809082830703481,
+   "accord_bin_pegasus": 0.8662625930055969
+  },
+  {
+   "unite": "central_memory_CD4-positive,_alpha-beta_T_cell",
+   "accord_bin_gene": 0.957891981285325,
+   "accord_gene_pegasus": 0.8851248662777184,
+   "accord_bin_pegasus": 0.8564672179854302
+  },
+  {
+   "unite": "central_memory_CD8-positive,_alpha-beta_T_cell",
+   "accord_bin_gene": 0.9602375858833716,
+   "accord_gene_pegasus": 0.8830678022523566,
+   "accord_bin_pegasus": 0.8625815407029069
+  },
+  {
+   "unite": "effector_memory_CD4-positive,_alpha-beta_T_cell",
+   "accord_bin_gene": 0.9605701851423045,
+   "accord_gene_pegasus": 0.8819449928644413,
+   "accord_bin_pegasus": 0.8620964453761979
+  },
+  {
+   "unite": "effector_memory_CD8-positive,_alpha-beta_T_cell",
+   "accord_bin_gene": 0.9637331661036294,
+   "accord_gene_pegasus": 0.8904544704242091,
+   "accord_bin_pegasus": 0.8692201694311864
+  },
+  {
+   "unite": "intermediate_monocyte",
+   "accord_bin_gene": 0.9629619497608666,
+   "accord_gene_pegasus": 0.9114432441969974,
+   "accord_bin_pegasus": 0.8861785058571137
+  },
+  {
+   "unite": "mature_gamma-delta_T_cell",
+   "accord_bin_gene": 0.9620558871359499,
+   "accord_gene_pegasus": 0.8891965125317833,
+   "accord_bin_pegasus": 0.8681736089660484
+  },
+  {
+   "unite": "memory_B_cell",
+   "accord_bin_gene": 0.9607618314497028,
+   "accord_gene_pegasus": 0.8894709304315247,
+   "accord_bin_pegasus": 0.8698727101656489
+  },
+  {
+   "unite": "memory_regulatory_T_cell",
+   "accord_bin_gene": 0.9567580767813675,
+   "accord_gene_pegasus": 0.8816932789747907,
+   "accord_bin_pegasus": 0.8654509553115357
+  },
+  {
+   "unite": "mucosal-associated_invariant_T_cell",
+   "accord_bin_gene": 0.9631160991627108,
+   "accord_gene_pegasus": 0.8860869058164026,
+   "accord_bin_pegasus": 0.8634047819576809
+  },
+  {
+   "unite": "naive_B_cell",
+   "accord_bin_gene": 0.9618596968265318,
+   "accord_gene_pegasus": 0.882743199441422,
+   "accord_bin_pegasus": 0.8662828276812568
+  },
+  {
+   "unite": "naive_regulatory_T_cell",
+   "accord_bin_gene": 0.9626117487163328,
+   "accord_gene_pegasus": 0.8780314337917483,
+   "accord_bin_pegasus": 0.8654035241793441
+  },
+  {
+   "unite": "naive_thymus-derived_CD4-positive,_alpha-beta_T_cell",
+   "accord_bin_gene": 0.9603764695006531,
+   "accord_gene_pegasus": 0.88494115241829,
+   "accord_bin_pegasus": 0.8663066872474166
+  },
+  {
+   "unite": "naive_thymus-derived_CD8-positive,_alpha-beta_T_cell",
+   "accord_bin_gene": 0.9647164909851071,
+   "accord_gene_pegasus": 0.8849285941904863,
+   "accord_bin_pegasus": 0.8654299668577631
+  },
+  {
+   "unite": "plasmacytoid_dendritic_cell",
+   "accord_bin_gene": 0.963245455664647,
+   "accord_gene_pegasus": 0.8981444702864312,
+   "accord_bin_pegasus": 0.883369427275301
+  },
+  {
+   "unite": "platelet",
+   "accord_bin_gene": 0.9398974856309505,
+   "accord_gene_pegasus": 0.7471992387552172,
+   "accord_bin_pegasus": 0.7127286456571759
+  },
+  {
+   "unite": "transitional_stage_B_cell",
+   "accord_bin_gene": 0.962041976018656,
+   "accord_gene_pegasus": 0.8718482274881011,
+   "accord_bin_pegasus": 0.8480204764535451
+  }
+ ],
+ "W": {
+  "mediane": 0.23041350979346653,
+  "min": 0.11000000000000001,
+  "max": 0.46655701754385964
+ },
+ "duree_s": 242.4
+}
